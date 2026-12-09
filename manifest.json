@@ -1,0 +1,23 @@
+{
+  "name": "படிப்பு துணை · Study Buddy",
+  "short_name": "படிப்பு",
+  "description": "TNPSC தமிழ் படிப்பு துணை – 6ஆம் வகுப்பு தமிழ் 1000+ கேள்விகள், தண்ணி நினைவூட்டல், அட்டவணை, கண்டிப்பான டீச்சர்.",
+  "lang": "ta",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#141f7a",
+  "theme_color": "#2a3fd0",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "தேர்வு / Test", "url": "./#test", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "அட்டவணை / Schedule", "url": "./#plan", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
+  ]
+}

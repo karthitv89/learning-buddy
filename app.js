@@ -1,0 +1,590 @@
+/* படிப்பு துணை · Study Buddy — offline-first PWA. All data stays on this phone (localStorage key padippu.v1). */
+'use strict';
+(()=>{
+/* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
+const KEY='padippu.v1',QV=2,REPO='karthitv89/padippu',APPV='2.0';
+const DEF={settings:{name:'',goal:60,wS:'07:00',wE:'21:00',wEvery:45,exam:'TNPSC Group 4',examDate:'',sound:true,sm:'',lang:'',ob:false,tpl:'home'},
+ sched:null,days:{},commitAt:'',pledge:'',hist:[],wrong:{},first:'',qv:0,filt:{}};
+let st;try{st=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||'{}'));st.settings=Object.assign({},DEF.settings,st.settings)}catch(e){st=JSON.parse(JSON.stringify(DEF))}
+if(!st.settings.sm)st.settings.sm=st.settings.sound===false?'mute':'voice';
+if(st.qv!==QV){st.wrong={};st.qv=QV}   // question ids changed with the new 1000+ bank
+if(!st.filt)st.filt={};
+const EN=()=>st.settings.lang==='en';
+const pad=n=>String(n).padStart(2,'0');
+const dk=(d=new Date())=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const hm=(d=new Date())=>pad(d.getHours())+':'+pad(d.getMinutes());
+const toM=t=>{const[a,b]=String(t).split(':').map(Number);return a*60+b};
+const fromM=m=>{m=((m%1440)+1440)%1440;return pad(Math.floor(m/60))+':'+pad(m%60)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const day=(k=dk())=>st.days[k]||(st.days[k]={min:0,water:0,tests:0,done:[],snooze:0,al:[]});
+const $=id=>document.getElementById(id);
+let snapT=0;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}clearTimeout(snapT);snapT=setTimeout(snap,800)};
+if(!st.first)st.first=dk();
+
+/* ---------- Schedule templates (user picks one, then edits times freely) ---------- */
+const TPL={
+ home:{ta:[['05:30','எழுந்து 1 டம்ளர் தண்ணி'],['08:00','வீட்டு வேலை முடிவு – 2 நிமிஷம் உட்காரு'],['08:10','படிப்பு அமர்வு 1 – புதிய பாடம்'],['11:00','குழந்தையை பள்ளியிலிருந்து கூட்டி வர'],['14:30','படிப்பு அமர்வு 2 – பயிற்சி test'],['21:00','இன்றைய மறுபார்வை – தவறியவை']],
+  en:[['05:30','Wake up – 1 glass of water'],['08:00','Housework done – sit for 2 minutes'],['08:10','Study session 1 – new lesson'],['11:00','Pick up child from school'],['14:30','Study session 2 – practice test'],['21:00','Evening review – wrong answers']]},
+ work:{ta:[['05:30','எழுந்து 1 டம்ளர் தண்ணி'],['05:45','படிப்பு அமர்வு 1 – புதிய பாடம்'],['08:30','வேலைக்குப் புறப்பாடு'],['13:15','மதிய இடைவேளை – 10 கேள்வி test'],['19:30','படிப்பு அமர்வு 2 – மறுபார்வை'],['21:30','தவறிய கேள்விகள் மட்டும்']],
+  en:[['05:30','Wake up – 1 glass of water'],['05:45','Study session 1 – new lesson'],['08:30','Leave for work'],['13:15','Lunch break – 10-question test'],['19:30','Study session 2 – revision'],['21:30','Wrong answers only']]},
+ full:{ta:[['05:30','எழுந்து 1 டம்ளர் தண்ணி'],['06:00','படிப்பு அமர்வு 1 – புதிய பாடம்'],['09:30','படிப்பு அமர்வு 2 – இலக்கணம்'],['12:00','பயிற்சி test'],['15:00','படிப்பு அமர்வு 3 – திருக்குறள்'],['18:00','மாதிரி தேர்வு – 50 கேள்வி'],['21:00','இன்றைய மறுபார்வை – தவறியவை']],
+  en:[['05:30','Wake up – 1 glass of water'],['06:00','Study session 1 – new lesson'],['09:30','Study session 2 – grammar'],['12:00','Practice test'],['15:00','Study session 3 – Thirukkural'],['18:00','Mock exam – 50 questions'],['21:00','Evening review – wrong answers']]}};
+const mkSched=k=>TPL[k][EN()?'en':'ta'].map((r,i)=>({id:k+i,t:r[0],l:r[1]}));
+if(!st.sched)st.sched=mkSched('home');
+const lbl=x=>{const m=/^(d|home|work|full)(\d+)$/.exec(String(x.id));if(m){const T=TPL[m[1]==='d'?'home':m[1]],i=+m[2];if(T.ta[i]&&(x.l===T.ta[i][1]||x.l===T.en[i][1]))return T[EN()?'en':'ta'][i][1]}return x.l};
+const isStudy=s=>/படிப்பு|உட்கா|மறுபார்வை|test|தேர்வு|கேள்வி|study|sit|review|exam|question|wrong|தவறிய/i.test(lbl(s));
+
+/* ---------- Words ---------- */
+const W={
+ app:['படிப்பு துணை','Study Buddy'],hello:['வணக்கம், ','Hello, '],
+ nav:[['இன்று','தேர்வு','அட்டவணை','அமைப்பு'],['Today','Test','Schedule','Settings']],
+ teacher:['டீச்சர்','Teacher'],strict:['(கண்டிப்பா)','(strict)'],
+ sit:['உட்காரு – 2 நிமிஷம் மட்டும்','Sit down – just 2 minutes'],
+ mins:['நிமிடம்','minutes'],glasses:['டம்ளர்','glasses'],streak:['நாள் தொடர்ச்சி','day streak'],
+ drank:['💧 தண்ணி குடிச்சேன் +1','💧 I drank water +1'],toTest:['தேர்வு எழுது →','Take a test →'],
+ next:['அடுத்தது','Up next'],dayDone:['இன்றைய அட்டவணை முடிஞ்சது.','Today\'s schedule is done.'],
+ openNote:['App திறந்திருக்கும்போது மட்டும் இங்கே சத்தம் வரும். Phone மூடியிருந்தாலும் நினைவூட்ட, அமைப்பு-ல “Phone-ல reminder ஆன் பண்ணு”.','The app can only ring while it is open. For reminders when it is closed, go to Settings → “Turn on phone reminders”.'],
+ recommitT:['ஒரு வாரம் ஆச்சு – மறுபடியும் உறுதிமொழி','One week done – renew your promise'],firstT:['முதல் உறுதிமொழி','Your first promise'],
+ recommitP:['முதல் வாரம் எல்லாருக்கும் உற்சாகம் இருக்கும். இரண்டாவது வாரம் தான் உண்மையான சோதனை. Alarm-ஐ off பண்ணிட்டு விட்டுடாதீங்க.','Everyone is excited in week one. Week two is the real test. Don\'t switch the alarms off and drift away.'],
+ firstP:['ஏன் படிக்கிறீங்கன்னு ஒரு வரில எழுதுங்க. சோம்பல் வரும்போது இத படிப்பீங்க.','Write in one line why you are studying. You will read it when laziness comes.'],
+ lastPledge:['போன தடவை எழுதியது:','Last time you wrote:'],pledgePh:['எ.கா.: அரசு வேலை வாங்கி என் குடும்பத்துக்கு நிம்மதி தருவேன்','e.g. I will get a government job and give my family security'],
+ commit:['உறுதி செய்கிறேன்','I promise'],committed:['உறுதிமொழி பதிவு. 7 நாள் கழித்து மறுபடி கேட்பேன்.','Promise saved. I will ask again in 7 days.'],
+ niceWater:['நல்லது! 💧 ','Good! 💧 '],
+ testTitle:['தமிழ் – இயல் 1','Tamil – Unit 1'],testSub:['6ஆம் வகுப்பு (சமச்சீர்) · {n} கேள்விகள் · TNPSC மாதிரி','6th std (Samacheer) · {n} questions · TNPSC style'],
+ section:['பகுதி','Section'],all:['எல்லாம்','All'],practice:['பயிற்சி (உடனே விடை)','Practice (instant answers)'],exam:['Exam – 20 கேள்வி, 15 நிமிடம்','Exam – 20 questions, 15 min'],
+ wrongOnly:['தவறியவை மட்டும்','Wrong ones only'],recent:['சமீபத்திய மதிப்பெண்கள்','Recent scores'],pr:['பயிற்சி','Practice'],
+ qNote:['கேள்விகள் 6ஆம் வகுப்பு தமிழ் பாடநூல் இயல் 1-ஐ அடிப்படையாகக் கொண்டவை. சந்தேகம் இருந்தால் பாடநூலுடன் சரிபார்க்கவும்.','Questions are based on the 6th std Tamil textbook, Unit 1, and stay in Tamil because this is the Tamil paper. If in doubt, check the textbook.'],
+ right:['✔ சரி!','✔ Correct!'],correctIs:['✘ சரியான விடை: ','✘ Correct answer: '],prev:['← முந்தைய','← Back'],nx:['அடுத்து →','Next →'],fin:['முடி','Finish'],quit:['விடு','Quit'],
+ r90:['அருமை! இந்த இயல் உங்க கைல இருக்கு. நாளைக்கு அடுத்த பகுதி.','Excellent! You own this unit. Next part tomorrow.'],
+ r70:['நல்ல முயற்சி. தவறியவைய இன்னொரு தடவை பாருங்க – 90 தாண்டிடலாம்.','Good effort. Review the wrong ones once more – you can cross 90.'],
+ rLow:['பயப்பட வேண்டாம். இது பயிற்சிதான். பாடத்த ஒரு தடவை வாசிச்சிட்டு மறுபடி எழுதுங்க.','Don\'t worry, this is practice. Read the lesson once and try again.'],
+ wrongs:['தவறியவை','Missed questions'],you:['நீங்க','you'],noAns:['விடை இல்லை','no answer'],none:['ஒன்றுமில்லை! 🎉','None! 🎉'],again:['மறுபடி','Again'],
+ planT:['இன்றைய அட்டவணை','Today\'s schedule'],planSub:['டிக் போட்டா முடிஞ்சதா கணக்கு. நேரத்தையும் வேலையையும் மாத்தலாம்.','Tick to mark done. Add or remove tasks any time.'],
+ addT:['புதிய வேலை சேர்','Add a task'],addPh:['எ.கா.: குழந்தையை கூட்டி வர','e.g. Pick up child'],add:['சேர்','Add'],needBoth:['நேரமும் வேலையும் எழுதுங்க','Enter a time and a task'],
+ added:['சேர்த்தாச்சு. Phone reminder-க்கு அமைப்பில் மறுபடி calendar கோப்பு எடுங்க.','Added. Download the calendar file again in Settings to update phone reminders.'],
+ remT:['📲 Phone-ல reminder ஆன் பண்ணு','📲 Turn on phone reminders'],
+ remP:['App மூடியிருந்தாலும் phone அலர்ட் அடிக்க, உங்க phone calendar-ல சேர்க்கணும். உங்க அமைப்புகளை வச்சு உருவாகும்: தண்ணி ({w} தடவை), அட்டவணை ({s}), ஞாயிறு உறுதிமொழி.','To get alerts even when the app is closed, add them to your phone calendar. Built from your own settings: water ({w} times), schedule ({s}), Sunday promise check.'],
+ ics:['Calendar கோப்பு பதிவிறக்கு (.ics)','Download calendar file (.ics)'],icsNote:['பதிவிறக்கிய கோப்பைத் திறந்தால் phone calendar-ல எல்லாம் ஒரே தடவையில் சேரும்.','Open the downloaded file and your phone calendar adds everything at once.'],
+ icsNo:['இந்த பார்வையில் கோப்பு பதிவிறக்கம் இல்லை – கீழே உள்ள Google Calendar இணைப்புகளைப் பயன்படுத்துங்க.','Downloads are not available here – use the Google Calendar links below.'],
+ gcal:['அல்லது Google Calendar-ல ஒவ்வொன்றாகச் சேர்','Or add them one by one to Google Calendar'],addLink:['சேர் →','Add →'],
+ me:['என்னைப் பற்றி','About me'],name:['பெயர்','Name'],goal:['தினசரி படிப்பு இலக்கு (நிமிடம்)','Daily study goal (minutes)'],examL:['தேர்வு','Exam'],examD:['தேர்வு தேதி (தெரிந்தால்)','Exam date (if known)'],
+ waterT:['தண்ணி நினைவூட்டல்','Water reminders'],from:['தொடக்கம்','From'],to:['முடிவு','To'],every:['இடைவெளி (நிமிடம்)','Every (minutes)'],
+ sound:['App திறந்திருக்கும்போது சத்தம் + அலர்ட்','Sound + alert while the app is open'],save:['சேமி','Save'],saved:['சேமிச்சாச்சு','Saved'],
+ icsOk:['கோப்பைத் திறந்து “Add/சேர்” அழுத்துங்க','Open the file and tap “Add”'],icsFail:['பதிவிறக்கம் நடக்கல – கீழே உள்ள Google Calendar இணைப்புகளைப் பயன்படுத்துங்க','Download did not happen – use the Google Calendar links below'],
+ waterAl:['தண்ணி குடிங்க 💧','Drink water 💧'],waterBody:['ஒரு டம்ளர். இப்போவே.','One glass. Right now.'],timeUp:['நேரம் ஆச்சு: ','It\'s time: '],
+ drankBtn:['குடிச்சிட்டேன் +1','Done +1'],startBtn:['சரி, ஆரம்பிக்கிறேன்','OK, starting'],later:['5 நிமிஷம் கழித்து','In 5 minutes'],says:['டீச்சர் சொல்றாங்க','Teacher says'],
+ later1:['சரி, 5 நிமிஷம். ஆனா நான் திரும்ப வருவேன்.','Fine, 5 minutes. But I will be back.'],
+ later3:['மூணாவது தடவை தள்ளிப் போடுறீங்க. 5 நிமிஷம் தான் – அப்புறம் தப்பிக்க முடியாது!','Third time you are pushing it. 5 minutes only – then no escape!'],
+ sat:['உட்கார்ந்தாச்சு! 👏','You sat down! 👏'],focusT:['படிப்பு நேரம்','Study time'],brkT:['சின்ன ஓய்வு','Short break'],
+ warmL:['2 நிமிஷம் மட்டும். புத்தகத்த திறந்து முதல் பக்கத்த படிங்க.','Just 2 minutes. Open the book and read the first page.'],
+ focusL:['கவனம் – 25 நிமிஷம். Phone-ஐ கவிழ்த்து வைங்க.','Focus – 25 minutes. Turn your phone face down.'],brkL:['ஓய்வு – எழுந்து நடங்க, தண்ணி குடிங்க.','Break – stand up, walk, drink water.'],
+ stop:['நிறுத்து','Stop'],seeT:['பாத்தீங்களா? உட்கார்ந்துட்டீங்க!','See? You sat down!'],seeP:['இப்போ ஓட்டம் வந்துடுச்சு. இன்னும் 25 நிமிஷம் போலாமா?','Now you have momentum. Shall we go 25 more minutes?'],
+ go:['போலாம்!','Let\'s go!'],enough:['இன்னைக்கு இது போதும்','That\'s enough today'],
+ early:['பாதியில நிறுத்திட்டீங்க. அடுத்த தடவை 25-ம் முடிச்சிடுவோம்.','You stopped halfway. Next time we finish all 25.']
+};
+Object.assign(W,{
+ goalRing:['இன்றைய இலக்கு','Today\'s goal'],waterT2:['தண்ணி','Water'],ofGl:['{a} / {b} டம்ளர்','{a} of {b} glasses'],
+ minsOf:['{a} / {b} நிமிடம்','{a} of {b} min'],streakN:['{n} நாள் தொடர்ச்சி','{n}-day streak'],testsN:['{n} test இன்று','{n} tests today'],
+ sitSub:['சோம்பலை வெல்ல ஒரே வழி','The one trick that beats laziness'],
+ modes:['தேர்வு முறை','Choose a mode'],prD:['ஒவ்வொரு கேள்விக்கும் உடனே விடை + விளக்கம்','Instant answer and explanation each time'],
+ exD:['TNPSC மாதிரி – நேரம், கடைசியில் மார்க்','TNPSC style – timed, score at the end'],wrD:['முன்பு தவறிய கேள்விகள் மட்டும்','Only questions you got wrong before'],
+ noWrong:['இன்னும் தவறியவை இல்லை','Nothing wrong yet'],cont:['தொடர் →','Continue →'],
+ dateFmt:['ta-IN','en-IN'],prefs:['விருப்பங்கள்','Preferences'],
+ testTitle:['தமிழ் – முழு புத்தகம்','Tamil – whole book'],
+ testHero:['6ஆம் வகுப்பு · 3 பருவம் · 9 இயல் · TNPSC','6th std · 3 terms · 9 units · TNPSC'],qCount:['{n} கேள்விகள்','{n} questions'],
+ doneN:['{a} / {b} முடிந்தது','{a} of {b} done'],
+ qNote:['கேள்விகள்: தமிழ்நாடு 6ஆம் வகுப்பு தமிழ் பாடநூல் (3 பருவம்). ஆதாரம்: பாடநூல் புத்தக வினாக்கள், பாடப் பகுதி, திருக்குறள் – brainkart.in-ல் உள்ள பாடநூல் உரையிலிருந்து எடுக்கப்பட்டவை. சந்தேகம் இருந்தால் பாடநூலுடன் சரிபார்க்கவும்.','Questions: Tamil Nadu 6th std Tamil textbook (3 terms), kept in Tamil because this is the Tamil paper. Sources: textbook book-back questions, lesson text and Thirukkural, taken from the textbook text on brainkart.in. If in doubt, check the textbook.'],
+ term:['பருவம்','Term'],iyal:['இயல்','Unit'],lesson:['பாடம்','Lesson'],source:['ஆதாரம்','Source'],
+ srcB:['புத்தக வினா','Book-back'],srcL:['பாடம்','Lesson'],srcK:['திருக்குறள்','Kural'],
+ exN:['Exam – {n} கேள்வி, {m} நிமிடம்','Exam – {n} questions, {m} min'],size:['Exam அளவு','Exam size'],
+ noQ:['இந்த தேர்வில் கேள்விகள் இல்லை – வேறு பகுதியைத் தேர்ந்தெடுங்க','No questions in this selection – pick another'],
+ loadingQ:['கேள்விகள் ஏற்றுகிறது…','Loading questions…'],
+ // onboarding
+ obHi:['வணக்கம்! 🙏','Welcome! 🙏'],obLang:['உங்களுக்கு எந்த மொழி வசதி?','Which language suits you?'],
+ obNameT:['உங்களை எப்படி கூப்பிடணும்?','What should I call you?'],obNameP:['உங்க பெயர் அல்லது செல்லப் பெயர். டீச்சர் இந்தப் பெயரை வச்சுதான் கூப்பிடுவாங்க – பாராட்டவும், திட்டவும்!','Your name or a pet name. The teacher will use it – to praise you, and to scold you!'],
+ obNamePh:['எ.கா.: கார்த்தி, செல்லம்','e.g. Karthi, Chellam'],
+ obGoalT:['தினமும் எவ்வளவு நேரம் படிக்கணும்?','How long will you study every day?'],obGoalP:['சின்னதா ஆரம்பிங்க. தினமும் செய்றது தான் முக்கியம்.','Start small. Doing it every day is what matters.'],
+ obExamT:['எந்தத் தேர்வுக்குப் படிக்கிறீங்க?','Which exam are you preparing for?'],obExamP:['தேதி தெரிஞ்சா போடுங்க – டீச்சர் தினமும் எத்தனை நாள் இருக்குன்னு சொல்லுவாங்க. (விருப்பப்பட்டா)','Add the date if you know it – the teacher will count down the days. (Optional)'],
+ obOther:['வேறு','Other'],obDateL:['தேர்வு தேதி (விருப்பப்பட்டா)','Exam date (optional)'],
+ obRemT:['நினைவூட்டல் எப்படி வேணும்?','How should I remind you?'],obRemP:['App திறந்திருக்கும்போது டீச்சர் சத்தமா பேசுவாங்க. Notification-ஐ அனுமதிங்க.','While the app is open the teacher speaks out loud. Allow notifications too.'],
+ obTplT:['உங்க நாள் எப்படி இருக்கும்?','What does your day look like?'],obTplP:['ஒரு மாதிரியைத் தேர்ந்தெடுங்க. நேரத்தை அப்புறம் ஒரு தொடுதலில் மாத்திக்கலாம்.','Pick a template. You can change any time with one tap later.'],
+ next2:['அடுத்து','Next'],back:['← பின்','← Back'],start:['ஆரம்பிக்கலாம்!','Let\'s start!'],skip:['பிறகு','Later'],
+ needName:['ஒரு பெயர் போடுங்க','Please enter a name'],
+ allowN:['🔔 Notification அனுமதி','🔔 Allow notifications'],allowedN:['✔ Notification அனுமதிச்சாச்சு','✔ Notifications allowed'],deniedN:['Notification தடுக்கப்பட்டுள்ளது – phone settings-ல் அனுமதிக்கலாம்','Notifications are blocked – you can allow them in phone settings'],
+ greet:['வணக்கம் {n}! நான் உங்க டீச்சர். இனிமே தினமும் உங்க கூடவே இருப்பேன். சோம்பேறித்தனம் பண்ணா திட்டுவேன்!','Hello {n}! I am your teacher. From now on I will be with you every day. If you get lazy, I will scold you!'],
+ tplHome:['வீட்டில் இருப்பவர்','At home'],tplHomeD:['வீட்டு வேலை + குழந்தை பள்ளி','Housework + school pick-up'],
+ tplWork:['வேலைக்குச் செல்பவர்','Working'],tplWorkD:['காலை + மாலை படிப்பு','Morning + evening study'],
+ tplFull:['முழு நேரப் படிப்பு','Full-time study'],tplFullD:['நாள் முழுக்க 3 அமர்வு + மாதிரி தேர்வு','3 sessions + a mock exam'],
+ // sound modes
+ smT:['ஒலி','Sound'],smVoice:['🔊 குரல்','🔊 Voice'],smVoiceD:['டீச்சர் பேசுவாங்க','Teacher speaks'],smBeep:['🔔 சத்தம்','🔔 Beep'],smBeepD:['பீப் மட்டும்','Beep only'],
+ smMute:['🔕 மௌனம்','🔕 Mute'],smMuteD:['Notification மட்டும்','Notifications only'],
+ testVoice:['🔊 குரலைச் சோதி','🔊 Test the voice'],noVoice:['இந்த phone-ல தமிழ் குரல் இல்லை – ஆங்கிலத்தில் பேசுவேன். Google TTS-ல தமிழ் சேர்க்கலாம்.','No Tamil voice on this phone – I will speak English. You can add Tamil in Google Text-to-speech.'],
+ // schedule editing
+ editT:['நேரம் / வேலை மாற்று','Change time / task'],taskL:['வேலை','Task'],del:['நீக்கு','Delete'],delAsk:['நீக்கிட்டேன்','Deleted'],
+ shiftT:['முழு நாளையும் நகர்த்து','Shift the whole day'],tplBtn:['மாதிரி அட்டவணை','Templates'],tplAsk:['இந்த மாதிரியை வச்சா இப்போ உள்ள அட்டவணை மாறிடும். சரியா?','This replaces your current schedule. OK?'],
+ tplDone:['அட்டவணை மாறியாச்சு. தேவையான நேரத்தைத் தொட்டு மாத்துங்க.','Schedule changed. Tap any time to adjust it.'],
+ tapHint:['நேரத்தைத் தொட்டா மாத்தலாம்','Tap a time to change it'],shifted:['எல்லா நேரமும் {m} நிமிடம் நகர்ந்தது','All times moved by {m} min'],
+ hr:['மணி','hr'],
+ // nagging / missed
+ missT:['நீங்க தவறவிட்டவை','What you missed'],missWater:['{n} தடவை தண்ணி குடிக்கல 💧','Missed water {n} times 💧'],missTask:['முடிக்கல: {t}','Not done: {t}'],
+ sayWater:['{n} தண்ணி குடிக்கல! இப்போவே ஒரு டம்ளர் தண்ணி குடிங்க.','{n} you did not drink water! Drink one glass right now.'],
+ sayTask:['{n} {t} – நேரம் ஆச்சு! இன்னும் முடிக்கல. இப்போவே ஆரம்பிங்க.','{n} it is time for {t}! You have not done it. Start now.'],
+ sayMissW:['{n} தடவை தண்ணி குடிக்கல.','you skipped water {n} times.'],sayMissT:['{n} வேலை முடிக்கல: {t}.','{n} tasks not done: {t}.'],
+ sayAgain:['{n} இன்னும் செய்யலையா? நான் மறுபடி சொல்றேன்!','{n} still not done? I am telling you again!'],
+ okGotIt:['சரி, இப்போ செய்றேன்','OK, doing it now'],
+ // install
+ instT:['📲 Phone-ல app-ஆ install பண்ணு','📲 Install as a phone app'],instP:['Home screen-ல icon வரும், internet இல்லாமலும் வேலை செய்யும்.','You get a home-screen icon and it works without internet.'],
+ instBtn:['Install','Install'],instIos:['iPhone: கீழே Share ⬆️ → “Add to Home Screen”.','iPhone: tap Share ⬆️ → “Add to Home Screen”.'],
+ instAnd:['Install பட்டன் வரலைன்னா: Chrome மெனு ⋮ → “Add to Home screen / Install app”.','No button? Chrome menu ⋮ → “Add to Home screen / Install app”.'],
+ instDone:['✔ App install ஆகியிருக்கு','✔ App is installed'],
+ // reminders (honest about what a web app can do when closed)
+ remT:['📲 App மூடியிருந்தாலும் நினைவூட்ட','📲 Reminders when the app is closed'],
+ remSub:['Phone calendar அலர்ட் – app மூடியிருந்தாலும், screen lock-ல இருந்தாலும் அடிக்கும்','Phone calendar alarms ring even when the app is closed and the screen is locked'],
+ remP:['உங்க அமைப்புகளை வச்சு உருவாகும்: தண்ணி ({w} தடவை), அட்டவணை ({s}), ஞாயிறு உறுதிமொழி. கோப்பைத் திறந்து “சேர் / Add” அழுத்துங்க.','Built from your settings: water ({w} times), schedule ({s}), Sunday promise check. Open the file and tap “Add”.'],
+ ics:['Calendar கோப்பு பதிவிறக்கு (.ics)','Download calendar file (.ics)'],icsOk:['கோப்பு பதிவிறக்கம் ஆச்சு – அதைத் திறந்து “சேர் / Add” அழுத்துங்க','Downloaded – open it and tap “Add”'],
+ honest:['உண்மை: Phone switch off ஆனா எந்த app-உம் பேசாது. App மூடியிருக்கும்போது குரல் வராது – calendar அலர்ட் & notification தான் வரும். App-ஐ திறந்ததும் டீச்சர் நீங்க தவறவிட்டதைச் சத்தமா சொல்லுவாங்க.','Honest note: no app can talk when the phone is switched off. When this app is closed it cannot speak – calendar alarms and notifications still ring. The moment you open the app, the teacher reads out loud everything you missed.'],
+ rerun:['வரவேற்புத் திரையை மறுபடி காட்டு','Show the welcome screens again'],
+ nagL:['செய்யலைன்னா மறுபடி சொல்லு (நிமிடம்)','Repeat if not done (minutes)'],
+ offline:['Internet இல்லாமலும் வேலை செய்யும் ✔','Works offline ✔'],
+ rep:['⚠ பிழை சொல்லு','⚠ Report a mistake'],repT:['இந்தக் கேள்வியில் என்ன பிழை?','What is wrong with this question?'],
+ repA:['விடை தவறு','The answer is wrong'],repQ:['கேள்வி தவறு / புரியல','The question is wrong / unclear'],repO:['விருப்பங்களில் பிழை (2 சரி / எழுத்துப் பிழை)','Problem in the options (two correct / typo)'],
+ repNote:['சரியானது என்ன? (விருப்பப்பட்டா)','What is correct? (optional)'],repNotePh:['எ.கா.: பாடநூல் பக்கம் 12-ல் விடை “…”','e.g. Textbook page 12 says “…”'],
+ repSend:['அனுப்பு','Send report'],repHow:['GitHub-ல் ஒரு பக்கம் திறக்கும் – “Submit new issue” அழுத்துங்க. (இலவச GitHub கணக்கு தேவை.) Admin சரிபார்த்து, அடுத்த update-ல் திருத்தப்படும்.','A GitHub page opens – tap “Submit new issue”. (Needs a free GitHub account.) The admin checks it and the fix comes in the next update.'],
+ repThx:['நன்றி! உங்க report பதிவாச்சு.','Thanks! Your report is recorded.'],repDone:['✔ ஏற்கனவே report செய்தீங்க','✔ Already reported'],
+ repCopy:['GitHub கணக்கு இல்லையா? இந்த விவரத்தை நகலெடுத்து admin-க்கு WhatsApp பண்ணுங்க.','No GitHub account? Copy these details and send them to the admin.'],copy:['நகலெடு','Copy'],copied:['நகலெடுத்தாச்சு','Copied']
+});
+const L=(k,v)=>{let s=W[k][EN()?1:0];if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
+const nmc=()=>st.settings.name?st.settings.name+',':'';   // "Name," prefix for teacher lines
+
+/* ---------- Question bank ---------- */
+const IYAL={1:[['தமிழ்த்தேன்','Tamil Honey'],['இயற்கை இன்பம்','Joy of Nature'],['எந்திர உலகம்','World of Machines']],
+ 2:[['கண்ணெனத் தகும்','Learning is the Eye'],['பாடறிந்து ஒழுகுதல்','Good Conduct'],['கூடித் தொழில் செய்','Work Together']],
+ 3:[['புதுமைகள் செய்யும் தேசமிது','Land of New Things'],['எல்லாரும் இன்புற','Joy for All'],['இன்னுயிர் காப்போம்','Protect Life']]};
+const iyalName=(t,i)=>IYAL[t][i-1][EN()?1:0];
+const SRC={bookback:['srcB','b'],lesson:['srcL',''],kural:['srcK','k']};
+let Q=null;
+fetch('questions.json').then(r=>r.json()).then(d=>{Q=d.q;if((location.hash||'').startsWith('#test'))render()}).catch(()=>{Q=[]});
+
+/* ---------- Icons ---------- */
+const IP={home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+ quiz:'<path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+ cal:'<rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+ set:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+ drop:'<path d="M12 2.7s6 6.3 6 11.3a6 6 0 0 1-12 0c0-5 6-11.3 6-11.3z"/>',
+ flame:'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',play:'<path d="M7 4.5v15l12-7.5z"/>',
+ bell:'<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/>',
+ check:'<path d="M20 6 9 17l-5-5"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>',right:'<path d="M5 12h14M12 5l7 7-7 7"/>',left:'<path d="M19 12H5M12 19l-7-7 7-7"/>',
+ dl:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',plus:'<path d="M12 5v14M5 12h14"/>',
+ book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5zM20 17v5H6.5A2.5 2.5 0 0 1 4 19.5"/>',
+ timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/>',redo:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+ undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',
+ phone:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>',
+ home2:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
+ brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+ grad:'<path d="M2 9 12 4l10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
+ vol:'<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>'};
+const ic=(n,s=22,w=2)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IP[n]}</svg>`;
+const KOLAM=(()=>{let d='';for(let x=0;x<4;x++)for(let y=0;y<4;y++)d+=`<circle cx="${30+x*40}" cy="${30+y*40}" r="3.2" fill="#fff"/>`;
+ let l='';for(let x=0;x<3;x++)for(let y=0;y<3;y++)l+=`<rect x="${36+x*40}" y="${36+y*40}" width="28" height="28" rx="14" transform="rotate(45 ${50+x*40} ${50+y*40})"/>`;
+ return `<svg class="kolam" viewBox="0 0 180 180" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2.4">${l}<circle cx="90" cy="90" r="74"/></g>${d}</svg>`})();
+
+/* ---------- Tracking ---------- */
+const studied=k=>{const d=st.days[k];return d&&(d.min>=10||d.tests>0)};
+function pastDays(n){const out=[];const d=new Date();for(let i=1;i<=n;i++){const x=new Date(d);x.setDate(d.getDate()-i);const k=dk(x);if(k<st.first)break;out.push(k)}return out}
+function streak(){let s=studied(dk())?1:0;for(const k of pastDays(365)){if(studied(k))s++;else break}return s}
+function missRun(){let m=0;for(const k of pastDays(60)){if(studied(k))break;m++}return m}
+function missTotal(n){return pastDays(n).filter(k=>!studied(k)).length}
+function waterSlots(){const s=st.settings,a=toM(s.wS||'07:00'),c=toM(s.wE||'21:00');const out=[];for(let m=a;m<=c;m+=Math.max(15,+s.wEvery||45))out.push(fromM(m));return out}
+function daysLeft(){if(!st.settings.examDate)return null;const t=new Date(st.settings.examDate+'T00:00');return Math.ceil((t-new Date())/864e5)}
+const needCommit=()=>!st.commitAt||(new Date()-new Date(st.commitAt+'T00:00'))/864e5>=7;
+const sortedSched=()=>st.sched.slice().sort((a,b)=>a.t<b.t?-1:1);
+
+/* ---------- Teacher: strict from the first missed day ---------- */
+function teacher(){
+ const en=EN(),nm=st.settings.name?st.settings.name+', ':'',m=missRun(),s=streak(),g=+st.settings.goal||60,t=day(),dl=daysLeft(),ex=st.settings.exam;
+ const exam=dl!=null&&dl>0?(en?` Only ${dl} days left for ${ex}.`:` ${ex} தேர்வுக்கு இன்னும் ${dl} நாள் தான் இருக்கு.`):'';
+ const hrs=x=>Math.round(x*g/60*10)/10,cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
+ if(t.snooze>=3)return{strict:1,l:en?[cap(`${nm}you have pushed it ${t.snooze} times today.`),`“Later” is not a time. Open the book now – 2 minutes, that is all.${exam}`]:[`${nm}இன்னைக்கு ${t.snooze} தடவை ‘அப்புறம்’னு தள்ளிப் போட்டாச்சு.`,`‘அப்புறம்’ங்கிறது ஒரு நேரம் இல்ல. இப்போவே 2 நிமிஷம் மட்டும் – புத்தகத்த திறந்து வைங்க.${exam}`]};
+ if(m>=2)return{strict:1,l:en?[`${nm}${m} days in a row with no study. This is how exams are lost.`,`That is ${hrs(m)} hours gone – enough to finish a whole unit. Now you must work harder just to get back to where you were.`,`In a government exam one mark puts a thousand people ahead of you. No excuses today. Press the button below – right now.${exam}`]:[`${nm}${m} நாள் தொடர்ந்து படிக்கல. இப்படித்தான் தேர்வு கை நழுவிப் போகும்.`,`${hrs(m)} மணி நேரம் போச்சு – ஒரு முழு இயலை முடிக்க அது போதும். இப்போ பழைய இடத்துக்கு வரவே இன்னும் அதிகம் உழைக்கணும்.`,`அரசு வேலைத் தேர்வுல ஒரு மார்க்ல ஆயிரம் பேர் முன்னாடி போயிடுவாங்க. இன்னைக்கு எந்த சாக்கும் வேண்டாம். கீழ இருக்குற பட்டனை இப்போவே அழுத்துங்க.${exam}`]};
+ if(m===1){const w=missTotal(7);return{strict:1,l:en?[cap(`${nm}yesterday you did not study. I noticed.`),`One skipped day becomes two, and two becomes a habit. ${hrs(1)} ${hrs(1)===1?'hour is':'hours are'} already lost${w>1?` – and that is ${w} missed days this week`:''}. Today you make it up: sit now, and do ${g+15} minutes, not ${g}.${exam}`]:[`${nm}நேத்து படிக்கல. நான் கவனிச்சேன்.`,`ஒரு நாள் விட்டா ரெண்டு நாள் ஆகும், ரெண்டு நாள் பழக்கம் ஆயிடும். ஏற்கனவே ${hrs(1)} மணி நேரம் போச்சு${w>1?` – இந்த வாரம் மட்டும் ${w} நாள் விட்டாச்சு`:''}. இன்னைக்கு ஈடுகட்டணும்: இப்போவே உட்காருங்க, ${g} இல்ல, ${g+15} நிமிஷம்.${exam}`]}}
+ if(s>=7)return{l:en?[`${nm}${s} days in a row! This is the real secret of success.`,`Don't break the chain today.${exam}`]:[`${nm}${s} நாள் தொடர்ச்சியா படிச்சிருக்கீங்க! இதுதான் வெற்றியோட ரகசியம்.`,`இன்னைக்கும் இந்த சங்கிலிய உடைக்காதீங்க.${exam}`]};
+ if(s>=2)return{l:en?[`${nm}${s}-day streak – going well!`,`Only ${Math.max(0,g-t.min)} minutes left for today.${exam}`]:[`${nm}${s} நாள் தொடர்ச்சி – நல்லா போகுது!`,`இன்னைக்கு ${Math.max(0,g-t.min)} நிமிஷம் தான் பாக்கி.${exam}`]};
+ return{l:en?[cap(`${nm}welcome! No big target today.`),`Sit for 2 minutes and open the book. Sitting down is the hard part – you will handle the rest.${exam}`]:[`${nm}வணக்கம்! இன்னைக்கு பெரிய இலக்கு வேண்டாம்.`,`2 நிமிஷம் உட்கார்ந்து புத்தகத்த திறங்க. உட்கார்றது தான் கஷ்டம் – மீதியெல்லாம் நீங்க பாத்துக்குவீங்க.${exam}`]};
+}
+
+/* ---------- Sound, voice, notifications ---------- */
+const SM=()=>st.settings.sm;   // 'voice' | 'beep' | 'mute'
+let ac=null,pendingSay=null;
+const unlock=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}if(pendingSay){const p=pendingSay;pendingSay=null;say(p[0],p[1],true)}};
+document.addEventListener('pointerdown',unlock,{passive:true});
+function beep(){if(SM()==='mute'||!ac)return;try{[0,.35,.7].forEach(t=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.setValueAtTime(.0001,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(.35,ac.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+t+.28);o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+.3)})}catch(e){}try{navigator.vibrate&&navigator.vibrate([300,150,300,150,300])}catch(e){}}
+const synth=window.speechSynthesis;
+function voiceFor(lang){if(!synth)return null;const v=synth.getVoices();return v.find(x=>x.lang&&x.lang.replace('_','-').toLowerCase().startsWith(lang))||null}
+/* Speak out loud in the user's language; falls back to English if the phone has no Tamil voice. */
+function say(ta,en,force){
+ if(!synth||(SM()!=='voice'&&!force))return false;
+ let text=EN()?en:ta,lang=EN()?'en':'ta',v=voiceFor(lang);
+ if(!v&&lang==='ta'&&synth.getVoices().length){text=en;lang='en';v=voiceFor('en')}
+ try{synth.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang==='ta'?'ta-IN':'en-IN';if(v)u.voice=v;u.volume=1;u.rate=lang==='ta'?.95:1;u.pitch=1;
+  u.onerror=e=>{if(e.error==='not-allowed')pendingSay=[ta,en]};synth.speak(u)}catch(e){pendingSay=[ta,en]}
+ return true}
+if(synth)synth.onvoiceschanged=()=>{};
+async function notify(title,body,tag){
+ try{if(!('Notification' in window)||Notification.permission!=='granted')return;
+  const o={body,tag:tag||'padippu',renotify:true,icon:'icons/icon-192.png',badge:'icons/badge-96.png',vibrate:SM()==='mute'?[]:[300,150,300],data:{url:'./'}};
+  const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();
+  if(reg)await reg.showNotification(title,o);else new Notification(title,o)}catch(e){}}
+
+/* ---------- Alerts (while the app is open or alive in the background) ---------- */
+let snoozeQ=[],openAlert=null;
+const sheet=h=>{$('sheet').innerHTML=h;$('sheet').classList.add('on')};
+const unsheet=()=>{$('sheet').classList.remove('on');$('sheet').innerHTML='';openAlert=null};
+function alertSheet(a){ // a={title,body,kind,ta,en}
+ const t=day();openAlert=Object.assign({},a,{last:Date.now(),n:1});
+ beep();say(a.ta,a.en);notify(a.title,a.body,a.kind);
+ sheet(`<div class="scrim"></div><div class="panel" role="alertdialog" aria-modal="true" aria-labelledby="alT"><div class="in"><div class="grab"></div>
+ <div class="tch${t.snooze>=2?' strict':''}"><div class="av">${EN()?'T':'ஆ'}</div><div><div class="who">${L('says')}</div><div class="bub"><h2 id="alT">${esc(a.title)}</h2><p class="mute" style="margin-top:6px">${esc(a.body)}</p></div></div></div>
+ <div class="two" style="margin-top:18px"><button class="ghost" id="aLater">${ic('clock',18)} ${L('later')}</button><button class="pri" id="aDo">${ic(a.kind==='water'?'drop':'check',18)} ${a.kind==='water'?L('drankBtn'):L('startBtn')}</button></div>
+ <p class="mute" id="aMsg" style="text-align:center;margin-top:12px"></p></div></div>`);
+ $('aDo').onclick=()=>{if(a.kind==='water'){t.water++;save()}else if(a.id&&!t.done.includes(a.id)&&a.kind!=='study'){t.done.push(a.id);save()}unsheet();if(synth)synth.cancel();if(a.kind==='study')startSit();else render()};
+ $('aLater').onclick=()=>{t.snooze++;save();$('aMsg').textContent=t.snooze>=3?L('later3'):L('later1');if(synth)synth.cancel();const x=openAlert;setTimeout(()=>{unsheet();render()},1800);snoozeQ.push({at:Date.now()+5*60e3,a:x})};
+}
+function tick(){
+ if(tm)return;const now=toM(hm()),t=day();
+ // re-nag an alert nobody answered
+ if(openAlert&&Date.now()-openAlert.last>=5*60e3){openAlert.last=Date.now();openAlert.n++;beep();const nm=nmc();say(L('sayAgain',{n:nm})+' '+openAlert.ta,openAlert.en+' '+W.sayAgain[1].replace('{n}',nm),false);notify(openAlert.title,openAlert.body,openAlert.kind);return}
+ if(openAlert||$('sheet').classList.contains('on'))return;
+ for(const s of sortedSched()){const m=toM(s.t),key='s'+s.id+s.t;if(m<=now&&now-m<=10&&!t.al.includes(key)&&!t.done.includes(s.id)){t.al.push(key);save();const l=lbl(s),nm=nmc();
+  alertSheet({id:s.id,title:(nm?nm+' ':'')+l,body:L('timeUp')+s.t,kind:isStudy(s)?'study':'task',ta:W.sayTask[0].replace('{n}',nm).replace('{t}',l),en:W.sayTask[1].replace('{n}',nm).replace('{t}',l)});return}}
+ for(const w of waterSlots()){const m=toM(w),key='w'+w;if(m<=now&&now-m<=10&&!t.al.includes(key)){t.al.push(key);save();const nm=nmc();
+  alertSheet({title:(nm?nm+' ':'')+L('waterAl'),body:L('waterBody'),kind:'water',ta:W.sayWater[0].replace('{n}',nm),en:W.sayWater[1].replace('{n}',nm)});return}}
+ const i=snoozeQ.findIndex(x=>x.at<=Date.now());if(i>=0){const x=snoozeQ.splice(i,1)[0];alertSheet(x.a)}
+}
+setInterval(tick,15000);
+/* What did you miss while the app was closed? Read it out loud on open. */
+function missed(){const t=day(),now=toM(hm()),from=st.obAt&&st.obAt.slice(0,10)===dk()?toM(st.obAt.slice(11,16)):-1;   // don't blame slots before the app was set up
+ const passed=waterSlots().filter(w=>toM(w)<now-10&&toM(w)>from).length;
+ const w=Math.max(0,passed-t.water),tasks=sortedSched().filter(s=>toM(s.t)<now-10&&toM(s.t)>from&&!t.done.includes(s.id));return{w,tasks}}
+function missedReport(force){
+ if(!st.settings.ob||tm||qz&&!qz.done)return;const t=day();if(!force&&t.rep&&Date.now()-t.rep<45*60e3)return;
+ const m=missed();if(!m.w&&!m.tasks.length)return;t.rep=Date.now();save();
+ const nm=nmc(),tl=m.tasks.map(lbl),tsTa=tl.slice(0,3).join(', '),tsEn=tsTa;
+ const ta=[nm,m.w?W.sayMissW[0].replace('{n}',m.w):'',m.tasks.length?W.sayMissT[0].replace('{n}',m.tasks.length).replace('{t}',tsTa):'','இப்போவே ஆரம்பிங்க!'].filter(Boolean).join(' ');
+ const en=[nm,m.w?W.sayMissW[1].replace('{n}',m.w):'',m.tasks.length?W.sayMissT[1].replace('{n}',m.tasks.length).replace('{t}',tsEn):'','Start right now!'].filter(Boolean).join(' ');
+ beep();say(ta,en);
+ sheet(`<div class="scrim"></div><div class="panel" role="alertdialog" aria-modal="true"><div class="in"><div class="grab"></div>
+ <div class="tch strict"><div class="av">${EN()?'T':'ஆ'}</div><div><div class="who">${L('missT')}</div><div class="bub missed"><ul style="margin:0;padding-left:18px">
+ ${m.w?`<li>${L('missWater',{n:m.w})}</li>`:''}${m.tasks.map(s=>`<li>${L('missTask',{t:esc(s.t+' · '+lbl(s))})}</li>`).join('')}</ul></div></div></div>
+ <div class="two" style="margin-top:18px">${m.w?`<button id="mW">${ic('drop',18)} ${L('drankBtn')}</button>`:'<span></span>'}<button class="pri" id="mOk">${ic('check',18)} ${L('okGotIt')}</button></div></div></div>`);
+ $('mOk').onclick=()=>{if(synth)synth.cancel();unsheet();render()};
+ if($('mW'))$('mW').onclick=()=>{t.water++;save();if(synth)synth.cancel();unsheet();render();toast(L('niceWater')+t.water+' / '+waterSlots().length)};
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();setTimeout(()=>missedReport(),600)}});
+
+/* ---------- Sit + focus timer ---------- */
+let tm=null;
+function startSit(){tm={phase:'warm',len:120,end:Date.now()+120e3,seg:Date.now()};drawTimer(true)}
+function credit(){if(tm&&tm.phase!=='brk'){const m=Math.floor((Date.now()-tm.seg)/60000);if(m>0){day().min+=m;save()}}}
+function closeT(){unsheet();render()}
+function drawTimer(first){
+ if(!tm)return;const left=Math.max(0,tm.end-Date.now()),p=1-left/(tm.len*1000),mm=pad(Math.floor(left/60000)),ss=pad(Math.floor(left/1000)%60),C=2*Math.PI*120;
+ if(first||!$('tArc')){sheet(`<div class="focus" role="dialog" aria-modal="true"><div>
+  <p class="mute" style="color:rgb(255 255 255/.75)" id="tPh"></p>
+  <svg class="big" viewBox="0 0 280 280"><circle cx="140" cy="140" r="120" fill="none" stroke="rgb(255 255 255/.16)" stroke-width="14"/><circle id="tArc" class="arc" cx="140" cy="140" r="120" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" transform="rotate(-90 140 140)"/><text id="tTx" x="140" y="158" text-anchor="middle" font-family="Catamaran" font-weight="800" font-size="58" fill="#fff"></text></svg>
+  <h2 id="tH"></h2><p id="tL" style="margin:8px 0 26px;opacity:.85"></p>
+  <button class="ghostw" id="tStop">${ic('x',18)} ${L('stop')}</button></div></div>`);
+  $('tStop').onclick=()=>{const l=tm?tm.end-Date.now():0;credit();const early=tm&&tm.phase==='focus'&&l>60e3;tm=null;closeT();if(early)toast(L('early'))};}
+ $('tArc').style.strokeDashoffset=C*(1-p);$('tTx').textContent=mm+':'+ss;
+ $('tH').textContent=L({warm:'sat',focus:'focusT',brk:'brkT'}[tm.phase]);$('tL').textContent=L({warm:'warmL',focus:'focusL',brk:'brkL'}[tm.phase]);
+ $('tPh').textContent=tm.phase==='brk'?'':L('minsOf',{a:day().min,b:st.settings.goal});
+ if(left<=0){credit();beep();
+  if(tm.phase==='warm'){tm=null;const nm=nmc();say(`${nm} பாத்தீங்களா? உட்கார்ந்துட்டீங்க! இன்னும் 25 நிமிஷம் போலாமா?`,`${nm} see? You sat down! Shall we do 25 more minutes?`);
+   sheet(`<div class="focus" role="dialog" aria-modal="true"><div><svg class="big" style="width:120px" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${IP.check}</svg><h1>${L('seeT')}</h1><p style="margin:10px 0 26px;opacity:.85">${L('seeP')}</p>
+   <div class="two"><button class="ghostw" id="no">${L('enough')}</button><button class="wbtn" id="go">${ic('play',18)} ${L('go')}</button></div></div></div>`);
+   $('go').onclick=()=>{tm={phase:'focus',len:1500,end:Date.now()+1500e3,seg:Date.now()};drawTimer(true)};$('no').onclick=closeT;return}
+  if(tm.phase==='focus')say('25 நிமிஷம் முடிஞ்சது! சூப்பர். 5 நிமிஷம் ஓய்வு – தண்ணி குடிங்க.','25 minutes done! Great. Take 5 minutes – drink water.');else say('ஓய்வு முடிஞ்சது. மறுபடி உட்காருங்க!','Break over. Sit down again!');
+  tm=tm.phase==='focus'?{phase:'brk',len:300,end:Date.now()+300e3,seg:Date.now()}:{phase:'focus',len:1500,end:Date.now()+1500e3,seg:Date.now()};
+ }
+}
+setInterval(()=>{if(tm)drawTimer()},1000);
+function toast(m){document.querySelector('.toast')?.remove();const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=m;document.body.append(d);setTimeout(()=>d.remove(),3600)}
+
+/* ---------- Install (PWA) ---------- */
+let deferred=null;
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;render()});
+addEventListener('appinstalled',()=>{deferred=null;toast(L('instDone'));render()});
+function installCard(compact){
+ if(standalone())return compact?'':`<div class="card"><p>${L('instDone')}</p><p class="mute sm" style="margin-top:4px">${L('offline')}</p></div>`;
+ return `<div class="card"><div class="inst"><span class="mi" style="width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--brandSoft);color:var(--brand);flex:none">${ic('phone')}</span><div style="flex:1"><h3>${L('instT')}</h3><p class="mute sm">${L('instP')}</p></div></div>
+ ${deferred?`<button class="pri" id="inst" style="width:100%;margin-top:12px">${ic('dl',18)} ${L('instBtn')}</button>`:`<p class="mute sm" style="margin-top:10px">${isIOS?L('instIos'):L('instAnd')}</p>`}</div>`}
+
+/* ---------- Shared bits ---------- */
+const top=()=>`<div class="top"><div class="brand"><span class="logo">${ic('book',18)}</span>${L('app')}</div>
+ <div class="seg" role="group" aria-label="Language"><button id="lTa" aria-pressed="${!EN()}">தமிழ்</button><button id="lEn" aria-pressed="${EN()}">EN</button></div></div>`;
+function teacherCard(){const T=teacher();return `<div class="card tch${T.strict?' strict':''}"><div class="av">${EN()?'T':'ஆ'}</div><div><div class="who">${L('teacher')}${T.strict?`<span class="tag">${L('strict').replace(/[()]/g,'')}</span>`:''}<button class="ib ghost" id="sayT" aria-label="${esc(L('testVoice'))}" style="margin-left:auto;width:34px;height:34px;min-height:34px">${ic('vol',18)}</button></div><div class="bub">${T.l.map(x=>`<p>${esc(x)}</p>`).join('')}</div></div></div>`}
+
+/* ---------- Today ---------- */
+function vToday(){
+ const t=day(),g=+st.settings.goal||60,ws=waterSlots(),now=hm(),p=Math.min(1,t.min/g),C=2*Math.PI*48;
+ const next=sortedSched().find(s=>s.t>=now&&!t.done.includes(s.id));
+ const date=new Date().toLocaleDateString(L('dateFmt'),{weekday:'long',day:'numeric',month:'long'});
+ const m=missed();
+ return `${top()}<div class="view">
+ <section class="hero">${KOLAM}<p class="date">${esc(date)}</p><h1>${st.settings.name?L('hello')+esc(st.settings.name):L('app')}</h1>
+  <div class="hrow"><svg class="ring" viewBox="0 0 118 118" role="img" aria-label="${L('goalRing')} ${Math.round(p*100)}%"><circle cx="59" cy="59" r="48" fill="none" stroke="rgb(255 255 255/.18)" stroke-width="11"/><circle class="arc" cx="59" cy="59" r="48" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}" transform="rotate(-90 59 59)"/><text x="59" y="58" text-anchor="middle" font-family="Catamaran" font-weight="800" font-size="28" fill="#fff">${t.min}</text><text x="59" y="76" text-anchor="middle" font-family="Inter" font-size="11" fill="rgb(255 255 255/.8)">/ ${g} min</text></svg>
+  <div class="hstats"><div class="hs">${ic('flame',20)}<div><b>${streak()}</b> <span>${L('streakN',{n:''}).trim()}</span></div></div><div class="hs">${ic('drop',20)}<div><b>${t.water}</b> <span>/ ${ws.length} ${L('glasses')}</span></div></div><div class="hs">${ic('quiz',20)}<div><b>${t.tests}</b> <span>${L('testsN',{n:''}).trim()}</span></div></div></div></div></section>
+ <div class="sec stack">
+ <button class="pri cta" id="sit"><span style="text-align:left"><span style="display:block">${L('sit')}</span><small style="font-weight:500;opacity:.8;font-size:13px">${L('sitSub')}</small></span><span class="go">${ic('play',20)}</span></button>
+ ${needCommit()?commitCard():''}
+ ${teacherCard()}
+ ${m.w||m.tasks.length?`<button class="card missed" id="showMiss" style="width:100%;text-align:left;display:block;border:1px solid var(--acc);font-weight:500"><p class="label" style="margin:0 0 6px;color:var(--acc)">${L('missT')}</p>${m.w?`<p>${L('missWater',{n:m.w})}</p>`:''}${m.tasks.length?`<p>${L('missTask',{t:esc(m.tasks.map(lbl).slice(0,2).join(', '))+(m.tasks.length>2?' …':'')})}</p>`:''}</button>`:''}
+ <div class="card"><div class="row" style="justify-content:space-between"><h3>${L('waterT2')}</h3><span class="mute">${L('ofGl',{a:t.water,b:ws.length})}</span></div>
+  <div class="drops" aria-hidden="true">${ws.map((_,i)=>`<i class="${i<t.water?'on':''}"></i>`).join('')}</div>
+  <button id="w1" style="width:100%">${ic('plus',18)} ${L('drank')}</button></div>
+ <div class="card"><p class="label" style="margin:0 0 10px">${L('next')}</p>${next?`<div class="next"><div class="tbox">${next.t}</div><p style="font-weight:600">${esc(lbl(next))}</p></div>`:`<p class="mute">${L('dayDone')}</p>`}</div>
+ ${installCard(true)}
+ <a class="card" href="#settings" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit"><span class="mi" style="width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--brandSoft);color:var(--brand);flex:none">${ic('bell',20)}</span><p class="mute grow" style="flex:1">${L('openNote')}</p>${ic('right',18)}</a>
+ </div></div>`;
+}
+function commitCard(){return `<div class="card" style="border-color:var(--acc)"><p class="label" style="margin:0 0 6px;color:var(--acc)">${L(st.commitAt?'recommitT':'firstT')}</p><p>${L(st.commitAt?'recommitP':'firstP')}</p>
+ ${st.pledge?`<p class="mute" style="margin-top:8px">${L('lastPledge')} “${esc(st.pledge)}”</p>`:''}
+ <input id="pl" style="margin-top:12px" placeholder="${esc(L('pledgePh'))}" value="${esc(st.pledge)}"><button class="pri" id="plOk" style="width:100%;margin-top:10px">${ic('check',18)} ${L('commit')}</button></div>`}
+
+/* ---------- Test ---------- */
+let qz=null;
+const F=st.filt;F.t=F.t||0;F.i=F.i||0;F.l=F.l||'';F.s=F.s||'';F.n=F.n||20;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pool=()=>(Q||[]).filter(q=>(!F.t||q.t===F.t)&&(!F.i||q.i===F.i)&&(!F.l||q.l===F.l)&&(!F.s||q.src===F.s));
+const exMin=n=>n<=20?15:n<=50?35:75;
+const chip=(attr,val,cur,label)=>`<button data-${attr}="${esc(val)}" aria-pressed="${String(cur)===String(val)}">${esc(label)}</button>`;
+function vTest(){
+ if(qz)return qz.done?vResult():vQ();
+ if(!Q)return `${top()}<div class="view"><p class="mute">${L('loadingQ')}</p></div>`;
+ const wc=Object.keys(st.wrong).length,last=st.hist.slice(-6).reverse(),n=pool().length;
+ const lessons=F.t&&F.i?[...new Set(Q.filter(q=>q.t===F.t&&q.i===F.i).map(q=>q.l))]:[];
+ return `${top()}<div class="view">
+ <section class="hero">${KOLAM}<p class="date">${L('testHero')}</p><h1 style="margin-bottom:6px">${L('testTitle')}</h1><p style="opacity:.85">${L('qCount',{n:Q.length})}</p></section>
+ <div class="sec filt">
+  <div><p class="label">${L('term')}</p><div class="chips">${chip('ft',0,F.t,L('all'))}${[1,2,3].map(t=>chip('ft',t,F.t,L('term')+' '+t)).join('')}</div></div>
+  ${F.t?`<div><p class="label">${L('iyal')}</p><div class="chips">${chip('fi',0,F.i,L('all'))}${[1,2,3].map(i=>chip('fi',i,F.i,i+' · '+iyalName(F.t,i))).join('')}</div></div>`:''}
+  ${lessons.length?`<div><p class="label">${L('lesson')}</p><div class="chips">${chip('fl','',F.l,L('all'))}${lessons.map(l=>chip('fl',l,F.l,l)).join('')}</div></div>`:''}
+  <div><p class="label">${L('source')}</p><div class="chips">${chip('fs','',F.s,L('all'))}${Object.keys(SRC).map(k=>chip('fs',k,F.s,L(SRC[k][0]))).join('')}</div></div>
+  <p class="mute" style="padding:0 4px"><b style="color:var(--ink)">${n}</b> ${L('qCount',{n:''}).trim()}</p>
+ </div>
+ <div class="sec stack"><p class="label">${L('modes')}</p>
+  <button class="mode" id="pr" ${n?'':'disabled style="opacity:.55"'}><span class="mi">${ic('book')}</span><span><b>${L('practice')}</b><small>${L('prD')}</small></span>${ic('right',18)}</button>
+  <div><div class="chips" style="margin-bottom:8px" aria-label="${esc(L('size'))}">${[20,50,100].map(k=>chip('fn',k,F.n,k+' Q · '+exMin(k)+' min')).join('')}</div>
+  <button class="mode e" id="ex" ${n?'':'disabled style="opacity:.55"'}><span class="mi">${ic('timer')}</span><span><b>${L('exN',{n:Math.min(F.n,n),m:exMin(F.n)})}</b><small>${L('exD')}</small></span>${ic('right',18)}</button></div>
+  <button class="mode w" id="wr" ${wc?'':'disabled style="opacity:.55"'}><span class="mi">${ic('redo')}</span><span><b>${L('wrongOnly')}${wc?' · '+wc:''}</b><small>${wc?L('wrD'):L('noWrong')}</small></span>${ic('right',18)}</button></div>
+ ${last.length?`<div class="sec"><p class="label">${L('recent')}</p><div class="card stack">${last.map(h=>{const p=Math.round(h.s/h.n*100);return `<div><div class="row" style="justify-content:space-between"><span class="sm mute">${esc(h.d)} · ${h.mode==='ex'?'Exam':L('pr')}</span><b>${h.s}/${h.n}</b></div><div class="bar" style="margin-top:6px"><i style="width:${p}%;background:${p>=70?'var(--ok)':'var(--acc)'}"></i></div></div>`}).join('')}</div></div>`:''}
+ <p class="mute sm sec" style="padding:0 4px">${L('qNote')}</p></div>`;
+}
+function startQuiz(mode){let p=mode==='wr'?(Q||[]).filter(q=>st.wrong[q.id]):pool();
+ p=shuffle(p);if(mode==='ex')p=p.slice(0,F.n);if(mode==='pr')p=p.slice(0,200);if(!p.length)return toast(L('noQ'));
+ qz={mode,items:p.map(q=>({q,opts:shuffle(q.o.map((t,j)=>({t,c:j===q.a}))),pick:null})),i:0,done:false,end:mode==='ex'?Date.now()+exMin(p.length)*60e3:0};render()}
+const qMeta=q=>`${L('term')} ${q.t} · ${L('iyal')} ${q.i} · ${esc(q.l)}<span class="src ${SRC[q.src][1]}">${L(SRC[q.src][0])}</span>`;
+const ans=q=>q.o[q.a];
+function vQ(){
+ const it=qz.items[qz.i],ex=qz.mode==='ex',shown=!ex&&it.pick!=null,left=ex?Math.max(0,qz.end-Date.now()):0,ab=EN()?'ABCD':'அஆஇஈ',n=qz.items.length,last=qz.i===n-1;
+ const ok=shown&&it.opts[it.pick].c;
+ return `<div class="view"><div class="qtop"><button id="quit" aria-label="${L('quit')}">${ic('x',20)}</button><div class="bar"><i style="width:${(qz.i+(it.pick!=null?1:0))/n*100}%"></i></div>${ex?`<span class="chip" id="clock">${ic('timer',14).replace('class="ic"','class="ic" style="display:inline;vertical-align:-2px"')} ${pad(Math.floor(left/60000))}:${pad(Math.floor(left/1000)%60)}</span>`:`<span class="chip">${qz.i+1}/${n}</span>`}</div>
+ <p class="label" style="margin-left:0">${qMeta(it.q)}${ex?' · '+(qz.i+1)+'/'+n:''}</p>
+ <p class="qs">${esc(it.q.q)}</p>
+ ${it.opts.map((o,j)=>{const c=shown?(o.c?'ok':(it.pick===j?'bad':'')):(it.pick===j?'sel':'');return `<button class="opt ${c}" data-o="${j}" ${shown?'disabled':''}><span class="k">${ab[j]}</span><span>${esc(o.t)}</span>${c==='ok'?ic('check',20):c==='bad'?ic('x',20):'<span></span>'}</button>`}).join('')}
+ ${ex||!shown?`<div class="qnav">${qz.i?`<button id="prev" aria-label="${L('prev')}">${ic('left',20)}</button>`:'<span></span>'}${last?`<button class="pri" id="fin">${L('fin')}</button>`:`<button class="pri" id="nx" ${ex||it.pick!=null?'':'disabled style="opacity:.5"'}>${L('nx')}</button>`}</div>`:''}
+ ${shown?`<div class="fb ${ok?'ok':'bad'}"><div class="in"><h3>${ic(ok?'check':'x',22)} ${ok?L('right').replace('✔ ',''):L('correctIs').replace('✘ ','')+esc(ans(it.q))}</h3>${it.q.e?`<p>${esc(it.q.e)}</p>`:'<p></p>'}<button class="ghost" data-rep="${it.q.id}" style="min-height:36px;padding:0;margin:-6px 0 8px;font-size:14px">${L('rep')}</button><button class="pri" id="${last?'fin':'nx'}" style="width:100%;${ok?'background:var(--ok)':'background:var(--acc)'};box-shadow:none">${last?L('fin'):L('cont')}</button></div></div><div style="height:170px"></div>`:''}</div>`;
+}
+const isOk=x=>x.pick!=null&&x.opts[x.pick].c;
+function finish(){qz.done=true;const ans2=qz.items.filter(x=>x.pick!=null),s=qz.items.filter(isOk).length;
+ for(const x of ans2){if(isOk(x))delete st.wrong[x.q.id];else st.wrong[x.q.id]=(st.wrong[x.q.id]||0)+1}
+ if(qz.mode==='ex')for(const x of qz.items)if(x.pick==null)st.wrong[x.q.id]=(st.wrong[x.q.id]||0)+1;
+ const n=qz.mode==='ex'?qz.items.length:Math.max(1,ans2.length);
+ st.hist.push({d:dk(),mode:qz.mode,s,n});day().tests++;day().min+=Math.min(30,Math.ceil(ans2.length*0.75));save();qz.score=s;qz.n=n;
+ const p=Math.round(s/n*100),nm=nmc();
+ say(p>=90?`${nm} அருமை! ${n}-க்கு ${s}. சூப்பர்!`:p>=70?`${nm} நல்ல முயற்சி. ${n}-க்கு ${s}. தவறியதை மறுபடி பாருங்க.`:`${nm} ${n}-க்கு ${s} தான். பாடத்தை ஒரு தடவை படிச்சிட்டு மறுபடி எழுதுங்க.`,
+     p>=90?`${nm} excellent! ${s} out of ${n}.`:p>=70?`${nm} good effort. ${s} out of ${n}. Review the wrong ones.`:`${nm} only ${s} out of ${n}. Read the lesson once and try again.`);
+ render()}
+function vResult(){const s=qz.score,n=qz.n,p=Math.round(s/n*100),C=2*Math.PI*70,col=p>=70?'var(--ok)':'var(--acc)';
+ const wrong=qz.items.filter(x=>x.pick!=null||qz.mode==='ex').filter(x=>!isOk(x));
+ return `${top()}<div class="view stack">
+ <div class="card" style="text-align:center"><div class="score"><svg width="170" height="170" viewBox="0 0 170 170"><circle cx="85" cy="85" r="70" fill="none" stroke="var(--line)" stroke-width="13"/><circle class="arc" cx="85" cy="85" r="70" fill="none" stroke="${col}" stroke-width="13" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-s/n)}" transform="rotate(-90 85 85)"/><text x="85" y="88" text-anchor="middle" font-family="Catamaran" font-weight="800" font-size="40" fill="var(--ink)">${s}/${n}</text><text x="85" y="112" text-anchor="middle" font-family="Inter" font-size="13" fill="var(--mute)">${p}%</text></svg></div>
+ <button class="pri" id="again" style="width:100%;margin-top:8px">${ic('redo',18)} ${L('again')}</button></div>
+ <div class="card tch${p<70?' strict':''}"><div class="av">${EN()?'T':'ஆ'}</div><div><div class="who">${L('teacher')}</div><div class="bub"><p>${esc((st.settings.name?st.settings.name+', ':'')+L(p>=90?'r90':p>=70?'r70':'rLow'))}</p></div></div></div>
+ <p class="label sec">${L('wrongs')} · ${wrong.length}</p>
+ <div class="card wl">${wrong.map(x=>`<p><b>${esc(x.q.q)}</b><br><span style="color:var(--ok);font-weight:600">${esc(ans(x.q))}</span> <span class="mute">· ${x.pick!=null?L('you')+': '+esc(x.opts[x.pick].t):L('noAns')}</span>${x.q.e?`<br><span class="mute sm">${esc(x.q.e)}</span>`:''}<br><span class="mute sm">${qMeta(x.q)}</span> <button class="ghost" data-rep="${x.q.id}" style="min-height:32px;padding:0 6px;font-size:13px">${L('rep')}</button></p>`).join('')||`<p>${L('none')}</p>`}</div></div>`}
+setInterval(()=>{if(qz&&qz.mode==='ex'&&!qz.done&&(location.hash||'#today')==='#test'){const l=qz.end-Date.now();if(l<=0){finish();return}const c=$('clock');if(c)c.lastChild.textContent=' '+pad(Math.floor(l/60000))+':'+pad(Math.floor(l/1000)%60)}},1000);
+
+/* ---------- Report a wrong question → GitHub issue (admin fixes, scheduled task deploys) ---------- */
+const QBY=id=>(Q||[]).find(q=>q.id===id);
+function repText(q,kind,note){const L0=k=>W[k][0];return [`**${L0(kind)}** (${W[kind][1]})`,'',`- id: \`${q.id}\``,`- ${q.t}/${q.i} · ${q.l} · ${q.src}`,`- கேள்வி: ${q.q}`,`- விருப்பங்கள்: ${q.o.map((o,j)=>(j===q.a?'✅ ':'')+o).join(' | ')}`,`- App: v${APPV}`,'',`குறிப்பு / Note: ${note||'-'}`].join('\n')}
+function repSheet(id){const q=QBY(id);if(!q)return;st.reps=st.reps||{};
+ sheet(`<div class="scrim" data-close="1"></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="rpT"><div class="in"><div class="grab"></div><h2 id="rpT" style="margin-bottom:8px">${L('repT')}</h2>
+ <p class="mute sm" style="margin-bottom:12px">${esc(q.q)}</p>
+ <div class="stack" role="radiogroup">${['repA','repQ','repO'].map((k,i)=>`<label class="opt" style="grid-template-columns:28px minmax(0,1fr);min-height:52px;margin:0"><input type="radio" name="rk" value="${k}" ${i?'':'checked'}><span>${L(k)}</span></label>`).join('')}</div>
+ <label class="label" for="rN" style="display:block;margin-top:14px">${L('repNote')}</label><input id="rN" placeholder="${esc(L('repNotePh'))}" maxlength="300">
+ <button class="pri" id="rSend" data-rid="${q.id}" style="width:100%;margin-top:14px">${L('repSend')}</button>
+ <p class="mute sm" style="margin-top:10px">${L('repHow')}</p>
+ <p class="mute sm" style="margin-top:10px">${L('repCopy')} <button class="ghost" id="rCopy" data-rid="${q.id}" style="min-height:36px;padding:4px 10px;font-size:14px;color:var(--brand)">${L('copy')}</button></p></div></div>`)}
+function sendRep(id,copyOnly){const q=QBY(id);if(!q)return;const kind=(document.querySelector('input[name=rk]:checked')||{}).value||'repA',note=$('rN').value.trim(),body=repText(q,kind,note);
+ if(copyOnly){navigator.clipboard?.writeText(body).then(()=>toast(L('copied'))).catch(()=>toast(body.slice(0,80)));return}
+ const title=`[கேள்வி #${q.id}] ${W[kind][1]}: ${q.q.slice(0,60)}`;
+ const u=`https://github.com/${REPO}/issues/new?labels=question-report&title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+ window.open(u,'_blank','noopener');st.reps[q.id]=dk();save();unsheet();toast(L('repThx'))}
+
+/* ---------- Schedule (tap a time to change it) ---------- */
+function vPlan(){const t=day(),now=hm(),S2=sortedSched(),nx=S2.find(s=>s.t>=now&&!t.done.includes(s.id));
+ return `${top()}<div class="view"><h1 style="margin:6px 0 4px">${L('planT')}</h1><p class="mute">${L('doneN',{a:S2.filter(s=>t.done.includes(s.id)).length,b:S2.length})} · ${L('tapHint')}</p>
+ <ul class="tl sec">${S2.map(s=>{const d=t.done.includes(s.id);return `<li class="${d?'done':''} ${s.t<now?'past':''} ${nx&&nx.id===s.id?'now':''}"><button class="tbtn" data-ed="${s.id}" aria-label="${esc(L('editT')+' '+s.t)}">${esc(s.t)}</button><span class="dot"></span><div class="it" style="grid-template-columns:minmax(0,1fr) auto"><span class="lb" data-ed="${s.id}" role="button" tabindex="0">${esc(lbl(s))}</span><button class="ib ${d?'':'ok'}" data-dn="${s.id}" aria-label="${d?'undo':'done'}">${ic(d?'undo':'check',18)}</button></div></li>`}).join('')}</ul>
+ <div class="card sec"><p class="label" style="margin:0 0 10px">${L('shiftT')}</p><div class="row">${[-60,-30,30,60].map(m=>`<button class="grow" data-shift="${m}" style="flex:1">${m>0?'+':'−'}${Math.abs(m)>=60?Math.abs(m)/60+' '+L('hr'):Math.abs(m)+' min'}</button>`).join('')}</div>
+  <button id="tplOpen" style="width:100%;margin-top:10px">${ic('cal',18)} ${L('tplBtn')}</button></div>
+ <p class="label sec">${L('addT')}</p><div class="card"><div class="row"><input type="time" id="nt" value="${fromM(Math.ceil((toM(now)+30)/15)*15)}" style="max-width:130px"><input id="nl" class="grow" placeholder="${esc(L('addPh'))}" style="flex:1 1 160px"></div><button class="pri" id="add" style="width:100%;margin-top:10px">${ic('plus',18)} ${L('add')}</button></div></div>`}
+function editSheet(id){const s=st.sched.find(x=>x.id===id);if(!s)return;
+ sheet(`<div class="scrim" data-close="1"></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="edT"><div class="in"><div class="grab"></div><h2 id="edT" style="margin-bottom:16px">${L('editT')}</h2>
+ <div class="stepper"><button data-step="-15" aria-label="−15 min">−15</button><input type="time" id="et" value="${esc(s.t)}" aria-label="time"><button data-step="15" aria-label="+15 min">+15</button></div>
+ <div class="row" style="margin-top:10px">${[-60,-5,5,60].map(m=>`<button class="grow" data-step="${m}" style="flex:1;min-height:44px;font-size:14px">${m>0?'+':'−'}${Math.abs(m)===60?'1 '+L('hr'):Math.abs(m)+' min'}</button>`).join('')}</div>
+ <label class="label" for="el" style="display:block;margin-top:18px">${L('taskL')}</label><input id="el" value="${esc(lbl(s))}">
+ <div class="two" style="margin-top:18px"><button class="ghost danger" id="eDel">${ic('x',18)} ${L('del')}</button><button class="pri" id="eOk">${ic('check',18)} ${L('save')}</button></div></div></div>`);
+ $('eOk').onclick=()=>{const v=$('et').value,l=$('el').value.trim();if(v)s.t=v;if(l&&l!==lbl(s))s.l=l;day().al=day().al.filter(k=>!k.startsWith('s'+s.id));save();unsheet();render();toast(L('saved'))};
+ $('eDel').onclick=()=>{st.sched=st.sched.filter(x=>x.id!==id);save();unsheet();render();toast(L('delAsk'))};
+}
+function tplSheet(fromOb){
+ const T=[['home','home2','tplHome','tplHomeD'],['work','brief','tplWork','tplWorkD'],['full','grad','tplFull','tplFullD']];
+ return `<div class="tpls">${T.map(([k,i,a,b])=>`<button class="tpl" data-tpl="${k}" aria-pressed="${st.settings.tpl===k}"><span class="mi">${ic(i)}</span><span><b>${L(a)}</b><small>${L(b)} · ${TPL[k].ta.length} · ${TPL[k].ta[0][0]}–${TPL[k].ta[TPL[k].ta.length-1][0]}</small></span></button>`).join('')}</div>`}
+
+/* ---------- Settings + reminders ---------- */
+function smSeg(){return `<div class="seg3" role="group" aria-label="${esc(L('smT'))}">${[['voice','smVoice','smVoiceD'],['beep','smBeep','smBeepD'],['mute','smMute','smMuteD']].map(([k,a,b])=>`<button data-sm="${k}" aria-pressed="${SM()===k}"><span>${L(a)}</span><small style="font-size:11px;font-weight:500">${L(b)}</small></button>`).join('')}</div>`}
+function notifBtn(){const p=('Notification' in window)?Notification.permission:'denied';return p==='granted'?`<p class="sm" style="margin-top:10px">${L('allowedN')}</p>`:p==='denied'?`<p class="mute sm" style="margin-top:10px">${L('deniedN')}</p>`:`<button id="nPerm" style="width:100%;margin-top:10px">${L('allowN')}</button>`}
+function vSet(){const s=st.settings;
+ return `${top()}<div class="view"><h1 style="margin:6px 0 16px">${L('nav')[3]}</h1>
+ <div class="stack">${installCard(false)}
+ <div class="card"><h3 style="margin-bottom:10px">${L('smT')}</h3>${smSeg()}<button id="tv" style="width:100%;margin-top:10px">${ic('vol',18)} ${L('testVoice')}</button>${notifBtn()}</div>
+ <div class="card rem"><div class="row" style="gap:12px"><span style="width:44px;height:44px;border-radius:14px;background:rgb(255 255 255/.16);display:grid;place-items:center">${ic('bell')}</span><div style="flex:1"><h3>${L('remT')}</h3><p class="mute sm">${L('remSub')}</p></div></div>
+  <p style="margin:14px 0;font-size:15px;opacity:.92">${L('remP',{w:waterSlots().length,s:st.sched.length})}</p>
+  <button class="pri" id="ics">${ic('dl',18)} ${L('ics')}</button>
+  <details style="margin-top:8px"><summary>${L('gcal')} ${ic('right',16)}</summary><div class="links">${gLinks()}</div></details>
+  <p class="mute sm" style="margin-top:10px">${L('honest')}</p></div></div>
+ <p class="label sec">${L('me')}</p><div class="list">
+  <div class="li"><label for="sN">${L('name')}</label><input id="sN" value="${esc(s.name)}" style="max-width:200px;text-align:right" placeholder="${esc(L('obNamePh'))}"></div>
+  <div class="li"><label for="sG">${L('goal')}</label><input id="sG" type="number" min="10" step="5" value="${esc(s.goal)}"></div>
+  <div class="li"><label for="sE">${L('examL')}</label><input id="sE" value="${esc(s.exam)}" style="max-width:220px;text-align:right"></div>
+  <div class="li"><label for="sD">${L('examD')}</label><input id="sD" type="date" value="${esc(s.examDate)}"></div></div>
+ <p class="label sec">${L('waterT')}</p><div class="list">
+  <div class="li"><label for="wS">${L('from')}</label><input id="wS" type="time" value="${s.wS}"></div>
+  <div class="li"><label for="wE">${L('to')}</label><input id="wE" type="time" value="${s.wE}"></div>
+  <div class="li"><label for="wV">${L('every')}</label><input id="wV" type="number" min="15" step="5" value="${s.wEvery}"></div></div>
+ <button id="sv" class="pri" style="width:100%;margin-top:18px">${ic('check',18)} ${L('save')}</button>
+ <button id="reOb" class="ghost" style="width:100%;margin-top:10px">${L('rerun')}</button></div>`}
+function remItems(){const nm=st.settings.name?st.settings.name+', ':'';return [...waterSlots().map(w=>[w,'💧 '+nm+L('waterAl'),'FREQ=DAILY']),...st.sched.map(s=>[s.t,nm+lbl(s),'FREQ=DAILY']),['21:00',EN()?`🔁 ${nm}how did this week go? Renew your promise – open the app`:`🔁 ${nm}இந்த வாரம் எப்படி? மறுபடி உறுதிமொழி – app-ஐ திறங்க`,'FREQ=WEEKLY;BYDAY=SU']]}
+function tmrw(){const x=new Date();x.setDate(x.getDate()+1);return x.getFullYear()+pad(x.getMonth()+1)+pad(x.getDate())}
+function gLinks(){const d=tmrw();
+ return remItems().map(([t,txt,rr])=>{const[h,m]=t.split(':');const e=new Date(2000,0,1,+h,+m+5);const u='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(txt)+'&dates='+d+'T'+h+m+'00/'+d+'T'+pad(e.getHours())+pad(e.getMinutes())+'00&recur='+encodeURIComponent('RRULE:'+rr);return `<a href="${esc(u)}" target="_blank" rel="noopener"><span><b>${t}</b> · ${esc(txt)}</span><span style="white-space:nowrap">${L('addLink')}</span></a>`}).join('')}
+function buildIcs(){const d=tmrw(),stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',clean=s=>String(s).replace(/[\\,;]/g,m=>'\\'+m).replace(/\n/g,' ');let n=0;
+ return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//padippu//ta','CALSCALE:GREGORIAN','X-WR-CALNAME:'+L('app'),
+ ...remItems().map(([t,txt,rr])=>{const[h,m]=t.split(':');n++;return ['BEGIN:VEVENT','UID:padippu-'+n+'-'+stamp+'@padippu','DTSTAMP:'+stamp,'DTSTART:'+d+'T'+h+m+'00','DURATION:PT5M','RRULE:'+rr,'SUMMARY:'+clean(txt),'TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+clean(txt),'TRIGGER:-PT0M','END:VALARM','BEGIN:VALARM','ACTION:AUDIO','TRIGGER:-PT0M','END:VALARM','END:VEVENT'].join('\r\n')}),'END:VCALENDAR'].join('\r\n')+'\r\n'}
+function downloadIcs(){const b=new Blob([buildIcs()],{type:'text/calendar;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='padippu-reminders.ics';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast(L('icsOk'))}
+
+/* ---------- Onboarding (first open) ---------- */
+let ob=null;
+function showOb(){ob={step:0,lang:st.settings.lang||'',name:st.settings.name,goal:+st.settings.goal||60,exam:st.settings.exam,date:st.settings.examDate,tpl:st.settings.tpl||'home'};drawOb()}
+function drawOb(){const S=5,s=ob.step;if(ob.lang)st.settings.lang=ob.lang;
+ const dots=`<div class="dots" aria-hidden="true">${Array.from({length:S},(_,i)=>`<i class="${i<=s?'on':''}"></i>`).join('')}</div>`;
+ const back=s?`<button class="back" id="obB">${L('back')}</button>`:'';
+ const exams=['TNPSC Group 4','TNPSC Group 2 / 2A','TNPSC Group 1','TNPSC Group 1, 2, 2A, 4'];
+ let h='';
+ if(s===0)h=`<p class="lead" style="margin-top:6px">படிப்பு துணை · Study Buddy</p><h1>${ob.lang?L('obHi'):'வணக்கம்! · Welcome!'}</h1><p class="lead">${ob.lang?L('obLang'):'உங்களுக்கு எந்த மொழி வசதி? · Which language suits you?'}</p>
+  <div class="big2"><button data-oblang="ta" aria-pressed="${ob.lang==='ta'}">தமிழ்<small>Tamil</small></button><button data-oblang="en" aria-pressed="${ob.lang==='en'}">English<small>ஆங்கிலம்</small></button></div>`;
+ if(s===1)h=`<h1>${L('obNameT')}</h1><p class="lead">${L('obNameP')}</p><input id="obN" value="${esc(ob.name)}" placeholder="${esc(L('obNamePh'))}" autocomplete="nickname" enterkeyhint="next" maxlength="30">`;
+ if(s===2)h=`<h1>${L('obGoalT')}</h1><p class="lead">${L('obGoalP')}</p><div class="pills">${[30,45,60,90,120].map(g=>`<button data-obgoal="${g}" aria-pressed="${ob.goal===g}">${g} min</button>`).join('')}</div>
+  <label for="obG">${L('goal')}</label><input id="obG" type="number" min="10" step="5" value="${ob.goal}">`;
+ if(s===3)h=`<h1>${L('obExamT')}</h1><p class="lead">${L('obExamP')}</p><div class="pills">${exams.map(x=>`<button data-obexam="${esc(x)}" aria-pressed="${ob.exam===x}">${esc(x)}</button>`).join('')}</div>
+  <label for="obE">${L('examL')}</label><input id="obE" value="${esc(ob.exam)}"><label for="obD">${L('obDateL')}</label><input id="obD" type="date" value="${esc(ob.date)}">`;
+ if(s===4)h=`<h1>${L('obTplT')}</h1><p class="lead">${L('obTplP')}</p><div class="pills" style="display:grid;gap:8px">${[['home','tplHome','tplHomeD'],['work','tplWork','tplWorkD'],['full','tplFull','tplFullD']].map(([k,a,b])=>`<button data-obtpl="${k}" aria-pressed="${ob.tpl===k}" style="justify-content:flex-start;text-align:left;border-radius:16px;min-height:58px;flex-direction:column;align-items:flex-start;gap:0"><b>${L(a)}</b><small style="opacity:.8;font-weight:500">${L(b)}</small></button>`).join('')}</div>
+  <h3 style="margin:22px 0 6px">${L('obRemT')}</h3><p class="lead" style="margin-bottom:12px">${L('obRemP')}</p>
+  <div class="pills">${[['voice','smVoice'],['beep','smBeep'],['mute','smMute']].map(([k,a])=>`<button data-sm="${k}" aria-pressed="${SM()===k}">${L(a)}</button>`).join('')}</div>
+  ${('Notification' in window)&&Notification.permission==='default'?`<button id="nPerm" class="pills" style="margin-top:12px;width:100%;min-height:48px;border-radius:16px;background:rgb(255 255 255/.12);color:#fff;border:1px solid rgb(255 255 255/.3)">${L('allowN')}</button>`:''}`;
+ $('ob').innerHTML=`<div class="ob" role="dialog" aria-modal="true"><div class="in">${KOLAM}${dots}${h}
+  <button class="wbtn" id="obN2" ${s===0&&!ob.lang?'disabled style="opacity:.5"':''}>${s===S-1?L('start'):(ob.lang?L('next2'):'அடுத்து · Next')} →</button>${back}</div></div>`;
+ document.documentElement.lang=EN()?'en':'ta';
+ const f=$('obN');if(f)setTimeout(()=>f.focus(),50);
+}
+function obCollect(){const s=ob.step;
+ if(s===1){ob.name=$('obN').value.trim();if(!ob.name){toast(L('needName'));return false}}
+ if(s===2)ob.goal=Math.max(10,+$('obG').value||60);
+ if(s===3){ob.exam=$('obE').value.trim()||ob.exam;ob.date=$('obD').value}
+ return true}
+function obFinish(){const S=st.settings;S.lang=ob.lang||'ta';S.name=ob.name;S.goal=ob.goal;S.exam=ob.exam;S.examDate=ob.date;
+ if(S.tpl!==ob.tpl||!st.sched.length){S.tpl=ob.tpl;st.sched=mkSched(ob.tpl)}S.ob=true;if(!st.obAt)st.obAt=dk()+'T'+hm();save();ob=null;$('ob').innerHTML='';
+ unlock();say(W.greet[0].replace('{n}',S.name),W.greet[1].replace('{n}',S.name));location.hash='#today';render();askNotif()}
+async function askNotif(){try{if('Notification' in window&&Notification.permission==='default'){await Notification.requestPermission();render();if(ob)drawOb()}regPeriodic()}catch(e){}}
+
+/* ---------- Background helper: snapshot for the service worker (best effort, Android Chrome) ---------- */
+function snap(){try{if(!('caches' in window))return;const t=day(),S=st.settings;
+ const data={date:dk(),name:S.name,lang:S.lang,sm:S.sm,slots:waterSlots(),water:t.water,sched:sortedSched().map(s=>({t:s.t,l:lbl(s),done:t.done.includes(s.id)})),at:Date.now()};
+ caches.open('padippu-state').then(c=>c.put('state.json',new Response(JSON.stringify(data),{headers:{'Content-Type':'application/json'}})))}catch(e){}}
+async function regPeriodic(){try{const reg=await navigator.serviceWorker?.ready;if(!reg||!('periodicSync' in reg))return;
+ const p=await navigator.permissions.query({name:'periodic-background-sync'});if(p.state!=='granted')return;await reg.periodicSync.register('padippu-nag',{minInterval:60*60*1000})}catch(e){}}
+
+/* ---------- Render + events ---------- */
+const views={today:vToday,test:vTest,plan:vPlan,settings:vSet},NI=['home','quiz','cal','set'];
+function render(){const r=(location.hash||'#today').slice(1),v=views[r]?r:'today',en=EN();
+ document.documentElement.lang=en?'en':'ta';document.title=L('app');
+ document.querySelectorAll('nav a').forEach((a,i)=>{a.innerHTML=ic(NI[i],22)+'<span>'+L('nav')[i]+'</span>';a.toggleAttribute('aria-current',a.hash==='#'+v)});
+ $('nav').style.display=qz&&!qz.done&&v==='test'?'none':'';
+ $('app').innerHTML=views[v]()}
+addEventListener('hashchange',()=>{scrollTo(0,0);render()});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.lb[data-ed]')){e.preventDefault();editSheet(e.target.dataset.ed)}if(e.key==='Enter'&&e.target.id==='obN'){e.preventDefault();$('obN2').click()}});
+document.addEventListener('click',async e=>{
+ const lb=e.target.closest('.lb[data-ed]');if(lb)return editSheet(lb.dataset.ed);
+ const sc=e.target.closest('[data-close]');if(sc)return unsheet();
+ const b=e.target.closest('button');if(!b)return;const id=b.id,t=day(),d=b.dataset;
+ if(d.rep!=null)return repSheet(+d.rep);if(id==='rSend')return sendRep(+d.rid);if(id==='rCopy')return sendRep(+d.rid,true);
+ // onboarding
+ if(d.oblang){ob.lang=d.oblang;return drawOb()}
+ if(d.obgoal){ob.goal=+d.obgoal;return drawOb()}
+ if(d.obexam){ob.exam=d.obexam;return drawOb()}
+ if(d.obtpl){ob.tpl=d.obtpl;return drawOb()}
+ if(id==='obN2'){if(!obCollect())return;if(ob.step===4)return obFinish();ob.step++;return drawOb()}
+ if(id==='obB'){obCollect();ob.step--;return drawOb()}
+ if(d.sm){st.settings.sm=d.sm;st.settings.sound=d.sm!=='mute';save();if(d.sm==='voice'){unlock();say(`${nmc()} நான் இப்படித்தான் பேசுவேன்.`,`${nmc()} this is how I will talk to you.`)}else if(d.sm==='beep'){unlock();beep()}if(ob)return drawOb();return render()}
+ if(id==='nPerm')return askNotif();
+ // general
+ if(id==='lTa'||id==='lEn'){st.settings.lang=id==='lEn'?'en':'ta';save();return render()}
+ if(id==='sit')return startSit();
+ if(id==='inst'&&deferred){deferred.prompt();try{await deferred.userChoice}catch(_){}deferred=null;return render()}
+ if(id==='sayT'||id==='tv'){unlock();const T=teacher();if(!say(T.l.join(' '),T.l.join(' '),true))toast('🔇');else if(!voiceFor(EN()?'en':'ta')&&!EN())toast(L('noVoice'));return}
+ if(id==='showMiss')return missedReport(true);
+ if(id==='w1'){t.water++;save();render();return toast(L('niceWater')+t.water+' / '+waterSlots().length)}
+ if(id==='plOk'){st.pledge=$('pl').value.trim();st.commitAt=dk();save();render();return toast(L('committed'))}
+ // test filters
+ if(d.ft!=null){F.t=+d.ft;F.i=0;F.l='';save();return render()}
+ if(d.fi!=null){F.i=+d.fi;F.l='';save();return render()}
+ if(d.fl!=null){F.l=d.fl;save();return render()}
+ if(d.fs!=null){F.s=d.fs;save();return render()}
+ if(d.fn!=null){F.n=+d.fn;save();return render()}
+ if(id==='pr'||id==='ex'||id==='wr'){startQuiz(id);return scrollTo(0,0)}
+ if(d.o!=null&&qz){const it=qz.items[qz.i];if(qz.mode!=='ex'&&it.pick!=null)return;it.pick=+d.o;return render()}
+ if(id==='nx'){if(qz.mode!=='ex'&&qz.items[qz.i].pick==null)return;qz.i++;scrollTo(0,0);return render()}if(id==='prev'){qz.i--;return render()}
+ if(id==='fin'){finish();return scrollTo(0,0)}if(id==='quit'||id==='again'){if(id==='quit'&&qz&&!qz.done&&qz.items.some(x=>x.pick!=null)){finish();return scrollTo(0,0)}qz=null;return render()}
+ // schedule
+ if(d.dn){const k=d.dn,i=t.done.indexOf(k);i<0?t.done.push(k):t.done.splice(i,1);save();return render()}
+ if(d.ed)return editSheet(d.ed);
+ if(d.step){const el=$('et');if(el)el.value=fromM(toM(el.value||'08:00')+ +d.step);return}
+ if(d.shift){const m=+d.shift;st.sched.forEach(s=>s.t=fromM(toM(s.t)+m));save();render();return toast(L('shifted',{m:(m>0?'+':'')+m}))}
+ if(id==='tplOpen'){sheet(`<div class="scrim" data-close="1"></div><div class="panel" role="dialog" aria-modal="true"><div class="in"><div class="grab"></div><h2 style="margin-bottom:6px">${L('tplBtn')}</h2><p class="mute" style="margin-bottom:14px">${L('tplAsk')}</p>${tplSheet()}</div></div>`);return}
+ if(d.tpl){st.settings.tpl=d.tpl;st.sched=mkSched(d.tpl);save();unsheet();render();return toast(L('tplDone'))}
+ if(id==='add'){const tt=$('nt').value,l=$('nl').value.trim();if(!tt||!l)return toast(L('needBoth'));st.sched.push({id:'x'+Date.now().toString(36),t:tt,l});save();render();return toast(L('added'))}
+ // settings
+ if(id==='sv'){const s=st.settings;s.name=$('sN').value.trim();s.goal=Math.max(10,+$('sG').value||60);s.exam=$('sE').value.trim();s.examDate=$('sD').value;s.wS=$('wS').value||'07:00';s.wE=$('wE').value||'21:00';s.wEvery=Math.max(15,+$('wV').value||45);save();render();return toast(L('saved'))}
+ if(id==='ics')return downloadIcs();
+ if(id==='reOb')return showOb();
+});
+
+/* ---------- Start ---------- */
+save();render();
+if(!st.settings.ob)showOb();else setTimeout(()=>missedReport(),900);
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').then(()=>regPeriodic()).catch(()=>{});
+})();
