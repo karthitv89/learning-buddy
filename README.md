@@ -43,7 +43,9 @@ Everything is stored only on the phone, in `localStorage` key `padippu.v1`. Ther
 |---|---|
 | `index.html` | page shell + styles |
 | `app.js` | all app logic (strings, teacher, timer, quiz, schedule, onboarding) |
-| `questions.json` | the question bank `{v, q:[{id,t,i,l,src,q,o,a,e}]}`; `a` is the index of the correct option in `o` |
+| `questions/index.json` | lists the bank files: one per standard (`6.json` … `12.json`) and `community.json` (questions users sent in) |
+| `questions/<std>.json` | `{s, terms:{term:{iyal:name}}, q:[{id,t,i,l,src,q,o,a,e}]}`; `id` is `"<std>-<n>"`, `a` is the index of the correct option in `o`, `src` is `lesson`, `bookback`, `kural` or `user` |
+| `version.json` | `{v, sw, notes}`; `sw` must equal `VERSION` in `sw.js`. Installed apps compare it and show “Update available” |
 | `sw.js` | service worker (offline cache + background nag) |
 | `manifest.json`, `icons/` | install metadata and icons |
 | `fonts/` | Catamaran, Inter, Noto Sans Tamil (self-hosted, Tamil + Latin subsets) |
@@ -53,14 +55,44 @@ Everything is stored only on the phone, in `localStorage` key `padippu.v1`. Ther
 Reports arrive as GitHub issues labelled `question-report`. Each issue body contains the question `id`.
 
 1. Check the claim against the textbook text.
-2. Edit that entry in `questions.json`:
+2. Edit that entry in `questions/<std>.json`:
    - Keep its `id`.
    - Keep 4 options.
    - Set `a` to the index of the correct option.
    - Add an explanation in `e` if helpful.
-3. Bump `VERSION` in `sw.js` (for example `padippu-v2.0.1`) so installed phones fetch the update.
+3. Bump `VERSION` in `sw.js` (for example `padippu-v2.1.0`) so installed phones fetch the update.
 4. Commit with `Fix question #<id> (closes #<issue>)` and push to `main`. GitHub Pages redeploys automatically.
 
 If a report is wrong, comment with the textbook reference and close the issue.
 
 Question sources: textbook lesson pages and book-back questions as published on brainkart.in (6th Tamil, terms 1–3). thamizhpozhil.com was cross-checked.
+
+## Releasing an update
+Bump `VERSION` in `sw.js` and set the same value as `sw` in `version.json`, with a new `v` and short `notes` (Tamil and English).
+Open apps check for updates on open and every 30 minutes and show an **Update now** bar plus a notification.
+Installed Android apps with periodic background sync also get a notification while closed.
+
+## Daily exams and motivation
+- In the Test tab, **Daily exams** lets each user set the time, days, standards (all, one or several), number of questions (5–200), time per question and an early reminder.
+- An exam that is not started within 60 minutes of its time counts as missed and scores 0.
+- **Settings → Motivation** offers:
+  - a teacher tone (kind, strict or very strict scolding),
+  - a report card (A+ … F with stars, missed = 0),
+  - a streak with badges,
+  - a penalty of +50% questions the day after a miss,
+  - an honest WhatsApp report to a study partner.
+
+## Question-bank uploads
+Users tap **Upload questions / a book**. That opens a GitHub issue labelled `bank-upload`, and they attach PDFs or photos to it.
+A scheduled Claude job then:
+- reads the files in isolation,
+- adds only new, verified questions to `questions/community.json` (`src: "user"`, `by: <issue number>`),
+- replies on the issue and sets the labels `processing`, `added`, `needs-help` or `rejected`.
+
+If users add their GitHub username in Settings, the app shows that status and notifies them when it changes.
+Uploaded files are public on GitHub, so the app warns users not to upload personal details.
+
+## Data safety
+All progress is stored on the phone in `localStorage` (`padippu.v1`).
+- The app asks the browser for persistent storage, so the data is not evicted.
+- **Settings → Backup** saves and restores a JSON file. Use it for a new phone or after clearing browser data.
