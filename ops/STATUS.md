@@ -20,12 +20,7 @@ If a run stops early (usage limit, crash), the next run, 5 hours later, picks up
 - At most one feature per run. Leave the queue in a clear state.
 
 ## Queue
-1. Finish question banks:
-   - Std 9: was at iyal 3 of 9 on 2026-12-09.
-   - Std 11: lesson tuples in `ops/wip/std11/`, iyal 1–4 plus kural, not built yet.
-   - Std 12: lesson tuples in `ops/wip/std12/`, iyal 1–4 partly.
-   - Remaining iyals of Std 7, 8 and 10, if any (see counts in `questions/index.json`).
-   - Target: at least 500 questions per standard, covering every iyal.
+1. DONE 2026-12-09 – all banks Std 6–12 complete. Next: spot-check reported issues; optional extra questions for thinner iyals (e.g. Std 10 iyal 4, Std 11 iyal 7).
 2. Check the "Update now" bar on the live site after a deploy: https://karthitv89.github.io/learning-buddy/
 3. Cloud backup with Supabase: WAITING for the owner's decision (asked 2026-12-09). Do not start until they answer.
 4. Improvement ideas (propose them as `idea` issues first if they are big):
@@ -45,3 +40,4 @@ If a run stops early (usage limit, crash), the next run, 5 hours later, picks up
 - 2026-12-09: v2.1.3 – Std 8 complete (1246). Total 5103.
 - 2026-12-09: v2.1.4 – Std 11 complete (892). Total 6133.
 - 2026-12-09: v2.1.5 – Std 9 complete (1104). Total 6385. Only Std 12 left.
+- 2026-12-09: v2.2.0 – Std 12 complete (1150). All Std 6–12 done. Total 7535.
