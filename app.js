@@ -97,7 +97,7 @@ Object.assign(W,{
  qNote:['கேள்விகள்: தமிழ்நாடு 6ஆம் வகுப்பு தமிழ் பாடநூல் (3 பருவம்). ஆதாரம்: பாடநூல் புத்தக வினாக்கள், பாடப் பகுதி, திருக்குறள் – brainkart.in-ல் உள்ள பாடநூல் உரையிலிருந்து எடுக்கப்பட்டவை. சந்தேகம் இருந்தால் பாடநூலுடன் சரிபார்க்கவும்.','Questions: Tamil Nadu 6th std Tamil textbook (3 terms), kept in Tamil because this is the Tamil paper. Sources: textbook book-back questions, lesson text and Thirukkural, taken from the textbook text on brainkart.in. If in doubt, check the textbook.'],
  term:['பருவம்','Term'],iyal:['இயல்','Unit'],lesson:['பாடம்','Lesson'],source:['ஆதாரம்','Source'],
  srcB:['புத்தக வினா','Book-back'],srcL:['பாடம்','Lesson'],srcK:['திருக்குறள்','Kural'],
- exN:['Exam – {n} கேள்வி, {m} நிமிடம்','Exam – {n} questions, {m} min'],size:['Exam அளவு','Exam size'],
+ speed:['ஒரு கேள்விக்கு நேரம் (குறைச்சா வேகம் கூடும்)','Time per question (less = faster)'],spN:['சாதாரணம்','normal'],spF:['மின்னல்','lightning'],exN:['Exam – {n} கேள்வி, {m} நிமிடம்','Exam – {n} questions, {m} min'],size:['Exam அளவு','Exam size'],
  noQ:['இந்த தேர்வில் கேள்விகள் இல்லை – வேறு பகுதியைத் தேர்ந்தெடுங்க','No questions in this selection – pick another'],
  loadingQ:['கேள்விகள் ஏற்றுகிறது…','Loading questions…'],
  // onboarding
@@ -356,10 +356,10 @@ function commitCard(){return `<div class="card" style="border-color:var(--acc)">
 
 /* ---------- Test ---------- */
 let qz=null;
-const F=st.filt;F.t=F.t||0;F.i=F.i||0;F.l=F.l||'';F.s=F.s||'';F.n=F.n||20;
+const F=st.filt;F.t=F.t||0;F.i=F.i||0;F.l=F.l||'';F.s=F.s||'';F.n=F.n||20;F.sp=F.sp||45;
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const pool=()=>(Q||[]).filter(q=>(!F.t||q.t===F.t)&&(!F.i||q.i===F.i)&&(!F.l||q.l===F.l)&&(!F.s||q.src===F.s));
-const exMin=n=>n<=20?15:n<=50?35:75;
+const SPD=[45,30,20,10],exMin=n=>Math.max(1,Math.ceil(n*F.sp/60));
 const chip=(attr,val,cur,label)=>`<button data-${attr}="${esc(val)}" aria-pressed="${String(cur)===String(val)}">${esc(label)}</button>`;
 function vTest(){
  if(qz)return qz.done?vResult():vQ();
@@ -378,6 +378,7 @@ function vTest(){
  <div class="sec stack"><p class="label">${L('modes')}</p>
   <button class="mode" id="pr" ${n?'':'disabled style="opacity:.55"'}><span class="mi">${ic('book')}</span><span><b>${L('practice')}</b><small>${L('prD')}</small></span>${ic('right',18)}</button>
   <div><div class="chips" style="margin-bottom:8px" aria-label="${esc(L('size'))}">${[20,50,100].map(k=>chip('fn',k,F.n,k+' Q · '+exMin(k)+' min')).join('')}</div>
+  <p class="label">${L('speed')}</p><div class="chips" style="margin-bottom:8px">${SPD.map(k=>chip('fsp',k,F.sp,k+'s'+(k===45?' · '+L('spN'):k===10?' · '+L('spF'):''))).join('')}</div>
   <button class="mode e" id="ex" ${n?'':'disabled style="opacity:.55"'}><span class="mi">${ic('timer')}</span><span><b>${L('exN',{n:Math.min(F.n,n),m:exMin(F.n)})}</b><small>${L('exD')}</small></span>${ic('right',18)}</button></div>
   <button class="mode w" id="wr" ${wc?'':'disabled style="opacity:.55"'}><span class="mi">${ic('redo')}</span><span><b>${L('wrongOnly')}${wc?' · '+wc:''}</b><small>${wc?L('wrD'):L('noWrong')}</small></span>${ic('right',18)}</button></div>
  ${last.length?`<div class="sec"><p class="label">${L('recent')}</p><div class="card stack">${last.map(h=>{const p=Math.round(h.s/h.n*100);return `<div><div class="row" style="justify-content:space-between"><span class="sm mute">${esc(h.d)} · ${h.mode==='ex'?'Exam':L('pr')}</span><b>${h.s}/${h.n}</b></div><div class="bar" style="margin-top:6px"><i style="width:${p}%;background:${p>=70?'var(--ok)':'var(--acc)'}"></i></div></div>`}).join('')}</div></div>`:''}
@@ -565,6 +566,7 @@ document.addEventListener('click',async e=>{
  if(d.fl!=null){F.l=d.fl;save();return render()}
  if(d.fs!=null){F.s=d.fs;save();return render()}
  if(d.fn!=null){F.n=+d.fn;save();return render()}
+ if(d.fsp!=null){F.sp=+d.fsp;save();return render()}
  if(id==='pr'||id==='ex'||id==='wr'){startQuiz(id);return scrollTo(0,0)}
  if(d.o!=null&&qz){const it=qz.items[qz.i];if(qz.mode!=='ex'&&it.pick!=null)return;it.pick=+d.o;return render()}
  if(id==='nx'){if(qz.mode!=='ex'&&qz.items[qz.i].pick==null)return;qz.i++;scrollTo(0,0);return render()}if(id==='prev'){qz.i--;return render()}
