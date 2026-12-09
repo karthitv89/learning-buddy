@@ -20,10 +20,10 @@ Everything is stored only on the phone, in `localStorage` key `padippu.v1`. Ther
 
 ## Turn on GitHub Pages
 
-1. Push this repository to GitHub as `padippu`.
+1. Push this repository to GitHub as `learning-buddy`.
 2. Open **Settings → Pages**.
 3. Under **Build and deployment**, set **Source: Deploy from a branch**, **Branch: `main`**, **Folder: `/ (root)`**, then **Save**.
-4. After about a minute the app is live at `https://<your-username>.github.io/padippu/`.
+4. After about a minute the app is live at `https://karthitv89.github.io/learning-buddy/`.
 
 ## Install on a phone (for friends)
 
