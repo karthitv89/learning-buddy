@@ -2,13 +2,17 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.0';
-const DEF={settings:{name:'',goal:60,wS:'07:00',wE:'21:00',wEvery:45,exam:'TNPSC Group 4',examDate:'',sound:true,sm:'',lang:'',ob:false,tpl:'home'},
- sched:null,days:{},commitAt:'',pledge:'',hist:[],wrong:{},first:'',qv:0,filt:{}};
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.1.0';
+const DEF={settings:{name:'',goal:60,wS:'07:00',wE:'21:00',wEvery:45,exam:'TNPSC Group 4',examDate:'',sound:true,sm:'',lang:'',ob:false,tpl:'home',gh:'',mot:{}},
+ sched:null,days:{},commitAt:'',pledge:'',hist:[],wrong:{},first:'',qv:0,filt:{},exams:[],ups:{},seenV:''};
 let st;try{st=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||'{}'));st.settings=Object.assign({},DEF.settings,st.settings)}catch(e){st=JSON.parse(JSON.stringify(DEF))}
 if(!st.settings.sm)st.settings.sm=st.settings.sound===false?'mute':'voice';
 if(st.qv!==QV){st.wrong={};st.qv=QV}   // question ids changed with the new 1000+ bank
 if(!st.filt)st.filt={};
+st.exams=st.exams||[];st.ups=st.ups||{};
+st.settings.mot=Object.assign({tone:'strict',rate:true,badge:true,pen:true,share:false,buddy:''},st.settings.mot||{});
+const MOT=()=>st.settings.mot;
+if(st.idv!==3){const mig=o=>{const r={};for(const k in o||{})r[/^\d+$/.test(k)?'6-'+k:k]=o[k];return r};st.wrong=mig(st.wrong);st.reps=mig(st.reps);st.idv=3}   // ids are now "<standard>-<n>"
 const EN=()=>st.settings.lang==='en';
 const pad=n=>String(n).padStart(2,'0');
 const dk=(d=new Date())=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -154,6 +158,45 @@ Object.assign(W,{
  repThx:['நன்றி! உங்க report பதிவாச்சு.','Thanks! Your report is recorded.'],repDone:['✔ ஏற்கனவே report செய்தீங்க','✔ Already reported'],
  repCopy:['GitHub கணக்கு இல்லையா? இந்த விவரத்தை நகலெடுத்து admin-க்கு WhatsApp பண்ணுங்க.','No GitHub account? Copy these details and send them to the admin.'],copy:['நகலெடு','Copy'],copied:['நகலெடுத்தாச்சு','Copied']
 });
+Object.assign(W,{
+ std:['வகுப்பு','Standard'],stdMulti:['பல தேர்வு செய்யலாம்','pick one or more'],community:['பயனர் கேள்விகள்','Community'],srcU:['பயனர்','User'],
+ allStd:['எல்லா வகுப்புகளும்','All standards'],daily:['தினமும்','Daily'],weekdays:['வார நாட்கள்','Weekdays'],
+ missedTag:['தவறவிட்டது','missed'],todayTag:['இன்று','today'],notToday:['இன்று இல்லை','not today'],offTag:['நிறுத்தப்பட்டது','paused'],penTag:['தண்டனை +50%','penalty +50%'],
+ xT:['தினசரி தேர்வுகள்','Daily exams'],xNone:['இன்னும் தேர்வு அமைக்கல. நேரம், வகுப்பு, கேள்வி எண்ணிக்கை – நீங்களே முடிவு பண்ணுங்க.','No exams yet. You choose the time, standards and number of questions.'],
+ exAdd:['தேர்வு அமை','Set up an exam'],exEdit:['தேர்வை மாற்று','Edit exam'],exDefName:['தினசரி தேர்வு','Daily exam'],exName:['பெயர்','Name'],exTime:['நேரம்','Time'],
+ exDays:['எந்த நாட்கள்','Which days'],exCount:['கேள்விகளின் எண்ணிக்கை','Number of questions'],exRem:['முன்னாடியே நினைவூட்டு','Remind me before'],off:['வேண்டாம்','Off'],
+ exSum:['{n} கேள்வி · {m} நிமிடம்','{n} questions · {m} min'],cancel:['ரத்து','Cancel'],pause:['இடைநிறுத்து','Pause this exam'],resume:['மறுபடி தொடங்கு','Resume this exam'],
+ needDay:['ஒரு நாளாவது தேர்வு செய்யுங்க','Pick at least one day'],exSaved:['தேர்வு அமைக்கப்பட்டது – நேரத்துக்கு நினைவூட்டுவேன் ✔','Exam saved – I will remind you on time ✔'],
+ xSetT:['தினசரி தேர்வு அமைக்கவும்','Set up a daily exam'],xSetP:['நேரம் வந்தா நினைவூட்டுவேன், தவறவிட்டா திட்டுவேன்!','I will remind you – and scold you if you skip it!'],
+ rcT:['தேர்வு அறிக்கை அட்டை','Exam report card'],rcSub:['கடந்த 7 நாள் · தவறவிட்டது = 0','Last 7 days · missed = 0'],
+ exStreak:['நாள் தொடர்ந்து எல்லா தேர்வும்','days in a row, every exam'],nextBadge:['அடுத்த பதக்கம் {n} நாளில்','next badge in {n} days'],
+ shareBtn:['படிப்புத் துணைக்கு அனுப்பு (WhatsApp)','Send to my study partner (WhatsApp)'],
+ penLine:['தண்டனை: நாளைக்கு தேர்வுல 50% கூடுதல் கேள்விகள்.','Penalty: tomorrow\'s exam has 50% more questions.'],
+ exNowT:['தேர்வு நேரம்! ✍','Exam time! ✍'],exPreT:['{m} நிமிடத்தில் தேர்வு','Exam in {m} min'],
+ sayEx:['{n} இப்போ {x} தேர்வு நேரம். {q} கேள்வி. இப்போவே ஆரம்பிங்க!','{n} it is time for your {x} exam. {q} questions. Start now!'],
+ sayExPre:['{n} இன்னும் {m} நிமிடத்தில் {x} தேர்வு. தயாரா இருங்க.','{n} your {x} exam starts in {m} minutes. Get ready.'],
+ missEx:['{t} தேர்வு எழுதல','Exam not taken: {t}'],
+ motT:['ஊக்கம் (Motivation)','Motivation'],motP:['தேர்வை தவறவிட்டா ஆசிரியர் எப்படி நடந்துக்கணும்? உங்களுக்கு வேலை செய்யறதை தேர்வு செய்யுங்க.','How should the teacher react when you skip an exam? Pick what works for you.'],
+ toneKind:['அன்பா','Kind'],toneKindD:['மென்மையா ஊக்குவிக்கும்','gentle push'],toneStrict:['கண்டிப்பா','Strict'],toneStrictD:['நேரடியா சொல்லும்','straight talk'],toneHarsh:['ரொம்ப கண்டிப்பா','Very strict'],toneHarshD:['நல்லா திட்டும் + F','scolds + F grade'],
+ motRate:['மதிப்பீடு அட்டை (A+ … F, நட்சத்திரம்)','Report card (A+ … F, stars)'],motBadge:['தொடர் நாட்கள் + பதக்கங்கள்','Streak + badges'],
+ motPen:['தண்டனை: தவறவிட்டா மறுநாள் +50% கேள்வி','Penalty: miss one → +50% questions next day'],motShare:['படிப்புத் துணைக்கு அறிக்கை அனுப்பு (WhatsApp)','Report to a study partner (WhatsApp)'],
+ buddyL:['துணையின் WhatsApp எண் (விருப்பம்)','Partner\'s WhatsApp number (optional)'],buddyPh:['919876543210','919876543210'],
+ ghL:['GitHub username (upload நிலை பார்க்க)','GitHub username (to see upload status)'],ghPh:['விருப்பம்','optional'],
+ upT:['உங்க கேள்வி வங்கி / புத்தகம் அனுப்புங்க','Send your question bank / book'],upP:['PDF அல்லது புகைப்படம் அனுப்புங்க. Claude அதைப் படித்து, ஏற்கனவே இல்லாத கேள்விகளை மட்டும் எல்லாருக்கும் சேர்க்கும். நிலையை இங்கே பார்க்கலாம்.','Send a PDF or photos. Claude reads them, adds only new (non-duplicate) questions for everyone, and you can see the status here.'],
+ upBtn:['கேள்விகள் / புத்தகம் upload செய்','Upload questions / a book'],other:['மற்றவை','Other'],refresh:['புதுப்பி','Refresh'],
+ ups_wait:['காத்திருக்கு','waiting'],ups_proc:['படிக்கிறது','processing'],ups_added:['சேர்க்கப்பட்டது','added'],ups_help:['உதவி தேவை','needs your help'],ups_rej:['சேர்க்கல','not added'],ups_closed:['முடிந்தது','closed'],
+ upGh:['{u} அனுப்பியவை','Sent by {u}'],upNoGh:['நிலை இங்கே தெரிய Settings-ல் GitHub username போடுங்க.','Add your GitHub username in Settings to see status here.'],upAll:['GitHub-ல் என் uploads / reports','My uploads / reports on GitHub'],
+ upSub:['பாடம் / புத்தகம்','Subject / book'],upSubPh:['எ.கா.: 7ஆம் வகுப்பு அறிவியல், TNPSC நடப்பு நிகழ்வுகள்','e.g. 7th Science, TNPSC current affairs'],
+ upNote:['குறிப்பு (விருப்பம்)','Note (optional)'],upNotePh:['எ.கா.: பக்கம் 20–45 மட்டும்','e.g. only pages 20–45'],
+ upSteps:[['“GitHub-ல் திற” அழுத்துங்க (இலவச GitHub கணக்கு தேவை).','பக்கத்தின் கீழே PDF / புகைப்படங்களை இழுத்து விடுங்க அல்லது இணைக்கவும்.','“Submit new issue” அழுத்துங்க.','தினமும் இரவு Claude படித்து, கேள்விகளைச் சேர்த்து, அங்கேயே பதில் எழுதும். சந்தேகம் இருந்தா உங்ககிட்ட கேட்கும்.'],
+  ['Tap “Open GitHub” (a free GitHub account is needed).','Drag & drop or attach the PDF / photos at the bottom of the page.','Tap “Submit new issue”.','Every night Claude reads it, adds the questions and replies there. If something is unclear it will ask you.']],
+ upPrivT:['கவனிக்க:','Please note:'],upPriv:['Upload செய்யும் கோப்புகள் GitHub-ல் எல்லாருக்கும் தெரியும். தனிப்பட்ட விவரங்கள் (பெயர், phone, முகவரி, ID) உள்ள பக்கங்களை அனுப்பாதீங்க. பாடநூல் / குறிப்புகள் மட்டும்.','Uploaded files are public on GitHub. Do not send pages with personal details (name, phone, address, IDs) – only textbooks / notes.'],
+ upGo:['GitHub-ல் திற','Open GitHub'],upNeedSub:['பாடம் / புத்தகம் பெயர் போடுங்க','Enter the subject / book name'],upThx:['நன்றி! கோப்புகளை இணைத்து Submit அழுத்துங்க.','Thanks! Attach the files and tap Submit.'],
+ upNotT:['#{n} நிலை: {s}','#{n} status: {s}'],
+ bkT:['காப்புப் பிரதி (Backup)','Backup'],bkP:['உங்க முன்னேற்றம் இந்த phone-ல மட்டும் இருக்கு. Phone மாத்தினா / browser data அழிச்சா போயிடும் – வாரம் ஒரு தடவை backup எடுத்து Drive / WhatsApp-ல சேமிங்க.','Your progress lives only on this phone. A new phone or cleared browser data loses it – save a backup weekly to Drive / WhatsApp.'],
+ bkOut:['Backup எடு','Save backup'],bkIn:['Restore','Restore'],bkLast:['கடைசி backup: {d}','Last backup: {d}'],bkDone:['Backup கோப்பு சேமிக்கப்பட்டது ✔','Backup file saved ✔'],bkAsk:['இந்த backup-ஆல இப்போ இருக்குற data மாற்றப்படும். சரியா?','This replaces the data on this phone with the backup. Continue?'],bkBad:['இது சரியான backup கோப்பு இல்ல','Not a valid backup file'],
+ updT:['புதிய பதிப்பு வந்திருக்கு','A new version is available'],updBtn:['இப்போ update','Update now'],updBody:['App-ஐ திறந்து “Update” அழுத்துங்க.','Open the app and tap “Update”.'],
+});
 const L=(k,v)=>{let s=W[k][EN()?1:0];if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
 const nmc=()=>st.settings.name?st.settings.name+',':'';   // "Name," prefix for teacher lines
 
@@ -161,13 +204,20 @@ const nmc=()=>st.settings.name?st.settings.name+',':'';   // "Name," prefix for 
 const IYAL={1:[['தமிழ்த்தேன்','Tamil Honey'],['இயற்கை இன்பம்','Joy of Nature'],['எந்திர உலகம்','World of Machines']],
  2:[['கண்ணெனத் தகும்','Learning is the Eye'],['பாடறிந்து ஒழுகுதல்','Good Conduct'],['கூடித் தொழில் செய்','Work Together']],
  3:[['புதுமைகள் செய்யும் தேசமிது','Land of New Things'],['எல்லாரும் இன்புற','Joy for All'],['இன்னுயிர் காப்போம்','Protect Life']]};
-const iyalName=(t,i)=>IYAL[t][i-1][EN()?1:0];
-const SRC={bookback:['srcB','b'],lesson:['srcL',''],kural:['srcK','k']};
-let Q=null;
-fetch('questions.json').then(r=>r.json()).then(d=>{Q=d.q;if((location.hash||'').startsWith('#test'))render()}).catch(()=>{Q=[]});
+const iyalName=(s,t,i)=>s===6&&EN()&&IYAL[t]&&IYAL[t][i-1]?IYAL[t][i-1][1]:((META[s]&&META[s].terms[t]&&META[s].terms[t][i])||'#'+i);
+const SRC={bookback:['srcB','b'],lesson:['srcL',''],kural:['srcK','k'],user:['srcU','u']};
+let Q=null,META={};
+/* questions/index.json lists one file per standard (6–12) + community.json (questions users sent in). */
+fetch('questions/index.json').then(r=>r.json()).then(ix=>Promise.all(ix.files.map(f=>fetch('questions/'+f.file).then(r=>r.json()).then(d=>{META[d.s]=d;d.q.forEach(q=>q.s=d.s);return d.q}).catch(()=>[]))))
+ .then(a=>{Q=[].concat(...a);const h=location.hash||'';if(h.startsWith('#test')||h===''||h==='#today')render()}).catch(()=>{Q=Q||[]});
+const haveStds=()=>Object.keys(META).map(Number).filter(s=>META[s].q.length).sort((a,b)=>(a===0)-(b===0)||a-b);
+const stdName=s=>s?(EN()?'Std '+s:s+'ஆம் வகுப்பு'):L('community');
+const stdShort=s=>s?String(s):L('community');
+const termsOf=s=>META[s]?Object.keys(META[s].terms||{}).map(Number).sort():[];
+const iyalsOf=(s,t)=>META[s]&&META[s].terms[t]?Object.keys(META[s].terms[t]).map(Number).sort((a,b)=>a-b):[];
 
 /* ---------- Icons ---------- */
-const IP={home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+const IP={send:'<path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/>',up:'<path d="M12 19V5"/><path d="m5 12 7-7 7 7"/><path d="M4 21h16"/>',home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
  quiz:'<path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
  cal:'<rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/>',
  set:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
@@ -207,6 +257,7 @@ function teacher(){
  const exam=dl!=null&&dl>0?(en?` Only ${dl} days left for ${ex}.`:` ${ex} தேர்வுக்கு இன்னும் ${dl} நாள் தான் இருக்கு.`):'';
  const hrs=x=>Math.round(x*g/60*10)/10,cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
  if(t.snooze>=3)return{strict:1,l:en?[cap(`${nm}you have pushed it ${t.snooze} times today.`),`“Later” is not a time. Open the book now – 2 minutes, that is all.${exam}`]:[`${nm}இன்னைக்கு ${t.snooze} தடவை ‘அப்புறம்’னு தள்ளிப் போட்டாச்சு.`,`‘அப்புறம்’ங்கிறது ஒரு நேரம் இல்ல. இப்போவே 2 நிமிஷம் மட்டும் – புத்தகத்த திறந்து வைங்க.${exam}`]};
+ {const mx=[...missedEx(dk()),...missedEx(yday())];if(mx.length){const sc=scold([...new Set(mx.map(x=>x.name))]);return{strict:MOT().tone!=='kind',l:[en?sc[1]:sc[0]].concat(exam?[exam.trim()]:[])}}}
  if(m>=2)return{strict:1,l:en?[`${nm}${m} days in a row with no study. This is how exams are lost.`,`That is ${hrs(m)} hours gone – enough to finish a whole unit. Now you must work harder just to get back to where you were.`,`In a government exam one mark puts a thousand people ahead of you. No excuses today. Press the button below – right now.${exam}`]:[`${nm}${m} நாள் தொடர்ந்து படிக்கல. இப்படித்தான் தேர்வு கை நழுவிப் போகும்.`,`${hrs(m)} மணி நேரம் போச்சு – ஒரு முழு இயலை முடிக்க அது போதும். இப்போ பழைய இடத்துக்கு வரவே இன்னும் அதிகம் உழைக்கணும்.`,`அரசு வேலைத் தேர்வுல ஒரு மார்க்ல ஆயிரம் பேர் முன்னாடி போயிடுவாங்க. இன்னைக்கு எந்த சாக்கும் வேண்டாம். கீழ இருக்குற பட்டனை இப்போவே அழுத்துங்க.${exam}`]};
  if(m===1){const w=missTotal(7);return{strict:1,l:en?[cap(`${nm}yesterday you did not study. I noticed.`),`One skipped day becomes two, and two becomes a habit. ${hrs(1)} ${hrs(1)===1?'hour is':'hours are'} already lost${w>1?` – and that is ${w} missed days this week`:''}. Today you make it up: sit now, and do ${g+15} minutes, not ${g}.${exam}`]:[`${nm}நேத்து படிக்கல. நான் கவனிச்சேன்.`,`ஒரு நாள் விட்டா ரெண்டு நாள் ஆகும், ரெண்டு நாள் பழக்கம் ஆயிடும். ஏற்கனவே ${hrs(1)} மணி நேரம் போச்சு${w>1?` – இந்த வாரம் மட்டும் ${w} நாள் விட்டாச்சு`:''}. இன்னைக்கு ஈடுகட்டணும்: இப்போவே உட்காருங்க, ${g} இல்ல, ${g+15} நிமிஷம்.${exam}`]}}
  if(s>=7)return{l:en?[`${nm}${s} days in a row! This is the real secret of success.`,`Don't break the chain today.${exam}`]:[`${nm}${s} நாள் தொடர்ச்சியா படிச்சிருக்கீங்க! இதுதான் வெற்றியோட ரகசியம்.`,`இன்னைக்கும் இந்த சங்கிலிய உடைக்காதீங்க.${exam}`]};
@@ -248,7 +299,7 @@ function alertSheet(a){ // a={title,body,kind,ta,en}
  <div class="tch${t.snooze>=2?' strict':''}"><div class="av">${EN()?'T':'ஆ'}</div><div><div class="who">${L('says')}</div><div class="bub"><h2 id="alT">${esc(a.title)}</h2><p class="mute" style="margin-top:6px">${esc(a.body)}</p></div></div></div>
  <div class="two" style="margin-top:18px"><button class="ghost" id="aLater">${ic('clock',18)} ${L('later')}</button><button class="pri" id="aDo">${ic(a.kind==='water'?'drop':'check',18)} ${a.kind==='water'?L('drankBtn'):L('startBtn')}</button></div>
  <p class="mute" id="aMsg" style="text-align:center;margin-top:12px"></p></div></div>`);
- $('aDo').onclick=()=>{if(a.kind==='water'){t.water++;save()}else if(a.id&&!t.done.includes(a.id)&&a.kind!=='study'){t.done.push(a.id);save()}unsheet();if(synth)synth.cancel();if(a.kind==='study')startSit();else render()};
+ $('aDo').onclick=()=>{if(a.kind==='exam'){if(synth)synth.cancel();return startExam(a.xid)}if(a.kind==='water'){t.water++;save()}else if(a.id&&!t.done.includes(a.id)&&a.kind!=='study'){t.done.push(a.id);save()}unsheet();if(synth)synth.cancel();if(a.kind==='study')startSit();else render()};
  $('aLater').onclick=()=>{t.snooze++;save();$('aMsg').textContent=t.snooze>=3?L('later3'):L('later1');if(synth)synth.cancel();const x=openAlert;setTimeout(()=>{unsheet();render()},1800);snoozeQ.push({at:Date.now()+5*60e3,a:x})};
 }
 function tick(){
@@ -256,6 +307,11 @@ function tick(){
  // re-nag an alert nobody answered
  if(openAlert&&Date.now()-openAlert.last>=5*60e3){openAlert.last=Date.now();openAlert.n++;beep();const nm=nmc();say(L('sayAgain',{n:nm})+' '+openAlert.ta,openAlert.en+' '+W.sayAgain[1].replace('{n}',nm),false);notify(openAlert.title,openAlert.body,openAlert.kind);return}
  if(openAlert||$('sheet').classList.contains('on'))return;
+ for(const x of st.exams){if(exStat(x)!=='wait'&&exStat(x)!=='miss')continue;const m=toM(x.t),nm=nmc(),q=exN(x);
+  const fire=(key,at,a)=>{if(at<=now&&now-at<=10&&!t.al.includes(key)){t.al.push(key);save();alertSheet(Object.assign({xid:x.id,kind:'exam'},a));return true}return false};
+  if(x.rem&&fire('xp'+x.id+x.t,m-x.rem,{title:(nm?nm+' ':'')+L('exPreT',{m:x.rem}),body:x.name+' · '+q+' Q · '+x.t,ta:W.sayExPre[0].replace('{n}',nm).replace('{m}',x.rem).replace('{x}',x.name),en:W.sayExPre[1].replace('{n}',nm).replace('{m}',x.rem).replace('{x}',x.name)}))return;
+  if(fire('x'+x.id+x.t,m,{title:(nm?nm+' ':'')+L('exNowT'),body:x.name+' · '+q+' Q · '+exMinX(x)+' min',ta:W.sayEx[0].replace('{n}',nm).replace('{x}',x.name).replace('{q}',q),en:W.sayEx[1].replace('{n}',nm).replace('{x}',x.name).replace('{q}',q)}))return;
+  {const sc=scold([x.name]);if(fire('xl'+x.id+x.t,m+GRACE,{title:L('missEx',{t:x.t+' '+x.name}),body:EN()?sc[1]:sc[0],ta:sc[0],en:sc[1]}))return}}
  for(const s of sortedSched()){const m=toM(s.t),key='s'+s.id+s.t;if(m<=now&&now-m<=10&&!t.al.includes(key)&&!t.done.includes(s.id)){t.al.push(key);save();const l=lbl(s),nm=nmc();
   alertSheet({id:s.id,title:(nm?nm+' ':'')+l,body:L('timeUp')+s.t,kind:isStudy(s)?'study':'task',ta:W.sayTask[0].replace('{n}',nm).replace('{t}',l),en:W.sayTask[1].replace('{n}',nm).replace('{t}',l)});return}}
  for(const w of waterSlots()){const m=toM(w),key='w'+w;if(m<=now&&now-m<=10&&!t.al.includes(key)){t.al.push(key);save();const nm=nmc();
@@ -266,18 +322,19 @@ setInterval(tick,15000);
 /* What did you miss while the app was closed? Read it out loud on open. */
 function missed(){const t=day(),now=toM(hm()),from=st.obAt&&st.obAt.slice(0,10)===dk()?toM(st.obAt.slice(11,16)):-1;   // don't blame slots before the app was set up
  const passed=waterSlots().filter(w=>toM(w)<now-10&&toM(w)>from).length;
- const w=Math.max(0,passed-t.water),tasks=sortedSched().filter(s=>toM(s.t)<now-10&&toM(s.t)>from&&!t.done.includes(s.id));return{w,tasks}}
+ const w=Math.max(0,passed-t.water),tasks=sortedSched().filter(s=>toM(s.t)<now-10&&toM(s.t)>from&&!t.done.includes(s.id));return{w,tasks,x:missedEx(dk()).filter(x=>toM(x.t)>from)}}
 function missedReport(force){
  if(!st.settings.ob||tm||qz&&!qz.done)return;const t=day();if(!force&&t.rep&&Date.now()-t.rep<45*60e3)return;
- const m=missed();if(!m.w&&!m.tasks.length)return;t.rep=Date.now();save();
+ const m=missed();if(!m.w&&!m.tasks.length&&!m.x.length)return;t.rep=Date.now();save();
  const nm=nmc(),tl=m.tasks.map(lbl),tsTa=tl.slice(0,3).join(', '),tsEn=tsTa;
- const ta=[nm,m.w?W.sayMissW[0].replace('{n}',m.w):'',m.tasks.length?W.sayMissT[0].replace('{n}',m.tasks.length).replace('{t}',tsTa):'','இப்போவே ஆரம்பிங்க!'].filter(Boolean).join(' ');
- const en=[nm,m.w?W.sayMissW[1].replace('{n}',m.w):'',m.tasks.length?W.sayMissT[1].replace('{n}',m.tasks.length).replace('{t}',tsEn):'','Start right now!'].filter(Boolean).join(' ');
+ const sx=m.x.length?scold(m.x.map(x=>x.name)):['',''];
+ const ta=[sx[0],nm&&!sx[0]?nm:'',m.w?W.sayMissW[0].replace('{n}',m.w):'',m.tasks.length?W.sayMissT[0].replace('{n}',m.tasks.length).replace('{t}',tsTa):'','இப்போவே ஆரம்பிங்க!'].filter(Boolean).join(' ');
+ const en=[sx[1],nm&&!sx[1]?nm:'',m.w?W.sayMissW[1].replace('{n}',m.w):'',m.tasks.length?W.sayMissT[1].replace('{n}',m.tasks.length).replace('{t}',tsEn):'','Start right now!'].filter(Boolean).join(' ');
  beep();say(ta,en);
  sheet(`<div class="scrim"></div><div class="panel" role="alertdialog" aria-modal="true"><div class="in"><div class="grab"></div>
  <div class="tch strict"><div class="av">${EN()?'T':'ஆ'}</div><div><div class="who">${L('missT')}</div><div class="bub missed"><ul style="margin:0;padding-left:18px">
- ${m.w?`<li>${L('missWater',{n:m.w})}</li>`:''}${m.tasks.map(s=>`<li>${L('missTask',{t:esc(s.t+' · '+lbl(s))})}</li>`).join('')}</ul></div></div></div>
- <div class="two" style="margin-top:18px">${m.w?`<button id="mW">${ic('drop',18)} ${L('drankBtn')}</button>`:'<span></span>'}<button class="pri" id="mOk">${ic('check',18)} ${L('okGotIt')}</button></div></div></div>`);
+ ${m.x.map(x=>`<li><b>${L('missEx',{t:esc(x.t+' · '+x.name)})}</b></li>`).join('')}${m.w?`<li>${L('missWater',{n:m.w})}</li>`:''}${m.tasks.map(s=>`<li>${L('missTask',{t:esc(s.t+' · '+lbl(s))})}</li>`).join('')}</ul></div></div></div>
+ <div class="two" style="margin-top:18px">${m.w?`<button id="mW">${ic('drop',18)} ${L('drankBtn')}</button>`:'<span></span>'}<button class="pri" id="mOk">${ic('check',18)} ${L('okGotIt')}</button></div>${m.x.length?`<button class="pri" data-xgo="${m.x[0].id}" style="width:100%;margin-top:10px;background:var(--acc)">${ic('play',18)} ${L('startBtn')} – ${esc(m.x[0].name)}</button>`:''}</div></div>`);
  $('mOk').onclick=()=>{if(synth)synth.cancel();unsheet();render()};
  if($('mW'))$('mW').onclick=()=>{t.water++;save();if(synth)synth.cancel();unsheet();render();toast(L('niceWater')+t.water+' / '+waterSlots().length)};
 }
@@ -341,7 +398,8 @@ function vToday(){
  <button class="pri cta" id="sit"><span style="text-align:left"><span style="display:block">${L('sit')}</span><small style="font-weight:500;opacity:.8;font-size:13px">${L('sitSub')}</small></span><span class="go">${ic('play',20)}</span></button>
  ${needCommit()?commitCard():''}
  ${teacherCard()}
- ${m.w||m.tasks.length?`<button class="card missed" id="showMiss" style="width:100%;text-align:left;display:block;border:1px solid var(--acc);font-weight:500"><p class="label" style="margin:0 0 6px;color:var(--acc)">${L('missT')}</p>${m.w?`<p>${L('missWater',{n:m.w})}</p>`:''}${m.tasks.length?`<p>${L('missTask',{t:esc(m.tasks.map(lbl).slice(0,2).join(', '))+(m.tasks.length>2?' …':'')})}</p>`:''}</button>`:''}
+ ${rcCard()}
+ ${m.w||m.tasks.length||m.x.length?`<button class="card missed" id="showMiss" style="width:100%;text-align:left;display:block;border:1px solid var(--acc);font-weight:500"><p class="label" style="margin:0 0 6px;color:var(--acc)">${L('missT')}</p>${m.x.map(x=>`<p>${L('missEx',{t:esc(x.t+' '+x.name)})}</p>`).join('')}${m.w?`<p>${L('missWater',{n:m.w})}</p>`:''}${m.tasks.length?`<p>${L('missTask',{t:esc(m.tasks.map(lbl).slice(0,2).join(', '))+(m.tasks.length>2?' …':'')})}</p>`:''}</button>`:''}
  <div class="card"><div class="row" style="justify-content:space-between"><h3>${L('waterT2')}</h3><span class="mute">${L('ofGl',{a:t.water,b:ws.length})}</span></div>
   <div class="drops" aria-hidden="true">${ws.map((_,i)=>`<i class="${i<t.water?'on':''}"></i>`).join('')}</div>
   <button id="w1" style="width:100%">${ic('plus',18)} ${L('drank')}</button></div>
@@ -356,25 +414,32 @@ function commitCard(){return `<div class="card" style="border-color:var(--acc)">
 
 /* ---------- Test ---------- */
 let qz=null;
-const F=st.filt;F.t=F.t||0;F.i=F.i||0;F.l=F.l||'';F.s=F.s||'';F.n=F.n||20;F.sp=F.sp||45;
+const F=st.filt;F.t=F.t||0;F.i=F.i||0;F.l=F.l||'';F.s=F.s||'';F.n=F.n||20;F.sp=F.sp||45;F.std=Array.isArray(F.std)?F.std:[];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const pool=()=>(Q||[]).filter(q=>(!F.t||q.t===F.t)&&(!F.i||q.i===F.i)&&(!F.l||q.l===F.l)&&(!F.s||q.src===F.s));
+const inStd=(q,a)=>!a||!a.length||a.includes(q.s);
+const one=()=>F.std.length===1?F.std[0]:null;
+const tSel=()=>{const s1=one();if(s1==null)return 0;const ts=termsOf(s1);return ts.length===1?ts[0]:F.t};
+const pool=()=>{const s1=one(),t=tSel();return (Q||[]).filter(q=>inStd(q,F.std)&&(s1==null||((!t||q.t===t)&&(!F.i||q.i===F.i)&&(!F.l||q.l===F.l)))&&(!F.s||q.src===F.s))};
+const stdChips=(attr,cur)=>`<div class="chips wrap">${`<button data-${attr}="all" aria-pressed="${!cur.length}">${L('all')}</button>`}${haveStds().map(s=>`<button data-${attr}="${s}" aria-pressed="${cur.includes(s)}">${esc(s?stdShort(s):L('community'))}</button>`).join('')}</div>`;
 const SPD=[45,30,20,10],exMin=n=>Math.max(1,Math.ceil(n*F.sp/60));
 const chip=(attr,val,cur,label)=>`<button data-${attr}="${esc(val)}" aria-pressed="${String(cur)===String(val)}">${esc(label)}</button>`;
 function vTest(){
  if(qz)return qz.done?vResult():vQ();
  if(!Q)return `${top()}<div class="view"><p class="mute">${L('loadingQ')}</p></div>`;
  const wc=Object.keys(st.wrong).length,last=st.hist.slice(-6).reverse(),n=pool().length;
- const lessons=F.t&&F.i?[...new Set(Q.filter(q=>q.t===F.t&&q.i===F.i).map(q=>q.l))]:[];
+ const s1=one(),ts=s1!=null?termsOf(s1):[],t1=tSel();
+ const lessons=s1!=null&&t1&&F.i?[...new Set(Q.filter(q=>q.s===s1&&q.t===t1&&q.i===F.i).map(q=>q.l))]:[];
  return `${top()}<div class="view">
  <section class="hero">${KOLAM}<p class="date">${L('testHero')}</p><h1 style="margin-bottom:6px">${L('testTitle')}</h1><p style="opacity:.85">${L('qCount',{n:Q.length})}</p></section>
  <div class="sec filt">
-  <div><p class="label">${L('term')}</p><div class="chips">${chip('ft',0,F.t,L('all'))}${[1,2,3].map(t=>chip('ft',t,F.t,L('term')+' '+t)).join('')}</div></div>
-  ${F.t?`<div><p class="label">${L('iyal')}</p><div class="chips">${chip('fi',0,F.i,L('all'))}${[1,2,3].map(i=>chip('fi',i,F.i,i+' · '+iyalName(F.t,i))).join('')}</div></div>`:''}
+  <div><p class="label">${L('std')} <span class="mute" style="text-transform:none;letter-spacing:0">· ${L('stdMulti')}</span></p>${stdChips('fstd',F.std)}</div>
+  ${s1!=null&&ts.length>1?`<div><p class="label">${L('term')}</p><div class="chips">${chip('ft',0,F.t,L('all'))}${ts.map(t=>chip('ft',t,F.t,L('term')+' '+t)).join('')}</div></div>`:''}
+  ${s1!=null&&t1?`<div><p class="label">${L('iyal')}</p><div class="chips">${chip('fi',0,F.i,L('all'))}${iyalsOf(s1,t1).map(i=>chip('fi',i,F.i,i+' · '+iyalName(s1,t1,i))).join('')}</div></div>`:''}
   ${lessons.length?`<div><p class="label">${L('lesson')}</p><div class="chips">${chip('fl','',F.l,L('all'))}${lessons.map(l=>chip('fl',l,F.l,l)).join('')}</div></div>`:''}
   <div><p class="label">${L('source')}</p><div class="chips">${chip('fs','',F.s,L('all'))}${Object.keys(SRC).map(k=>chip('fs',k,F.s,L(SRC[k][0]))).join('')}</div></div>
   <p class="mute" style="padding:0 4px"><b style="color:var(--ink)">${n}</b> ${L('qCount',{n:''}).trim()}</p>
  </div>
+ ${exList()}
  <div class="sec stack"><p class="label">${L('modes')}</p>
   <button class="mode" id="pr" ${n?'':'disabled style="opacity:.55"'}><span class="mi">${ic('book')}</span><span><b>${L('practice')}</b><small>${L('prD')}</small></span>${ic('right',18)}</button>
   <div><div class="chips" style="margin-bottom:8px" aria-label="${esc(L('size'))}">${[20,50,100].map(k=>chip('fn',k,F.n,k+' Q · '+exMin(k)+' min')).join('')}</div>
@@ -382,12 +447,14 @@ function vTest(){
   <button class="mode e" id="ex" ${n?'':'disabled style="opacity:.55"'}><span class="mi">${ic('timer')}</span><span><b>${L('exN',{n:Math.min(F.n,n),m:exMin(F.n)})}</b><small>${L('exD')}</small></span>${ic('right',18)}</button></div>
   <button class="mode w" id="wr" ${wc?'':'disabled style="opacity:.55"'}><span class="mi">${ic('redo')}</span><span><b>${L('wrongOnly')}${wc?' · '+wc:''}</b><small>${wc?L('wrD'):L('noWrong')}</small></span>${ic('right',18)}</button></div>
  ${last.length?`<div class="sec"><p class="label">${L('recent')}</p><div class="card stack">${last.map(h=>{const p=Math.round(h.s/h.n*100);return `<div><div class="row" style="justify-content:space-between"><span class="sm mute">${esc(h.d)} · ${h.mode==='ex'?'Exam':L('pr')}</span><b>${h.s}/${h.n}</b></div><div class="bar" style="margin-top:6px"><i style="width:${p}%;background:${p>=70?'var(--ok)':'var(--acc)'}"></i></div></div>`}).join('')}</div></div>`:''}
+ ${upCard()}
  <p class="mute sm sec" style="padding:0 4px">${L('qNote')}</p></div>`;
 }
+const mkQz=(mode,p,sp)=>({mode,items:p.map(q=>({q,opts:shuffle(q.o.map((t,j)=>({t,c:j===q.a}))),pick:null})),i:0,done:false,end:mode==='ex'?Date.now()+Math.max(1,Math.ceil(p.length*sp/60))*60e3:0});
 function startQuiz(mode){let p=mode==='wr'?(Q||[]).filter(q=>st.wrong[q.id]):pool();
  p=shuffle(p);if(mode==='ex')p=p.slice(0,F.n);if(mode==='pr')p=p.slice(0,200);if(!p.length)return toast(L('noQ'));
- qz={mode,items:p.map(q=>({q,opts:shuffle(q.o.map((t,j)=>({t,c:j===q.a}))),pick:null})),i:0,done:false,end:mode==='ex'?Date.now()+exMin(p.length)*60e3:0};render()}
-const qMeta=q=>`${L('term')} ${q.t} · ${L('iyal')} ${q.i} · ${esc(q.l)}<span class="src ${SRC[q.src][1]}">${L(SRC[q.src][0])}</span>`;
+ qz=mkQz(mode,p,F.sp);render()}
+const qMeta=q=>`${esc(stdName(q.s))}${termsOf(q.s).length>1?' · '+L('term')+' '+q.t:''}${q.s?' · '+L('iyal')+' '+q.i:''} · ${esc(q.l)}<span class="src ${(SRC[q.src]||SRC.lesson)[1]}">${L((SRC[q.src]||SRC.lesson)[0])}</span>`;
 const ans=q=>q.o[q.a];
 function vQ(){
  const it=qz.items[qz.i],ex=qz.mode==='ex',shown=!ex&&it.pick!=null,left=ex?Math.max(0,qz.end-Date.now()):0,ab=EN()?'ABCD':'அஆஇஈ',n=qz.items.length,last=qz.i===n-1;
@@ -404,7 +471,7 @@ function finish(){qz.done=true;const ans2=qz.items.filter(x=>x.pick!=null),s=qz.
  for(const x of ans2){if(isOk(x))delete st.wrong[x.q.id];else st.wrong[x.q.id]=(st.wrong[x.q.id]||0)+1}
  if(qz.mode==='ex')for(const x of qz.items)if(x.pick==null)st.wrong[x.q.id]=(st.wrong[x.q.id]||0)+1;
  const n=qz.mode==='ex'?qz.items.length:Math.max(1,ans2.length);
- st.hist.push({d:dk(),mode:qz.mode,s,n});day().tests++;day().min+=Math.min(30,Math.ceil(ans2.length*0.75));save();qz.score=s;qz.n=n;
+ st.hist.push({d:dk(),mode:qz.mode,s,n});if(qz.xid){const r=day().xr||(day().xr={});r[qz.xid]={s,n,p:Math.round(s/n*100),at:hm()}}day().tests++;day().min+=Math.min(30,Math.ceil(ans2.length*0.75));save();qz.score=s;qz.n=n;
  const p=Math.round(s/n*100),nm=nmc();
  say(p>=90?`${nm} அருமை! ${n}-க்கு ${s}. சூப்பர்!`:p>=70?`${nm} நல்ல முயற்சி. ${n}-க்கு ${s}. தவறியதை மறுபடி பாருங்க.`:`${nm} ${n}-க்கு ${s} தான். பாடத்தை ஒரு தடவை படிச்சிட்டு மறுபடி எழுதுங்க.`,
      p>=90?`${nm} excellent! ${s} out of ${n}.`:p>=70?`${nm} good effort. ${s} out of ${n}. Review the wrong ones.`:`${nm} only ${s} out of ${n}. Read the lesson once and try again.`);
@@ -413,15 +480,134 @@ function vResult(){const s=qz.score,n=qz.n,p=Math.round(s/n*100),C=2*Math.PI*70,
  const wrong=qz.items.filter(x=>x.pick!=null||qz.mode==='ex').filter(x=>!isOk(x));
  return `${top()}<div class="view stack">
  <div class="card" style="text-align:center"><div class="score"><svg width="170" height="170" viewBox="0 0 170 170"><circle cx="85" cy="85" r="70" fill="none" stroke="var(--line)" stroke-width="13"/><circle class="arc" cx="85" cy="85" r="70" fill="none" stroke="${col}" stroke-width="13" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-s/n)}" transform="rotate(-90 85 85)"/><text x="85" y="88" text-anchor="middle" font-family="Catamaran" font-weight="800" font-size="40" fill="var(--ink)">${s}/${n}</text><text x="85" y="112" text-anchor="middle" font-family="Inter" font-size="13" fill="var(--mute)">${p}%</text></svg></div>
- <button class="pri" id="again" style="width:100%;margin-top:8px">${ic('redo',18)} ${L('again')}</button></div>
+ ${qz.xname?`<p class="mute">${esc(qz.xname)}</p>`:''}<button class="pri" id="again" style="width:100%;margin-top:8px">${ic('redo',18)} ${L('again')}</button>${MOT().share?`<button id="share" style="width:100%;margin-top:8px">${ic('send',18)} ${L('shareBtn')}</button>`:''}</div>
  <div class="card tch${p<70?' strict':''}"><div class="av">${EN()?'T':'ஆ'}</div><div><div class="who">${L('teacher')}</div><div class="bub"><p>${esc((st.settings.name?st.settings.name+', ':'')+L(p>=90?'r90':p>=70?'r70':'rLow'))}</p></div></div></div>
  <p class="label sec">${L('wrongs')} · ${wrong.length}</p>
  <div class="card wl">${wrong.map(x=>`<p><b>${esc(x.q.q)}</b><br><span style="color:var(--ok);font-weight:600">${esc(ans(x.q))}</span> <span class="mute">· ${x.pick!=null?L('you')+': '+esc(x.opts[x.pick].t):L('noAns')}</span>${x.q.e?`<br><span class="mute sm">${esc(x.q.e)}</span>`:''}<br><span class="mute sm">${qMeta(x.q)}</span> <button class="ghost" data-rep="${x.q.id}" style="min-height:32px;padding:0 6px;font-size:13px">${L('rep')}</button></p>`).join('')||`<p>${L('none')}</p>`}</div></div>`}
 setInterval(()=>{if(qz&&qz.mode==='ex'&&!qz.done&&(location.hash||'#today')==='#test'){const l=qz.end-Date.now();if(l<=0){finish();return}const c=$('clock');if(c)c.lastChild.textContent=' '+pad(Math.floor(l/60000))+':'+pad(Math.floor(l/1000)%60)}},1000);
 
+/* ---------- Scheduled daily exams + motivation (report card, streak, badges, penalty, partner) ---------- */
+const WD=()=>EN()?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['ஞா','தி','செ','பு','வி','வெ','ச'];
+const BYDAY=['SU','MO','TU','WE','TH','FR','SA'];
+const kDate=k=>new Date(k+'T12:00');
+const exOn=(x,k=dk())=>x.on&&x.days.includes(kDate(k).getDay())&&(!x.at||x.at<k||(x.at===k&&!(x.atM>toM(x.t))));   // created after today's time → starts tomorrow
+const exRes=(x,k=dk())=>((st.days[k]||{}).xr||{})[x.id];
+const GRACE=60;   // minutes after the exam time before it counts as missed
+function exStat(x,k=dk()){if(!exOn(x,k))return null;if(exRes(x,k))return 'done';if(k<dk())return 'miss';return toM(hm())>=toM(x.t)+GRACE?'miss':'wait'}
+const exDay=k=>st.exams.map(x=>[x,exStat(x,k)]).filter(a=>a[1]);
+const missedEx=k=>exDay(k).filter(a=>a[1]==='miss').map(a=>a[0]);
+const yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return dk(d)};
+const penalty=()=>MOT().pen&&missedEx(yday()).length>0;
+const exN=x=>Math.min(200,penalty()?Math.ceil(x.n*1.5):x.n);
+const exMinX=x=>Math.max(1,Math.ceil(exN(x)*x.sp/60));
+const stdsTxt=a=>!a||!a.length?L('allStd'):a.map(stdShort).join(', ');
+const daysTxt=a=>a.length===7?L('daily'):a.length===5&&!a.includes(0)&&!a.includes(6)?L('weekdays'):a.map(i=>WD()[i]).join(' ');
+function report(n=7){const out=[];for(let i=n-1;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=dk(d),xs=exDay(k),sc=[];
+  for(const[x,s]of xs){if(s==='done')sc.push(exRes(x,k).p);else if(s==='miss')sc.push(0)}
+  out.push({k,wd:d.getDay(),n:xs.length,miss:xs.filter(a=>a[1]==='miss').length,done:xs.filter(a=>a[1]==='done').length,avg:sc.length?Math.round(sc.reduce((a,b)=>a+b,0)/sc.length):null})}return out}
+function grade(rep){const v=rep.filter(r=>r.avg!=null);if(!v.length)return null;const a=Math.round(v.reduce((s,r)=>s+r.avg,0)/v.length);
+ return{a,g:a>=90?'A+':a>=75?'A':a>=60?'B':a>=40?'C':a>=20?'D':'F',stars:Math.max(1,Math.min(5,Math.ceil(a/20)))}}
+function exStreak(){let s=0;for(let i=0;i<400;i++){const d=new Date();d.setDate(d.getDate()-i);const xs=exDay(dk(d));if(!xs.length)continue;
+ if(xs.some(a=>a[1]==='miss'))break;if(xs.every(a=>a[1]==='done'))s++;else if(i)break}return s}
+const BADGES=[[3,'🥉'],[7,'🥈'],[21,'🥇'],[50,'🏆'],[100,'👑']];
+/* Scolding / encouragement for a missed exam, in the tone the user picked. */
+function scold(names){const nm=nmc(),x=names.join(', '),T=MOT().tone,pen=MOT().pen;
+ const L3={kind:[`${nm} ${x} exam எழுத முடியல போல. பரவாயில்ல – இப்போ 10 கேள்வி மட்டும் எழுதிப் பாருங்க. நான் உங்க கூட இருக்கேன்.`,`${nm} looks like you couldn't take the ${x} exam. That's okay – try just 10 questions now. I'm with you.`],
+  strict:[`${nm} ${x} exam-ஐ தவறவிட்டீங்க. இப்படித்தான் மதிப்பெண் கை நழுவுது. சாக்கு வேண்டாம் – இப்போவே எழுதுங்க.`,`${nm} you missed the ${x} exam. This is exactly how marks slip away. No excuses – take it now.`],
+  harsh:[`${nm} மறுபடியும் ${x} exam-ஐ விட்டுட்டீங்க! உங்க போட்டியாளர்கள் இப்போ படிச்சுக்கிட்டு இருக்காங்க – நீங்க? இன்னைக்கு மதிப்பீடு: F. இப்போவே எழுந்து எழுதுங்க!`,`${nm} you skipped the ${x} exam again! Your competitors are studying right now – and you? Today's rating: F. Get up and take it NOW!`]}[T]||[];
+ return [L3[0]+(pen?' '+W.penLine[0]:''),L3[1]+(pen?' '+W.penLine[1]:'')]}
+function startExam(xid){const x=st.exams.find(e=>e.id===xid);if(!x)return;if(!Q||!Q.length)return toast(L('loadingQ'));
+ const p=shuffle((Q||[]).filter(q=>inStd(q,x.std))).slice(0,exN(x));if(!p.length)return toast(L('noQ'));
+ qz=mkQz('ex',p,x.sp);qz.xid=x.id;qz.xname=x.name;unsheet();if(location.hash!=='#test')location.hash='#test';else render();scrollTo(0,0)}
+function exRow(x){const s=exStat(x),r=exRes(x);
+ const tag=s==='done'?`<span class="xs ok">✓ ${r.s}/${r.n}</span>`:s==='miss'?`<span class="xs bad">✗ ${L('missedTag')}</span>`:s==='wait'?`<span class="xs">${L('todayTag')}</span>`:`<span class="xs mute">${x.on?L('notToday'):L('offTag')}</span>`;
+ return `<div class="xrow"><button class="tbtn" data-xed="${x.id}">${esc(x.t)}</button><div class="grow" style="min-width:0"><b>${esc(x.name)}</b> ${tag}<p class="mute sm">${exN(x)} Q · ${exMinX(x)} min · ${esc(stdsTxt(x.std))} · ${esc(daysTxt(x.days))}${penalty()&&x.on?` · <span style="color:var(--acc)">${L('penTag')}</span>`:''}</p></div>
+ ${s==='done'?'':`<button class="ib ok" data-xgo="${x.id}" aria-label="${esc(L('startBtn'))}">${ic('play',18)}</button>`}</div>`}
+function exList(){return `<div class="sec"><p class="label">${L('xT')}</p><div class="card stack">${st.exams.length?st.exams.slice().sort((a,b)=>a.t<b.t?-1:1).map(exRow).join(''):`<p class="mute">${L('xNone')}</p>`}
+ <button id="xAdd" style="width:100%">${ic('plus',18)} ${L('exAdd')}</button></div></div>`}
+let xe=null;
+function exSheet(id){const x=id?st.exams.find(e=>e.id===id):null;
+ xe=x?JSON.parse(JSON.stringify(x)):{id:'e'+Date.now().toString(36),name:L('exDefName'),t:'07:00',days:[0,1,2,3,4,5,6],std:[],n:20,sp:45,rem:10,on:true,at:dk(),atM:toM(hm())};xe._new=!x;drawEx()}
+function xCollect(){if(!xe||!$('xNm'))return;xe.name=$('xNm').value.trim()||xe.name;xe.t=$('et').value||xe.t;xe.n=Math.max(5,Math.min(200,+$('xN').value||20))}
+function drawEx(){const x=xe,c=(a,v,cur,l)=>`<button data-${a}="${v}" aria-pressed="${cur}">${esc(l)}</button>`;
+ sheet(`<div class="scrim" data-close="1"></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="xT"><div class="in" style="max-height:86vh;overflow:auto"><div class="grab"></div>
+ <h2 id="xT" style="margin-bottom:12px">${L(x._new?'exAdd':'exEdit')}</h2>
+ <label class="label" for="xNm">${L('exName')}</label><input id="xNm" value="${esc(x.name)}" maxlength="40">
+ <p class="label" style="margin-top:14px">${L('exTime')}</p>
+ <div class="stepper"><button data-step="-15">−15</button><input type="time" id="et" value="${esc(x.t)}" aria-label="time"><button data-step="15">+15</button></div>
+ <p class="label" style="margin-top:14px">${L('exDays')}</p><div class="chips wrap">${c('xdq','all',x.days.length===7,L('daily'))}${c('xdq','wk',x.days.join()==='1,2,3,4,5',L('weekdays'))}${WD().map((w,i)=>c('xd',i,x.days.includes(i),w)).join('')}</div>
+ <p class="label" style="margin-top:14px">${L('std')} <span class="mute" style="text-transform:none;letter-spacing:0">· ${L('stdMulti')}</span></p>${stdChips('xs',x.std)}
+ <p class="label" style="margin-top:14px">${L('exCount')}</p><div class="row"><input id="xN" type="number" min="5" max="200" step="5" value="${x.n}" style="max-width:110px"><div class="chips">${[10,20,30,50,100].map(n=>c('xn',n,x.n===n,n)).join('')}</div></div>
+ <p class="label" style="margin-top:14px">${L('speed')}</p><div class="chips wrap">${SPD.map(k=>c('xsp',k,x.sp===k,k+'s')).join('')}</div>
+ <p class="label" style="margin-top:14px">${L('exRem')}</p><div class="chips wrap">${[0,5,10,30,60].map(m=>c('xr',m,x.rem===m,m?m+' min':L('off'))).join('')}</div>
+ <p class="mute sm" style="margin-top:12px">${L('exSum',{n:x.n,m:Math.max(1,Math.ceil(x.n*x.sp/60))})}</p>
+ <div class="two" style="margin-top:16px">${x._new?`<button class="ghost" data-close="1">${L('cancel')}</button>`:`<button class="ghost danger" id="xDel">${ic('x',18)} ${L('del')}</button>`}<button class="pri" id="xSave">${ic('check',18)} ${L('save')}</button></div>
+ ${x._new?'':`<button id="xTog" class="ghost" style="width:100%;margin-top:8px">${x.on?L('pause'):L('resume')}</button>`}</div></div>`)}
+function xSave(){xCollect();const x=Object.assign({},xe);delete x._new;if(!x.days.length)return toast(L('needDay'));
+ const i=st.exams.findIndex(e=>e.id===x.id);if(i<0)st.exams.push(x);else st.exams[i]=x;
+ const t=day();t.al=t.al.filter(k=>!k.startsWith('x')||!k.includes(x.id));save();xe=null;unsheet();render();toast(L('exSaved'));askNotif()}
+/* Report card on the Today screen */
+function rcCard(){if(!st.exams.length)return `<a class="card" href="#test" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit"><span class="mi" style="width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--accSoft);color:var(--acc);flex:none">${ic('timer',20)}</span><p class="grow" style="flex:1"><b>${L('xSetT')}</b><br><span class="mute sm">${L('xSetP')}</span></p>${ic('right',18)}</a>`;
+ const M=MOT(),rep=report(7),g=grade(rep),today=exDay(dk()),sk=exStreak();
+ return `<div class="card rc"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><p class="label" style="margin:0 0 4px">${L('rcT')}</p><p class="mute sm">${L('rcSub')}</p></div>
+  ${M.rate&&g?`<div class="grade ${g.g==='F'||g.g==='D'?'bad':g.g.startsWith('A')?'ok':''}"><b>${g.g}</b><span>${'★'.repeat(g.stars)}${'☆'.repeat(5-g.stars)}</span></div>`:''}</div>
+  ${M.rate?`<div class="week">${rep.map(r=>`<div class="d ${r.miss?'bad':r.n&&r.done===r.n?'ok':''}"><small>${WD()[r.wd]}</small><b>${!r.n?'–':r.miss?'✗':r.done===r.n?r.avg+'%':'…'}</b></div>`).join('')}</div>`:''}
+  ${today.map(([x,s])=>`<div class="row" style="margin-top:10px;gap:10px"><span class="tbox" style="min-width:58px">${esc(x.t)}</span><span class="grow" style="flex:1"><b>${esc(x.name)}</b><br><span class="mute sm">${s==='done'?'✓ '+exRes(x).s+'/'+exRes(x).n:s==='miss'?'✗ '+L('missedTag'):exN(x)+' Q · '+exMinX(x)+' min'}</span></span>${s==='done'?'':`<button class="${s==='miss'?'pri':''}" data-xgo="${x.id}" style="min-height:40px">${ic('play',16)} ${L('startBtn')}</button>`}</div>`).join('')}
+  ${M.badge?`<p style="margin-top:12px">${ic('flame',16)} <b>${sk}</b> ${L('exStreak')} ${BADGES.filter(b=>sk>=b[0]).map(b=>`<span title="${b[0]}">${b[1]}</span>`).join('')}${BADGES.find(b=>sk<b[0])?` <span class="mute sm">· ${L('nextBadge',{n:BADGES.find(b=>sk<b[0])[0]-sk})}</span>`:''}</p>`:''}
+  ${M.share?`<button id="share" class="ghost" style="width:100%;margin-top:8px">${ic('send',18)} ${L('shareBtn')}</button>`:''}</div>`}
+/* Tell a study partner (WhatsApp) – honest daily report */
+function shareText(){const nm=st.settings.name||'',rep=report(7),g=grade(rep),td=exDay(dk());
+ const lines=td.map(([x,s])=>`${s==='done'?'✅':s==='miss'?'❌':'⏳'} ${x.t} ${x.name}${s==='done'?` – ${exRes(x).s}/${exRes(x).n}`:s==='miss'?(EN()?' – missed':' – எழுதல'):''}`);
+ return (EN()?`📚 ${nm}'s study report (${dk()})`:`📚 ${nm} – இன்றைய படிப்பு அறிக்கை (${dk()})`)+'\n'+lines.join('\n')+(g?`\n${EN()?'Weekly grade':'வார மதிப்பீடு'}: ${g.g} ${'★'.repeat(g.stars)}`:'')+`\n🔥 ${exStreak()} · ${location.origin+location.pathname}`}
+function share(){const n=(MOT().buddy||'').replace(/\D/g,'');window.open(`https://wa.me/${n}?text=${encodeURIComponent(shareText())}`,'_blank','noopener')}
+
+/* ---------- Users send their own question banks / books → GitHub issue (label bank-upload).
+   A scheduled Claude job reads the attached PDF/photos, adds new (non-duplicate) questions to
+   questions/community.json and reports status on the issue; the app shows that status here. ---------- */
+let upStd=0;
+function upCard(){const mine=Object.values(st.ups||{}).sort((a,b)=>b.n-a.n);
+ return `<div class="sec"><p class="label">${L('upT')}</p><div class="card stack">
+ <p class="mute">${L('upP')}</p>
+ <button id="upOpen" class="pri" style="width:100%">${ic('up',18)} ${L('upBtn')}</button>
+ ${mine.length?`<div class="stack" style="gap:8px">${mine.slice(0,8).map(u=>`<a class="uprow" href="${esc(u.u)}" target="_blank" rel="noopener"><span class="xs ${u.s==='added'?'ok':u.s==='rej'?'bad':''}">${L('ups_'+u.s)}</span><span class="grow" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">#${u.n} ${esc(u.t)}</span>${ic('right',16)}</a>`).join('')}</div>`:''}
+ ${st.settings.gh?`<p class="mute sm">${L('upGh',{u:esc(st.settings.gh)})} <button class="ghost" id="upRefresh" style="min-height:32px;padding:0 8px;font-size:13px">${L('refresh')}</button></p>`:`<p class="mute sm">${L('upNoGh')}</p>`}
+ <a class="mute sm" href="https://github.com/${REPO}/issues?q=is%3Aissue+author%3A%40me" target="_blank" rel="noopener">${L('upAll')} ↗</a></div></div>`}
+function upSheet(){sheet(`<div class="scrim" data-close="1"></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="upT"><div class="in" style="max-height:86vh;overflow:auto"><div class="grab"></div>
+ <h2 id="upT" style="margin-bottom:8px">${L('upBtn')}</h2>
+ <p class="label">${L('std')}</p><div class="chips wrap">${[6,7,8,9,10,11,12,0].map(s=>`<button data-ups="${s}" aria-pressed="${upStd===s}">${s?s:L('other')}</button>`).join('')}</div>
+ <label class="label" for="upS" style="display:block;margin-top:12px">${L('upSub')}</label><input id="upS" placeholder="${esc(L('upSubPh'))}" maxlength="60">
+ <label class="label" for="upN" style="display:block;margin-top:12px">${L('upNote')}</label><input id="upN" placeholder="${esc(L('upNotePh'))}" maxlength="200">
+ <ol class="mute sm" style="margin:14px 0 0;padding-left:20px;line-height:1.6">${W.upSteps[EN()?1:0].map(x=>`<li>${x}</li>`).join('')}</ol>
+ <div class="card" style="margin-top:12px;background:var(--accSoft);border-color:transparent"><p class="sm"><b>${L('upPrivT')}</b> ${L('upPriv')}</p></div>
+ <button class="pri" id="upGo" style="width:100%;margin-top:14px">${L('upGo')} ↗</button></div></div>`)}
+function upGo(){const sub=$('upS').value.trim(),note=$('upN').value.trim();if(!sub)return toast(L('upNeedSub'));
+ const body=[`### ${EN()?'Question bank upload':'கேள்வி வங்கி பதிவேற்றம்'}`,'',`- std: ${upStd||'other'}`,`- subject: ${sub}`,`- note: ${note||'-'}`,`- app: v${APPV}`,'',
+  '📎 '+(EN()?'Attach your PDF / photos BELOW this line (drag & drop, paste, or tap "Paste, drop, or click to add files"). Max 25 MB each. Big book? Send one chapter per upload.':'இந்த வரிக்குக் கீழே PDF / புகைப்படங்களை இணைக்கவும் (இழுத்து விடுங்கள், paste செய்யுங்கள், அல்லது "Paste, drop, or click to add files" அழுத்துங்கள்). ஒவ்வொன்றும் 25 MB வரை. பெரிய புத்தகம் என்றால் ஒரு பாடம் ஒரு upload.'),''].join('\n');
+ const title=`[Question bank] ${upStd?'Std '+upStd:'Other'} – ${sub}`.slice(0,120);
+ window.open(`https://github.com/${REPO}/issues/new?labels=bank-upload&title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`,'_blank','noopener');unsheet();toast(L('upThx'))}
+/* Status of my uploads and question reports, read from the public GitHub API (needs the user's GitHub username). */
+const upState=(lb,state)=>lb.includes('added')?'added':lb.includes('needs-help')||lb.includes('needs-check')?'help':lb.includes('rejected')||lb.includes('duplicate')||lb.includes('wontfix')?'rej':lb.includes('processing')?'proc':state==='closed'?'closed':'wait';
+async function fetchUps(force){const u=st.settings.gh;if(!u||!navigator.onLine)return;if(!force&&st.upsAt&&Date.now()-st.upsAt<3*3600e3)return;
+ try{const r=await fetch(`https://api.github.com/repos/${REPO}/issues?state=all&creator=${encodeURIComponent(u)}&per_page=40`,{headers:{Accept:'application/vnd.github+json'}});if(!r.ok)return;
+  const a=await r.json(),old=st.ups||{},now={};
+  for(const i of a){const lb=(i.labels||[]).map(l=>l.name),k=lb.includes('bank-upload')?'up':lb.includes('question-report')?'rep':null;if(!k)continue;
+   const s=upState(lb,i.state);now[i.number]={n:i.number,k,t:i.title.replace(/^\[[^\]]*\]\s*/,''),s,c:i.comments,u:i.html_url};
+   const o=old[i.number];if(o&&(o.s!==s||o.c!==i.comments))notify(L('upNotT',{n:i.number,s:L('ups_'+s)}),now[i.number].t,'up'+i.number)}
+  st.ups=now;st.upsAt=Date.now();save();if((location.hash||'')==='#test'&&!qz)render()}catch(e){}}
+
+/* ---------- App updates: installed apps are told when a new version is deployed ---------- */
+let upW=null,reloading=false;
+function showUpd(w){upW=w;if($('updBar'))return;fetch('version.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>({})).then(v=>{
+ const notes=v.notes?(EN()?v.notes.en:v.notes.ta):'',b=document.createElement('div');b.id='updBar';b.className='upd';b.setAttribute('role','status');
+ b.innerHTML=`<div><b>${L('updT')}${v.v?' · v'+esc(v.v):''}</b>${notes?`<small>${esc(notes)}</small>`:''}</div><button class="pri" id="updNow">${L('updBtn')}</button>`;document.body.append(b);
+ notify(L('updT'),notes||L('updBody'),'update')})}
+function applyUpd(){reloading=true;if(upW)upW.postMessage('skip');else location.reload();setTimeout(()=>location.reload(),2500)}
+function whatsNew(){if(st.seenV===APPV)return;const first=!st.seenV;st.seenV=APPV;save();if(first)return;
+ fetch('version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{if(v.notes)setTimeout(()=>toast('✨ '+(EN()?v.notes.en:v.notes.ta)),1200)}).catch(()=>{})}
+
 /* ---------- Report a wrong question → GitHub issue (admin fixes, scheduled task deploys) ---------- */
 const QBY=id=>(Q||[]).find(q=>q.id===id);
-function repText(q,kind,note){const L0=k=>W[k][0];return [`**${L0(kind)}** (${W[kind][1]})`,'',`- id: \`${q.id}\``,`- ${q.t}/${q.i} · ${q.l} · ${q.src}`,`- கேள்வி: ${q.q}`,`- விருப்பங்கள்: ${q.o.map((o,j)=>(j===q.a?'✅ ':'')+o).join(' | ')}`,`- App: v${APPV}`,'',`குறிப்பு / Note: ${note||'-'}`].join('\n')}
+function repText(q,kind,note){const L0=k=>W[k][0];return [`**${L0(kind)}** (${W[kind][1]})`,'',`- id: \`${q.id}\``,`- ${stdName(q.s)} · ${q.t}/${q.i} · ${q.l} · ${q.src}`,`- கேள்வி: ${q.q}`,`- விருப்பங்கள்: ${q.o.map((o,j)=>(j===q.a?'✅ ':'')+o).join(' | ')}`,`- App: v${APPV}`,'',`குறிப்பு / Note: ${note||'-'}`].join('\n')}
 function repSheet(id){const q=QBY(id);if(!q)return;st.reps=st.reps||{};
  sheet(`<div class="scrim" data-close="1"></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="rpT"><div class="in"><div class="grab"></div><h2 id="rpT" style="margin-bottom:8px">${L('repT')}</h2>
  <p class="mute sm" style="margin-bottom:12px">${esc(q.q)}</p>
@@ -432,7 +618,7 @@ function repSheet(id){const q=QBY(id);if(!q)return;st.reps=st.reps||{};
  <p class="mute sm" style="margin-top:10px">${L('repCopy')} <button class="ghost" id="rCopy" data-rid="${q.id}" style="min-height:36px;padding:4px 10px;font-size:14px;color:var(--brand)">${L('copy')}</button></p></div></div>`)}
 function sendRep(id,copyOnly){const q=QBY(id);if(!q)return;const kind=(document.querySelector('input[name=rk]:checked')||{}).value||'repA',note=$('rN').value.trim(),body=repText(q,kind,note);
  if(copyOnly){navigator.clipboard?.writeText(body).then(()=>toast(L('copied'))).catch(()=>toast(body.slice(0,80)));return}
- const title=`[கேள்வி #${q.id}] ${W[kind][1]}: ${q.q.slice(0,60)}`;
+ const title=`[கேள்வி ${q.id}] ${W[kind][1]}: ${q.q.slice(0,60)}`;
  const u=`https://github.com/${REPO}/issues/new?labels=question-report&title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
  window.open(u,'_blank','noopener');st.reps[q.id]=dk();save();unsheet();toast(L('repThx'))}
 
@@ -468,24 +654,35 @@ function vSet(){const s=st.settings;
   <button class="pri" id="ics">${ic('dl',18)} ${L('ics')}</button>
   <details style="margin-top:8px"><summary>${L('gcal')} ${ic('right',16)}</summary><div class="links">${gLinks()}</div></details>
   <p class="mute sm" style="margin-top:10px">${L('honest')}</p></div></div>
+ <p class="label sec">${L('motT')}</p><div class="card"><p class="mute sm" style="margin-bottom:10px">${L('motP')}</p>
+  <div class="seg3" role="group" aria-label="${esc(L('motT'))}">${[['kind','toneKind','toneKindD'],['strict','toneStrict','toneStrictD'],['harsh','toneHarsh','toneHarshD']].map(([k,a,b])=>`<button data-tone="${k}" aria-pressed="${MOT().tone===k}"><span>${L(a)}</span><small style="font-size:11px;font-weight:500">${L(b)}</small></button>`).join('')}</div>
+  <div class="stack" style="margin-top:12px;gap:4px">${[['rate','motRate'],['badge','motBadge'],['pen','motPen'],['share','motShare']].map(([k,l])=>`<label class="tog"><input type="checkbox" data-mot="${k}" ${MOT()[k]?'checked':''}><span>${L(l)}</span></label>`).join('')}</div>
+  ${MOT().share?`<label class="label" for="sB" style="display:block;margin-top:10px">${L('buddyL')}</label><input id="sB" inputmode="tel" value="${esc(MOT().buddy)}" placeholder="${esc(L('buddyPh'))}">`:''}</div>
  <p class="label sec">${L('me')}</p><div class="list">
   <div class="li"><label for="sN">${L('name')}</label><input id="sN" value="${esc(s.name)}" style="max-width:200px;text-align:right" placeholder="${esc(L('obNamePh'))}"></div>
   <div class="li"><label for="sG">${L('goal')}</label><input id="sG" type="number" min="10" step="5" value="${esc(s.goal)}"></div>
   <div class="li"><label for="sE">${L('examL')}</label><input id="sE" value="${esc(s.exam)}" style="max-width:220px;text-align:right"></div>
-  <div class="li"><label for="sD">${L('examD')}</label><input id="sD" type="date" value="${esc(s.examDate)}"></div></div>
+  <div class="li"><label for="sD">${L('examD')}</label><input id="sD" type="date" value="${esc(s.examDate)}"></div>
+  <div class="li"><label for="sGh">${L('ghL')}</label><input id="sGh" value="${esc(s.gh)}" placeholder="${esc(L('ghPh'))}" autocapitalize="off" autocomplete="off" spellcheck="false" style="max-width:170px;text-align:right"></div></div>
  <p class="label sec">${L('waterT')}</p><div class="list">
   <div class="li"><label for="wS">${L('from')}</label><input id="wS" type="time" value="${s.wS}"></div>
   <div class="li"><label for="wE">${L('to')}</label><input id="wE" type="time" value="${s.wE}"></div>
   <div class="li"><label for="wV">${L('every')}</label><input id="wV" type="number" min="15" step="5" value="${s.wEvery}"></div></div>
  <button id="sv" class="pri" style="width:100%;margin-top:18px">${ic('check',18)} ${L('save')}</button>
+ <p class="label sec">${L('bkT')}</p><div class="card"><p class="mute sm" style="margin-bottom:10px">${L('bkP')}</p>
+  <div class="two"><button id="bkOut">${ic('dl',18)} ${L('bkOut')}</button><button id="bkIn">${ic('up',18)} ${L('bkIn')}</button></div>
+  <input type="file" id="bkFile" accept="application/json,.json" hidden>${st.bkAt?`<p class="mute sm" style="margin-top:8px">${L('bkLast',{d:esc(st.bkAt)})}</p>`:''}</div>
  <button id="reOb" class="ghost" style="width:100%;margin-top:10px">${L('rerun')}</button></div>`}
-function remItems(){const nm=st.settings.name?st.settings.name+', ':'';return [...waterSlots().map(w=>[w,'💧 '+nm+L('waterAl'),'FREQ=DAILY']),...st.sched.map(s=>[s.t,nm+lbl(s),'FREQ=DAILY']),['21:00',EN()?`🔁 ${nm}how did this week go? Renew your promise – open the app`:`🔁 ${nm}இந்த வாரம் எப்படி? மறுபடி உறுதிமொழி – app-ஐ திறங்க`,'FREQ=WEEKLY;BYDAY=SU']]}
+/* Backup / restore: everything lives in localStorage on this phone, so let people keep a copy (new phone, cleared browser). */
+function backup(){st.bkAt=dk();save();const b=new Blob([JSON.stringify({app:'padippu',v:APPV,at:new Date().toISOString(),data:st})],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='padippu-backup-'+dk()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast(L('bkDone'))}
+function restore(f){const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result),d=j&&j.app==='padippu'&&j.data;if(!d||!d.settings)throw 0;if(!confirm(L('bkAsk')))return;localStorage.setItem(KEY,JSON.stringify(d));location.reload()}catch(e){toast(L('bkBad'))}};r.readAsText(f)}
+function remItems(){const nm=st.settings.name?st.settings.name+', ':'';return [...waterSlots().map(w=>[w,'💧 '+nm+L('waterAl'),'FREQ=DAILY']),...st.sched.map(s=>[s.t,nm+lbl(s),'FREQ=DAILY']),...st.exams.filter(x=>x.on).map(x=>[x.t,'📝 '+nm+x.name+' · '+x.n+' Q',x.days.length===7?'FREQ=DAILY':'FREQ=WEEKLY;BYDAY='+x.days.map(i=>BYDAY[i]).join(','),x.rem]),['21:00',EN()?`🔁 ${nm}how did this week go? Renew your promise – open the app`:`🔁 ${nm}இந்த வாரம் எப்படி? மறுபடி உறுதிமொழி – app-ஐ திறங்க`,'FREQ=WEEKLY;BYDAY=SU']]}
 function tmrw(){const x=new Date();x.setDate(x.getDate()+1);return x.getFullYear()+pad(x.getMonth()+1)+pad(x.getDate())}
 function gLinks(){const d=tmrw();
  return remItems().map(([t,txt,rr])=>{const[h,m]=t.split(':');const e=new Date(2000,0,1,+h,+m+5);const u='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(txt)+'&dates='+d+'T'+h+m+'00/'+d+'T'+pad(e.getHours())+pad(e.getMinutes())+'00&recur='+encodeURIComponent('RRULE:'+rr);return `<a href="${esc(u)}" target="_blank" rel="noopener"><span><b>${t}</b> · ${esc(txt)}</span><span style="white-space:nowrap">${L('addLink')}</span></a>`}).join('')}
 function buildIcs(){const d=tmrw(),stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',clean=s=>String(s).replace(/[\\,;]/g,m=>'\\'+m).replace(/\n/g,' ');let n=0;
  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//padippu//ta','CALSCALE:GREGORIAN','X-WR-CALNAME:'+L('app'),
- ...remItems().map(([t,txt,rr])=>{const[h,m]=t.split(':');n++;return ['BEGIN:VEVENT','UID:padippu-'+n+'-'+stamp+'@padippu','DTSTAMP:'+stamp,'DTSTART:'+d+'T'+h+m+'00','DURATION:PT5M','RRULE:'+rr,'SUMMARY:'+clean(txt),'TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+clean(txt),'TRIGGER:-PT0M','END:VALARM','BEGIN:VALARM','ACTION:AUDIO','TRIGGER:-PT0M','END:VALARM','END:VEVENT'].join('\r\n')}),'END:VCALENDAR'].join('\r\n')+'\r\n'}
+ ...remItems().map(([t,txt,rr,pre])=>{const[h,m]=t.split(':');n++;return ['BEGIN:VEVENT','UID:padippu-'+n+'-'+stamp+'@padippu','DTSTAMP:'+stamp,'DTSTART:'+d+'T'+h+m+'00','DURATION:PT5M','RRULE:'+rr,'SUMMARY:'+clean(txt),'TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+clean(txt),'TRIGGER:-PT0M','END:VALARM','BEGIN:VALARM','ACTION:AUDIO','TRIGGER:-PT0M','END:VALARM',...(pre?['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+clean(txt),'TRIGGER:-PT'+pre+'M','END:VALARM']:[]),'END:VEVENT'].join('\r\n')}),'END:VCALENDAR'].join('\r\n')+'\r\n'}
 function downloadIcs(){const b=new Blob([buildIcs()],{type:'text/calendar;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='padippu-reminders.ics';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast(L('icsOk'))}
 
 /* ---------- Onboarding (first open) ---------- */
@@ -524,7 +721,7 @@ async function askNotif(){try{if('Notification' in window&&Notification.permissi
 
 /* ---------- Background helper: snapshot for the service worker (best effort, Android Chrome) ---------- */
 function snap(){try{if(!('caches' in window))return;const t=day(),S=st.settings;
- const data={date:dk(),name:S.name,lang:S.lang,sm:S.sm,slots:waterSlots(),water:t.water,sched:sortedSched().map(s=>({t:s.t,l:lbl(s),done:t.done.includes(s.id)})),at:Date.now()};
+ const data={date:dk(),name:S.name,lang:S.lang,sm:S.sm,slots:waterSlots(),water:t.water,sched:sortedSched().map(s=>({t:s.t,l:lbl(s),done:t.done.includes(s.id)})),exams:st.exams.filter(x=>exOn(x)).map(x=>({t:x.t,l:x.name,done:!!exRes(x)})),at:Date.now()};
  caches.open('padippu-state').then(c=>c.put('state.json',new Response(JSON.stringify(data),{headers:{'Content-Type':'application/json'}})))}catch(e){}}
 async function regPeriodic(){try{const reg=await navigator.serviceWorker?.ready;if(!reg||!('periodicSync' in reg))return;
  const p=await navigator.permissions.query({name:'periodic-background-sync'});if(p.state!=='granted')return;await reg.periodicSync.register('padippu-nag',{minInterval:60*60*1000})}catch(e){}}
@@ -536,13 +733,14 @@ function render(){const r=(location.hash||'#today').slice(1),v=views[r]?r:'today
  document.querySelectorAll('nav a').forEach((a,i)=>{a.innerHTML=ic(NI[i],22)+'<span>'+L('nav')[i]+'</span>';a.toggleAttribute('aria-current',a.hash==='#'+v)});
  $('nav').style.display=qz&&!qz.done&&v==='test'?'none':'';
  $('app').innerHTML=views[v]()}
+document.addEventListener('change',e=>{const c=e.target;if(c.id==='bkFile'&&c.files[0])return restore(c.files[0]);if(c.dataset&&c.dataset.mot){MOT()[c.dataset.mot]=c.checked;save();render()}});
 addEventListener('hashchange',()=>{scrollTo(0,0);render()});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.lb[data-ed]')){e.preventDefault();editSheet(e.target.dataset.ed)}if(e.key==='Enter'&&e.target.id==='obN'){e.preventDefault();$('obN2').click()}});
 document.addEventListener('click',async e=>{
  const lb=e.target.closest('.lb[data-ed]');if(lb)return editSheet(lb.dataset.ed);
  const sc=e.target.closest('[data-close]');if(sc)return unsheet();
  const b=e.target.closest('button');if(!b)return;const id=b.id,t=day(),d=b.dataset;
- if(d.rep!=null)return repSheet(+d.rep);if(id==='rSend')return sendRep(+d.rid);if(id==='rCopy')return sendRep(+d.rid,true);
+ if(d.rep!=null)return repSheet(d.rep);if(id==='rSend')return sendRep(d.rid);if(id==='rCopy')return sendRep(d.rid,true);
  // onboarding
  if(d.oblang){ob.lang=d.oblang;return drawOb()}
  if(d.obgoal){ob.goal=+d.obgoal;return drawOb()}
@@ -560,7 +758,25 @@ document.addEventListener('click',async e=>{
  if(id==='showMiss')return missedReport(true);
  if(id==='w1'){t.water++;save();render();return toast(L('niceWater')+t.water+' / '+waterSlots().length)}
  if(id==='plOk'){st.pledge=$('pl').value.trim();st.commitAt=dk();save();render();return toast(L('committed'))}
+ // updates
+ if(id==='updNow')return applyUpd();
+ // scheduled exams
+ if(id==='xAdd')return exSheet();if(d.xed)return exSheet(d.xed);if(d.xgo)return startExam(d.xgo);
+ if(xe&&(d.xdq||d.xd!=null||d.xs!=null||d.xn||d.xsp||d.xr!=null)){xCollect();
+  if(d.xdq)xe.days=d.xdq==='all'?[0,1,2,3,4,5,6]:[1,2,3,4,5];
+  if(d.xd!=null){const i=+d.xd,k=xe.days.indexOf(i);k<0?xe.days.push(i):xe.days.splice(k,1);xe.days.sort()}
+  if(d.xs!=null){if(d.xs==='all')xe.std=[];else{const v=+d.xs,k=xe.std.indexOf(v);k<0?xe.std.push(v):xe.std.splice(k,1)}}
+  if(d.xn)xe.n=+d.xn;if(d.xsp)xe.sp=+d.xsp;if(d.xr!=null)xe.rem=+d.xr;return drawEx()}
+ if(id==='xSave')return xSave();
+ if(id==='xDel'&&xe){st.exams=st.exams.filter(x=>x.id!==xe.id);xe=null;save();unsheet();render();return toast(L('delAsk'))}
+ if(id==='xTog'&&xe){xCollect();xe.on=!xe.on;return xSave()}
+ if(id==='share')return share();
+ // uploads
+ if(id==='upOpen')return upSheet();if(d.ups!=null){upStd=+d.ups;const v=[$('upS').value,$('upN').value];upSheet();$('upS').value=v[0];$('upN').value=v[1];return}
+ if(id==='upGo')return upGo();if(id==='upRefresh'){toast(L('refresh')+'…');return fetchUps(true)}
+ if(d.tone){MOT().tone=d.tone;save();render();const sc=scold([L('exDefName')]);unlock();return say(sc[0],sc[1],true)}
  // test filters
+ if(d.fstd!=null){if(d.fstd==='all')F.std=[];else{const v=+d.fstd,k=F.std.indexOf(v);k<0?F.std.push(v):F.std.splice(k,1)}F.t=0;F.i=0;F.l='';save();return render()}
  if(d.ft!=null){F.t=+d.ft;F.i=0;F.l='';save();return render()}
  if(d.fi!=null){F.i=+d.fi;F.l='';save();return render()}
  if(d.fl!=null){F.l=d.fl;save();return render()}
@@ -580,13 +796,22 @@ document.addEventListener('click',async e=>{
  if(d.tpl){st.settings.tpl=d.tpl;st.sched=mkSched(d.tpl);save();unsheet();render();return toast(L('tplDone'))}
  if(id==='add'){const tt=$('nt').value,l=$('nl').value.trim();if(!tt||!l)return toast(L('needBoth'));st.sched.push({id:'x'+Date.now().toString(36),t:tt,l});save();render();return toast(L('added'))}
  // settings
- if(id==='sv'){const s=st.settings;s.name=$('sN').value.trim();s.goal=Math.max(10,+$('sG').value||60);s.exam=$('sE').value.trim();s.examDate=$('sD').value;s.wS=$('wS').value||'07:00';s.wE=$('wE').value||'21:00';s.wEvery=Math.max(15,+$('wV').value||45);save();render();return toast(L('saved'))}
+ if(id==='sv'){const s=st.settings;s.name=$('sN').value.trim();s.goal=Math.max(10,+$('sG').value||60);s.exam=$('sE').value.trim();s.examDate=$('sD').value;s.wS=$('wS').value||'07:00';s.wE=$('wE').value||'21:00';s.wEvery=Math.max(15,+$('wV').value||45);s.gh=$('sGh').value.trim().replace(/^@/,'').replace(/[^A-Za-z0-9-]/g,'');if($('sB'))MOT().buddy=$('sB').value.trim();save();fetchUps(true);render();return toast(L('saved'))}
  if(id==='ics')return downloadIcs();
  if(id==='reOb')return showOb();
+ if(id==='bkOut')return backup();if(id==='bkIn')return $('bkFile').click();
 });
 
 /* ---------- Start ---------- */
 save();render();
 if(!st.settings.ob)showOb();else setTimeout(()=>missedReport(),900);
-if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').then(()=>regPeriodic()).catch(()=>{});
+whatsNew();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}   // ask the browser not to evict our data
+setTimeout(()=>fetchUps(),3000);setInterval(()=>fetchUps(),3*3600e3);
+if('serviceWorker' in navigator&&location.protocol!=='file:'){
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)location.reload()});
+ navigator.serviceWorker.register('sw.js').then(reg=>{regPeriodic();
+  const watch=w=>w&&w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)showUpd(w)});
+  if(reg.waiting&&navigator.serviceWorker.controller)showUpd(reg.waiting);
+  reg.addEventListener('updatefound',()=>watch(reg.installing));
+  const chk=()=>{if(navigator.onLine)reg.update().catch(()=>{})};setInterval(chk,30*60e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})}).catch(()=>{})}
 })();
