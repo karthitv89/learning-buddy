@@ -43,3 +43,4 @@ If a run stops early (usage limit, crash), the next run, 5 hours later, picks up
   - v2.1.1: Std 7 (997), Std 8 (961), Std 9 (464, partial) and Std 10 (841) banks deployed.
 - 2026-12-09: v2.1.2 – Std 7 complete (1128), Std 10 complete (955). Total 4822. Std 8, 9, 11, 12 still in progress.
 - 2026-12-09: v2.1.3 – Std 8 complete (1246). Total 5103.
+- 2026-12-09: v2.1.4 – Std 11 complete (892). Total 6133.
