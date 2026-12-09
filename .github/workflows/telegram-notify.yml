@@ -1,0 +1,24 @@
+# Sends new "idea" issues and Claude's (🤖) comments on them to the owner's Telegram.
+# Needs repo secrets TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID (Settings → Secrets and variables → Actions).
+name: telegram-notify
+on:
+  issues: {types: [opened, labeled]}
+  issue_comment: {types: [created]}
+permissions: {contents: read}
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    if: contains(github.event.issue.labels.*.name, 'idea') && (github.event_name == 'issues' || contains(github.event.comment.body, '🤖'))
+    steps:
+      - name: Send to Telegram
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+          NUM: ${{ github.event.issue.number }}
+          TITLE: ${{ github.event.issue.title }}
+          URL: ${{ github.event.issue.html_url }}
+          BODY: ${{ github.event_name == 'issues' && github.event.issue.body || github.event.comment.body }}
+        run: |
+          [ -z "$TOKEN" ] && { echo "TELEGRAM secrets not set"; exit 0; }
+          TEXT=$(printf '💡 #%s %s\n\n%s\n\n%s\n↩️ Reply to this message to answer (your reply is posted on the issue).' "$NUM" "$TITLE" "$(printf '%s' "$BODY" | head -c 3000)" "$URL")
+          curl -sS -X POST "https://api.telegram.org/bot${TOKEN}/sendMessage" --data-urlencode "chat_id=${CHAT}" --data-urlencode "text=${TEXT}" -d disable_web_page_preview=true > /dev/null

@@ -1,0 +1,12 @@
+const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
+const MT={'.html':'text/html; charset=utf-8','.js':'text/javascript','.json':'application/json','.css':'text/css','.woff2':'font/woff2','.png':'image/png'};const U='https://padippu.test';
+(async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},ignoreHTTPSErrors:true,serviceWorkers:'block'});
+await ctx.route(U+'/**',r=>{let f=new URL(r.request().url()).pathname;if(f.endsWith('/'))f+='index.html';const fp=path.join(process.env.APP_DIR||process.cwd(),f);if(!fs.existsSync(fp))return r.fulfill({status:404,body:''});r.fulfill({status:200,contentType:MT[path.extname(fp)]||'application/octet-stream',body:fs.readFileSync(fp)})});
+const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.addInitScript(()=>{localStorage['padippu.v1']=JSON.stringify({settings:{name:'T',lang:'ta',ob:true,sm:'mute'},sched:[],obAt:'2026-01-01T00:00'})});
+await p.goto(U+'/#test');await p.waitForTimeout(1500);if(await p.$('#mOk'))await p.click('#mOk');
+console.log('std chips:',(await p.$$eval('[data-fstd]',a=>a.map(x=>x.textContent))).join(','));console.log('total:',await p.textContent('.hero p:last-child'));
+await p.click('[data-fstd="10"]');await p.waitForTimeout(200);console.log('10 iyal chips:',(await p.$$('[data-fi]')).length,'count',await p.textContent('.filt p.mute b'));
+await p.click('[data-fstd="7"]');await p.waitForTimeout(200);console.log('7+10 count',await p.textContent('.filt p.mute b'),'term chips',(await p.$$('[data-ft]')).length);
+await p.click('#pr');await p.waitForTimeout(200);console.log('meta:',await p.textContent('p.label'));
+console.log('errors',errs);await b.close()})();
