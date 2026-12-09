@@ -41,3 +41,4 @@ If a run stops early (usage limit, crash), the next run, 5 hours later, picks up
 - 2026-12-09:
   - v2.1.0: Std 6–12 file layout, daily exams, motivation options, uploads, update bar, backup.
   - v2.1.1: Std 7 (997), Std 8 (961), Std 9 (464, partial) and Std 10 (841) banks deployed.
+- 2026-12-09: v2.1.2 – Std 7 complete (1128), Std 10 complete (955). Total 4822. Std 8, 9, 11, 12 still in progress.

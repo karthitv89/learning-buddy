@@ -2,7 +2,7 @@ import json,random,re,glob,importlib.util,collections,os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 random.seed(12)
 terms={"1":{"1":"உயிரினும் ஓம்பப் படும்","2":"பெய்யெனப் பெய்யும் மழை","3":"சுற்றத்தார் கண்ணே உள","4":"செல்வத்துள் எல்லாம் தலை","5":"நாடென்ப நாட்டின் தலை","6":"சிறுகை அளாவிய கூழ்","7":"அருமை உடைய செயல்","8":"எல்லா உயிரும் தொழும்"}}
-def norm(s): return re.sub(r'[\s\W_]+','',s)
+def norm(s): return re.sub(r'[\s\.,;:!?\'"‘’“”\-–—_()\[\]]+','',s)
 out=[];seen=set();errs=0
 for f in sorted(glob.glob('qs/*.py')):
     sp=importlib.util.spec_from_file_location('m',f);m=importlib.util.module_from_spec(sp);sp.loader.exec_module(m)
