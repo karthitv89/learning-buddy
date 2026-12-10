@@ -41,3 +41,4 @@ If a run stops early (usage limit, crash), the next run, 5 hours later, picks up
 - 2026-12-09: v2.1.4 – Std 11 complete (892). Total 6133.
 - 2026-12-09: v2.1.5 – Std 9 complete (1104). Total 6385. Only Std 12 left.
 - 2026-12-09: v2.2.0 – Std 12 complete (1150). All Std 6–12 done. Total 7535.
+- 2026-12-10: Cloud backup code added (email-code login, auto two-way merge sync, never drops data). Hidden until CLOUD url/key are set in app.js. Waiting for the owner to free a Supabase project slot (free limit 2 reached); schema is in ops/supabase/001_progress.sql.

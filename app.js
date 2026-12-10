@@ -23,7 +23,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const day=(k=dk())=>st.days[k]||(st.days[k]={min:0,water:0,tests:0,done:[],snooze:0,al:[]});
 const $=id=>document.getElementById(id);
 let snapT=0;
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}clearTimeout(snapT);snapT=setTimeout(snap,800)};
+const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const save=()=>{st.mtime=Date.now();saveLocal();clearTimeout(snapT);snapT=setTimeout(snap,800);if(typeof syncSoon==='function')syncSoon()};
 if(!st.first)st.first=dk();
 
 /* ---------- Schedule templates (user picks one, then edits times freely) ---------- */
@@ -197,6 +198,15 @@ Object.assign(W,{
  bkOut:['Backup எடு','Save backup'],bkIn:['Restore','Restore'],bkLast:['கடைசி backup: {d}','Last backup: {d}'],bkDone:['Backup கோப்பு சேமிக்கப்பட்டது ✔','Backup file saved ✔'],bkAsk:['இந்த backup-ஆல இப்போ இருக்குற data மாற்றப்படும். சரியா?','This replaces the data on this phone with the backup. Continue?'],bkBad:['இது சரியான backup கோப்பு இல்ல','Not a valid backup file'],
  updT:['புதிய பதிப்பு வந்திருக்கு','A new version is available'],updBtn:['இப்போ update','Update now'],updBody:['App-ஐ திறந்து “Update” அழுத்துங்க.','Open the app and tap “Update”.'],
 });
+Object.assign(W,{
+ cloudT:['Cloud backup','Cloud backup'],cloudOnTag:['இயக்கத்தில்','on'],cloudLast:['கடைசி sync: {t}','Last synced: {t}'],cloudNever:['இன்னும் sync ஆகல','not synced yet'],
+ cloudSync:['இப்போ sync','Sync now'],cloudLogout:['வெளியேறு','Log out'],cloudOk:['Sync ஆச்சு ✔','Synced ✔'],cloudOut:['வெளியேறியாச்சு. Data இந்த phone-லயும் இருக்கு.','Logged out. Your data is still on this phone.'],
+ cloudP:['உங்க email கொடுங்க – 6 இலக்க code வரும். அதுக்கப்புறம் உங்க முன்னேற்றம் தானா cloud-ல சேமிக்கப்படும். Phone மாத்தினாலும், தொலைஞ்சாலும் அதே email-ல login பண்ணா எல்லாம் திரும்ப வரும்.','Enter your email – you get a 6-digit code. After that your progress is saved to the cloud automatically. New or lost phone? Log in with the same email and everything comes back.'],
+ cloudSend:['Code அனுப்பு','Send code'],cloudSent:['{e}-க்கு code அனுப்பியாச்சு. Email-ல பாருங்க (Spam-லயும்).','Code sent to {e}. Check your email (and Spam).'],cloudVerify:['சரிபார்','Verify'],
+ cloudBadEmail:['சரியான email போடுங்க','Enter a valid email'],cloudBadCode:['6 இலக்க code போடுங்க','Enter the 6-digit code'],cloudFail:['முடியல:','Failed:'],
+ cloudDone:['Cloud backup இயக்கப்பட்டது ✔ இனி data தொலையாது.','Cloud backup is on ✔ Your data is safe now.'],
+ cloudNudgeT:['உங்க முன்னேற்றத்தை பாதுகாங்க','Protect your progress'],cloudNudgeP:['Phone மாறினா / தொலைஞ்சா data போயிடும். 1 நிமிஷத்துல cloud backup ஆன் பண்ணுங்க.','A new or lost phone means lost progress. Turn on cloud backup in 1 minute.'],cloudTurnOn:['ஆன் பண்ணு','Turn on'],
+});
 const L=(k,v)=>{let s=W[k][EN()?1:0];if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
 const nmc=()=>st.settings.name?st.settings.name+',':'';   // "Name," prefix for teacher lines
 
@@ -338,7 +348,8 @@ function missedReport(force){
  $('mOk').onclick=()=>{if(synth)synth.cancel();unsheet();render()};
  if($('mW'))$('mW').onclick=()=>{t.water++;save();if(synth)synth.cancel();unsheet();render();toast(L('niceWater')+t.water+' / '+waterSlots().length)};
 }
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();setTimeout(()=>missedReport(),600)}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();setTimeout(()=>missedReport(),600);setTimeout(()=>syncNow(),1500)}else if(C().dirty)syncNow()});
+addEventListener('online',()=>syncNow());
 
 /* ---------- Sit + focus timer ---------- */
 let tm=null;
@@ -396,6 +407,7 @@ function vToday(){
   <div class="hstats"><div class="hs">${ic('flame',20)}<div><b>${streak()}</b> <span>${L('streakN',{n:''}).trim()}</span></div></div><div class="hs">${ic('drop',20)}<div><b>${t.water}</b> <span>/ ${ws.length} ${L('glasses')}</span></div></div><div class="hs">${ic('quiz',20)}<div><b>${t.tests}</b> <span>${L('testsN',{n:''}).trim()}</span></div></div></div></div></section>
  <div class="sec stack">
  <button class="pri cta" id="sit"><span style="text-align:left"><span style="display:block">${L('sit')}</span><small style="font-weight:500;opacity:.8;font-size:13px">${L('sitSub')}</small></span><span class="go">${ic('play',20)}</span></button>
+ ${cloudNudge()}
  ${needCommit()?commitCard():''}
  ${teacherCard()}
  ${rcCard()}
@@ -605,6 +617,69 @@ function applyUpd(){reloading=true;if(upW)upW.postMessage('skip');else location.
 function whatsNew(){if(st.seenV===APPV)return;const first=!st.seenV;st.seenV=APPV;save();if(first)return;
  fetch('version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{if(v.notes)setTimeout(()=>toast('✨ '+(EN()?v.notes.en:v.notes.ta)),1200)}).catch(()=>{})}
 
+/* ---------- Cloud backup (Supabase): email code login + automatic two-way sync, so progress survives a lost/changed phone.
+   Offline-first: the phone copy is always used; changes are pushed when online. Merging never drops data. ---------- */
+const CLOUD=Object.assign({url:'',key:''},window.PADIPPU_CLOUD||{});   // filled at deploy time (project URL + publishable key; safe in the browser – row-level security protects data)
+const cloudOn=()=>!!(CLOUD.url&&CLOUD.key);
+const C=()=>st.cloud||(st.cloud={});
+async function sbFetch(path,opt={},auth=true){const h=Object.assign({apikey:CLOUD.key,'Content-Type':'application/json'},opt.headers||{});
+ if(auth){await sbFresh();if(C().at)h.Authorization='Bearer '+C().at}
+ const r=await fetch(CLOUD.url+path,Object.assign({},opt,{headers:h}));const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
+ if(!r.ok)throw Object.assign(new Error((j&&(j.msg||j.message||j.error_description||j.error))||('HTTP '+r.status)),{status:r.status});return j}
+async function sbFresh(){const c=C();if(!c.rt||c.exp&&Date.now()<c.exp-60e3)return;
+ const j=await fetch(CLOUD.url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:CLOUD.key,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:c.rt})}).then(r=>r.ok?r.json():null).catch(()=>null);
+ if(j&&j.access_token)sbSession(j)}
+function sbSession(j){const c=C();c.at=j.access_token;c.rt=j.refresh_token;c.exp=Date.now()+(j.expires_in||3600)*1000;if(j.user){c.uid=j.user.id;c.email=j.user.email}saveLocal()}
+const sbSendCode=email=>sbFetch('/auth/v1/otp',{method:'POST',body:JSON.stringify({email,create_user:true})},false);
+async function sbVerify(email,token){const j=await sbFetch('/auth/v1/verify',{method:'POST',body:JSON.stringify({type:'email',email,token})},false);sbSession(j);await syncNow(true)}
+/* Merge two copies of the data without losing anything: union of days/history/exams, max of counters. */
+function mergeData(a,b){const o=JSON.parse(JSON.stringify(a)),uniq=(x,y,k)=>{const m=new Map();[...(x||[]),...(y||[])].forEach(v=>m.set(k(v),v));return [...m.values()]};
+ for(const k in b.days||{}){const x=o.days[k],y=b.days[k];if(!x){o.days[k]=y;continue}
+  x.min=Math.max(x.min||0,y.min||0);x.water=Math.max(x.water||0,y.water||0);x.tests=Math.max(x.tests||0,y.tests||0);x.snooze=Math.max(x.snooze||0,y.snooze||0);
+  x.done=[...new Set([...(x.done||[]),...(y.done||[])])];x.al=[...new Set([...(x.al||[]),...(y.al||[])])];x.xr=Object.assign({},y.xr||{},x.xr||{})}
+ o.hist=uniq(o.hist,b.hist,h=>JSON.stringify(h)).sort((p,q)=>p.d<q.d?-1:p.d>q.d?1:0);
+ for(const k in b.wrong||{})o.wrong[k]=Math.max(o.wrong[k]||0,b.wrong[k]);
+ o.exams=uniq(b.exams,o.exams,x=>x.id);o.reps=Object.assign({},b.reps||{},o.reps||{});o.ups=Object.assign({},b.ups||{},o.ups||{});
+ const newer=(o.mtime||0)>=(b.mtime||0)?o:b;   // settings/schedule/pledge: the most recently edited copy wins
+ for(const k of ['settings','sched','pledge','commitAt','filt','first','obAt'])if(newer[k]!=null)o[k]=JSON.parse(JSON.stringify(newer[k]));
+ o.mtime=Math.max(o.mtime||0,b.mtime||0);return o}
+const portable=()=>{const d=JSON.parse(JSON.stringify(st));delete d.cloud;return d};
+let syncing=false,syncT=0;
+async function syncNow(force){if(!cloudOn()||!C().uid||syncing||!navigator.onLine)return;syncing=true;
+ try{const c=C(),rows=await sbFetch(`/rest/v1/progress?user_id=eq.${c.uid}&select=data,updated_at`);
+  const srv=rows&&rows[0];
+  if(srv&&srv.data&&(force||srv.updated_at!==c.last)){const keep=st.cloud;st=Object.assign({},DEF,mergeData(portable(),srv.data));st.cloud=keep;st.settings=Object.assign({},DEF.settings,st.settings);rebind()}
+  const body={user_id:c.uid,data:portable(),app_v:APPV};
+  const up=await sbFetch('/rest/v1/progress?on_conflict=user_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=representation'},body:JSON.stringify(body)});
+  c.last=up&&up[0]&&up[0].updated_at;c.ok=Date.now();c.err='';c.dirty=false;saveLocal();if((location.hash||'')==='#settings'&&!$('sheet').classList.contains('on'))render()}
+ catch(e){C().err=String(e.message||e).slice(0,120);if(e.status===401||e.status===403){const c=C();c.at='';c.exp=0}saveLocal()}
+ finally{syncing=false}}
+const syncSoon=()=>{if(!cloudOn()||!C().uid)return;C().dirty=true;clearTimeout(syncT);syncT=setTimeout(syncNow,8000)};
+function sbLogout(){const keep=C();st.cloud={};saveLocal();render();toast(L('cloudOut'));if(keep.at)fetch(CLOUD.url+'/auth/v1/logout',{method:'POST',headers:{apikey:CLOUD.key,Authorization:'Bearer '+keep.at}}).catch(()=>{})}
+let cloudStep={email:'',sent:false,busy:false};
+function cloudCard(){if(!cloudOn())return '';const c=C();
+ if(c.uid)return `<div class="card"><div class="row" style="justify-content:space-between"><h3>☁️ ${L('cloudT')}</h3><span class="xs ok">${L('cloudOnTag')}</span></div>
+  <p class="mute sm" style="margin-top:6px">${esc(c.email||'')} · ${c.ok?L('cloudLast',{t:new Date(c.ok).toLocaleString(EN()?'en-IN':'ta-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}):L('cloudNever')}</p>
+  ${c.err?`<p class="sm" style="color:var(--acc);margin-top:6px">${esc(c.err)}</p>`:''}
+  <div class="two" style="margin-top:10px"><button id="cSync">${ic('redo',18)} ${L('cloudSync')}</button><button class="ghost" id="cOut">${L('cloudLogout')}</button></div></div>`;
+ return `<div class="card" style="border-color:var(--brand)"><h3>☁️ ${L('cloudT')}</h3><p class="mute sm" style="margin:6px 0 10px">${L('cloudP')}</p>
+  ${cloudStep.sent?`<p class="sm" style="margin-bottom:8px">${L('cloudSent',{e:esc(cloudStep.email)})}</p><input id="cCode" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="123456"><div class="two" style="margin-top:10px"><button class="ghost" id="cBack">${L('back')}</button><button class="pri" id="cVerify" ${cloudStep.busy?'disabled':''}>${L('cloudVerify')}</button></div>`
+  :`<input id="cEmail" type="email" inputmode="email" autocomplete="email" placeholder="name@gmail.com" value="${esc(cloudStep.email)}"><button class="pri" id="cSend" style="width:100%;margin-top:10px" ${cloudStep.busy?'disabled':''}>${L('cloudSend')}</button>`}</div>`}
+function cloudNudge(){if(!cloudOn()||C().uid||st.cloudNo===dk())return '';
+ return `<div class="card" style="border-color:var(--brand)"><p><b>☁️ ${L('cloudNudgeT')}</b></p><p class="mute sm" style="margin:4px 0 10px">${L('cloudNudgeP')}</p><div class="two"><button class="ghost" id="cLater">${L('later')}</button><button class="pri" id="cGo">${L('cloudTurnOn')}</button></div></div>`}
+async function cloudClick(id){
+ if(id==='cSend'){const e=$('cEmail').value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e))return toast(L('cloudBadEmail'));cloudStep={email:e,sent:false,busy:true};render();
+  try{await sbSendCode(e);cloudStep.sent=true}catch(err){toast(L('cloudFail')+' '+err.message)}cloudStep.busy=false;return render()}
+ if(id==='cBack'){cloudStep.sent=false;return render()}
+ if(id==='cVerify'){const t=$('cCode').value.replace(/\D/g,'');if(t.length<6)return toast(L('cloudBadCode'));cloudStep.busy=true;render();
+  try{await sbVerify(cloudStep.email,t);cloudStep={email:'',sent:false,busy:false};toast(L('cloudDone'))}catch(err){cloudStep.busy=false;toast(L('cloudFail')+' '+err.message)}return render()}
+ if(id==='cSync'){toast(L('cloudSync')+'…');await syncNow(true);return toast(C().err?L('cloudFail')+' '+C().err:L('cloudOk'))}
+ if(id==='cOut')return sbLogout();
+ if(id==='cGo'){location.hash='#settings';return}
+ if(id==='cLater'){st.cloudNo=dk();save();return render()}}
+
+/* After a cloud merge replaced `st`, point the shared objects at the new data. */
+function rebind(){if(!st.filt)st.filt={};Object.assign(F,st.filt);st.filt=F;st.exams=st.exams||[];st.settings.mot=Object.assign({tone:'strict',rate:true,badge:true,pen:true,share:false,buddy:''},st.settings.mot||{});if(!st.sched||!st.sched.length)st.sched=mkSched(st.settings.tpl||'home');saveLocal();render()}
 /* ---------- Report a wrong question → GitHub issue (admin fixes, scheduled task deploys) ---------- */
 const QBY=id=>(Q||[]).find(q=>q.id===id);
 function repText(q,kind,note){const L0=k=>W[k][0];return [`**${L0(kind)}** (${W[kind][1]})`,'',`- id: \`${q.id}\``,`- ${stdName(q.s)} · ${q.t}/${q.i} · ${q.l} · ${q.src}`,`- கேள்வி: ${q.q}`,`- விருப்பங்கள்: ${q.o.map((o,j)=>(j===q.a?'✅ ':'')+o).join(' | ')}`,`- App: v${APPV}`,'',`குறிப்பு / Note: ${note||'-'}`].join('\n')}
@@ -647,7 +722,7 @@ function smSeg(){return `<div class="seg3" role="group" aria-label="${esc(L('smT
 function notifBtn(){const p=('Notification' in window)?Notification.permission:'denied';return p==='granted'?`<p class="sm" style="margin-top:10px">${L('allowedN')}</p>`:p==='denied'?`<p class="mute sm" style="margin-top:10px">${L('deniedN')}</p>`:`<button id="nPerm" style="width:100%;margin-top:10px">${L('allowN')}</button>`}
 function vSet(){const s=st.settings;
  return `${top()}<div class="view"><h1 style="margin:6px 0 16px">${L('nav')[3]}</h1>
- <div class="stack">${installCard(false)}
+ <div class="stack">${cloudCard()}${installCard(false)}
  <div class="card"><h3 style="margin-bottom:10px">${L('smT')}</h3>${smSeg()}<button id="tv" style="width:100%;margin-top:10px">${ic('vol',18)} ${L('testVoice')}</button>${notifBtn()}</div>
  <div class="card rem"><div class="row" style="gap:12px"><span style="width:44px;height:44px;border-radius:14px;background:rgb(255 255 255/.16);display:grid;place-items:center">${ic('bell')}</span><div style="flex:1"><h3>${L('remT')}</h3><p class="mute sm">${L('remSub')}</p></div></div>
   <p style="margin:14px 0;font-size:15px;opacity:.92">${L('remP',{w:waterSlots().length,s:st.sched.length})}</p>
@@ -758,6 +833,7 @@ document.addEventListener('click',async e=>{
  if(id==='showMiss')return missedReport(true);
  if(id==='w1'){t.water++;save();render();return toast(L('niceWater')+t.water+' / '+waterSlots().length)}
  if(id==='plOk'){st.pledge=$('pl').value.trim();st.commitAt=dk();save();render();return toast(L('committed'))}
+ if(/^c(Send|Back|Verify|Sync|Out|Later|Go)$/.test(id))return cloudClick(id);
  // updates
  if(id==='updNow')return applyUpd();
  // scheduled exams
@@ -805,7 +881,7 @@ document.addEventListener('click',async e=>{
 /* ---------- Start ---------- */
 save();render();
 if(!st.settings.ob)showOb();else setTimeout(()=>missedReport(),900);
-whatsNew();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}   // ask the browser not to evict our data
+whatsNew();setTimeout(()=>syncNow(),2000);setInterval(()=>{if(C().dirty)syncNow()},5*60e3);try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}   // ask the browser not to evict our data
 setTimeout(()=>fetchUps(),3000);setInterval(()=>fetchUps(),3*3600e3);
 if('serviceWorker' in navigator&&location.protocol!=='file:'){
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)location.reload()});
