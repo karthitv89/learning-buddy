@@ -3,7 +3,7 @@ const {chromium}=require('playwright');const fs=require('fs'),path=require('path
 const MT={'.html':'text/html; charset=utf-8','.js':'text/javascript','.json':'application/json','.css':'text/css','.woff2':'font/woff2','.png':'image/png'};const U='https://padippu.test';
 const SHOT='/tmp/padippu-shots';fs.mkdirSync(SHOT,{recursive:true});
 const MOCK=()=>{window.__spoken=[];window.__said=[];
- const fake={speaking:false,pending:false,paused:false,getVoices:()=>[],cancel(){this._c=(this._c||0)+1},speak(u){const c=this._c;window.__spoken.push(u.text);setTimeout(()=>{if(this._c===c&&u.onend)u.onend()},30)},onvoiceschanged:null,addEventListener(){} };
+ const fake={speaking:false,pending:false,paused:false,getVoices:()=>[],cancel(){this._c=(this._c||0)+1},speak(u){const c=this._c;window.__spoken.push(u.text);(window.__spokenT=window.__spokenT||[]).push([performance.now(),u.text]);setTimeout(()=>{if(this._c===c&&u.onend)u.onend()},30)},onvoiceschanged:null,addEventListener(){} };
  Object.defineProperty(window,'speechSynthesis',{value:fake,configurable:true});
  class SR{constructor(){this.onresult=null;this.onerror=null;this.onend=null;this.dead=false}
   start(){const it=window.__said.shift();window.__heardLog=(window.__heardLog||[]).concat([it===undefined?'(empty)':it]);if(it==null)return;
@@ -48,7 +48,8 @@ await p.screenshot({path:`${SHOT}/hf-result-${scheme}.png`});
 // listen-only mode
 if(await p.$('#again'))await p.click('#again');await p.goto(U+'/#test');await p.waitForTimeout(800);await clr();await p.click('#hfGo');await p.click('[data-hfm="l"]');await p.click('#hfStart');
 await p.waitForFunction(()=>window.__spoken.filter(t=>/^விடை: /.test(t)).length>=2,null,{timeout:30000});
-ok(true,'listen-only reads question, waits, then reads "விடை: …"');await p.click('#hfStop');await p.waitForTimeout(300);ok(!(await p.$('.view.hf')),'stop leaves hands-free');
+ok(true,'listen-only reads question, waits, then reads "விடை: …"');
+{const T=await p.evaluate(()=>window.__spokenT);const i=T.findIndex(x=>/^விடை: /.test(x[1]));ok(i>=0&&T[i+1]&&T[i+1][0]-T[i][0]>=1450,'1.5 s pause after the answer before the next question ('+(T[i+1]?Math.round(T[i+1][0]-T[i][0]):'?')+' ms)')}await p.click('#hfStop');await p.waitForTimeout(300);ok(!(await p.$('.view.hf')),'stop leaves hands-free');
 // mic denied -> falls back to listen-only
 await p.evaluate(()=>{window.__said=['DENY'];window.__spoken=[]});await clr();await p.click('#hfGo');await p.click('[data-hfm="v"]');await p.click('#hfStart');
 await p.waitForFunction(()=>window.__spoken.some(t=>/^விடை: /.test(t)),null,{timeout:30000});ok(true,'mic denied -> continues as listen-only');
