@@ -2,13 +2,13 @@
 # Needs repo secrets TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID (Settings → Secrets and variables → Actions).
 name: telegram-notify
 on:
-  issues: {types: [opened, labeled]}
+  issues: {types: [labeled]}   # fires once when the idea label is applied (also on creation)
   issue_comment: {types: [created]}
 permissions: {contents: read}
 jobs:
   notify:
     runs-on: ubuntu-latest
-    if: contains(github.event.issue.labels.*.name, 'idea') && (github.event_name == 'issues' || contains(github.event.comment.body, '🤖'))
+    if: (github.event_name == 'issues' && github.event.label.name == 'idea') || (github.event_name == 'issue_comment' && contains(github.event.issue.labels.*.name, 'idea') && contains(github.event.comment.body, '🤖'))
     steps:
       - name: Send to Telegram
         env:
