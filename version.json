@@ -1,1 +1,8 @@
-{"v":"2.3.0","sw":"padippu-v2.3.0","notes":{"ta":"புதுசு: மறுபார்வை (தவறியவை 1-3-7-21 நாளில் திரும்ப வரும்), இயல் வாரியான வலிமை, நண்பர்களுக்கு பகிர், வேகமான திறப்பு.","en":"New: spaced revision (missed questions return after 1-3-7-21 days), per-iyal mastery, share with friends, faster start."}}
+{
+ "v": "2.4.0",
+ "sw": "padippu-v2.4.0",
+ "notes": {
+  "ta": "☁️ கிளவுட் பேக்அப்: மின்னஞ்சல் மூலம் உள்நுழைந்தால் உங்கள் முன்னேற்றம் எப்போதும் பாதுகாப்பாக இருக்கும், எல்லா போன்களிலும் ஒத்திசைக்கும்.",
+  "en": "☁️ Cloud backup: sign in with your email and your progress stays safe and syncs across phones."
+ }
+}
