@@ -68,3 +68,4 @@ If a run stops early (usage limit, crash), the next run, 5 hours later, picks up
 - 2026-12-10: v2.8.1 – security fixes from the review (all owner-approved items). Telegram workflows removed; the owner revokes the old bot token. Nightly upload job also cleans orphan voice notes.
 - 2026-12-10: owner confirmed the update bar and the email sign-in both work. Owner's other Supabase project "My Project" locked (RLS on + public-key access removed, all 23 tables) at the owner's request.
 - 2026-12-10: v2.8.2 – hands-free: 1.5 s pause after the answer before the next question (owner request; test in ops/test/handsfree.js). Owner reported hands-free silent on their phone; app sends speech correctly in tests – waiting for the owner's Test-voice result / error code.
+- 2026-12-10: owner confirmed hands-free reads aloud on their phone (v2.8.2). Silence issue closed.
