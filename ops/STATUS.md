@@ -23,12 +23,14 @@ If a run stops early (usage limit, crash), the next run, 5 hours later, picks up
 1. DONE 2026-12-09 – all banks Std 6–12 complete. Next: spot-check reported issues; optional extra questions for thinner iyals (e.g. Std 10 iyal 4, Std 11 iyal 7).
 2. Check the "Update now" bar on the live site after a deploy: https://karthitv89.github.io/learning-buddy/
 3. DONE 2026-12-10 – cloud backup live (v2.4.0).
-4. APPROVED by owner 2026-12-10 (in chat) – build in this order, one per run, with tests and a version bump each:
-   a. Question search box: Tamil/English word search across Std 6–12, then "practise these".
-   b. Weekly progress summary card (Sundays): questions done, accuracy, best/weak iyals, exams kept vs missed, share button.
-   c. Extra questions for the thinnest iyals (start with Std 10 iyal 4, Std 11 iyal 7; list counts first, top up the lowest).
-   d. English iyal names for Std 7–12 + Lighthouse PWA/accessibility audit on mobile; fix what it finds.
-   e. Small polish (do alongside a.): show "Version x.y.z" (APPV) at the bottom of Settings so users can confirm updates.
+4. Owner list 2026-12-10:
+   a. DONE v2.5.0 – question search box.
+   b. DONE v2.5.0 – weekly progress summary card (Sun/Mon).
+   c. TODO – extra questions for the thinnest iyals (6.3.1 = 60, 11.1.7 = 62, 6.2.1 = 72, 10.1.4 = 73, 11.1.8 = 79, 10.1.5 = 80; average 123). Top each up to ~110–120 from the textbook lesson; no changes to existing questions.
+   d. SKIPPED by owner – English iyal names for Std 7–12.
+   d2. TODO – Lighthouse PWA/accessibility audit on mobile; fix what it finds.
+   e. DONE v2.5.0 – version shown in Settings; skip-question-types option (Settings → Advanced).
+   f. WAITING for owner decisions in chat (do not start): mentors; hands-free voice mode; public/private repo split; full security review (after all features).
 5. Future ideas: open as `idea` issues; the owner decides them in chat.
 
 ## Log

@@ -1,8 +1,8 @@
 {
- "v": "2.4.0",
- "sw": "padippu-v2.4.0",
+ "v": "2.5.0",
+ "sw": "padippu-v2.5.0",
  "notes": {
-  "ta": "☁️ கிளவுட் பேக்அப்: மின்னஞ்சல் மூலம் உள்நுழைந்தால் உங்கள் முன்னேற்றம் எப்போதும் பாதுகாப்பாக இருக்கும், எல்லா போன்களிலும் ஒத்திசைக்கும்.",
-  "en": "☁️ Cloud backup: sign in with your email and your progress stays safe and syncs across phones."
+  "ta": "🔍 கேள்வி தேடல் · ⚙️ தேவையில்லாத கேள்வி வகைகளைத் தவிர்க்கலாம் (அமைப்புகள் → மேம்பட்டவை) · 📊 வாரச் சுருக்கம் · அமைப்புகளில் பதிப்பு எண்",
+  "en": "🔍 Question search · ⚙️ Skip question types you don't want (Settings → Advanced) · 📊 Weekly summary · Version shown in Settings"
  }
 }
