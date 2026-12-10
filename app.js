@@ -14,6 +14,7 @@ st.settings.mot=Object.assign({tone:'strict',rate:true,badge:true,pen:true,share
 const MOT=()=>st.settings.mot;
 if(st.idv!==3){const mig=o=>{const r={};for(const k in o||{})r[/^\d+$/.test(k)?'6-'+k:k]=o[k];return r};st.wrong=mig(st.wrong);st.reps=mig(st.reps);st.idv=3}   // ids are now "<standard>-<n>"
 const EN=()=>st.settings.lang==='en';
+const TS={s:1,m:1.15,l:1.3},tsK=()=>TS[st.settings.ts]?st.settings.ts:'s',tsApply=()=>document.documentElement.style.setProperty('--ts',TS[tsK()]);
 const pad=n=>String(n).padStart(2,'0');
 const dk=(d=new Date())=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const hm=(d=new Date())=>pad(d.getHours())+':'+pad(d.getMinutes());
@@ -127,6 +128,7 @@ Object.assign(W,{
  tplWork:['வேலைக்குச் செல்பவர்','Working'],tplWorkD:['காலை + மாலை படிப்பு','Morning + evening study'],
  tplFull:['முழு நேரப் படிப்பு','Full-time study'],tplFullD:['நாள் முழுக்க 3 அமர்வு + மாதிரி தேர்வு','3 sessions + a mock exam'],
  // sound modes
+ tsT:['எழுத்து அளவு','Text size'],tsP:['கேள்வியும் விடைகளும் இந்த அளவில் தெரியும்.','Questions and answers show at this size.'],tsS:['இயல்பு','Normal'],tsM:['பெரிது','Large'],tsL:['மிகப் பெரிது','Extra large'],tsDemo:['பாரதியார் பிறந்த ஊர் எது?','Where was Bharathiyar born?'],tsBtn:['எழுத்து அளவை மாற்று','Change text size'],
  smT:['ஒலி','Sound'],smVoice:['🔊 குரல்','🔊 Voice'],smVoiceD:['டீச்சர் பேசுவாங்க','Teacher speaks'],smBeep:['🔔 சத்தம்','🔔 Beep'],smBeepD:['பீப் மட்டும்','Beep only'],
  smMute:['🔕 மௌனம்','🔕 Mute'],smMuteD:['Notification மட்டும்','Notifications only'],
  testVoice:['🔊 குரலைச் சோதி','🔊 Test the voice'],noVoice:['இந்த phone-ல தமிழ் குரல் இல்லை – ஆங்கிலத்தில் பேசுவேன். Google TTS-ல தமிழ் சேர்க்கலாம்.','No Tamil voice on this phone – I will speak English. You can add Tamil in Google Text-to-speech.'],
@@ -728,7 +730,7 @@ const ans=q=>q.o[q.a];
 function vQ(){
  const it=qz.items[qz.i],ex=qz.mode==='ex',shown=!ex&&it.pick!=null,left=ex?Math.max(0,qz.end-Date.now()):0,ab=EN()?'ABCD':'அஆஇஈ',n=qz.items.length,last=qz.i===n-1;
  const ok=shown&&it.opts[it.pick].c;
- return `<div class="view"><div class="qtop"><button id="quit" aria-label="${L('quit')}">${ic('x',20)}</button><div class="bar"><i style="width:${(qz.i+(it.pick!=null?1:0))/n*100}%"></i></div>${ex?`<span class="chip" id="clock">${ic('timer',14).replace('class="ic"','class="ic" style="display:inline;vertical-align:-2px"')} ${pad(Math.floor(left/60000))}:${pad(Math.floor(left/1000)%60)}</span>`:`<span class="chip">${qz.i+1}/${n}</span>`}</div>
+ return `<div class="view"><div class="qtop"><button id="quit" aria-label="${L('quit')}">${ic('x',20)}</button><button id="tsGo" class="tsb" aria-label="${esc(L('tsBtn'))}">அ<sup>${tsK()==='s'?'':tsK()==='m'?'+':'++'}</sup></button><div class="bar"><i style="width:${(qz.i+(it.pick!=null?1:0))/n*100}%"></i></div>${ex?`<span class="chip" id="clock">${ic('timer',14).replace('class="ic"','class="ic" style="display:inline;vertical-align:-2px"')} ${pad(Math.floor(left/60000))}:${pad(Math.floor(left/1000)%60)}</span>`:`<span class="chip">${qz.i+1}/${n}</span>`}</div>
  <p class="label" style="margin-left:0">${qMeta(it.q)}${ex?' · '+(qz.i+1)+'/'+n:''}</p>
  <p class="qs${it.q.p?' pl':''}">${esc(it.q.q)}</p>
  ${it.opts.map((o,j)=>{const c=shown?(o.c?'ok':(it.pick===j?'bad':'')):(it.pick===j?'sel':'');return `<button class="opt ${c}" data-o="${j}" ${shown?'disabled':''}><span class="k">${ab[j]}</span><span>${esc(o.t)}</span>${c==='ok'?ic('check',20):c==='bad'?ic('x',20):'<span></span>'}</button>`}).join('')}
@@ -1021,6 +1023,7 @@ function vSet(){const s=st.settings;
  return `${top()}<div class="view"><h1 style="margin:6px 0 16px">${L('nav')[3]}</h1>
  <div class="stack">${cloudCard()}${mtSetCard()}${upCard()}${installCard(false)}
  <button class="card" id="shareApp" style="width:100%;text-align:left;display:flex;gap:12px;align-items:center"><span class="mi" style="width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--okSoft);color:var(--ok);flex:none">${ic('send',20)}</span><span style="flex:1"><b>${L('shareAppT')}</b><br><span class="mute sm">${L('shareAppP')}</span></span>${ic('right',18)}</button>
+ <div class="card" id="tsCard"><h3 style="margin-bottom:4px">${L('tsT')}</h3><p class="mute sm" style="margin-bottom:10px">${L('tsP')}</p><div class="seg3" role="group" aria-label="${esc(L('tsT'))}">${['s','m','l'].map(k=>`<button data-ts="${k}" aria-pressed="${tsK()===k}"><span style="font:800 ${Math.round(17*TS[k])}px var(--fd)">அ</span><small>${L('ts'+k.toUpperCase())}</small></button>`).join('')}</div><p class="qs tsd" style="margin:12px 0 0">${L('tsDemo')}</p></div>
  <div class="card"><h3 style="margin-bottom:10px">${L('smT')}</h3>${smSeg()}<button id="tv" style="width:100%;margin-top:10px">${ic('vol',18)} ${L('testVoice')}</button>${notifBtn()}</div>
  <div class="card rem"><div class="row" style="gap:12px"><span style="width:44px;height:44px;border-radius:14px;background:rgb(255 255 255/.16);display:grid;place-items:center">${ic('bell')}</span><div style="flex:1"><h3>${L('remT')}</h3><p class="mute sm">${L('remSub')}</p></div></div>
   <p style="margin:14px 0;font-size:15px;opacity:.92">${L('remP',{w:waterSlots().length,s:st.sched.length})}</p>
@@ -1377,7 +1380,7 @@ Object.assign(W,{
 });
 const views={today:vToday,test:vTest,plan:vPlan,settings:vSet,mentors:vMentors,teach:vTeach},NI=['home','quiz','cal','set'];
 function render(){const r=(location.hash||'#today').slice(1),v=views[r]?r:'today',en=EN();
- document.documentElement.lang=en?'en':'ta';document.title=L('app');
+ document.documentElement.lang=en?'en':'ta';tsApply();document.title=L('app');
  document.querySelectorAll('nav a').forEach((a,i)=>{a.innerHTML=ic(NI[i],22)+'<span>'+L('nav')[i]+'</span>';a.toggleAttribute('aria-current',a.hash==='#'+v)});
  $('nav').style.display=qz&&!qz.done&&v==='test'?'none':'';
  $('app').innerHTML=views[v]();if(hf)hfStatus();
@@ -1441,6 +1444,7 @@ document.addEventListener('click',async e=>{
  if(d.fn!=null){F.n=+d.fn;save();return render()}
  if(d.fsp!=null){F.sp=+d.fsp;save();return render()}
  if(id==='pr'||id==='ex'||id==='wr'||id==='rv'){startQuiz(id);return scrollTo(0,0)}
+ if(d.ts){st.settings.ts=d.ts;save();return render()}if(id==='tsGo'){const o=['s','m','l'];st.settings.ts=o[(o.indexOf(tsK())+1)%3];save();toast(L('tsT')+': '+L('ts'+tsK().toUpperCase()));return render()}
  if(id==='tnGo'){tnv='ex';render();return scrollTo(0,0)}if(id==='tnBack'){tnv=null;render();return scrollTo(0,0)}if(d.tnv){tnv=d.tnv;return render()}
  if(d.tnp)return tnStart('p',d.tnp);if(d.tnt)return tnStart('t',d.tnt);
  if(id==='rvGo'){location.hash='#test';startQuiz('rv');return scrollTo(0,0)}
