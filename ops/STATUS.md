@@ -21,7 +21,7 @@ If a run stops early (usage limit, crash), the next run, 5 hours later, picks up
 
 ## Queue
 1. DONE 2026-12-09 – all banks Std 6–12 complete. Next: spot-check reported issues; optional extra questions for thinner iyals (e.g. Std 10 iyal 4, Std 11 iyal 7).
-2. Check the "Update now" bar on the live site after a deploy: https://karthitv89.github.io/learning-buddy/
+2. DONE 2026-12-10 – owner confirmed the "Update now" bar works on the phone (v2.8.1). Re-check after big releases: https://karthitv89.github.io/learning-buddy/
 3. DONE 2026-12-10 – cloud backup live (v2.4.0).
 4. Owner list 2026-12-10:
    a. DONE v2.5.0 – question search box.
@@ -53,7 +53,7 @@ If a run stops early (usage limit, crash), the next run, 5 hours later, picks up
 ## 2026-12-10 — v2.4.0 cloud backup live
 - Supabase project **cambridge-academy** (gsszlmvuxmdpunyidgpk), separate tables `lb_progress` + `lb_progress_snapshots` (RLS: own rows only; anon revoked; 30 daily snapshots kept).
 - app.js CLOUD defaults set (publishable key only — safe in client). Client uses `/rest/v1/lb_progress`.
-- Owner still to do in dashboard: add `{{ .Token }}` to Magic Link + Confirm signup email templates; custom SMTP when users grow.
+- DONE 2026-12-10: owner confirmed email sign-in works with Gmail. Custom SMTP still needed when users grow.
 - Cloud work is now approved: the 5h job may maintain it, but must never change tables of the cambridge-academy app itself.
 
 ## 2026-12-10 — how ideas reach the owner
@@ -66,3 +66,4 @@ If a run stops early (usage limit, crash), the next run, 5 hours later, picks up
 - 2026-12-10: v2.8.0 – mentors: invite codes (lb_invite/lb_join RPCs), lb_links (perm view/msg, groups), lb_summary (small study summary, linked mentors only), lb_msgs (text/voice/react/target/task, 300/day), private bucket lb-voice; student Today card + Mentors page; mentor dashboard (alerts, weekly ranking, groups, group broadcast, voice recording, targets, homework). RLS verified with fake users in a rolled-back transaction (22 checks). Next: security review (report first).
 - 2026-12-10: security review done; report given to the owner in chat (not in the public repo). Fixes wait for the owner's decision.
 - 2026-12-10: v2.8.1 – security fixes from the review (all owner-approved items). Telegram workflows removed; the owner revokes the old bot token. Nightly upload job also cleans orphan voice notes.
+- 2026-12-10: owner confirmed the update bar and the email sign-in both work. Owner's other Supabase project "My Project" locked (RLS on + public-key access removed, all 23 tables) at the owner's request.
