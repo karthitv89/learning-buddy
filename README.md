@@ -94,6 +94,16 @@ A scheduled Claude job then:
 
 The app shows each user the status of their own uploads and reports and notifies them when it changes.
 
+## Mentors
+- **Students:** Settings → **Mentors** → choose what the mentor may do (*view only* or *view + message*) → **Create invite code**. Send the code or link (valid 7 days, one use). The student can change a mentor's permission or remove the mentor at any time; removing also deletes their messages.
+- **Mentors** (parents, teachers, friends) sign in to cloud backup, then open the link or Settings → Mentors → *I am a teacher / mentor* and enter the code. They see:
+  - each student's study summary: this week, 14-day chart, streak, exam grade, weak lessons, recent tests;
+  - alerts: a missed exam, no study for 2 days, the app not opened for 3 days, overdue homework;
+  - a weekly ranking, and groups for teachers with many students.
+- **Mentors can send** (with *view + message* permission): text, quick reactions, voice notes (up to 60 s), daily targets (questions and minutes) and homework (standards, number of questions, due date). Each can go to one student or to a whole group. Students reply with text or reactions.
+- **Privacy:** the mentor sees only a small summary (no answers, no settings). Supabase row-level security enforces this (`lb_links`, `lb_summary`, `lb_msgs`, private bucket `lb-voice`).
+- Messages arrive when the app is opened, and every 15 minutes while it is open (no push server).
+
 ## Data safety
 All progress is stored on the phone in `localStorage` (`padippu.v1`).
 - The app asks the browser for persistent storage, so the data is not evicted.
