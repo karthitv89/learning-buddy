@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.8.1';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.8.2';
 const DEF={settings:{name:'',goal:60,wS:'07:00',wE:'21:00',wEvery:45,exam:'TNPSC Group 4',examDate:'',sound:true,sm:'',lang:'',ob:false,tpl:'home',gh:'',mot:{}},
  sched:null,days:{},commitAt:'',pledge:'',hist:[],wrong:{},first:'',qv:0,filt:{},exams:[],ups:{},seenV:''};
 let st;try{st=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||'{}'));st.settings=Object.assign({},DEF.settings,st.settings)}catch(e){st=JSON.parse(JSON.stringify(DEF))}
@@ -514,11 +514,13 @@ function hfListen(it,tok){return new Promise(res=>{if(!SR)return res({none:true}
  r.onend=()=>{if(!done&&hfAlive(tok)){try{r.start()}catch(e){end({none:true})}}};
  hf.rec=r;hf.left=left;hf.heard='';try{r.start()}catch(e){end({none:true})}})}
 function hfStatus(){const w=$('hfWarn');if(w&&hf){const bad=hf.ttsErr||(!hasTaVoice()&&!EN());w.hidden=!bad;w.textContent=bad?(EN()?TTS_HELP.en:TTS_HELP.ta)+(hf.ttsErr?' ['+hf.ttsErr+']':''):''}const el=$('hfSt');if(!el||!hf)return;el.textContent=hf.phase==='speak'?L('hfSpeak'):hf.phase==='listen'?L('hfHear',{s:Math.max(0,hf.left|0)}):hf.phase==='think'?L('hfThink'):'';const h=$('hfHeard');if(h)h.textContent=hf.heard?L('hfHeard',{t:hf.heard}):''}
+/* Pause after the answer, so the next question doesn't start at once. */
+const hfGap=()=>new Promise(r=>setTimeout(r,1500));
 async function hfRun(){const tok=hf.tok;
  while(hfAlive(tok)&&qz&&qz.i<qz.items.length){const it=qz.items[qz.i];hf.heard='';hf.tries=hf.tries||0;
   hf.phase='speak';render();await sayP(qSpeech(it),hfLang());if(!hfAlive(tok))return;
   if(hf.m==='l'){hf.phase='think';hfStatus();await new Promise(r=>setTimeout(r,5000));if(!hfAlive(tok))return;
-   hf.phase='speak';hf.reveal=true;render();await sayP((EN()?'Answer: ':'விடை: ')+ans(it.q)+(HF().x&&it.q.e?'. '+it.q.e:''),hfLang());if(!hfAlive(tok))return;
+   hf.phase='speak';hf.reveal=true;render();await sayP((EN()?'Answer: ':'விடை: ')+ans(it.q)+(HF().x&&it.q.e?'. '+it.q.e:''),hfLang());if(!hfAlive(tok))return;await hfGap();if(!hfAlive(tok))return;
    hf.reveal=false;qz.i++;continue}
   beep2();hf.phase='listen';render();const r=await hfListen(it,tok);if(!hfAlive(tok))return;
   if(r.denied){toast(L('hfMicErr'));hf.m='l';qz.mode='hl';continue}
@@ -527,7 +529,7 @@ async function hfRun(){const tok=hf.tok;
   if(r.cmd==='next'||(r.none&&hf.tries>=1)){it.skip=true;hf.tries=0;qz.i++;continue}
   if(r.none){hf.tries++;continue}
   hf.tries=0;it.pick=r.pick;const ok=it.opts[r.pick].c;hf.phase='speak';render();
-  await sayP(ok?(EN()?'Correct!':'சரி!'):(EN()?'Wrong. The answer is ':'தவறு. சரியான விடை: ')+(ok?'':ans(it.q))+(HF().x&&it.q.e?'. '+it.q.e:''),hfLang());if(!hfAlive(tok))return;
+  await sayP(ok?(EN()?'Correct!':'சரி!'):(EN()?'Wrong. The answer is ':'தவறு. சரியான விடை: ')+(ok?'':ans(it.q))+(HF().x&&it.q.e?'. '+it.q.e:''),hfLang());if(!hfAlive(tok))return;await hfGap();if(!hfAlive(tok))return;
   qz.i++}
  if(hfAlive(tok))hfEnd()}
 function beep2(){try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=990;g.gain.setValueAtTime(.0001,ac.currentTime);g.gain.exponentialRampToValueAtTime(.3,ac.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.18);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.2)}catch(e){}}

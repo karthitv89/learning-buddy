@@ -1,8 +1,8 @@
 {
- "v": "2.8.1",
- "sw": "padippu-v2.8.1",
+ "v": "2.8.2",
+ "sw": "padippu-v2.8.2",
  "notes": {
-  "ta": "🔒 பாதுகாப்பு மேம்பாடுகள்: அழைப்புக் குறியீடு 48 மணி நேரம் மட்டும்; புதிய வழிகாட்டி சேர்ந்தால் உங்களுக்குத் தெரிவிக்கப்படும்; பதிவேற்றம் 15 MB, நாளுக்கு 2.",
-  "en": "🔒 Security improvements: invite codes last 48 hours; you are told when a new mentor joins; uploads up to 15 MB, 2 per day."
+  "ta": "🎧 கை இல்லா பயிற்சி: விடை சொன்ன பிறகு அடுத்த கேள்விக்கு முன் சிறு இடைவெளி.",
+  "en": "🎧 Hands-free: a short pause after the answer before the next question."
  }
 }
