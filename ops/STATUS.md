@@ -30,7 +30,12 @@ If a run stops early (usage limit, crash), the next run, 5 hours later, picks up
    d. SKIPPED by owner – English iyal names for Std 7–12.
    d2. TODO – Lighthouse PWA/accessibility audit on mobile; fix what it finds.
    e. DONE v2.5.0 – version shown in Settings; skip-question-types option (Settings → Advanced).
-   f. WAITING for owner decisions in chat (do not start): mentors; hands-free voice mode; public/private repo split; full security review (after all features).
+   f. APPROVED by owner 2026-12-10 (chat), build in THIS order after c + d2:
+      1. Hands-free mode: (a) voice-answer mode – read question + 4 options aloud (speechSynthesis), beep, listen 10/15/20 s (choice) with SpeechRecognition ta-IN/en-IN; accept "A/B/C/D", "அ/ஆ/இ/ஈ", "ஒன்று/இரண்டு…", or the answer text (fuzzy match); stop listening as soon as an answer is heard; speak right/wrong + correct answer (+ short explanation optional); commands மீண்டும்/repeat, அடுத்து/next, நிறுத்து/stop; no answer → repeat once, then skip and mark for revision; keep screen awake (Wake Lock). (b) listen-only podcast mode – read question, pause 5 s, read answer + explanation, no mic. Feature-detect; explain limits (best on Android Chrome, needs internet for recognition).
+      2. Move question reports + bank uploads from public GitHub issues to Supabase (new `lb_` tables + private storage bucket, RLS; no GitHub account needed for users; daily jobs read from Supabase via the owner's chat session). Then split repos: public = app files only (index.html, app.js, sw.js, manifest, icons, questions/, version.json); new PRIVATE repo = ops/, tests, SQL, workflows/automation. Ask the owner to create the private repo if this session cannot.
+      3. Mentors: invite by code/link; mentor signs in by email; "My students" view (test results, weekly summary, missed exams, streak, weak iyals); text + voice messages (≤60 s) shown on student's Today screen; student can remove a mentor. Extras approved: assign homework/exams; missed-exam alerts (missed exam or 2 days no study); targets + quick reactions (👏 🔥 "Call me"); teacher groups (one mentor, many students, weekly ranking) + per-mentor permission (view only / view + message). Messages arrive when the app opens (no push server for now).
+      4. Full security review of everything (app code/XSS, Supabase RLS + keys, SW cache, workflows, upload handling, CSP). Write a report for the owner in chat BEFORE fixing anything.
+      Schema changes for items 2–3 are owner-approved, but only as NEW objects named `lb_*` in project cambridge-academy; never alter or read other tables of that project. Show the SQL in the run summary.
 5. Future ideas: open as `idea` issues; the owner decides them in chat.
 
 ## Log
