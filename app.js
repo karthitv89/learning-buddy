@@ -480,7 +480,8 @@ const sayOne=(text,lang)=>new Promise(res=>{if(!synth)return setTimeout(res,600)
   u.onerror=e=>{if(hf&&e.error!=='interrupted'&&e.error!=='canceled'){hf.ttsErr=e.error||'error';hfStatus()}fin()};
   if(hf)(hf.utts=hf.utts||[]).push(u);if(synth.paused)synth.resume();synth.speak(u)}catch(e){if(hf){hf.ttsErr='exception';hfStatus()}res()}});
 /* Speak in short pieces: Chrome on Android drops long utterances. */
-async function sayP(text,lang){const parts=Array.isArray(text)?text:String(text).split(/(?<=[.?!])\s+/).filter(Boolean);for(const x of parts){if(!hf||hf.paused)return;if(typeof x==='number'){await new Promise(r=>setTimeout(r,x));continue}await sayOne(x,lang)}if(hf&&hf.utts&&hf.utts.length>40)hf.utts=hf.utts.slice(-10)}
+/* Each reading belongs to one question (hf.tok): Skip / Repeat / a tap give a new tok, so the old reading stops and never reads its options over the next question. */
+async function sayP(text,lang){const tok=hf&&hf.tok,parts=Array.isArray(text)?text:String(text).split(/(?<=[.?!])\s+/).filter(Boolean);for(const x of parts){if(!hf||hf.paused||hf.tok!==tok)return;if(typeof x==='number'){await new Promise(r=>setTimeout(r,x));continue}if(!hf||hf.paused||hf.tok!==tok)return;await sayOne(x,lang)}if(hf&&hf.utts&&hf.utts.length>40)hf.utts=hf.utts.slice(-10)}
 const hasTaVoice=()=>!synth||!synth.getVoices().length||!!voiceFor('ta');
 const TTS_HELP={ta:'இந்த போனில் தமிழ் குரல் இல்லை அல்லது வேலை செய்யவில்லை. Settings → Accessibility (அல்லது System → Languages) → Text-to-speech → Google → ⚙️ → Install voice data → தமிழ் – பதிவிறக்கி, ஆப்பை மறுபடி திறக்கவும்.',en:'Tamil voice missing or not working on this phone. Settings → Accessibility (or System → Languages) → Text-to-speech → Google → ⚙️ → Install voice data → Tamil. Then reopen the app.'};
 const hfLang=()=>EN()?'en':'ta';
