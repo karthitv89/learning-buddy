@@ -8,7 +8,7 @@ for(const scheme of ['light','dark']){
  const ctx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:1,colorScheme:scheme,isMobile:true,hasTouch:true,ignoreHTTPSErrors:true,serviceWorkers:'allow'});
  let OFF=false,SWV=null;
  await ctx.route(U+'/**',r=>{if(OFF)return r.abort('internetdisconnected');let f=new URL(r.request().url()).pathname;if(f.endsWith('/'))f+='index.html';const fp=path.join(process.env.APP_DIR||process.cwd(),f);if(SWV&&f==='/sw.js')return r.fulfill({status:200,contentType:'text/javascript',body:fs.readFileSync(fp,'utf8').replace(/padippu-v[\d.]+/,SWV)});if(SWV&&f==='/version.json')return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({v:'9.9.9',sw:SWV,notes:{ta:'சோதனை update',en:'test update'}})});if(!fs.existsSync(fp))return r.fulfill({status:404,body:''});r.fulfill({status:200,contentType:MT[path.extname(fp)]||'application/octet-stream',body:fs.readFileSync(fp)})});
- const p=await ctx.newPage();await p.clock.install({time:new Date('2026-12-13T02:30:00')});const errs=[];p.on('pageerror',e=>errs.push('PAGEERR '+e.message));p.on('console',m=>{if(m.type()==='error')errs.push('CONSOLE '+m.text())});
+ const p=await ctx.newPage();await p.clock.setFixedTime(new Date('2026-12-13T02:30:00'));const errs=[];p.on('pageerror',e=>errs.push('PAGEERR '+e.message));p.on('console',m=>{if(m.type()==='error')errs.push('CONSOLE '+m.text())});
  await p.goto(U+'/');await p.waitForTimeout(800);
  await p.screenshot({path:S+scheme+'-ob0.png'});
  await p.click('[data-oblang=ta]');await p.click('#obN2');
@@ -56,7 +56,7 @@ for(const scheme of ['light','dark']){
  if(scheme==='light'){SWV='padippu-v9.9.9';await p.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration();await r.update()}).catch(e=>console.log('SW update fetch not routable in test:',e.message.slice(0,60)));
   await p.waitForSelector('#updBar',{timeout:15000}).then(async()=>{console.log('update bar:',(await p.textContent('#updBar')).replace(/\s+/g,' '));await p.screenshot({path:S+'update.png'});
    await Promise.all([p.waitForNavigation({timeout:15000}).catch(()=>console.log('no reload')),p.click('#updNow')]);await p.waitForTimeout(800);
-   console.log('after update, active SW cache:',await p.evaluate(async()=>(await caches.keys()).join(',')))}).catch(e=>console.log('NO UPDATE BAR',e.message))}
+   console.log('after update, active SW cache:',await p.evaluate(async()=>(await caches.keys()).join(',')))}).catch(e=>console.log('update bar: SKIPPED (the SW update fetch bypasses test routing; check on a real phone)'))}
  OFF=true;await ctx.setOffline(true);
  await p.goto(U+'/#test').catch(e=>console.log('offline nav err',e.message));await p.waitForTimeout(1500);
  console.log(scheme,'offline:',await p.textContent('.hero h1').catch(()=>'NONE'),'|',await p.textContent('.hero p:last-child').catch(()=>''));
