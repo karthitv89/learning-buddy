@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.4.0';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.5.0';
 const DEF={settings:{name:'',goal:60,wS:'07:00',wE:'21:00',wEvery:45,exam:'TNPSC Group 4',examDate:'',sound:true,sm:'',lang:'',ob:false,tpl:'home',gh:'',mot:{}},
  sched:null,days:{},commitAt:'',pledge:'',hist:[],wrong:{},first:'',qv:0,filt:{},exams:[],ups:{},seenV:''};
 let st;try{st=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||'{}'));st.settings=Object.assign({},DEF.settings,st.settings)}catch(e){st=JSON.parse(JSON.stringify(DEF))}
@@ -407,6 +407,54 @@ const top=()=>`<div class="top"><div class="brand"><span class="logo">${ic('book
 function teacherCard(){const T=teacher();return `<div class="card tch${T.strict?' strict':''}"><div class="av">${EN()?'T':'ஆ'}</div><div><div class="who">${L('teacher')}${T.strict?`<span class="tag">${L('strict').replace(/[()]/g,'')}</span>`:''}<button class="ib ghost" id="sayT" aria-label="${esc(L('testVoice'))}" style="margin-left:auto;width:34px;height:34px;min-height:34px">${ic('vol',18)}</button></div><div class="bub">${T.l.map(x=>`<p>${esc(x)}</p>`).join('')}</div></div></div>`}
 
 /* ---------- Today ---------- */
+/* ---- v2.5: search, skip question kinds (Settings → Advanced), weekly summary ---- */
+Object.assign(W,{
+ srchT:['கேள்வி தேடல்','Search questions'],srchPh:['சொல்லைத் தட்டச்சு செய்க (எ.கா. கம்பர்)','Type a word (e.g. கம்பர்)'],srchN:['{n} கேள்விகள் பொருந்துகின்றன','{n} questions match'],srchNone:['பொருந்தும் கேள்வி இல்லை','No matching questions'],
+ advT:['மேம்பட்ட அமைப்புகள்','Advanced settings'],skipT:['பயிற்சியில் தவிர்க்க வேண்டிய கேள்வி வகைகள்','Question types to skip in practice'],skipP:['தேர்ந்தெடுத்த வகைகள் பயிற்சி, தேர்வுகளில் வராது. மறுபார்வை, தவறியவை பாதிக்காது.','Ticked types will not appear in practice or exams. Revision and wrong-answer practice are not affected.'],
+ skipOn:['{n} வகை தவிர்க்கப்படுகிறது','{n} question type(s) skipped'],skipCh:['மாற்று','Change'],
+ sk_kAdh:['திருக்குறள் – எந்த அதிகாரம்?','Thirukkural – which adhikaram?'],sk_kFill:['திருக்குறள் – விடுபட்ட சொல் / நிறைவு செய்க','Thirukkural – fill in the missing word'],sk_kMean:['திருக்குறள் – பொருள் / அணி','Thirukkural – meaning / figure of speech'],
+ sk_author:['ஆசிரியர் / இயற்றியவர் யார்?','Who wrote it? (author)'],sk_year:['ஆண்டு / காலம்','Years and dates'],sk_gram:['பிரித்தல், சேர்த்தல், இலக்கணக் குறிப்பு','Split / join words, grammar notes'],sk_match:['பொருத்துக / வரிசைப்படுத்துக','Match / put in order'],
+ wkT:['இந்த வாரச் சுருக்கம்','This week at a glance'],wkQ:['கேள்விகள்','Questions'],wkAcc:['சரியானவை','Accuracy'],wkMin:['படித்த நிமிடம்','Study minutes'],wkEx:['தேர்வுகள்','Exams'],wkDays:['படித்த நாட்கள்','Days studied'],
+ wkBest:['சிறந்த இயல்','Strongest iyal'],wkWeak:['கவனம் தேவை','Needs work'],wkNone:['இந்த வாரம் பயிற்சி இல்லை. நாளை முதல் தொடங்குங்கள்!','No practice this week. Start again tomorrow!'],
+ wkShare:['பகிர்','Share'],wkTxt:['📊 {nm}என் வாரச் சுருக்கம் – படிப்பு துணை\n{q} கேள்விகள் · {a}% சரி · {m} நிமிடம் · {d}/7 நாட்கள்','📊 {nm}my week on Study Buddy\n{q} questions · {a}% correct · {m} minutes · {d}/7 days'],
+ verL:['பதிப்பு','Version']
+});
+const KINDS=[
+ ['kAdh',q=>q.src==='kural'&&/அதிகார/.test(q.q)],
+ ['kFill',q=>q.src==='kural'&&!/அதிகார/.test(q.q)&&/____|நிறைவு|விடுபட்ட|கோடிட்ட/.test(q.q)],
+ ['kMean',q=>q.src==='kural'&&!/அதிகார/.test(q.q)&&/பொருள்|அணி/.test(q.q)],
+ ['author',q=>/ஆசிரியர்|இயற்றியவர்|எழுதியவர்|பாடியவர்|படைத்தவர்|போற்றியவர்/.test(q.q)],
+ ['year',q=>/ஆண்டு/.test(q.q)],
+ ['gram',q=>/பிரித்|பிரிக்க|சேர்த்|இலக்கணக் குறிப்பு|பகுபத|உறுப்பிலக்கண|புணர்ச்சி/.test(q.q)],
+ ['match',q=>/பொருத்து|பொருந்தா|சரியான இணை|வரிசைப்படுத்/.test(q.q)]];
+const SK=()=>Array.isArray(st.settings.skip)?st.settings.skip:(st.settings.skip=[]);
+const kindOk=q=>{const s=SK();return !s.length||!KINDS.some(([k,f])=>s.includes(k)&&f(q))};
+const norm=s=>String(s).toLowerCase().replace(/[\s‌‍.,;:!?'"‘’“”()\-–—_/]+/g,' ').trim();
+const qText=q=>q._t||(q._t=norm([q.q,q.o[q.a],q.l,q.e||''].join(' ')));
+const srchOk=q=>!F.qq||qText(q).includes(norm(F.qq));
+function skipCard(){const s=SK();return `<details class="card adv"${s.length?' open':''}><summary style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:600">${L('advT')} ${ic('right',16)}</summary>
+ <p class="label" style="margin:14px 0 4px">${L('skipT')}</p><p class="mute sm" style="margin-bottom:8px">${L('skipP')}</p>
+ <div class="stack" style="gap:2px">${KINDS.map(([k])=>`<label class="tog"><input type="checkbox" data-skip="${k}" ${s.includes(k)?'checked':''}><span>${L('sk_'+k)}</span></label>`).join('')}</div></details>`}
+function srchBox(){const has=!!F.qq,m=has&&Q?pool():[];
+ return `<div><p class="label">${L('srchT')}</p><input id="qq" type="search" value="${esc(F.qq||'')}" placeholder="${esc(L('srchPh'))}" enterkeyhint="search" autocomplete="off" aria-label="${esc(L('srchT'))}">
+ ${has?`<div class="srch">${m.length?`<p class="mute sm" style="margin:8px 4px">${L('srchN',{n:m.length})}</p>${m.slice(0,4).map(q=>`<div class="sq"><p>${esc(q.q)}</p><small>✔ ${esc(ans(q))} · ${esc(stdShort(q.s))}${q.s?' · '+L('iyal')+' '+q.i:''}</small></div>`).join('')}`:`<p class="mute sm" style="margin:8px 4px">${L('srchNone')}</p>`}</div>`:''}</div>`}
+/* Weekly summary: shown on Sunday (this week) and Monday (last week) until dismissed. */
+function wkEnd(){const d=new Date();if(d.getDay()===1)d.setDate(d.getDate()-1);return d.getDay()===0?dk(d):null}
+function wkStats(end){const e=kDate(end),ks=[];for(let i=6;i>=0;i--){const d=new Date(e);d.setDate(d.getDate()-i);ks.push(dk(d))}
+ const set=new Set(ks),h=st.hist.filter(x=>set.has(x.d)),q=h.reduce((a,x)=>a+x.n,0),s=h.reduce((a,x)=>a+x.s,0);
+ let min=0,days=0,xk=0,xm=0;const mi={};for(const k of ks){const d=st.days[k];if(d){min+=d.min||0;if(studied(k))days++;for(const j in d.mi||{}){const m=mi[j]||(mi[j]=[0,0]);m[0]+=d.mi[j][0];m[1]+=d.mi[j][1]}}
+  for(const[,stt]of exDay(k)){if(stt==='done')xk++;else if(stt==='miss')xm++}}
+ const r=Object.entries(mi).filter(([,m])=>m[1]>=5).map(([k,m])=>({k,p:Math.round(m[0]/m[1]*100)})).sort((a,b)=>b.p-a.p);
+ return{q,a:q?Math.round(s/q*100):0,min,days,xk,xm,best:r[0],weak:r.length>1?r[r.length-1]:null}}
+const miName=k=>{const[s,t,i]=k.split('|').map(Number);return stdShort(s)+(termsOf(s).length>1?'.'+t:'')+' · '+L('iyal')+' '+i+(META[s]?' · '+iyalName(s,t,i):'')};
+function wkCard(){const end=wkEnd();if(!end||st.wkSeen===end)return '';const w=wkStats(end);
+ const tile=(v,l)=>`<div class="wt"><b>${v}</b><span>${l}</span></div>`;
+ return `<div class="card wk"><div class="row" style="justify-content:space-between"><p class="label" style="margin:0">📊 ${L('wkT')}</p><button class="ghost" id="wkX" aria-label="close" style="min-height:32px;padding:0 6px">${ic('x',18)}</button></div>
+ ${w.q||w.min?`<div class="wts">${tile(w.q,L('wkQ'))}${tile(w.a+'%',L('wkAcc'))}${tile(w.min,L('wkMin'))}${tile(w.days+'/7',L('wkDays'))}${w.xk+w.xm?tile(w.xk+'/'+(w.xk+w.xm),L('wkEx')):''}</div>
+ ${w.best?`<p class="sm" style="margin-top:10px">💪 ${L('wkBest')}: <b>${esc(miName(w.best.k))}</b> (${w.best.p}%)</p>`:''}${w.weak?`<p class="sm">🎯 ${L('wkWeak')}: <b>${esc(miName(w.weak.k))}</b> (${w.weak.p}%)</p>`:''}
+ <button id="wkSh" style="width:100%;margin-top:10px">${ic('send',18)} ${L('wkShare')}</button>`:`<p class="mute" style="margin-top:8px">${L('wkNone')}</p>`}</div>`}
+function wkShare(){const w=wkStats(wkEnd()||dk()),t=L('wkTxt',{nm:nmc()?nmc()+' ':'',q:w.q,a:w.a,m:w.min,d:w.days})+'\nhttps://karthitv89.github.io/learning-buddy/';
+ if(navigator.share)navigator.share({text:t}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}
 function vToday(){
  const t=day(),g=+st.settings.goal||60,ws=waterSlots(),now=hm(),p=Math.min(1,t.min/g),C=2*Math.PI*48;
  const next=sortedSched().find(s=>s.t>=now&&!t.done.includes(s.id));
@@ -421,6 +469,7 @@ function vToday(){
  ${cloudNudge()}
  ${needCommit()?commitCard():''}
  ${teacherCard()}
+ ${wkCard()}
  ${rcCard()}
  ${dueIds().length?`<button class="card" id="rvGo" style="width:100%;text-align:left;display:flex;gap:12px;align-items:center;border:1px solid var(--brand)"><span class="mi" style="width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--brandSoft);color:var(--brand);flex:none">${ic('cal',20)}</span><span style="flex:1"><b>${L('rvToday',{n:dueIds().length})}</b><br><span class="mute sm">${L('rvWhy')}</span></span>${ic('right',18)}</button>`:''}
  ${m.w||m.tasks.length||m.x.length?`<button class="card missed" id="showMiss" style="width:100%;text-align:left;display:block;border:1px solid var(--acc);font-weight:500"><p class="label" style="margin:0 0 6px;color:var(--acc)">${L('missT')}</p>${m.x.map(x=>`<p>${L('missEx',{t:esc(x.t+' '+x.name)})}</p>`).join('')}${m.w?`<p>${L('missWater',{n:m.w})}</p>`:''}${m.tasks.length?`<p>${L('missTask',{t:esc(m.tasks.map(lbl).slice(0,2).join(', '))+(m.tasks.length>2?' …':'')})}</p>`:''}</button>`:''}
@@ -443,7 +492,7 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 const inStd=(q,a)=>!a||!a.length||a.includes(q.s);
 const one=()=>F.std.length===1?F.std[0]:null;
 const tSel=()=>{const s1=one();if(s1==null)return 0;const ts=termsOf(s1);return ts.length===1?ts[0]:F.t};
-const pool=()=>{const s1=one(),t=tSel();return (Q||[]).filter(q=>inStd(q,F.std)&&(s1==null||((!t||q.t===t)&&(!F.i||q.i===F.i)&&(!F.l||q.l===F.l)))&&(!F.s||q.src===F.s))};
+const pool=()=>{const s1=one(),t=tSel();return (Q||[]).filter(q=>inStd(q,F.std)&&(s1==null||((!t||q.t===t)&&(!F.i||q.i===F.i)&&(!F.l||q.l===F.l)))&&(!F.s||q.src===F.s)&&kindOk(q)&&srchOk(q))};
 const stdChips=(attr,cur)=>`<div class="chips wrap">${`<button data-${attr}="all" aria-pressed="${!cur.length}">${L('all')}</button>`}${haveStds().map(s=>`<button data-${attr}="${s}" aria-pressed="${cur.includes(s)}">${esc(s?stdShort(s):L('community'))}</button>`).join('')}</div>`;
 const SPD=[45,30,20,10],exMin=n=>Math.max(1,Math.ceil(n*F.sp/60));
 const chip=(attr,val,cur,label)=>`<button data-${attr}="${esc(val)}" aria-pressed="${String(cur)===String(val)}">${esc(label)}</button>`;
@@ -457,12 +506,13 @@ function vTest(){
  return `${top()}<div class="view">
  <section class="hero">${KOLAM}<p class="date">${L('testHero')}</p><h1 style="margin-bottom:6px">${L('testTitle')}</h1><p style="opacity:.85">${L('qCount',{n:totalQ()})}</p></section>
  <div class="sec filt">
+  ${srchBox()}
   <div><p class="label">${L('std')} <span class="mute" style="text-transform:none;letter-spacing:0">· ${L('stdMulti')}</span></p>${stdChips('fstd',F.std)}</div>
   ${s1!=null&&ts.length>1?`<div><p class="label">${L('term')}</p><div class="chips">${chip('ft',0,F.t,L('all'))}${ts.map(t=>chip('ft',t,F.t,L('term')+' '+t)).join('')}</div></div>`:''}
   ${s1!=null&&t1?`<div><p class="label">${L('iyal')}</p><div class="chips">${chip('fi',0,F.i,L('all'))}${iyalsOf(s1,t1).map(i=>chip('fi',i,F.i,i+' · '+iyalName(s1,t1,i))).join('')}</div></div>`:''}
   ${lessons.length?`<div><p class="label">${L('lesson')}</p><div class="chips">${chip('fl','',F.l,L('all'))}${lessons.map(l=>chip('fl',l,F.l,l)).join('')}</div></div>`:''}
   <div><p class="label">${L('source')}</p><div class="chips">${chip('fs','',F.s,L('all'))}${Object.keys(SRC).map(k=>chip('fs',k,F.s,L(SRC[k][0]))).join('')}</div></div>
-  <p class="mute" style="padding:0 4px"><b style="color:var(--ink)">${n}</b> ${L('qCount',{n:''}).trim()}</p>
+  <p class="mute" style="padding:0 4px"><b style="color:var(--ink)">${n}</b> ${L('qCount',{n:''}).trim()}${SK().length?` · ${L('skipOn',{n:SK().length})} · <a href="#settings">${L('skipCh')}</a>`:''}</p>
  </div>
  ${exList()}
  ${mastery()}
@@ -546,7 +596,7 @@ function scold(names){const nm=nmc(),x=names.join(', '),T=MOT().tone,pen=MOT().p
   harsh:[`${nm} மறுபடியும் ${x} exam-ஐ விட்டுட்டீங்க! உங்க போட்டியாளர்கள் இப்போ படிச்சுக்கிட்டு இருக்காங்க – நீங்க? இன்னைக்கு மதிப்பீடு: F. இப்போவே எழுந்து எழுதுங்க!`,`${nm} you skipped the ${x} exam again! Your competitors are studying right now – and you? Today's rating: F. Get up and take it NOW!`]}[T]||[];
  return [L3[0]+(pen?' '+W.penLine[0]:''),L3[1]+(pen?' '+W.penLine[1]:'')]}
 async function startExam(xid){const x=st.exams.find(e=>e.id===xid);if(!x)return;await ensureStds(x.std);if(!Q||!Q.length)return toast(L('loadingQ'));
- const p=shuffle((Q||[]).filter(q=>inStd(q,x.std))).slice(0,exN(x));if(!p.length)return toast(L('noQ'));
+ const p=shuffle((Q||[]).filter(q=>inStd(q,x.std)&&kindOk(q))).slice(0,exN(x));if(!p.length)return toast(L('noQ'));
  qz=mkQz('ex',p,x.sp);qz.xid=x.id;qz.xname=x.name;unsheet();if(location.hash!=='#test')location.hash='#test';else render();scrollTo(0,0)}
 function exRow(x){const s=exStat(x),r=exRes(x);
  const tag=s==='done'?`<span class="xs ok">✓ ${r.s}/${r.n}</span>`:s==='miss'?`<span class="xs bad">✗ ${L('missedTag')}</span>`:s==='wait'?`<span class="xs">${L('todayTag')}</span>`:`<span class="xs mute">${x.on?L('notToday'):L('offTag')}</span>`;
@@ -653,13 +703,13 @@ async function sbVerify(email,token){const j=await sbFetch('/auth/v1/verify',{me
 function mergeData(a,b){const o=JSON.parse(JSON.stringify(a)),uniq=(x,y,k)=>{const m=new Map();[...(x||[]),...(y||[])].forEach(v=>m.set(k(v),v));return [...m.values()]};
  for(const k in b.days||{}){const x=o.days[k],y=b.days[k];if(!x){o.days[k]=y;continue}
   x.min=Math.max(x.min||0,y.min||0);x.water=Math.max(x.water||0,y.water||0);x.tests=Math.max(x.tests||0,y.tests||0);x.snooze=Math.max(x.snooze||0,y.snooze||0);
-  x.done=[...new Set([...(x.done||[]),...(y.done||[])])];x.al=[...new Set([...(x.al||[]),...(y.al||[])])];x.xr=Object.assign({},y.xr||{},x.xr||{})}
+  x.done=[...new Set([...(x.done||[]),...(y.done||[])])];x.al=[...new Set([...(x.al||[]),...(y.al||[])])];x.xr=Object.assign({},y.xr||{},x.xr||{});if(y.mi){x.mi=x.mi||{};for(const j in y.mi){const p=x.mi[j]||[0,0],q=y.mi[j];x.mi[j]=[Math.max(p[0],q[0]),Math.max(p[1],q[1])]}}}
  o.hist=uniq(o.hist,b.hist,h=>JSON.stringify(h)).sort((p,q)=>p.d<q.d?-1:p.d>q.d?1:0);
  for(const k in b.wrong||{})o.wrong[k]=Math.max(o.wrong[k]||0,b.wrong[k]);
  o.exams=uniq(b.exams,o.exams,x=>x.id);
  o.srs=Object.assign({},b.srs||{},o.srs||{});o.mst=o.mst||{};for(const k in b.mst||{}){const x=o.mst[k]||[0,0],y=b.mst[k];o.mst[k]=[Math.max(x[0],y[0]),Math.max(x[1],y[1])]}o.reps=Object.assign({},b.reps||{},o.reps||{});o.ups=Object.assign({},b.ups||{},o.ups||{});
  const newer=(o.mtime||0)>=(b.mtime||0)?o:b;   // settings/schedule/pledge: the most recently edited copy wins
- for(const k of ['settings','sched','pledge','commitAt','filt','first','obAt'])if(newer[k]!=null)o[k]=JSON.parse(JSON.stringify(newer[k]));
+ for(const k of ['settings','sched','pledge','commitAt','filt','first','obAt','wkSeen'])if(newer[k]!=null)o[k]=JSON.parse(JSON.stringify(newer[k]));
  o.mtime=Math.max(o.mtime||0,b.mtime||0);return o}
 const portable=()=>{const d=JSON.parse(JSON.stringify(st));delete d.cloud;return d};
 let syncing=false,syncT=0;
@@ -707,7 +757,7 @@ const dueIds=()=>Object.keys(st.srs||{}).filter(k=>st.srs[k].due<=dk());
 const srsNext=()=>{const d=Object.values(st.srs||{}).map(r=>r.due).sort()[0];return d||''};
 /* ---------- Mastery per standard / iyal (right ÷ seen) ---------- */
 st.mst=st.mst||{};
-function mstMark(q,ok){const k=q.s+'|'+q.t+'|'+q.i,m=st.mst[k]||(st.mst[k]=[0,0]);m[1]++;if(ok)m[0]++}
+function mstMark(q,ok){const k=q.s+'|'+q.t+'|'+q.i,m=st.mst[k]||(st.mst[k]=[0,0]);m[1]++;if(ok)m[0]++;const dm=day().mi||(day().mi={}),w=dm[k]||(dm[k]=[0,0]);w[1]++;if(ok)w[0]++}
 const pct=m=>m&&m[1]?Math.round(m[0]/m[1]*100):null;
 const barCol=p=>p==null?'var(--line)':p<50?'var(--acc)':p<75?'var(--brand)':'var(--ok)';
 function mastery(){const keys=Object.keys(st.mst);if(!keys.length)return '';const s1=one();let rows=[];
@@ -788,7 +838,9 @@ function vSet(){const s=st.settings;
  <p class="label sec">${L('bkT')}</p><div class="card"><p class="mute sm" style="margin-bottom:10px">${L('bkP')}</p>
   <div class="two"><button id="bkOut">${ic('dl',18)} ${L('bkOut')}</button><button id="bkIn">${ic('up',18)} ${L('bkIn')}</button></div>
   <input type="file" id="bkFile" accept="application/json,.json" hidden>${st.bkAt?`<p class="mute sm" style="margin-top:8px">${L('bkLast',{d:esc(st.bkAt)})}</p>`:''}</div>
- <button id="reOb" class="ghost" style="width:100%;margin-top:10px">${L('rerun')}</button></div>`}
+ <p class="label sec">${L('advT')}</p>${skipCard()}
+ <button id="reOb" class="ghost" style="width:100%;margin-top:10px">${L('rerun')}</button>
+ <p class="mute sm" id="verL" style="text-align:center;margin:16px 0 4px">${L('app')} · ${L('verL')} ${APPV}</p></div>`}
 /* Backup / restore: everything lives in localStorage on this phone, so let people keep a copy (new phone, cleared browser). */
 function backup(){st.bkAt=dk();save();const b=new Blob([JSON.stringify({app:'padippu',v:APPV,at:new Date().toISOString(),data:st})],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='padippu-backup-'+dk()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast(L('bkDone'))}
 function restore(f){const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result),d=j&&j.app==='padippu'&&j.data;if(!d||!d.settings)throw 0;if(!confirm(L('bkAsk')))return;localStorage.setItem(KEY,JSON.stringify(d));location.reload()}catch(e){toast(L('bkBad'))}};r.readAsText(f)}
@@ -849,7 +901,8 @@ function render(){const r=(location.hash||'#today').slice(1),v=views[r]?r:'today
  document.querySelectorAll('nav a').forEach((a,i)=>{a.innerHTML=ic(NI[i],22)+'<span>'+L('nav')[i]+'</span>';a.toggleAttribute('aria-current',a.hash==='#'+v)});
  $('nav').style.display=qz&&!qz.done&&v==='test'?'none':'';
  $('app').innerHTML=views[v]()}
-document.addEventListener('change',e=>{const c=e.target;if(c.id==='bkFile'&&c.files[0])return restore(c.files[0]);if(c.dataset&&c.dataset.mot){MOT()[c.dataset.mot]=c.checked;save();render()}});
+let qqT=0;document.addEventListener('input',e=>{if(e.target.id!=='qq')return;clearTimeout(qqT);const v=e.target.value;qqT=setTimeout(()=>{F.qq=v.trim();saveLocal();ensureStds(F.std).then(()=>{render();const el=$('qq');if(el){el.focus();const n=el.value.length;try{el.setSelectionRange(n,n)}catch(_){}}})},350)});
+document.addEventListener('change',e=>{const c=e.target;if(c.id==='bkFile'&&c.files[0])return restore(c.files[0]);if(c.dataset&&c.dataset.skip){const a=SK(),k=c.dataset.skip,i=a.indexOf(k);if(c.checked&&i<0)a.push(k);if(!c.checked&&i>=0)a.splice(i,1);save();return}if(c.dataset&&c.dataset.mot){MOT()[c.dataset.mot]=c.checked;save();render()}});
 addEventListener('hashchange',()=>{scrollTo(0,0);render()});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.lb[data-ed]')){e.preventDefault();editSheet(e.target.dataset.ed)}if(e.key==='Enter'&&e.target.id==='obN'){e.preventDefault();$('obN2').click()}});
 document.addEventListener('click',async e=>{
@@ -917,6 +970,8 @@ document.addEventListener('click',async e=>{
  if(d.tpl){st.settings.tpl=d.tpl;st.sched=mkSched(d.tpl);save();unsheet();render();return toast(L('tplDone'))}
  if(id==='add'){const tt=$('nt').value,l=$('nl').value.trim();if(!tt||!l)return toast(L('needBoth'));st.sched.push({id:'x'+Date.now().toString(36),t:tt,l});save();render();return toast(L('added'))}
  // settings
+ if(id==='wkX'){st.wkSeen=wkEnd();save();return render()}
+ if(id==='wkSh')return wkShare();
  if(id==='sv'){const s=st.settings;s.name=$('sN').value.trim();s.goal=Math.max(10,+$('sG').value||60);s.exam=$('sE').value.trim();s.examDate=$('sD').value;s.wS=$('wS').value||'07:00';s.wE=$('wE').value||'21:00';s.wEvery=Math.max(15,+$('wV').value||45);s.gh=$('sGh').value.trim().replace(/^@/,'').replace(/[^A-Za-z0-9-]/g,'');if($('sB'))MOT().buddy=$('sB').value.trim();save();fetchUps(true);render();return toast(L('saved'))}
  if(id==='ics')return downloadIcs();
  if(id==='reOb')return showOb();
