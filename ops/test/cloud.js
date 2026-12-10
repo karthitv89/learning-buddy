@@ -1,6 +1,6 @@
 // Cloud sync test with a mocked Supabase (auth + REST). Two "phones" share one account.
 const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
-const MT={'.html':'text/html; charset=utf-8','.js':'text/javascript','.json':'application/json','.css':'text/css','.woff2':'font/woff2','.png':'image/png'};const U='https://padippu.test',SB='https://sb.test';
+const MT={'.html':'text/html; charset=utf-8','.js':'text/javascript','.json':'application/json','.css':'text/css','.woff2':'font/woff2','.png':'image/png'};const U='https://padippu.test',SB='https://gsszlmvuxmdpunyidgpk.supabase.co';
 let ROW=null,sent=[];
 (async()=>{const b=await chromium.launch();
 async function phone(init){const ctx=await b.newContext({viewport:{width:390,height:844},ignoreHTTPSErrors:true,serviceWorkers:'block'});

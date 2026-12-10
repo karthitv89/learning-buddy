@@ -1,8 +1,8 @@
 {
- "v": "2.8.0",
- "sw": "padippu-v2.8.0",
+ "v": "2.8.1",
+ "sw": "padippu-v2.8.1",
  "notes": {
-  "ta": "👩‍🏫 வழிகாட்டிகள்: பெற்றோர் / ஆசிரியரை அழைப்புக் குறியீட்டுடன் சேருங்க. அவங்க உங்க முடிவுகளைப் பார்த்து, செய்தி, குரல் செய்தி, இலக்கு, வீட்டுப்பாடம் அனுப்பலாம். Settings → வழிகாட்டிகள்.",
-  "en": "👩‍🏫 Mentors: invite a parent or teacher with a code. They see your results and can send messages, voice notes, daily targets and homework. Settings → Mentors."
+  "ta": "🔒 பாதுகாப்பு மேம்பாடுகள்: அழைப்புக் குறியீடு 48 மணி நேரம் மட்டும்; புதிய வழிகாட்டி சேர்ந்தால் உங்களுக்குத் தெரிவிக்கப்படும்; பதிவேற்றம் 15 MB, நாளுக்கு 2.",
+  "en": "🔒 Security improvements: invite codes last 48 hours; you are told when a new mentor joins; uploads up to 15 MB, 2 per day."
  }
 }

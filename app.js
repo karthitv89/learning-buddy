@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.8.0';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.8.1';
 const DEF={settings:{name:'',goal:60,wS:'07:00',wE:'21:00',wEvery:45,exam:'TNPSC Group 4',examDate:'',sound:true,sm:'',lang:'',ob:false,tpl:'home',gh:'',mot:{}},
  sched:null,days:{},commitAt:'',pledge:'',hist:[],wrong:{},first:'',qv:0,filt:{},exams:[],ups:{},seenV:''};
 let st;try{st=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||'{}'));st.settings=Object.assign({},DEF.settings,st.settings)}catch(e){st=JSON.parse(JSON.stringify(DEF))}
@@ -186,7 +186,7 @@ Object.assign(W,{
  upT:['உங்க கேள்வி வங்கி / புத்தகம் அனுப்புங்க','Send your question bank / book'],upP:['PDF அல்லது புகைப்படம் அனுப்புங்க. Claude அதைப் படித்து, ஏற்கனவே இல்லாத கேள்விகளை மட்டும் எல்லாருக்கும் சேர்க்கும். நிலையை இங்கே பார்க்கலாம்.','Send a PDF or photos. Claude reads them, adds only new (non-duplicate) questions for everyone, and you can see the status here.'],
  upBtn:['கேள்விகள் / புத்தகம் upload செய்','Upload questions / a book'],other:['மற்றவை','Other'],refresh:['புதுப்பி','Refresh'],
  ups_wait:['காத்திருக்கு','waiting'],ups_proc:['படிக்கிறது','processing'],ups_added:['சேர்க்கப்பட்டது','added'],ups_help:['உதவி தேவை','needs your help'],ups_rej:['சேர்க்கல','not added'],ups_closed:['முடிந்தது','closed'],
- upNeedIn:['Upload செய்ய முதலில் Settings-ல் ☁️ Cloud backup-ல் sign in செய்யுங்க (உங்க கோப்புகள் உங்களுக்கும் admin-க்கும் மட்டும் தெரியும்).','To upload, first sign in to ☁️ Cloud backup in Settings (so your files are seen only by you and the admin).'],upFiles:['கோப்புகள் (PDF / படம், 10 வரை, ஒவ்வொன்றும் 30 MB வரை)','Files (PDF / photo, up to 10, 30 MB each)'],upBad:['PDF, JPG, PNG, WEBP மட்டும் – 30 MB-க்குள்','Only PDF, JPG, PNG, WEBP – under 30 MB'],upNeedF:['குறைந்தது ஒரு கோப்பு தேர்ந்தெடுங்க','Choose at least one file'],upSending:['அனுப்புகிறது… {i}/{n}','Uploading… {i}/{n}'],upFail:['அனுப்ப முடியல:','Upload failed:'],ups_fixed:['திருத்தப்பட்டது','fixed'],
+ upNeedIn:['Upload செய்ய முதலில் Settings-ல் ☁️ Cloud backup-ல் sign in செய்யுங்க (உங்க கோப்புகள் உங்களுக்கும் admin-க்கும் மட்டும் தெரியும்).','To upload, first sign in to ☁️ Cloud backup in Settings (so your files are seen only by you and the admin).'],upFiles:['கோப்புகள் (PDF / படம், 10 வரை, ஒவ்வொன்றும் 15 MB வரை)','Files (PDF / photo, up to 10, 15 MB each)'],upBad:['PDF, JPG, PNG, WEBP மட்டும் – 15 MB-க்குள்','Only PDF, JPG, PNG, WEBP – under 15 MB'],upNeedF:['குறைந்தது ஒரு கோப்பு தேர்ந்தெடுங்க','Choose at least one file'],upSending:['அனுப்புகிறது… {i}/{n}','Uploading… {i}/{n}'],upFail:['அனுப்ப முடியல:','Upload failed:'],ups_fixed:['திருத்தப்பட்டது','fixed'],
  upSub:['பாடம் / புத்தகம்','Subject / book'],upSubPh:['எ.கா.: 7ஆம் வகுப்பு அறிவியல், TNPSC நடப்பு நிகழ்வுகள்','e.g. 7th Science, TNPSC current affairs'],
  upNote:['குறிப்பு (விருப்பம்)','Note (optional)'],upNotePh:['எ.கா.: பக்கம் 20–45 மட்டும்','e.g. only pages 20–45'],
  upSteps:[['பாடம் / புத்தகம் பெயர் போட்டு, PDF / புகைப்படங்களைத் தேர்ந்தெடுங்க.','“அனுப்பு” அழுத்துங்க.','தினமும் இரவு Claude படித்து, புதிய கேள்விகளைச் சேர்க்கும். நிலை இங்கே தெரியும்.'],['Enter the subject / book name and choose the PDF / photos.','Tap “Upload”.','Every night Claude reads them and adds the new questions. The status shows here.']],
@@ -784,7 +784,7 @@ function upSheet(){sheet(`<div class="scrim" data-close="1"></div><div class="pa
  <p id="upMsg" class="sm" role="status" style="margin-top:10px"></p>
  <button class="pri" id="upGo" style="width:100%;margin-top:8px">${ic('up',18)} ${L('upGo')}</button>`
  :`<p class="mute" style="margin:8px 0 14px">${L('upNeedIn')}</p><button class="pri" id="upSignIn" style="width:100%">☁️ ${L('cloudTurnOn')}</button>`}</div></div>`)}
-const UP_TYPES={'application/pdf':'pdf','image/jpeg':'jpg','image/png':'png','image/webp':'webp'},UP_MAX=30*1024*1024;
+const UP_TYPES={'application/pdf':'pdf','image/jpeg':'jpg','image/png':'png','image/webp':'webp'},UP_MAX=15*1024*1024;
 const rnd=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(b=>b.toString(16).padStart(2,'0')).join('');
 let upBusy=false;
 async function upGo(){if(upBusy)return;const sub=$('upS').value.trim(),note=$('upN').value.trim(),fs=[...($('upF').files||[])];
@@ -981,8 +981,8 @@ function vSet(){const s=st.settings;
  <button id="reOb" class="ghost" style="width:100%;margin-top:10px">${L('rerun')}</button>
  <p class="mute sm" id="verL" style="text-align:center;margin:16px 0 4px">${L('app')} · ${L('verL')} ${APPV}</p></div>`}
 /* Backup / restore: everything lives in localStorage on this phone, so let people keep a copy (new phone, cleared browser). */
-function backup(){st.bkAt=dk();save();const b=new Blob([JSON.stringify({app:'padippu',v:APPV,at:new Date().toISOString(),data:st})],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='padippu-backup-'+dk()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast(L('bkDone'))}
-function restore(f){const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result),d=j&&j.app==='padippu'&&j.data;if(!d||!d.settings)throw 0;if(!confirm(L('bkAsk')))return;localStorage.setItem(KEY,JSON.stringify(d));location.reload()}catch(e){toast(L('bkBad'))}};r.readAsText(f)}
+function backup(){st.bkAt=dk();save();const b=new Blob([JSON.stringify({app:'padippu',v:APPV,at:new Date().toISOString(),data:portable()})],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='padippu-backup-'+dk()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast(L('bkDone'))}
+function restore(f){const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result),d=j&&j.app==='padippu'&&j.data;if(!d||!d.settings)throw 0;if(!confirm(L('bkAsk')))return;delete d.cloud;if(st.cloud)d.cloud=st.cloud;localStorage.setItem(KEY,JSON.stringify(d));location.reload()}catch(e){toast(L('bkBad'))}};r.readAsText(f)}
 function remItems(){const nm=st.settings.name?st.settings.name+', ':'';return [...waterSlots().map(w=>[w,'💧 '+nm+L('waterAl'),'FREQ=DAILY']),...st.sched.map(s=>[s.t,nm+lbl(s),'FREQ=DAILY']),...st.exams.filter(x=>x.on).map(x=>[x.t,'📝 '+nm+x.name+' · '+x.n+' Q',x.days.length===7?'FREQ=DAILY':'FREQ=WEEKLY;BYDAY='+x.days.map(i=>BYDAY[i]).join(','),x.rem]),['21:00',EN()?`🔁 ${nm}how did this week go? Renew your promise – open the app`:`🔁 ${nm}இந்த வாரம் எப்படி? மறுபடி உறுதிமொழி – app-ஐ திறங்க`,'FREQ=WEEKLY;BYDAY=SU']]}
 function tmrw(){const x=new Date();x.setDate(x.getDate()+1);return x.getFullYear()+pad(x.getMonth()+1)+pad(x.getDate())}
 function gLinks(){const d=tmrw();
@@ -1044,7 +1044,7 @@ Object.assign(W,{
  mInvT:['வழிகாட்டியை அழை','Invite a mentor'],mPermL:['அவங்க என்ன செய்யலாம்?','What can they do?'],
  mPv:['பார்க்க மட்டும்','View only'],mPm:['பார்க்க + செய்தி அனுப்ப','View + message'],
  mPvD:['முடிவுகள், வார அறிக்கை மட்டும்','Results and weekly report only'],mPmD:['+ செய்தி, குரல், இலக்கு, வீட்டுப்பாடம்','+ messages, voice, targets, homework'],
- mMake:['அழைப்புக் குறியீடு உருவாக்கு','Create invite code'],mCode:['குறியீடு: {c}','Code: {c}'],mCodeP:['7 நாளுக்கு, ஒரு தடவை மட்டும். இதை உங்க வழிகாட்டிக்கு அனுப்புங்க.','Valid 7 days, one time. Send it to your mentor.'],
+ mMake:['அழைப்புக் குறியீடு உருவாக்கு','Create invite code'],mJoinT:['{n} உங்க வழிகாட்டியா சேர்ந்தாங்க','{n} joined as your mentor'],mJoinP:['நீங்க அழைச்சவங்க இல்லையா? உடனே நீக்குங்க.','Not someone you invited? Remove them now.'],mJoinOk:['சரி, தெரியும்','OK, I know them'],mCode:['குறியீடு: {c}','Code: {c}'],mCodeP:['48 மணி நேரத்துக்கு, ஒரு தடவை மட்டும். இதை உங்க வழிகாட்டிக்கு அனுப்புங்க.','Valid 48 hours, one time. Send it to your mentor.'],
  mShare:['WhatsApp-ல் அனுப்பு','Send on WhatsApp'],mInvTxt:['படிப்பு துணை app-ல் என் வழிகாட்டியா இருங்க! இந்த link-ஐத் திறங்க (அல்லது “நான் வழிகாட்டி” → குறியீடு {c}):\n{u}','Be my mentor on the Study Buddy app! Open this link (or “I am a mentor” → code {c}):\n{u}'],
  mOpenInv:['திறந்த அழைப்புகள்','Open invites'],mCancel:['ரத்து','Cancel'],
  mRemove:['நீக்கு','Remove'],mRemoveQ:['{n}-ஐ வழிகாட்டியிலிருந்து நீக்கவா? அவங்களால இனி எதுவும் பார்க்க முடியாது.','Remove {n} as your mentor? They will no longer see anything.'],
@@ -1071,7 +1071,28 @@ Object.assign(W,{
 });
 IP.users='<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.9.7 3.1 2.4 3.5 5.2"/>';
 IP.mic='<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>';
-const MT=()=>{const c=C();return c.mt||(c.mt={links:[],msgs:[],inv:[],sums:{},al:{},max:0,at:0})};
+const MT=()=>{const c=C();if(!c.mt||c.mt.v!==2)c.mt={v:2,links:[],msgs:[],inv:[],sums:{},al:{},max:0,known:null,newL:{}};return c.mt};
+/* Everything another person can write (links, messages, summaries) is cleaned here: numbers become numbers, text is cut to length,
+   dates and voice paths must match a pattern. Templates still escape text with esc(). */
+const num=(v,lo,hi)=>{v=Math.round(+v);return isFinite(v)?Math.max(lo,Math.min(hi,v)):lo};
+const str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
+const isDay=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)?v:'';
+const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/,uid=v=>typeof v==='string'&&UUID.test(v)?v:'';
+const VPATH=/^[0-9a-f-]{36}\/[0-9a-f-]{36}\/\d{10,16}-[0-9a-f]{12}\.(webm|m4a|ogg)$/;
+const MKINDS=['text','voice','react','target','task'],HMODES=['ex','pr','hf','hl','rv','wr'],GRADES=['A+','A','B','C','D','F'];
+function cleanBody(k,b){b=b&&typeof b==='object'?b:{};
+ if(k==='text')return{t:str(b.t,500)};if(k==='react')return{e:str(b.e,40)};if(k==='voice')return{p:VPATH.test(b.p)?b.p:'',d:num(b.d,0,120)};
+ if(k==='target')return{q:num(b.q,0,500),m:num(b.m,0,600)};
+ if(k==='task')return{title:str(b.title,80),std:Array.isArray(b.std)?b.std.map(Number).filter(x=>x>=6&&x<=12).slice(0,7):[],n:num(b.n,5,200),sp:num(b.sp,10,120),due:isDay(b.due)};return{}}
+const cleanLink=l=>({id:num(l.id,0,9e15),student_id:uid(l.student_id),mentor_id:uid(l.mentor_id),perm:l.perm==='view'?'view':'msg',student_name:str(l.student_name,40),mentor_name:str(l.mentor_name,40),grp:str(l.grp,40)||null,created_at:str(l.created_at,40)});
+const cleanMsg=x=>({id:num(x.id,0,9e15),student_id:uid(x.student_id),mentor_id:uid(x.mentor_id),from_mentor:x.from_mentor===true,kind:MKINDS.includes(x.kind)?x.kind:'text',body:cleanBody(MKINDS.includes(x.kind)?x.kind:'text',x.body),created_at:str(x.created_at,40),seen_at:x.seen_at?str(x.seen_at,40):null});
+function cleanSum(d){d=d&&typeof d==='object'?d:{};const w=d.wk||{},g=d.g&&GRADES.includes(d.g.g)?{a:num(d.g.a,0,100),g:d.g.g,stars:num(d.g.stars,0,5)}:null,tasks={};
+ for(const[k,v]of Object.entries(d.tasks&&typeof d.tasks==='object'?d.tasks:{}).slice(0,60))if(/^\d{1,15}$/.test(k)&&v&&typeof v==='object')tasks[k]={s:num(v.s,0,200),n:num(v.n,0,200),d:isDay(v.d)};
+ return{name:str(d.name,40),exam:str(d.exam,40),examDate:isDay(d.examDate),day:isDay(d.day),streak:num(d.streak,0,9999),xs:num(d.xs,0,9999),g,last:isDay(d.last),
+  wk:{q:num(w.q,0,1e5),a:num(w.a,0,100),min:num(w.min,0,1e5),days:num(w.days,0,7),xk:num(w.xk,0,1e3),xm:num(w.xm,0,1e3)},
+  days:(Array.isArray(d.days)?d.days:[]).slice(-14).map(x=>(x=x||{},{k:isDay(x.k),m:num(x.m,0,1440),q:num(x.q,0,1e4),s:num(x.s,0,1e4),t:num(x.t,0,100),x:[num((x.x||[])[0],0,50),num((x.x||[])[1],0,50)]})),
+  weak:(Array.isArray(d.weak)?d.weak:[]).slice(0,3).map(x=>(x=x||{},{n:str(x.n,80),p:num(x.p,0,100)})),
+  hist:(Array.isArray(d.hist)?d.hist:[]).slice(-12).map(h=>(h=h||{},{d:isDay(h.d),mode:HMODES.includes(h.mode)?h.mode:'pr',s:num(h.s,0,1e4),n:num(h.n,0,1e4)})),tasks}}
 const meId=()=>C().uid;
 const rpc=(fn,args)=>sbFetch('/rest/v1/rpc/'+fn,{method:'POST',body:JSON.stringify(args||{})});
 const asStudent=()=>MT().links.filter(l=>l.student_id===meId()),asMentor=()=>MT().links.filter(l=>l.mentor_id===meId());
@@ -1084,9 +1105,11 @@ async function mtLoad(force){if(!cloudOn()||!meId()||!navigator.onLine||mtBusy)r
  try{const [links,msgs,inv]=await Promise.all([sbFetch('/rest/v1/lb_links?select=id,student_id,mentor_id,perm,student_name,mentor_name,grp,created_at&order=id'),
    sbFetch('/rest/v1/lb_msgs?select=id,student_id,mentor_id,from_mentor,kind,body,created_at,seen_at&order=id.desc&limit=300'),
    sbFetch('/rest/v1/lb_invites?select=code,perm,expires_at&order=created_at.desc')]);
-  const old=m.max||0,me=meId();m.links=links||[];m.msgs=msgs||[];m.inv=inv||[];
+  const old=m.max||0,me=meId();m.links=(links||[]).map(cleanLink).filter(l=>l.id&&l.student_id&&l.mentor_id);m.msgs=(msgs||[]).map(cleanMsg).filter(x=>x.id&&x.student_id&&x.mentor_id);m.inv=(inv||[]).map(i=>({code:/^[A-Z2-9]{8}$/.test(i.code)?i.code:'',perm:i.perm==='view'?'view':'msg',expires_at:str(i.expires_at,40)})).filter(i=>i.code);
   const st2=m.links.filter(l=>l.mentor_id===me).map(l=>l.student_id);
-  if(st2.length){const rows=await sbFetch(`/rest/v1/lb_summary?select=user_id,data,updated_at&user_id=in.(${[...new Set(st2)].join(',')})`);m.sums={};for(const r of rows||[])m.sums[r.user_id]=r}else m.sums={};
+  if(st2.length){const rows=await sbFetch(`/rest/v1/lb_summary?select=user_id,data,updated_at&user_id=in.(${[...new Set(st2)].join(',')})`);m.sums={};for(const r of rows||[])if(uid(r.user_id))m.sums[r.user_id]={user_id:r.user_id,data:cleanSum(r.data),updated_at:str(r.updated_at,40)}}else m.sums={};
+  // a new mentor joined one of my invites: tell me (so a forwarded link can't add someone silently)
+  const mineL=m.links.filter(l=>l.student_id===me).map(l=>l.id);if(m.known){for(const l of m.links)if(l.student_id===me&&!m.known.includes(l.id)){m.newL[l.id]=Date.now();notify(L('mJoinT',{n:l.mentor_name||'?'}),L('mJoinP'),'mj'+l.id)}}m.known=mineL;
   // notify: new messages addressed to me
   const mine=m.msgs.filter(x=>x.id>old&&(x.from_mentor?x.student_id===me:x.mentor_id===me));
   if(old&&mine.length){const x=mine[0],l=m.links.find(l=>l.student_id===x.student_id&&l.mentor_id===x.mentor_id);notify(L('mNotT',{n:l?linkName(l):''}),msgText(x),'mt'+x.id)}
@@ -1122,7 +1145,7 @@ function mtAlerts(){const out=[],today=dk(),me=meId();
  return out}
 /* ---------- message bubbles (shared by both sides) ---------- */
 const vCache={};
-async function playVoice(path,btn){try{if(!vCache[path]){await sbFresh();const r=await fetch(`${CLOUD.url}/storage/v1/object/authenticated/lb-voice/${path.split('/').map(encodeURIComponent).join('/')}`,{headers:{apikey:CLOUD.key,Authorization:'Bearer '+C().at}});if(!r.ok)throw new Error('HTTP '+r.status);vCache[path]=URL.createObjectURL(await r.blob())}
+async function playVoice(path,btn){if(!VPATH.test(path))return;try{if(!vCache[path]){await sbFresh();const r=await fetch(`${CLOUD.url}/storage/v1/object/authenticated/lb-voice/${path.split('/').map(encodeURIComponent).join('/')}`,{headers:{apikey:CLOUD.key,Authorization:'Bearer '+C().at}});if(!r.ok)throw new Error('HTTP '+r.status);vCache[path]=URL.createObjectURL(await r.blob())}
  const a=new Audio(vCache[path]);if(btn)btn.disabled=true;a.onended=a.onerror=()=>{if(btn)btn.disabled=false};await a.play()}catch(e){if(btn)btn.disabled=false;toast(L('cloudFail')+' '+e.message)}}
 function bubble(x,showFrom){const me=meId(),mine=x.from_mentor?x.mentor_id===me:x.student_id===me,b=x.body||{},l=MT().links.find(l=>l.student_id===x.student_id&&l.mentor_id===x.mentor_id);
  const when=new Date(x.created_at).toLocaleString(L('dateFmt'),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
@@ -1137,7 +1160,8 @@ function bubble(x,showFrom){const me=meId(),mine=x.from_mentor?x.mentor_id===me:
   ${x.student_id===me&&!res?`<button class="pri" data-task="${x.id}" style="width:100%;margin-top:8px">${ic('play',18)} ${L('mStart')}</button>`:''}`}
  return `<div class="mb${mine?' me':''}">${showFrom&&!mine?`<p class="mbt" style="margin-bottom:2px">${esc(l?linkName(l):'')}</p>`:''}${inner}<p class="mbt" style="margin-top:4px">${esc(when)}${mine&&x.seen_at?' · ✓✓':''}</p></div>`}
 /* ---------- student: Today card ---------- */
-function mtToday(){if(!cloudOn()||!meId())return '';const me=meId(),out=[];
+function mtToday(){if(!cloudOn()||!meId())return '';const me=meId(),out=[],nl=MT().newL||{};
+ for(const l of asStudent())if(nl[l.id])out.push(`<div class="card" style="border:1px solid var(--brand)"><p><b>👩‍🏫 ${esc(L('mJoinT',{n:l.mentor_name||'?'}))}</b></p><p class="mute sm" style="margin:4px 0 10px">${L('mJoinP')}</p><div class="two"><button class="ghost" data-unlink="${l.id}" style="color:var(--acc)">${L('mRemove')}</button><button class="pri" data-jok="${l.id}">${L('mJoinOk')}</button></div></div>`);
  if(asStudent().length){const ms=MT().msgs.filter(x=>x.from_mentor&&x.student_id===me);const un=ms.filter(x=>!x.seen_at);
   const tg=ms.find(x=>x.kind==='target'),open=ms.filter(x=>x.kind==='task'&&!(st.tasks||{})[x.id]).slice(0,2);
   const shown=[...un.filter(x=>x.kind!=='task'&&x.kind!=='target').slice(0,3),...open];
@@ -1241,6 +1265,7 @@ async function startTask(id){const x=MT().msgs.find(m=>m.id===+id);if(!x)return;
  qz=mkQz('ex',p,Math.max(10,Math.min(120,+b.sp||45)));qz.task=x.id;qz.xname='📝 '+(b.title||L('mTask'));unsheet();if(location.hash!=='#test')location.hash='#test';else render();scrollTo(0,0)}
 /* ---------- clicks ---------- */
 async function mtClick(b,id,d){
+ if(d.jok!=null){delete MT().newL[d.jok];saveLocal();render();return true}
  if(d.play!=null){playVoice(d.play,b);return true}
  if(d.task!=null){startTask(d.task);return true}
  if(id==='mInv'){invPerm=(document.querySelector('input[name=ip]:checked')||{}).value||'msg';b.disabled=true;
@@ -1250,7 +1275,7 @@ async function mtClick(b,id,d){
  if(d.uninv!=null){try{await sbFetch(`/rest/v1/lb_invites?code=eq.${encodeURIComponent(d.uninv)}`,{method:'DELETE'});if(lastCode===d.uninv)lastCode='';await mtLoad(true)}catch(e){toast(L('cloudFail')+' '+e.message)}render();return true}
  if(d.unlink!=null||d.tunlink!=null){const l=MT().links.find(x=>x.id===+(d.unlink??d.tunlink));if(!l)return true;
   if(!confirm(L(d.unlink!=null?'mRemoveQ':'tRemQ',{n:linkName(l)})))return true;
-  try{await sbFetch(`/rest/v1/lb_links?id=eq.${l.id}`,{method:'DELETE'});toast(L('mRemoved'));unsheet();await mtLoad(true)}catch(e){toast(L('cloudFail')+' '+e.message)}render();return true}
+  try{await sbFetch(`/rest/v1/lb_links?id=eq.${l.id}`,{method:'DELETE'});toast(L('mRemoved'));if(MT().newL)delete MT().newL[l.id];unsheet();await mtLoad(true)}catch(e){toast(L('cloudFail')+' '+e.message)}render();return true}
  if(d.sreply!=null){const l=MT().links.find(x=>x.id===+d.sreply),inp=$('sr_'+d.sreply),t=(inp&&inp.value||'').trim().slice(0,500);if(!l||!t)return true;
   try{await sbFetch('/rest/v1/lb_msgs',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({student_id:meId(),mentor_id:l.mentor_id,from_mentor:false,kind:'text',body:{t}})});toast(L('mSent'));await mtLoad(true)}catch(e){toast(L('cloudFail')+' '+e.message)}render();return true}
  if(d.sreact!=null){try{await sbFetch('/rest/v1/lb_msgs',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({student_id:meId(),mentor_id:d.sreact,from_mentor:false,kind:'react',body:{e:d.e}})});toast(L('mSent'));await mtLoad(true)}catch(e){toast(L('cloudFail')+' '+e.message)}render();return true}

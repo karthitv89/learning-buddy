@@ -1,7 +1,7 @@
 // v2.7: question reports + question-bank uploads go to Supabase (mocked here). Checks: anonymous report, signed-in report,
 // upload needs sign-in, file type/size checks, storage path under <uid>/, status refresh + notification, no GitHub links.
 const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
-const MT={'.html':'text/html; charset=utf-8','.js':'text/javascript','.json':'application/json','.css':'text/css','.woff2':'font/woff2','.png':'image/png'};const U='https://padippu.test',SB='https://sb.test';
+const MT={'.html':'text/html; charset=utf-8','.js':'text/javascript','.json':'application/json','.css':'text/css','.woff2':'font/woff2','.png':'image/png'};const U='https://padippu.test',SB='https://gsszlmvuxmdpunyidgpk.supabase.co';
 const SHOT='/tmp/padippu-shots';fs.mkdirSync(SHOT,{recursive:true});
 const REPS=[],UPS=[],OBJ=[];let id=0;
 (async()=>{const b=await chromium.launch();

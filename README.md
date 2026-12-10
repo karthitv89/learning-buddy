@@ -83,7 +83,7 @@ Installed Android apps with periodic background sync also get a notification whi
 
 ## Question-bank uploads
 Users tap **Upload questions / a book**. They must be signed in to cloud backup.
-- Files (PDF / JPG / PNG / WEBP, up to 10, 30 MB each) go to the private storage bucket `lb-uploads`, under `<user id>/`.
+- Files (PDF / JPG / PNG / WEBP, up to 10, 15 MB each; 2 uploads a day) go to the private storage bucket `lb-uploads`, under `<user id>/`.
 - A row goes into the table `lb_uploads`. Only the uploader and the admin can see the files.
 
 A scheduled Claude job then:
@@ -95,7 +95,7 @@ A scheduled Claude job then:
 The app shows each user the status of their own uploads and reports and notifies them when it changes.
 
 ## Mentors
-- **Students:** Settings → **Mentors** → choose what the mentor may do (*view only* or *view + message*) → **Create invite code**. Send the code or link (valid 7 days, one use). The student can change a mentor's permission or remove the mentor at any time; removing also deletes their messages.
+- **Students:** Settings → **Mentors** → choose what the mentor may do (*view only* or *view + message*) → **Create invite code**. Send the code or link (valid 48 hours, one use). The student is told on the Today screen whenever a new mentor joins and can remove them there. The student can change a mentor's permission or remove the mentor at any time; removing also deletes their messages.
 - **Mentors** (parents, teachers, friends) sign in to cloud backup, then open the link or Settings → Mentors → *I am a teacher / mentor* and enter the code. They see:
   - each student's study summary: this week, 14-day chart, streak, exam grade, weak lessons, recent tests;
   - alerts: a missed exam, no study for 2 days, the app not opened for 3 days, overdue homework;

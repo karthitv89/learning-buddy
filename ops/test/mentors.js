@@ -2,9 +2,9 @@
 // Student S invites mentor M (msg) and V (view only); M sends text/reaction/target/homework/voice; S sees them on Today,
 // does the homework, replies; M sees the summary, alerts, ranking, groups; S changes V's permission and removes M.
 const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
-const MT={'.html':'text/html; charset=utf-8','.js':'text/javascript','.json':'application/json','.css':'text/css','.woff2':'font/woff2','.png':'image/png'};const U='https://padippu.test',SB='https://sb.test';
+const MT={'.html':'text/html; charset=utf-8','.js':'text/javascript','.json':'application/json','.css':'text/css','.woff2':'font/woff2','.png':'image/png'};const U='https://padippu.test',SB='https://gsszlmvuxmdpunyidgpk.supabase.co';
 const SHOT='/tmp/padippu-shots';fs.mkdirSync(SHOT,{recursive:true});
-const USERS={AT_S:'uS',AT_M:'uM',AT_V:'uV'},EMAIL={'s@x.in':'S','m@x.in':'M','v@x.in':'V'};
+const ID={S:'0000000a-0000-4000-8000-00000000000a',M:'0000000b-0000-4000-8000-00000000000b',V:'0000000c-0000-4000-8000-00000000000c'},USERS={AT_S:ID.S,AT_M:ID.M,AT_V:ID.V},EMAIL={'s@x.in':'S','m@x.in':'M','v@x.in':'V'};
 let DB,seq;const reset=()=>{DB={inv:[],links:[],msgs:[],sum:{},files:{}};seq=1};
 const linked=(s,m,msg)=>DB.links.some(l=>l.student_id===s&&l.mentor_id===m&&(!msg||l.perm==='msg'));
 const fails=[];const ok=(c,m)=>{console.log((c?'  ok  ':'  FAIL ')+m);if(!c)fails.push(m)};
@@ -17,7 +17,7 @@ async function phone(who,init){const ctx=await b.newContext({viewport:{width:390
   const P=u.pathname,body=()=>JSON.parse(q.postData()||'{}'),inList=k=>{const v=u.searchParams.get(k);const mm=v&&/^in\.\((.*)\)$/.exec(v);return mm?mm[1].split(','):null},eq=k=>{const v=u.searchParams.get(k);return v&&v.startsWith('eq.')?v.slice(3):null};
   if(m==='OPTIONS')return J({});
   if(P==='/auth/v1/otp')return J({});
-  if(P==='/auth/v1/verify'){const w=EMAIL[body().email];return J({access_token:'AT_'+w,refresh_token:'RT',expires_in:3600,user:{id:'u'+w,email:body().email}})}
+  if(P==='/auth/v1/verify'){const w=EMAIL[body().email];return J({access_token:'AT_'+w,refresh_token:'RT',expires_in:3600,user:{id:ID[w],email:body().email}})}
   if(P==='/rest/v1/lb_progress')return m==='GET'?J([]):J([{updated_at:'x'}],201);
   if(P.startsWith('/rest/v1/lb_uploads')||P.startsWith('/rest/v1/lb_reports'))return J([]);
   if(!me)return J({message:'JWT required'},401);
@@ -69,8 +69,8 @@ ok(DB.links.length===2&&DB.links[1].perm==='view','view-only mentor joined');
 await V.p.click('details.card summary');await V.p.fill('#tCode','ZZZZZZZZ');await V.p.click('#tJoinB');await V.p.waitForTimeout(500);ok(/சரியில்லை|not valid/.test(await V.p.textContent('.toast').catch(()=>'')),'bad code rejected');
 // 3) student publishes a summary
 await S.p.reload();await S.p.waitForTimeout(3500);
-ok(DB.sum.uS&&DB.sum.uS.data.name==='செல்வி'&&DB.sum.uS.data.wk.q===10,'student summary published (week questions '+(DB.sum.uS&&DB.sum.uS.data.wk.q)+')');
-ok(DB.sum.uS&&!('settings' in DB.sum.uS.data)&&!('wrong' in DB.sum.uS.data),'summary carries no settings / answers');
+ok(DB.sum[ID.S]&&DB.sum[ID.S].data.name==='செல்வி'&&DB.sum[ID.S].data.wk.q===10,'student summary published (week questions '+(DB.sum[ID.S]&&DB.sum[ID.S].data.wk.q)+')');
+ok(DB.sum[ID.S]&&!('settings' in DB.sum[ID.S].data)&&!('wrong' in DB.sum[ID.S].data),'summary carries no settings / answers');
 // 4) mentor dashboard + sending
 await M.p.goto(U+'/#teach');await M.p.waitForTimeout(1500);await M.clr();
 ok((await M.p.textContent('body')).includes('செல்வி'),'mentor sees the student in the ranking');
@@ -82,7 +82,7 @@ await M.p.click('#sheet summary:has-text("🎯")');await M.p.fill('#tq_s','30');
 await M.p.click('#sheet summary:has-text("📝")');await M.p.fill('#tt_s','7ஆம் வகுப்பு திருப்புதல்');await M.p.click('[data-tstd=s][data-s="7"]');await M.p.fill('#tn_s','5');await M.p.click('[data-ttask=s]');await M.p.waitForTimeout(700);
 await M.p.click('#trec_s');await M.p.waitForTimeout(300);await M.p.click('#trec_s');await M.p.waitForTimeout(900);
 const kinds=DB.msgs.map(x=>x.kind).join(',');ok(kinds==='text,react,target,task,voice','mentor sent text, reaction, target, homework, voice ('+kinds+')');
-const vf=Object.keys(DB.files)[0];ok(vf&&vf.startsWith('uM/uS/')&&DB.files[vf].type==='audio/webm','voice file stored under <mentor>/<student>/ as audio/webm');
+const vf=Object.keys(DB.files)[0];ok(vf&&vf.startsWith(ID.M+'/'+ID.S+'/')&&DB.files[vf].type==='audio/webm','voice file stored under <mentor>/<student>/ as audio/webm');
 await M.p.fill('#tg_s','காலை batch');await M.p.click('[data-tgsave]');await M.p.waitForTimeout(700);ok(DB.links[0].grp==='காலை batch','group saved');
 await M.p.screenshot({path:`${SHOT}/v28-student-sheet-${scheme}.png`});
 // view-only mentor cannot message
@@ -93,15 +93,20 @@ await S.p.goto(U+'/#today');await S.p.reload();await S.p.waitForTimeout(3500);aw
 const tt=await S.p.textContent('#app');ok(tt.includes('நல்லா படிக்கிறீங்க')&&tt.includes('🔥')&&tt.includes('30'),'Today shows mentor text, reaction and target');
 await S.p.screenshot({path:`${SHOT}/v28-today-${scheme}.png`,fullPage:true});
 await S.p.waitForTimeout(1800);ok(DB.msgs.filter(x=>x.seen_at).length>=2,'messages marked seen');
+ok((await S.p.$$('[data-jok]')).length===2,'student is told about the 2 mentors who joined');
 await S.p.click('[data-play]');await S.p.waitForTimeout(400);ok(await S.p.evaluate(()=>window.__played)===1,'voice message plays');
+await S.p.goto(U+'/#settings');await S.p.waitForTimeout(500);await S.clr();
+const [dl]=await Promise.all([S.p.waitForEvent('download'),S.p.click('#bkOut')]);const bk=JSON.parse(fs.readFileSync(await dl.path(),'utf8'));
+ok(bk.data&&!bk.data.cloud&&!JSON.stringify(bk).includes('AT_S'),'backup file has no sign-in tokens');
+await S.p.goto(U+'/#today');await S.p.waitForTimeout(500);await S.clr();
 await S.p.click('[data-task]');await S.p.waitForTimeout(1500);
 for(let i=0;i<5;i++){await S.clr();const o=await S.p.$('[data-o="0"]');if(!o)break;await o.click();await S.p.waitForTimeout(150);const nx=await S.p.$('#nx');if(nx)await nx.click();await S.p.waitForTimeout(150)}
 const fin=await S.p.$('#fin');if(fin)await fin.click();await S.p.waitForTimeout(600);
 const tk=await S.p.evaluate(()=>JSON.parse(localStorage['padippu.v1']).tasks);ok(tk&&Object.values(tk)[0]&&Object.values(tk)[0].n===5,'homework result saved '+JSON.stringify(tk));
-await S.p.waitForTimeout(4500);const tid=DB.msgs.find(x=>x.kind==='task').id;ok(DB.sum.uS.data.tasks&&DB.sum.uS.data.tasks[tid],'homework result published to mentor');
+await S.p.waitForTimeout(4500);const tid=DB.msgs.find(x=>x.kind==='task').id;ok(DB.sum[ID.S].data.tasks&&DB.sum[ID.S].data.tasks[tid],'homework result published to mentor');
 // reply
 await S.p.goto(U+'/#mentors');await S.p.waitForTimeout(900);const lid=DB.links[0].id;await S.p.fill('#sr_'+lid,'நன்றி சார்!');await S.p.click(`[data-sreply="${lid}"]`);await S.p.waitForTimeout(700);
-await S.p.click(`[data-sreact="uM"][data-e="🙏"]`);await S.p.waitForTimeout(600);
+await S.p.click(`[data-sreact="${ID.M}"][data-e="🙏"]`);await S.p.waitForTimeout(600);
 ok(DB.msgs.some(x=>!x.from_mentor&&x.body.t==='நன்றி சார்!')&&DB.msgs.some(x=>!x.from_mentor&&x.body.e==='🙏'),'student replied with text and reaction');
 await S.p.screenshot({path:`${SHOT}/v28-mentors-${scheme}.png`,fullPage:true});
 // 6) mentor sees homework done + reply notification
@@ -109,13 +114,22 @@ await M.p.goto(U+'/#teach');await M.p.reload();await M.p.waitForTimeout(3500);aw
 await M.p.click('[data-stu]');await M.p.waitForTimeout(400);const sh=await M.p.textContent('#sheet');ok(sh.includes('நன்றி சார்!')&&/✓/.test(sh),'mentor sees reply and homework done');
 ok((await M.p.evaluate(()=>window.__notes.length))>=1,'mentor got a notification ('+await M.p.evaluate(()=>window.__notes.join(' / '))+')');
 // 7) alerts: old summary + overdue homework
-DB.sum.uS.updated_at=new Date(Date.now()-4*864e5).toISOString();DB.msgs.push({id:seq++,student_id:'uS',mentor_id:'uM',from_mentor:true,kind:'task',body:{title:'பழைய பாடம்',std:[6],n:5,sp:45,due:'2026-01-01'},created_at:new Date().toISOString(),seen_at:null});
+DB.sum[ID.S].updated_at=new Date(Date.now()-4*864e5).toISOString();DB.msgs.push({id:seq++,student_id:ID.S,mentor_id:ID.M,from_mentor:true,kind:'task',body:{title:'பழைய பாடம்',std:[6],n:5,sp:45,due:'2026-01-01'},created_at:new Date().toISOString(),seen_at:null});
 await M.p.goto(U+'/#today');await M.p.reload();await M.p.waitForTimeout(3500);await M.clr();const mt=await M.p.textContent('#app');ok(/⚠/.test(mt),'Today shows the mentor card with alerts');
 await M.p.goto(U+'/#teach');await M.p.waitForTimeout(800);const at=await M.p.textContent('#app');ok(at.includes('பழைய பாடம்')&&/4 நாளா|4 days/.test(at),'alerts list overdue homework and app not opened');
 await M.p.screenshot({path:`${SHOT}/v28-alerts-${scheme}.png`,fullPage:true});
+// security: hostile data written by the other side must never run as code
+DB.sum[ID.S].data.wk.q='<img src=x onerror="window.__x=1">';DB.sum[ID.S].data.g={g:'A"><img src=x onerror=window.__x=1>'};DB.sum[ID.S].data.days[0].q='1"><img src=x onerror=window.__x=1>';DB.sum[ID.S].data.streak='<img src=x onerror=window.__x=1>';
+DB.msgs.push({id:seq++,student_id:ID.S,mentor_id:ID.M,from_mentor:true,kind:'task',body:{title:'t',n:'<img src=x onerror="window.__x=1">',sp:'"><img src=x onerror=window.__x=1>',due:'x'},created_at:new Date().toISOString(),seen_at:null});
+DB.msgs.push({id:seq++,student_id:ID.S,mentor_id:ID.M,from_mentor:true,kind:'target',body:{q:'<img src=x onerror=window.__x=1>',m:'"><svg onload=window.__x=1>'},created_at:new Date().toISOString(),seen_at:null});
+DB.msgs.push({id:seq++,student_id:ID.S,mentor_id:ID.M,from_mentor:true,kind:'voice',body:{p:'../../lb-uploads/x.pdf',d:'<b>x</b>'},created_at:new Date().toISOString(),seen_at:null});
+await M.p.goto(U+'/#teach');await M.p.reload();await M.p.waitForTimeout(3500);await M.clr();await M.p.click('[data-stu]');await M.p.waitForTimeout(600);
+const sS=DB.sum[ID.S];await S.p.goto(U+'/#today');await S.p.reload();await S.p.waitForTimeout(3500);await S.clr();
+ok(!(await M.p.evaluate(()=>window.__x))&&!(await S.p.evaluate(()=>window.__x)),'hostile summary / message data is not executed');
+ok(!(await S.p.$('[data-play="../../lb-uploads/x.pdf"]')),'bad voice path is dropped');
 // 8) student changes V to message permission, then removes M
 await S.p.goto(U+'/#mentors');await S.p.waitForTimeout(900);await S.p.selectOption(`[data-perm="${DB.links[1].id}"]`,'msg');await S.p.waitForTimeout(600);ok(DB.links[1].perm==='msg','permission changed by the student');
-await S.p.click(`[data-unlink="${DB.links[0].id}"]`);await S.p.waitForTimeout(900);ok(DB.links.length===1&&DB.links[0].mentor_id==='uV','student removed mentor M');
+await S.p.click(`[data-unlink="${DB.links[0].id}"]`);await S.p.waitForTimeout(900);ok(DB.links.length===1&&DB.links[0].mentor_id===ID.V,'student removed mentor M');
 await M.p.goto(U+'/#today');await M.p.waitForTimeout(200);await M.p.reload();await M.p.waitForTimeout(3200);await M.p.goto(U+'/#teach');await M.p.waitForTimeout(600);await M.clr();
 ok(!(await M.p.textContent('#app')).includes('செல்வி'),'removed mentor no longer sees the student');
 console.log(scheme,'errors S',S.errs,'M',M.errs,'V',V.errs);if(S.errs.length+M.errs.length+V.errs.length)fails.push('page errors');
