@@ -237,7 +237,7 @@ const termsOf=s=>META[s]?Object.keys(META[s].terms||{}).map(Number).sort():[];
 const iyalsOf=(s,t)=>META[s]&&META[s].terms[t]?Object.keys(META[s].terms[t]).map(Number).sort((a,b)=>a-b):[];
 
 /* ---------- Icons ---------- */
-const IP={send:'<path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/>',up:'<path d="M12 19V5"/><path d="m5 12 7-7 7 7"/><path d="M4 21h16"/>',home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+const IP={search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',send:'<path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/>',up:'<path d="M12 19V5"/><path d="m5 12 7-7 7 7"/><path d="M4 21h16"/>',home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
  quiz:'<path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
  cal:'<rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/>',
  set:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
@@ -303,6 +303,7 @@ function say(ta,en,force){
  return true}
 if(synth)synth.onvoiceschanged=()=>{};
 async function notify(title,body,tag){
+ if(qz&&!qz.done&&/^m[tj]/.test(tag||'')){(notify.q=notify.q||[]).push([title,body,tag]);return}
  try{if(!('Notification' in window)||Notification.permission!=='granted')return;
   const o={body,tag:tag||'padippu',renotify:true,icon:'icons/icon-192.png',badge:'icons/badge-96.png',vibrate:SM()==='mute'?[]:[300,150,300],data:{url:'./'}};
   const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();
@@ -579,32 +580,58 @@ function hfClick(id,d){
   setTimeout(()=>sayP(ok?(EN()?'Correct!':'சரி!'):(EN()?'Wrong. The answer is ':'தவறு. சரியான விடை: ')+(ok?'':ans(it.q)),hfLang()).then(()=>{if(hfAlive(tok)){qz.i++;hfRun()}}),300);return true}
  return false}
 function vToday(){
- const t=day(),g=+st.settings.goal||60,ws=waterSlots(),now=hm(),p=Math.min(1,t.min/g),C=2*Math.PI*48;
- const next=sortedSched().find(s=>s.t>=now&&!t.done.includes(s.id));
+ const t=day(),g=+st.settings.goal||60,ws=waterSlots(),p=Math.min(1,t.min/g),C=2*Math.PI*30;
  const date=new Date().toLocaleDateString(L('dateFmt'),{weekday:'long',day:'numeric',month:'long'});
- const m=missed();
  return `${top()}<div class="view">
- <section class="hero">${KOLAM}<p class="date">${esc(date)}</p><h1>${st.settings.name?L('hello')+esc(st.settings.name):L('app')}</h1>
-  <div class="hrow"><svg class="ring" viewBox="0 0 118 118" role="img" aria-label="${L('goalRing')} ${Math.round(p*100)}%"><circle cx="59" cy="59" r="48" fill="none" stroke="rgb(255 255 255/.18)" stroke-width="11"/><circle class="arc" cx="59" cy="59" r="48" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}" transform="rotate(-90 59 59)"/><text x="59" y="58" text-anchor="middle" font-family="Catamaran" font-weight="800" font-size="28" fill="#fff">${t.min}</text><text x="59" y="76" text-anchor="middle" font-family="Inter" font-size="11" fill="rgb(255 255 255/.8)">/ ${g} min</text></svg>
-  <div class="hstats"><div class="hs">${ic('flame',20)}<div><b>${streak()}</b> <span>${L('streakN',{n:''}).trim()}</span></div></div><div class="hs">${ic('drop',20)}<div><b>${t.water}</b> <span>/ ${ws.length} ${L('glasses')}</span></div></div><div class="hs">${ic('quiz',20)}<div><b>${t.tests}</b> <span>${L('testsN',{n:''}).trim()}</span></div></div></div></div></section>
+ <section class="hero td">${KOLAM}<div class="tdh"><div><p class="date">${esc(date)}</p><h1>${st.settings.name?L('hello')+esc(st.settings.name):L('app')}</h1></div>
+  <svg class="ring" viewBox="0 0 76 76" role="img" aria-label="${L('goalRing')} ${Math.round(p*100)}%"><circle cx="38" cy="38" r="30" fill="none" stroke="rgb(255 255 255/.2)" stroke-width="7"/><circle class="arc" cx="38" cy="38" r="30" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}" transform="rotate(-90 38 38)"/><text x="38" y="40" text-anchor="middle" font-family="Catamaran" font-weight="800" font-size="20" fill="#fff">${t.min}</text><text x="38" y="53" text-anchor="middle" font-family="Inter" font-size="9" fill="rgb(255 255 255/.8)">/ ${g} min</text></svg></div>
+  <div class="pills"><span>${ic('flame',16)}<b>${streak()}</b> ${L('pDays')}</span><span>${ic('quiz',16)}<b>${t.tests}</b> ${L('pTests')}</span><span>${ic('drop',16)}<b>${t.water}</b>/${ws.length}</span></div></section>
  <div class="sec stack">
- <button class="pri cta" id="sit"><span style="text-align:left"><span style="display:block">${L('sit')}</span><small style="font-weight:500;opacity:.8;font-size:13px">${L('sitSub')}</small></span><span class="go">${ic('play',20)}</span></button>
- ${cloudNudge()}
+ ${taskCard()}
  ${mtToday()}
- ${needCommit()?commitCard():''}
- ${teacherCard()}
- ${wkCard()}
- ${rcCard()}
- ${dueIds().length?`<button class="card" id="rvGo" style="width:100%;text-align:left;display:flex;gap:12px;align-items:center;border:1px solid var(--brand)"><span class="mi" style="width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--brandSoft);color:var(--brand);flex:none">${ic('cal',20)}</span><span style="flex:1"><b>${L('rvToday',{n:dueIds().length})}</b><br><span class="mute sm">${L('rvWhy')}</span></span>${ic('right',18)}</button>`:''}
- ${m.w||m.tasks.length||m.x.length?`<button class="card missed" id="showMiss" style="width:100%;text-align:left;display:block;border:1px solid var(--acc);font-weight:500"><p class="label" style="margin:0 0 6px;color:var(--acc)">${L('missT')}</p>${m.x.map(x=>`<p>${L('missEx',{t:esc(x.t+' '+x.name)})}</p>`).join('')}${m.w?`<p>${L('missWater',{n:m.w})}</p>`:''}${m.tasks.length?`<p>${L('missTask',{t:esc(m.tasks.map(lbl).slice(0,2).join(', '))+(m.tasks.length>2?' …':'')})}</p>`:''}</button>`:''}
- <div class="card"><div class="row" style="justify-content:space-between"><h3>${L('waterT2')}</h3><span class="mute">${L('ofGl',{a:t.water,b:ws.length})}</span></div>
-  <div class="drops" aria-hidden="true">${ws.map((_,i)=>`<i class="${i<t.water?'on':''}"></i>`).join('')}</div>
-  <button id="w1" style="width:100%">${ic('plus',18)} ${L('drank')}</button></div>
- <div class="card"><p class="label" style="margin:0 0 10px">${L('next')}</p>${next?`<div class="next"><div class="tbox">${next.t}</div><p style="font-weight:600">${esc(lbl(next))}</p></div>`:`<p class="mute">${L('dayDone')}</p>`}</div>
- ${installCard(true)}
- <a class="card" href="#settings" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit"><span class="mi" style="width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--brandSoft);color:var(--brand);flex:none">${ic('bell',20)}</span><p class="mute grow" style="flex:1">${L('openNote')}</p>${ic('right',18)}</a>
- </div></div>`;
+ </div>
+ ${planSec()}
+ <div class="sec stack">${teacherCard()}</div>
+ ${setupCard()}
+ <div class="sec"><div class="card wrow"><span class="wi">${ic('drop',20)}</span><span class="grow"><b>${L('waterT2')}</b> <span class="mute sm">${L('ofGl',{a:t.water,b:ws.length})}</span></span><button id="w1" aria-label="${esc(L('drank'))}">${ic('plus',18)} 1</button></div></div>
+ </div>`;
 }
+/* The one thing to do now: mentor homework, else revision due, else the 2-minute start. */
+function taskCard(){const me=meId(),hw=cloudOn()&&me&&asStudent().length?MT().msgs.filter(x=>x.from_mentor&&x.student_id===me&&x.kind==='task'&&!(st.tasks||{})[x.id]):[],dn=dueIds().length;
+ const from=x=>{const l=MT().links.find(l=>l.student_id===x.student_id&&l.mentor_id===x.mentor_id);return l?linkName(l):''};
+ const tg=cloudOn()&&me?MT().msgs.find(x=>x.from_mentor&&x.student_id===me&&x.kind==='target'):null;
+ let head,main,more=[];
+ if(hw.length){const x=hw[0],b=x.body||{},late=b.due&&b.due<dk();head=`📝 ${L('tdHw')}${from(x)?' · '+esc(from(x)):''}`;
+  main=`<h3>${esc(b.title||L('mTask'))}</h3><p class="mute sm">${L('mTaskL',{n:b.n||0,s:b.sp||0})}${b.due?' · '+L('mDue',{d:fmtD(b.due)}):''}${late?` · <span class="bad">${L('mLate')}</span>`:''}</p>
+  <button class="pri bigb" data-task="${x.id}">${ic('play',20)} ${L('mStart')}</button>`;
+  for(const y of hw.slice(1,3))more.push(`<button class="trow" data-task="${y.id}"><span>📝 ${esc((y.body||{}).title||L('mTask'))}</span>${ic('right',16)}</button>`);
+  if(dn)more.push(`<button class="trow" id="rvGo"><span>${ic('cal',16)} ${L('tdRvP',{n:dn})}</span>${ic('right',16)}</button>`)}
+ else if(dn){head=`${ic('cal',14)} ${L('tdRv')}`;main=`<h3>${L('tdRvP',{n:dn})}</h3><p class="mute sm">${L('rvWhy')}</p><button class="pri bigb" id="rvGo">${ic('play',20)} ${L('tdStart')}</button>`}
+ else{head=`⏱ ${L('tdTask')}`;main=`<h3>${L('sit')}</h3><p class="mute sm">${L('sitSub')}</p><button class="pri bigb" id="sit">${ic('play',20)} ${L('tdStart')}</button>`}
+ if(main.indexOf('id="sit"')<0)more.push(`<button class="trow" id="sit"><span>⏱ ${L('sit')}</span>${ic('right',16)}</button>`);
+ const tgt=tg?(()=>{const t=day(),q=st.hist.filter(h=>h.d===dk()).reduce((a,h)=>a+h.n,0),b=tg.body||{},pc=Math.min(100,Math.round(((b.q?q/b.q:1)+(b.m?t.min/b.m:1))*50));
+  return `<div class="tgt"><div class="row" style="justify-content:space-between"><span class="sm"><b>🎯 ${L('mTgt')}</b> ${L('mTgtL',{q:b.q||0,m:b.m||0})}</span><b class="sm">${pc}%</b></div><div class="bar"><i style="width:${pc}%"></i></div><span class="mbt">${L('mTgtNow',{q,m:t.min})}</span></div>`})():'';
+ return `<div class="card task"><p class="tk">${head}</p>${main}${tgt}${more.length?`<div class="tmore">${more.join('')}</div>`:''}</div>`}
+/* Today's plan: weekly summary, daily exams, next item, missed items – one group. */
+function planSec(){const t=day(),now=hm(),next=sortedSched().find(s=>s.t>=now&&!t.done.includes(s.id)),m=missed(),has=m.w||m.tasks.length||m.x.length;
+ const rows=[];
+ if(next)rows.push(`<div class="prow"><span class="tbox">${next.t}</span><span class="grow"><b>${esc(lbl(next))}</b><br><span class="mute sm">${L('next')}</span></span></div>`);
+ else rows.push(`<div class="prow"><span class="tbox">✓</span><span class="grow mute">${L('dayDone')}</span></div>`);
+ if(has)rows.push(`<button class="prow miss" id="showMiss"><span class="tbox">!</span><span class="grow"><b>${L('missT')}</b><br><span class="sm">${[...m.x.map(x=>esc(x.t+' '+x.name)),m.w?L('missWater',{n:m.w}):'',m.tasks.length?esc(m.tasks.map(lbl).slice(0,2).join(', '))+(m.tasks.length>2?' …':''):''].filter(Boolean).join(' · ')}</span></span>${ic('right',16)}</button>`);
+ return `<div class="sec"><p class="gh">${L('tdPlan')}</p><div class="stack">${wkCard()}${st.exams.length?rcCard():''}<div class="card plan">${rows.join('')}</div></div></div>`}
+/* Everything that only needs doing once (or weekly), in one card that disappears when done. */
+function setupCard(){const it=[],perm='Notification' in window?Notification.permission:'denied';
+ const row=(icn,title,sub,btn,done)=>({done,h:`<div class="srow${done?' done':''}"><span class="si">${done?ic('check',18):ic(icn,18)}</span><span class="grow"><b>${title}</b>${sub?`<br><span class="mute sm">${sub}</span>`:''}</span>${done?'':btn}</div>`});
+ if(cloudOn()&&st.cloudNo!==dk())it.push(row('up','☁️ '+L('cloudNudgeT'),L('cloudNudgeP'),`<span class="sb wide"><button class="ghost sm" id="cLater">${L('later')}</button><button class="pri sm" id="cGo">${L('cloudTurnOn')}</button></span>`,!!C().uid));
+ it.push(row('flame',L(st.commitAt?'recommitT':'firstT'),st.pledge&&!needCommit()?'“'+esc(st.pledge)+'”':'',`<button class="pri sm" id="plOpen">${L('suWrite')}</button>`,!needCommit()));
+ it.push(row('timer',L('xSetT'),'',`<button class="sm" id="xAdd">${ic('plus',16)}</button>`,!!st.exams.length));
+ if(perm!=='denied'||!standalone())it.push(row('bell',L('suNotif'),L('suNotifP'),`<button class="sm" id="nPerm">${L('suAllow')}</button>`,perm==='granted'||perm==='denied'));
+ it.push(row('phone',L('instT'),deferred?'':(isIOS?L('instIos'):L('instAnd')),deferred?`<button class="sm" id="inst">${ic('dl',16)}</button>`:'',standalone()));
+ const done=it.filter(x=>x.done).length;if(done===it.length)return '';
+ return `<div class="sec"><div class="card setup"><div class="row" style="justify-content:space-between"><p class="gh" style="margin:0">${L('tdSetup',{a:done,b:it.length})}</p><span class="sbar"><i style="width:${Math.round(done/it.length*100)}%"></i></span></div>
+ <div class="stack" style="gap:2px;margin-top:8px">${it.filter(x=>!x.done).map(x=>x.h).join('')}</div></div></div>`}
+function pledgeSheet(){sheet(`<div class="scrim" data-close="1"></div><div class="panel" role="dialog" aria-modal="true"><div class="in"><div class="grab"></div><h3>${L(st.commitAt?'recommitT':'firstT')}</h3><p class="mute" style="margin:6px 0 12px">${L(st.commitAt?'recommitP':'firstP')}</p>
+ <input id="pl" placeholder="${esc(L('pledgePh'))}" value="${esc(st.pledge)}"><button class="pri" id="plOk" style="width:100%;margin-top:10px">${ic('check',18)} ${L('commit')}</button></div></div>`)}
 function commitCard(){return `<div class="card" style="border-color:var(--acc)"><p class="label" style="margin:0 0 6px;color:var(--acc)">${L(st.commitAt?'recommitT':'firstT')}</p><p>${L(st.commitAt?'recommitP':'firstP')}</p>
  ${st.pledge?`<p class="mute" style="margin-top:8px">${L('lastPledge')} “${esc(st.pledge)}”</p>`:''}
  <input id="pl" style="margin-top:12px" placeholder="${esc(L('pledgePh'))}" value="${esc(st.pledge)}"><button class="pri" id="plOk" style="width:100%;margin-top:10px">${ic('check',18)} ${L('commit')}</button></div>`}
@@ -620,6 +647,7 @@ const pool=()=>{const s1=one(),t=tSel();return (Q||[]).filter(q=>inStd(q,F.std)&
 const stdChips=(attr,cur)=>`<div class="chips wrap">${`<button data-${attr}="all" aria-pressed="${!cur.length}">${L('all')}</button>`}${haveStds().map(s=>`<button data-${attr}="${s}" aria-pressed="${cur.includes(s)}">${esc(s?stdShort(s):L('community'))}</button>`).join('')}</div>`;
 const SPD=[45,30,20,10],exMin=n=>Math.max(1,Math.ceil(n*F.sp/60));
 const chip=(attr,val,cur,label)=>`<button data-${attr}="${esc(val)}" aria-pressed="${String(cur)===String(val)}">${esc(label)}</button>`;
+let fOpen=false,sOpen=false;
 function vTest(){
  if(qz)return qz.done?vResult():(qz.mode==='hf'||qz.mode==='hl')?vHF():vQ();
  if(!IX)return `${top()}<div class="view"><p class="mute">${L('loadingQ')}</p></div>`;
@@ -627,29 +655,34 @@ function vTest(){
  const wc=Object.keys(st.wrong).length,dn=dueIds().length,last=st.hist.slice(-6).reverse(),n=ready?pool().length:'…';
  const s1=one(),ts=s1!=null?termsOf(s1):[],t1=tSel();
  const lessons=s1!=null&&t1&&F.i?[...new Set(Q.filter(q=>q.s===s1&&q.t===t1&&q.i===F.i).map(q=>q.l))]:[];
+ const sum=[F.std.length?F.std.map(s=>s?stdShort(s):L('community')).join(', '):L('all')+' '+L('std'),s1!=null&&t1&&ts.length>1?L('term')+' '+t1:'',s1!=null&&t1&&F.i?L('iyal')+' '+F.i:'',F.l||'',F.s?L(SRC[F.s][0]):''].filter(Boolean).join(' · ');
+ const tile=(id,icn,cls,title,sub,on)=>`<button class="tile${cls?' '+cls:''}" id="${id}" ${on?'':'disabled'}><span class="mi">${ic(icn)}</span><b>${title}</b><small>${sub}</small></button>`;
  return `${top()}<div class="view">
- <section class="hero">${KOLAM}<p class="date">${L('testHero')}</p><h1 style="margin-bottom:6px">${L('testTitle')}</h1><p style="opacity:.85">${L('qCount',{n:totalQ()})}</p></section>
- <div class="sec filt">
-  ${srchBox()}
+ <section class="hero tst">${KOLAM}<p class="date">${L('testHero')}</p><h1>${L('testTitle')}</h1><p style="opacity:.85">${L('qCount',{n:totalQ()})}</p></section>
+ <div class="sec"><p class="gh">${L('modes')}</p><div class="tiles">
+  ${tile('pr','book','',L('practice'),L('prD'),n)}
+  ${tile('ex','timer','e',L('exN',{n:Math.min(F.n,n||0),m:exMin(F.n)}),L('exD'),n)}
+  ${tile('hfGo','vol','',`🎧 ${L('hfT')}`,L('hfD'),n)}
+  ${tile('rv','cal','',L('rvT')+(dn?' · '+dn:''),dn?L('rvD'):srsNext()?L('rvNext',{d:esc(srsNext())}):L('rvNone'),dn)}
+  ${tile('wr','redo','w',L('wrongOnly')+(wc?' · '+wc:''),wc?L('wrD'):L('noWrong'),wc)}
+ </div></div>
+ <div class="sec"><div class="card fsum">
+  <div class="row" style="flex-wrap:nowrap"><span class="grow"><span class="label" style="margin:0">${L('fltT')}</span><br><b>${esc(sum)}</b> <span class="mute sm">· <b id="qn">${n}</b> ${L('qCount',{n:''}).trim()}</span>${SK().length?`<br><span class="mute sm">${L('skipOn',{n:SK().length})} · <a href="#settings">${L('skipCh')}</a></span>`:''}</span>
+  <button class="ib" id="srchGo" aria-label="${esc(L('srchT'))}" aria-pressed="${!!(sOpen||F.qq)}">${ic('search',20)}</button><button id="fltGo" class="${fOpen?'pri':''}" style="flex:none">${fOpen?L('fltDone'):L('fltCh')}</button></div>
+  ${sOpen||F.qq?`<div class="filt" style="margin-top:12px">${srchBox()}</div>`:''}
+  ${fOpen?`<div class="filt" style="margin-top:14px">
   <div><p class="label">${L('std')} <span class="mute" style="text-transform:none;letter-spacing:0">· ${L('stdMulti')}</span></p>${stdChips('fstd',F.std)}</div>
   ${s1!=null&&ts.length>1?`<div><p class="label">${L('term')}</p><div class="chips">${chip('ft',0,F.t,L('all'))}${ts.map(t=>chip('ft',t,F.t,L('term')+' '+t)).join('')}</div></div>`:''}
   ${s1!=null&&t1?`<div><p class="label">${L('iyal')}</p><div class="chips">${chip('fi',0,F.i,L('all'))}${iyalsOf(s1,t1).map(i=>chip('fi',i,F.i,i+' · '+iyalName(s1,t1,i))).join('')}</div></div>`:''}
   ${lessons.length?`<div><p class="label">${L('lesson')}</p><div class="chips">${chip('fl','',F.l,L('all'))}${lessons.map(l=>chip('fl',l,F.l,l)).join('')}</div></div>`:''}
   <div><p class="label">${L('source')}</p><div class="chips">${chip('fs','',F.s,L('all'))}${Object.keys(SRC).map(k=>chip('fs',k,F.s,L(SRC[k][0]))).join('')}</div></div>
-  <p class="mute" style="padding:0 4px"><b style="color:var(--ink)">${n}</b> ${L('qCount',{n:''}).trim()}${SK().length?` · ${L('skipOn',{n:SK().length})} · <a href="#settings">${L('skipCh')}</a>`:''}</p>
- </div>
+  <div><p class="label">${L('exOpt')} · ${L('size')}</p><div class="chips">${[20,50,100].map(k=>chip('fn',k,F.n,k+' Q · '+exMin(k)+' min')).join('')}</div></div>
+  <div><p class="label">${L('speed')}</p><div class="chips">${SPD.map(k=>chip('fsp',k,F.sp,k+'s'+(k===45?' · '+L('spN'):k===10?' · '+L('spF'):''))).join('')}</div></div>
+  </div>`:''}
+ </div></div>
  ${exList()}
  ${mastery()}
- <div class="sec stack"><p class="label">${L('modes')}</p>
-  <button class="mode" id="pr" ${n?'':'disabled style="opacity:.55"'}><span class="mi">${ic('book')}</span><span><b>${L('practice')}</b><small>${L('prD')}</small></span>${ic('right',18)}</button>
-  <button class="mode" id="hfGo" ${n?'':'disabled style="opacity:.55"'}><span class="mi">${ic('vol')}</span><span><b>🎧 ${L('hfT')}</b><small>${L('hfD')}</small></span>${ic('right',18)}</button>
-  <div><div class="chips" style="margin-bottom:8px" aria-label="${esc(L('size'))}">${[20,50,100].map(k=>chip('fn',k,F.n,k+' Q · '+exMin(k)+' min')).join('')}</div>
-  <p class="label">${L('speed')}</p><div class="chips" style="margin-bottom:8px">${SPD.map(k=>chip('fsp',k,F.sp,k+'s'+(k===45?' · '+L('spN'):k===10?' · '+L('spF'):''))).join('')}</div>
-  <button class="mode e" id="ex" ${n?'':'disabled style="opacity:.55"'}><span class="mi">${ic('timer')}</span><span><b>${L('exN',{n:Math.min(F.n,n),m:exMin(F.n)})}</b><small>${L('exD')}</small></span>${ic('right',18)}</button></div>
-  <button class="mode" id="rv" ${dn?'':'disabled style="opacity:.55"'}><span class="mi">${ic('cal')}</span><span><b>${L('rvT')}${dn?' · '+dn:''}</b><small>${dn?L('rvD'):srsNext()?L('rvNext',{d:esc(srsNext())}):L('rvNone')}</small></span>${ic('right',18)}</button>
-  <button class="mode w" id="wr" ${wc?'':'disabled style="opacity:.55"'}><span class="mi">${ic('redo')}</span><span><b>${L('wrongOnly')}${wc?' · '+wc:''}</b><small>${wc?L('wrD'):L('noWrong')}</small></span>${ic('right',18)}</button></div>
- ${last.length?`<div class="sec"><p class="label">${L('recent')}</p><div class="card stack">${last.map(h=>{const p=Math.round(h.s/h.n*100);return `<div><div class="row" style="justify-content:space-between"><span class="sm mute">${esc(h.d)} · ${h.mode==='ex'?'Exam':L('pr')}</span><b>${h.s}/${h.n}</b></div><div class="bar" style="margin-top:6px"><i style="width:${p}%;background:${p>=70?'var(--ok)':'var(--acc)'}"></i></div></div>`}).join('')}</div></div>`:''}
- ${upCard()}
+ ${last.length?`<div class="sec"><p class="gh">${L('recent')}</p><div class="card stack">${last.map(h=>{const p=Math.round(h.s/h.n*100);return `<div><div class="row" style="justify-content:space-between"><span class="sm mute">${esc(h.d)} · ${h.mode==='ex'?'Exam':L('pr')}</span><b>${h.s}/${h.n}</b></div><div class="bar" style="margin-top:6px"><i style="width:${p}%;background:${p>=70?'var(--ok)':'var(--acc)'}"></i></div></div>`}).join('')}</div></div>`:''}
  <p class="mute sm sec" style="padding:0 4px">${L('qNote')}</p></div>`;
 }
 const mkQz=(mode,p,sp)=>({mode,items:p.map(q=>({q,opts:shuffle(q.o.map((t,j)=>({t,c:j===q.a}))),pick:null})),i:0,done:false,end:mode==='ex'?Date.now()+Math.max(1,Math.ceil(p.length*sp/60))*60e3:0});
@@ -954,7 +987,7 @@ function smSeg(){return `<div class="seg3" role="group" aria-label="${esc(L('smT
 function notifBtn(){const p=('Notification' in window)?Notification.permission:'denied';return p==='granted'?`<p class="sm" style="margin-top:10px">${L('allowedN')}</p>`:p==='denied'?`<p class="mute sm" style="margin-top:10px">${L('deniedN')}</p>`:`<button id="nPerm" style="width:100%;margin-top:10px">${L('allowN')}</button>`}
 function vSet(){const s=st.settings;
  return `${top()}<div class="view"><h1 style="margin:6px 0 16px">${L('nav')[3]}</h1>
- <div class="stack">${cloudCard()}${mtSetCard()}${installCard(false)}
+ <div class="stack">${cloudCard()}${mtSetCard()}${upCard()}${installCard(false)}
  <button class="card" id="shareApp" style="width:100%;text-align:left;display:flex;gap:12px;align-items:center"><span class="mi" style="width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--okSoft);color:var(--ok);flex:none">${ic('send',20)}</span><span style="flex:1"><b>${L('shareAppT')}</b><br><span class="mute sm">${L('shareAppP')}</span></span>${ic('right',18)}</button>
  <div class="card"><h3 style="margin-bottom:10px">${L('smT')}</h3>${smSeg()}<button id="tv" style="width:100%;margin-top:10px">${ic('vol',18)} ${L('testVoice')}</button>${notifBtn()}</div>
  <div class="card rem"><div class="row" style="gap:12px"><span style="width:44px;height:44px;border-radius:14px;background:rgb(255 255 255/.16);display:grid;place-items:center">${ic('bell')}</span><div style="flex:1"><h3>${L('remT')}</h3><p class="mute sm">${L('remSub')}</p></div></div>
@@ -1149,8 +1182,8 @@ function mtAlerts(){const out=[],today=dk(),me=meId();
 const vCache={};
 async function playVoice(path,btn){if(!VPATH.test(path))return;try{if(!vCache[path]){await sbFresh();const r=await fetch(`${CLOUD.url}/storage/v1/object/authenticated/lb-voice/${path.split('/').map(encodeURIComponent).join('/')}`,{headers:{apikey:CLOUD.key,Authorization:'Bearer '+C().at}});if(!r.ok)throw new Error('HTTP '+r.status);vCache[path]=URL.createObjectURL(await r.blob())}
  const a=new Audio(vCache[path]);if(btn)btn.disabled=true;a.onended=a.onerror=()=>{if(btn)btn.disabled=false};await a.play()}catch(e){if(btn)btn.disabled=false;toast(L('cloudFail')+' '+e.message)}}
-function bubble(x,showFrom){const me=meId(),mine=x.from_mentor?x.mentor_id===me:x.student_id===me,b=x.body||{},l=MT().links.find(l=>l.student_id===x.student_id&&l.mentor_id===x.mentor_id);
- const when=new Date(x.created_at).toLocaleString(L('dateFmt'),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+function bubble(x,showFrom,timeOnly){const me=meId(),mine=x.from_mentor?x.mentor_id===me:x.student_id===me,b=x.body||{},l=MT().links.find(l=>l.student_id===x.student_id&&l.mentor_id===x.mentor_id);
+ const when=new Date(x.created_at).toLocaleString(L('dateFmt'),timeOnly?{hour:'2-digit',minute:'2-digit'}:{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
  let inner='';
  if(x.kind==='text')inner=`<p>${esc(b.t||'')}</p>`;
  else if(x.kind==='react')inner=`<p style="font-size:26px;line-height:1.2">${esc(b.e||'')}</p>`;
@@ -1163,17 +1196,20 @@ function bubble(x,showFrom){const me=meId(),mine=x.from_mentor?x.mentor_id===me:
  return `<div class="mb${mine?' me':''}">${showFrom&&!mine?`<p class="mbt" style="margin-bottom:2px">${esc(l?linkName(l):'')}</p>`:''}${inner}<p class="mbt" style="margin-top:4px">${esc(when)}${mine&&x.seen_at?' · ✓✓':''}</p></div>`}
 /* ---------- student: Today card ---------- */
 function mtToday(){if(!cloudOn()||!meId())return '';const me=meId(),out=[],nl=MT().newL||{};
- for(const l of asStudent())if(nl[l.id])out.push(`<div class="card" style="border:1px solid var(--brand)"><p><b>👩‍🏫 ${esc(L('mJoinT',{n:l.mentor_name||'?'}))}</b></p><p class="mute sm" style="margin:4px 0 10px">${L('mJoinP')}</p><div class="two"><button class="ghost" data-unlink="${l.id}" style="color:var(--acc)">${L('mRemove')}</button><button class="pri" data-jok="${l.id}">${L('mJoinOk')}</button></div></div>`);
- if(asStudent().length){const ms=MT().msgs.filter(x=>x.from_mentor&&x.student_id===me);const un=ms.filter(x=>!x.seen_at);
-  const tg=ms.find(x=>x.kind==='target'),open=ms.filter(x=>x.kind==='task'&&!(st.tasks||{})[x.id]).slice(0,2);
-  const shown=[...un.filter(x=>x.kind!=='task'&&x.kind!=='target').slice(0,3),...open];
-  if(shown.length||tg){const t=day(),q=st.hist.filter(h=>h.d===dk()).reduce((a,h)=>a+h.n,0);
-   out.push(`<div class="card mtc"><div class="row" style="justify-content:space-between"><p class="label" style="margin:0">👩‍🏫 ${L('mT')}${un.length?` · ${L('mNew',{n:un.length})}`:''}</p><a class="mute sm" href="#mentors">${L('mOpen')} ›</a></div>
-   ${tg?`<div class="tgt"><b>🎯 ${L('mTgt')}</b> <span class="sm">${L('mTgtL',{q:tg.body.q||0,m:tg.body.m||0})}</span><div class="bar"><i style="width:${Math.min(100,Math.round(((tg.body.q?q/tg.body.q:1)+(tg.body.m?t.min/tg.body.m:1))*50))}%"></i></div><span class="mbt">${L('mTgtNow',{q,m:t.min})}</span></div>`:''}
-   <div class="stack" style="gap:8px;margin-top:8px">${shown.map(x=>bubble(x,true)).join('')}</div></div>`);
-   setTimeout(()=>mtSeen(un.filter(x=>x.kind!=='task').map(x=>x.id)),1500)}}
- if(asMentor().length){const al=mtAlerts();out.push(`<a class="card" href="#teach" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit"><span class="mi" style="width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--accSoft)">${ic('users',20)}</span><span class="grow"><b>${L('tT')}</b><br><span class="mute sm">${asMentor().length} · ${al.length?`⚠ ${al.length} ${L('tAlerts')}`:'✓'}</span></span>${ic('right',18)}</a>`)}
+ if(asStudent().length){const ms=MT().msgs.filter(x=>x.from_mentor&&x.student_id===me),un=ms.filter(x=>!x.seen_at),joins=asStudent().filter(l=>nl[l.id]);
+  const chat=x=>x.kind==='text'||x.kind==='react'||x.kind==='voice',newM=un.filter(chat).slice(0,3),shown=newM.length?newM:ms.filter(chat).slice(0,1);
+  const row=x=>{const l=MT().links.find(l=>l.student_id===x.student_id&&l.mentor_id===x.mentor_id),b=x.body||{},nm=l?linkName(l):'',when=new Date(x.created_at).toLocaleString(L('dateFmt'),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+   const body=x.kind==='text'?`<p>${esc(b.t||'')}</p>`:x.kind==='react'?`<p class="emo">${esc(b.e||'')}</p>`:`<button class="vbtn" data-play="${esc(b.p||'')}">${ic('play',16)} ${L('mPlay')} · ${Math.round(b.d||0)}s</button>`;
+   return `<div class="mrw${x.seen_at?'':' new'}"><span class="mav">${esc((nm||'?').trim().charAt(0).toUpperCase())}</span><div class="grow"><p class="mn"><b>${esc(nm)}</b> · ${esc(when)}</p>${body}</div></div>`};
+  out.push(`<div class="card mtc"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><p class="gh" style="margin:0">${ic('users',16)} ${L('mT')}${un.filter(chat).length?` <span class="badge">${un.filter(chat).length}</span>`:''}</p><a class="sm lnk" href="#mentors">${L('mAll')} ›</a></div>
+  ${joins.map(l=>`<div class="mjn"><p><b>${esc(L('mJoinT',{n:l.mentor_name||'?'}))}</b></p><p class="mute sm">${L('mJoinP')}</p><div class="row" style="justify-content:flex-end;gap:6px;margin-top:6px"><button class="ghost sm" data-unlink="${l.id}">${L('mRemove')}</button><button class="pri sm" data-jok="${l.id}">${L('mJoinOk')}</button></div></div>`).join('')}
+  ${shown.length?`<div class="mlist">${shown.map(row).join('')}</div>`:joins.length?'':`<p class="mute sm" style="margin-top:8px">${L('mNoMsgs')}</p>`}
+  ${newM.length?'':shown.length?`<p class="mute sm" style="margin-top:6px">✓ ${L('mNoNew')}</p>`:''}</div>`);
+  setTimeout(()=>mtSeen(un.filter(x=>x.kind!=='task').map(x=>x.id)),1500)}
+ if(asMentor().length){const al=mtAlerts();out.push(`<a class="card" href="#teach" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit"><span class="mi" style="width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--brandSoft);color:var(--brand)">${ic('users',20)}</span><span class="grow"><b>${L('tT')}</b><br><span class="mute sm">${asMentor().length} · ${al.length?`⚠ ${al.length} ${L('tAlerts')}`:'✓'}</span></span>${ic('right',18)}</a>`)}
  return out.join('')}
+/* A conversation, grouped by day: a small date line, then that day's messages with times only. */
+function thread(th){let d0='';return th.map(x=>{const d=new Date(x.created_at),k=d.toDateString(),hd=k!==d0?(d0=k,`<p class="dsep"><span>${esc(d.toLocaleDateString(L('dateFmt'),{weekday:'short',day:'numeric',month:'short'}))}</span></p>`):'';return hd+bubble(x,false,true)}).join('')}
 async function mtSeen(ids){ids=ids.filter(Boolean);if(!ids.length)return;try{await sbFetch(`/rest/v1/lb_msgs?id=in.(${ids.join(',')})`,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({seen_at:new Date().toISOString()})});for(const x of MT().msgs)if(ids.includes(x.id))x.seen_at=new Date().toISOString();saveLocal()}catch(e){}}
 /* ---------- student: Settings card + Mentors page ---------- */
 function mtSetCard(){if(!cloudOn())return '';const n=asStudent().length,s=asMentor().length;
@@ -1184,7 +1220,7 @@ function vMentors(){mtLoad();const me=meId();
  const mine=asStudent(),msgs=MT().msgs.filter(x=>x.student_id===me);
  return `${top()}<div class="view"><h1 style="margin:6px 0 6px">${L('mT')}</h1><p class="mute" style="margin-bottom:14px">${L('mP')}</p><div class="stack">
  ${mine.length?`<p class="label">${L('mMsgs')}</p>${mine.map(l=>{const th=msgs.filter(x=>x.mentor_id===l.mentor_id).slice(0,30).reverse();
-  return `<div class="card"><h3>${esc(l.mentor_name||L('mMentor'))}</h3><div class="thread">${th.length?th.map(x=>bubble(x)).join(''):`<p class="mute sm">${L('mNoMsgs')}</p>`}</div>
+  return `<div class="card"><h3>${esc(l.mentor_name||L('mMentor'))}</h3><div class="thread">${th.length?thread(th):`<p class="mute sm">${L('mNoMsgs')}</p>`}</div>
   <div class="row" style="gap:6px;margin-top:10px">${['🙏','👍','✅','😊'].map(e=>`<button class="ghost" data-sreact="${l.mentor_id}" data-e="${e}" style="min-height:40px;padding:0 10px;font-size:20px">${e}</button>`).join('')}</div>
   <div class="row" style="gap:8px;margin-top:8px"><input id="sr_${l.id}" maxlength="500" placeholder="${esc(L('mReply'))}"><button class="pri" data-sreply="${l.id}" style="flex:none">${ic('send',18)}</button></div></div>`}).join('')}`:''}
  <p class="label sec">${L('mMine')}</p><div class="card stack">${mine.length?mine.map(l=>`<div class="row" style="gap:10px;flex-wrap:wrap"><b class="grow">${esc(l.mentor_name||L('mMentor'))}</b>
@@ -1232,7 +1268,7 @@ function stuSheet(id){const l=MT().links.find(x=>x.id===+id);if(!l)return;tStu=l
   <p class="label" style="margin:12px 0 4px">${L('tDays')}</p><div class="bars" role="img" aria-label="${esc(L('tDays'))}">${d.days.map(x=>`<i title="${esc(x.k)}: ${x.q}" class="${x.x[1]?'miss':''}" style="height:${Math.max(4,Math.round(x.q/mx*56))}px"></i>`).join('')}</div>
   ${d.weak.length?`<p class="label" style="margin:12px 0 4px">${L('tWeak')}</p>${d.weak.map(w=>`<p class="sm">🎯 ${esc(w.n)} – ${w.p}%</p>`).join('')}`:''}
   ${d.hist.length?`<p class="label" style="margin:12px 0 4px">${L('tRecent')}</p>${d.hist.slice().reverse().slice(0,6).map(h=>`<p class="sm">${fmtD(h.d)} · ${h.mode==='ex'?'⏱':h.mode==='hf'?'🎧':'✏️'} ${h.s}/${h.n} (${Math.round(h.s/Math.max(1,h.n)*100)}%)</p>`).join('')}`:''}`:`<p class="mute">${L('tPend')}</p>`}
- <p class="label" style="margin:14px 0 6px">${L('mMsgs')}</p><div class="thread">${th.length?th.map(x=>bubble(x)).join(''):`<p class="mute sm">${L('mNoMsgs')}</p>`}</div>
+ <p class="label" style="margin:14px 0 6px">${L('mMsgs')}</p><div class="thread">${th.length?thread(th):`<p class="mute sm">${L('mNoMsgs')}</p>`}</div>
  <div class="stack" style="margin-top:10px">${l.perm==='msg'?composer('s'):`<p class="mute sm">👁 ${L('tViewOnly')}</p>`}
  <div class="row" style="gap:8px"><input id="tg_s" maxlength="40" value="${esc(l.grp||'')}" placeholder="${esc(L('tGrpPh'))}" aria-label="${esc(L('tGrp'))}"><button data-tgsave="${l.id}" style="flex:none">${L('tGrpSave')}</button></div>
  <button class="ghost" data-tunlink="${l.id}" style="color:var(--acc)">${L('mRemove')}</button></div></div></div>`)}
@@ -1298,12 +1334,22 @@ async function mtClick(b,id,d){
 document.addEventListener('change',async e=>{const c=e.target;if(!c.dataset||c.dataset.perm==null)return;try{await rpc('lb_set_perm',{p_link:+c.dataset.perm,p_perm:c.value});toast('✔');await mtLoad(true)}catch(err){toast(L('cloudFail')+' '+err.message)}});
 function mtJoinHash(){const m=/^#join=([A-Za-z2-9]{8})$/.exec(location.hash||'');if(!m)return false;const c=m[1].toUpperCase();if(meId())MT().pend=c;else{st.pendJoin=c;saveLocal()}history.replaceState(null,'','#teach');render();return true}
 
+/* ---- v2.9 Focus ---- */
+Object.assign(W,{
+ pDays:['நாள்','days'],pTests:['test','tests'],
+ tdTask:['இப்போதைக்கு ஒன்று','One thing now'],tdHw:['வீட்டுப்பாடம்','Homework'],tdRv:['மறுபார்வை','Revision'],tdRvP:['{n} கேள்விகள் மறுபார்வைக்கு காத்திருக்கு','{n} questions are due for revision'],tdStart:['தொடங்கு','Start'],
+ tdPlan:['இன்றைய திட்டம்','Today\'s plan'],tdSetup:['அமைப்பை முடியுங்க · {a}/{b}','Finish setup · {a}/{b}'],
+ suWrite:['எழுது','Write'],suNotif:['நினைவூட்டல் அனுமதி','Allow reminders'],suNotifP:['App மூடியிருந்தாலும் நினைவூட்ட','So reminders work when the app is closed'],suAllow:['அனுமதி','Allow'],
+ mAll:['எல்லாம் பார்','See all'],mNoNew:['புதிய செய்தி இல்லை','No new messages'],
+ fltT:['என்ன படிக்கப் போறீங்க','What you\'ll study'],fltCh:['மாற்று','Change'],fltDone:['முடிந்தது','Done'],exOpt:['தேர்வு அமைப்பு','Exam settings']
+});
 const views={today:vToday,test:vTest,plan:vPlan,settings:vSet,mentors:vMentors,teach:vTeach},NI=['home','quiz','cal','set'];
 function render(){const r=(location.hash||'#today').slice(1),v=views[r]?r:'today',en=EN();
  document.documentElement.lang=en?'en':'ta';document.title=L('app');
  document.querySelectorAll('nav a').forEach((a,i)=>{a.innerHTML=ic(NI[i],22)+'<span>'+L('nav')[i]+'</span>';a.toggleAttribute('aria-current',a.hash==='#'+v)});
  $('nav').style.display=qz&&!qz.done&&v==='test'?'none':'';
- $('app').innerHTML=views[v]();if(hf)hfStatus()}
+ $('app').innerHTML=views[v]();if(hf)hfStatus();
+ if(!(qz&&!qz.done)&&notify.q&&notify.q.length){const q=notify.q;notify.q=[];q.forEach(a=>notify(...a))}}
 let qqT=0;document.addEventListener('input',e=>{if(e.target.id!=='qq')return;clearTimeout(qqT);const v=e.target.value;qqT=setTimeout(()=>{F.qq=v.trim();saveLocal();ensureStds(F.std).then(()=>{render();const el=$('qq');if(el){el.focus();const n=el.value.length;try{el.setSelectionRange(n,n)}catch(_){}}})},350)});
 document.addEventListener('change',e=>{const c=e.target;if(c.id==='bkFile'&&c.files[0])return restore(c.files[0]);if(c.dataset&&c.dataset.skip){const a=SK(),k=c.dataset.skip,i=a.indexOf(k);if(c.checked&&i<0)a.push(k);if(!c.checked&&i>=0)a.splice(i,1);save();return}if(c.dataset&&c.dataset.mot){MOT()[c.dataset.mot]=c.checked;save();render()}});
 addEventListener('hashchange',()=>{if(mtJoinHash())return;if(hf&&location.hash!=='#test')hfEnd();scrollTo(0,0);render()});
@@ -1331,7 +1377,7 @@ document.addEventListener('click',async e=>{
  if(id==='sayT'||id==='tv'){unlock();const T=teacher();if(!say(T.l.join(' '),T.l.join(' '),true))toast('🔇');else if(!voiceFor(EN()?'en':'ta')&&!EN())toast(L('noVoice'));return}
  if(id==='showMiss')return missedReport(true);
  if(id==='w1'){t.water++;save();render();return toast(L('niceWater')+t.water+' / '+waterSlots().length)}
- if(id==='plOk'){st.pledge=$('pl').value.trim();st.commitAt=dk();save();render();return toast(L('committed'))}
+ if(id==='plOk'){st.pledge=$('pl').value.trim();st.commitAt=dk();save();unsheet();render();return toast(L('committed'))}
  if(/^c(Send|Back|Verify|Sync|Out|Later|Go)$/.test(id))return cloudClick(id);
  // updates
  if(id==='updNow')return applyUpd();
@@ -1350,6 +1396,10 @@ document.addEventListener('click',async e=>{
  if(id==='upOpen')return upSheet();if(d.ups!=null){upStd=+d.ups;document.querySelectorAll('[data-ups]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.ups===upStd));return}
  if(id==='upGo')return upGo();if(id==='upSignIn'){unsheet();location.hash='#settings';return}if(id==='upRefresh'){toast(L('refresh')+'…');return fetchUps(true)}
  if(d.tone){MOT().tone=d.tone;save();render();const sc=scold([L('exDefName')]);unlock();return say(sc[0],sc[1],true)}
+ // v2.9 focus
+ if(id==='fltGo'){fOpen=!fOpen;return render()}
+ if(id==='srchGo'){sOpen=!(sOpen||F.qq);if(!sOpen&&F.qq){F.qq='';saveLocal()}render();if(sOpen){const e=$('qq');e&&e.focus()}return}
+ if(id==='plOpen')return pledgeSheet();
  // test filters
  if(d.fstd!=null){if(d.fstd==='all')F.std=[];else{const v=+d.fstd,k=F.std.indexOf(v);k<0?F.std.push(v):F.std.splice(k,1)}F.t=0;F.i=0;F.l='';save();return render()}
  if(d.ft!=null){F.t=+d.ft;F.i=0;F.l='';save();return render()}

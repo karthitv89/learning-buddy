@@ -18,9 +18,9 @@ for(const scheme of ['light','dark']){
  await p.click('[data-obtpl=work]');await p.screenshot({path:S+scheme+'-ob4.png'});await p.click('#obN2');
  await p.waitForTimeout(600);await p.screenshot({path:S+scheme+'-today.png',fullPage:true});
  await p.goto(U+'/#test');await p.waitForTimeout(700);
- await p.click('[data-fstd="6"]');await p.waitForTimeout(150);await p.click('[data-ft="2"]');await p.click('[data-fi="2"]');await p.waitForTimeout(200);
+ await (async()=>{if(!(await p.$('[data-fstd]')))await p.click('#fltGo')})();await p.click('[data-fstd="6"]');await p.waitForTimeout(150);await (async()=>{if(!(await p.$('[data-fstd]')))await p.click('#fltGo')})();await p.click('[data-ft="2"]');await (async()=>{if(!(await p.$('[data-fstd]')))await p.click('#fltGo')})();await p.click('[data-fi="2"]');await p.waitForTimeout(200);
  await p.screenshot({path:S+scheme+'-test.png',fullPage:true});
- console.log(scheme,'filtered count',await p.textContent('.filt p.mute b'));
+ console.log(scheme,'filtered count',await p.textContent('#qn'));
  await p.click('#pr');await p.waitForTimeout(300);await p.click('[data-o="0"]');await p.waitForTimeout(300);
  await p.screenshot({path:S+scheme+'-q.png'});
  await p.click('[data-rep]');await p.waitForTimeout(300);await p.screenshot({path:S+scheme+'-report.png'});
@@ -47,9 +47,9 @@ for(const scheme of ['light','dark']){
  for(let i=0;i<40;i++){await p.click('[data-o="0"]');const f=await p.$('#fin');if(f){await f.click();break}await p.click('#nx')}
  await p.waitForTimeout(300);await p.goto(U+'/#today');await p.waitForTimeout(300);console.log(scheme,'after exam grade:',await p.textContent('.grade').catch(()=>'none'),'| week:',(await p.textContent('.rc .week')).replace(/\s+/g,' '));
  await p.goto(U+'/#settings');await p.waitForTimeout(300);await p.screenshot({path:S+scheme+'-settings2.png',fullPage:true});
- await p.goto(U+'/#test');await p.waitForTimeout(300);if(await p.$('#again'))await p.click('#again');await p.click('#upOpen');await p.waitForTimeout(200);await p.screenshot({path:S+scheme+'-upload.png'});await p.click('[data-close]',{position:{x:20,y:20}});
+ await p.goto(U+'/#test');await p.waitForTimeout(300);if(await p.$('#again'))await p.click('#again');await p.goto(U+'/#settings');await p.waitForTimeout(300);await p.click('#upOpen');await p.waitForTimeout(200);await p.screenshot({path:S+scheme+'-upload.png'});await p.click('[data-close]',{position:{x:20,y:20}});
  await p.goto(U+'/#settings');await p.waitForTimeout(400);await p.click('[data-sm=mute]');await p.waitForTimeout(4000);await p.screenshot({path:S+scheme+'-settings.png',fullPage:true});
- await p.goto(U+'/#test');await p.waitForTimeout(300);if(await p.$('#again'))await p.click('#again');await p.click('[data-fsp="10"]');await p.waitForTimeout(200);console.log(scheme,'speed btn:',(await p.textContent('#ex b')));await p.click('#ex');await p.waitForTimeout(300);await p.screenshot({path:S+scheme+'-exam.png'});
+ await p.goto(U+'/#test');await p.waitForTimeout(300);if(await p.$('#again'))await p.click('#again');await (async()=>{if(!(await p.$('[data-fstd]')))await p.click('#fltGo')})();await p.click('[data-fsp="10"]');await p.waitForTimeout(200);console.log(scheme,'speed btn:',(await p.textContent('#ex b')));await p.click('#ex');await p.waitForTimeout(300);await p.screenshot({path:S+scheme+'-exam.png'});
  await p.click('#quit');
  const sw=await p.evaluate(async()=>{const r=await navigator.serviceWorker.ready;return !!r.active});console.log('sw active',sw);await p.waitForTimeout(1500);
 

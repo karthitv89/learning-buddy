@@ -5,8 +5,8 @@ await ctx.route(U+'/**',r=>{let f=new URL(r.request().url()).pathname;if(f.endsW
 const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
 await p.addInitScript(()=>{localStorage['padippu.v1']=JSON.stringify({settings:{name:'T',lang:'ta',ob:true,sm:'mute'},sched:[],obAt:'2026-01-01T00:00'})});
 await p.goto(U+'/#test');await p.waitForTimeout(1500);if(await p.$('#mOk'))await p.click('#mOk');
-console.log('std chips:',(await p.$$eval('[data-fstd]',a=>a.map(x=>x.textContent))).join(','));console.log('total:',await p.textContent('.hero p:last-child'));
-await p.click('[data-fstd="10"]');await p.waitForTimeout(200);console.log('10 iyal chips:',(await p.$$('[data-fi]')).length,'count',await p.textContent('.filt p.mute b'));
-await p.click('[data-fstd="7"]');await p.waitForTimeout(200);console.log('7+10 count',await p.textContent('.filt p.mute b'),'term chips',(await p.$$('[data-ft]')).length);
+await (async()=>{if(!(await p.$('[data-fstd]')))await p.click('#fltGo')})();console.log('std chips:',(await p.$$eval('[data-fstd]',a=>a.map(x=>x.textContent))).join(','));console.log('total:',await p.textContent('.hero p:last-child'));
+await (async()=>{if(!(await p.$('[data-fstd]')))await p.click('#fltGo')})();await p.click('[data-fstd="10"]');await p.waitForTimeout(200);console.log('10 iyal chips:',(await p.$$('[data-fi]')).length,'count',await p.textContent('#qn'));
+await (async()=>{if(!(await p.$('[data-fstd]')))await p.click('#fltGo')})();await p.click('[data-fstd="7"]');await p.waitForTimeout(200);console.log('7+10 count',await p.textContent('#qn'),'term chips',(await p.$$('[data-ft]')).length);
 await p.click('#pr');await p.waitForTimeout(200);console.log('meta:',await p.textContent('p.label'));
 console.log('errors',errs);await b.close()})();

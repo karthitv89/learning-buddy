@@ -32,7 +32,7 @@ await p.click('#rSend');await p.waitForTimeout(600);
 const r1=REPS[0];console.log(scheme,'| anon report:',r1&&JSON.stringify({qid:r1.row.qid,kind:r1.row.kind,note:r1.row.note,auth:r1.auth,prefer:r1.prefer}),'| toast',await p.textContent('.toast').catch(()=>''));await p.click('#quit');await p.waitForTimeout(300);await p.click('#again');await p.waitForTimeout(300);
 // 2) upload without sign-in → asks to sign in
 await p.goto(U+'/#settings');await p.waitForTimeout(600);await clr();console.log(' github username field gone:',!(await p.$('#sGh')));
-await p.goto(U+'/#test');await p.waitForTimeout(600);await clr();
+await p.goto(U+'/#settings');await p.waitForTimeout(600);await clr();
 console.log(' old entry still listed:',(await p.textContent('body')).includes('old GitHub upload'));
 await p.click('#upOpen');await p.waitForTimeout(300);console.log(' sign-in prompt:',!!(await p.$('#upSignIn')),'file input:',!!(await p.$('#upF')));
 await p.click('#upSignIn');await p.waitForTimeout(400);console.log(' went to',await p.evaluate(()=>location.hash));
@@ -42,7 +42,7 @@ await p.fill('#cEmail','a@b.c');await p.click('#cSend');await p.waitForTimeout(3
 await p.goto(U+'/#test');await p.waitForTimeout(800);await clr();await p.click('#pr');await p.waitForTimeout(400);await clr();await p.click('[data-o="1"]');await p.waitForTimeout(300);await p.click('[data-rep]');await p.waitForTimeout(300);await p.click('#rSend');await p.waitForTimeout(600);
 await p.click('#quit');await p.waitForTimeout(300);await p.click('#again');await p.waitForTimeout(300);console.log(' signed report auth:',REPS[1]&&REPS[1].auth,REPS[1]&&REPS[1].prefer);
 // 4) upload: bad file, then good files
-await p.goto(U+'/#test');await p.waitForTimeout(600);await clr();await p.click('#upOpen');await p.waitForTimeout(300);
+await p.goto(U+'/#settings');await p.waitForTimeout(600);await clr();await p.click('#upOpen');await p.waitForTimeout(300);
 await p.click('[data-ups="7"]');await p.fill('#upS','7ஆம் வகுப்பு அறிவியல்');await p.fill('#upN','பக்கம் 1-10');
 await p.setInputFiles('#upF',[{name:'notes.txt',mimeType:'text/plain',buffer:Buffer.from('hi')}]);await p.click('#upGo');await p.waitForTimeout(300);console.log(' bad type toast:',await p.textContent('.toast').catch(()=>''),'| uploaded',OBJ.length);
 await p.setInputFiles('#upF',[{name:'பாடம் 1 (scan).pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF-1.4 test')},{name:'page2.JPG',mimeType:'image/jpeg',buffer:Buffer.alloc(2048,1)}]);
@@ -53,7 +53,7 @@ console.log(' objects:',OBJ.map(o=>o.p+' '+o.type+' '+o.n).join(' ; '));
 console.log(' paths ok:',OBJ.every(o=>/^u1\/\d+-[0-9a-f]{12}-[A-Za-z0-9_-]+\.(pdf|jpg)$/.test(o.p)),'| row:',JSON.stringify(UPS[0]&&{std:UPS[0].std,subject:UPS[0].subject,note:UPS[0].note,files:UPS[0].files.length,app_v:UPS[0].app_v}));
 // 5) admin updates status → refresh shows it and notifies
 UPS[0].status='added';UPS[0].added=42;UPS[0].reply='42 புதிய கேள்விகள் சேர்க்கப்பட்டன';REPS[1].row.status='fixed';
-await p.goto(U+'/#test');await p.waitForTimeout(600);await clr();await p.click('#upRefresh');await p.waitForTimeout(800);
+await p.goto(U+'/#settings');await p.waitForTimeout(600);await clr();await p.click('#upRefresh');await p.waitForTimeout(800);
 const rows=await p.$$eval('.uprow',a=>a.map(x=>x.textContent.replace(/\s+/g,' ').trim()));console.log(' rows:',rows.join(' || '));
 console.log(' notifications:',await p.evaluate(()=>window.__notes.length));
 await p.evaluate(()=>document.querySelector('#upRefresh').scrollIntoView());await p.screenshot({path:`${SHOT}/v27-status-${scheme}.png`});
