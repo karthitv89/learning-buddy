@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.6.1';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.7.0';
 const DEF={settings:{name:'',goal:60,wS:'07:00',wE:'21:00',wEvery:45,exam:'TNPSC Group 4',examDate:'',sound:true,sm:'',lang:'',ob:false,tpl:'home',gh:'',mot:{}},
  sched:null,days:{},commitAt:'',pledge:'',hist:[],wrong:{},first:'',qv:0,filt:{},exams:[],ups:{},seenV:''};
 let st;try{st=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||'{}'));st.settings=Object.assign({},DEF.settings,st.settings)}catch(e){st=JSON.parse(JSON.stringify(DEF))}
@@ -155,9 +155,9 @@ Object.assign(W,{
  rep:['⚠ பிழை சொல்லு','⚠ Report a mistake'],repT:['இந்தக் கேள்வியில் என்ன பிழை?','What is wrong with this question?'],
  repA:['விடை தவறு','The answer is wrong'],repQ:['கேள்வி தவறு / புரியல','The question is wrong / unclear'],repO:['விருப்பங்களில் பிழை (2 சரி / எழுத்துப் பிழை)','Problem in the options (two correct / typo)'],
  repNote:['சரியானது என்ன? (விருப்பப்பட்டா)','What is correct? (optional)'],repNotePh:['எ.கா.: பாடநூல் பக்கம் 12-ல் விடை “…”','e.g. Textbook page 12 says “…”'],
- repSend:['அனுப்பு','Send report'],repHow:['GitHub-ல் ஒரு பக்கம் திறக்கும் – “Submit new issue” அழுத்துங்க. (இலவச GitHub கணக்கு தேவை.) Admin சரிபார்த்து, அடுத்த update-ல் திருத்தப்படும்.','A GitHub page opens – tap “Submit new issue”. (Needs a free GitHub account.) The admin checks it and the fix comes in the next update.'],
+ repSend:['அனுப்பு','Send report'],repHow:['Report நேரடியா admin-க்குப் போகும் (எந்தக் கணக்கும் தேவையில்ல). சரிபார்த்து, அடுத்த update-ல் திருத்தப்படும்.','Your report goes straight to the admin (no account needed). It is checked and fixed in a coming update.'],
  repThx:['நன்றி! உங்க report பதிவாச்சு.','Thanks! Your report is recorded.'],repDone:['✔ ஏற்கனவே report செய்தீங்க','✔ Already reported'],
- repCopy:['GitHub கணக்கு இல்லையா? இந்த விவரத்தை நகலெடுத்து admin-க்கு WhatsApp பண்ணுங்க.','No GitHub account? Copy these details and send them to the admin.'],copy:['நகலெடு','Copy'],copied:['நகலெடுத்தாச்சு','Copied']
+ repCopy:['Internet இல்லையா? இந்த விவரத்தை நகலெடுத்து admin-க்கு அனுப்புங்க.','Offline? Copy these details and send them to the admin.'],copy:['நகலெடு','Copy'],copied:['நகலெடுத்தாச்சு','Copied']
 });
 Object.assign(W,{
  std:['வகுப்பு','Standard'],stdMulti:['பல தேர்வு செய்யலாம்','pick one or more'],community:['பயனர் கேள்விகள்','Community'],srcU:['பயனர்','User'],
@@ -182,18 +182,17 @@ Object.assign(W,{
  motRate:['மதிப்பீடு அட்டை (A+ … F, நட்சத்திரம்)','Report card (A+ … F, stars)'],motBadge:['தொடர் நாட்கள் + பதக்கங்கள்','Streak + badges'],
  motPen:['தண்டனை: தவறவிட்டா மறுநாள் +50% கேள்வி','Penalty: miss one → +50% questions next day'],motShare:['படிப்புத் துணைக்கு அறிக்கை அனுப்பு (WhatsApp)','Report to a study partner (WhatsApp)'],
  buddyL:['துணையின் WhatsApp எண் (விருப்பம்)','Partner\'s WhatsApp number (optional)'],buddyPh:['919876543210','919876543210'],
- ghL:['GitHub username (upload நிலை பார்க்க)','GitHub username (to see upload status)'],ghPh:['விருப்பம்','optional'],
+ upMine:['என் uploads / reports','My uploads / reports'],
  upT:['உங்க கேள்வி வங்கி / புத்தகம் அனுப்புங்க','Send your question bank / book'],upP:['PDF அல்லது புகைப்படம் அனுப்புங்க. Claude அதைப் படித்து, ஏற்கனவே இல்லாத கேள்விகளை மட்டும் எல்லாருக்கும் சேர்க்கும். நிலையை இங்கே பார்க்கலாம்.','Send a PDF or photos. Claude reads them, adds only new (non-duplicate) questions for everyone, and you can see the status here.'],
  upBtn:['கேள்விகள் / புத்தகம் upload செய்','Upload questions / a book'],other:['மற்றவை','Other'],refresh:['புதுப்பி','Refresh'],
  ups_wait:['காத்திருக்கு','waiting'],ups_proc:['படிக்கிறது','processing'],ups_added:['சேர்க்கப்பட்டது','added'],ups_help:['உதவி தேவை','needs your help'],ups_rej:['சேர்க்கல','not added'],ups_closed:['முடிந்தது','closed'],
- upGh:['{u} அனுப்பியவை','Sent by {u}'],upNoGh:['நிலை இங்கே தெரிய Settings-ல் GitHub username போடுங்க.','Add your GitHub username in Settings to see status here.'],upAll:['GitHub-ல் என் uploads / reports','My uploads / reports on GitHub'],
+ upNeedIn:['Upload செய்ய முதலில் Settings-ல் ☁️ Cloud backup-ல் sign in செய்யுங்க (உங்க கோப்புகள் உங்களுக்கும் admin-க்கும் மட்டும் தெரியும்).','To upload, first sign in to ☁️ Cloud backup in Settings (so your files are seen only by you and the admin).'],upFiles:['கோப்புகள் (PDF / படம், 10 வரை, ஒவ்வொன்றும் 30 MB வரை)','Files (PDF / photo, up to 10, 30 MB each)'],upBad:['PDF, JPG, PNG, WEBP மட்டும் – 30 MB-க்குள்','Only PDF, JPG, PNG, WEBP – under 30 MB'],upNeedF:['குறைந்தது ஒரு கோப்பு தேர்ந்தெடுங்க','Choose at least one file'],upSending:['அனுப்புகிறது… {i}/{n}','Uploading… {i}/{n}'],upFail:['அனுப்ப முடியல:','Upload failed:'],ups_fixed:['திருத்தப்பட்டது','fixed'],
  upSub:['பாடம் / புத்தகம்','Subject / book'],upSubPh:['எ.கா.: 7ஆம் வகுப்பு அறிவியல், TNPSC நடப்பு நிகழ்வுகள்','e.g. 7th Science, TNPSC current affairs'],
  upNote:['குறிப்பு (விருப்பம்)','Note (optional)'],upNotePh:['எ.கா.: பக்கம் 20–45 மட்டும்','e.g. only pages 20–45'],
- upSteps:[['“GitHub-ல் திற” அழுத்துங்க (இலவச GitHub கணக்கு தேவை).','பக்கத்தின் கீழே PDF / புகைப்படங்களை இழுத்து விடுங்க அல்லது இணைக்கவும்.','“Submit new issue” அழுத்துங்க.','தினமும் இரவு Claude படித்து, கேள்விகளைச் சேர்த்து, அங்கேயே பதில் எழுதும். சந்தேகம் இருந்தா உங்ககிட்ட கேட்கும்.'],
-  ['Tap “Open GitHub” (a free GitHub account is needed).','Drag & drop or attach the PDF / photos at the bottom of the page.','Tap “Submit new issue”.','Every night Claude reads it, adds the questions and replies there. If something is unclear it will ask you.']],
- upPrivT:['கவனிக்க:','Please note:'],upPriv:['Upload செய்யும் கோப்புகள் GitHub-ல் எல்லாருக்கும் தெரியும். தனிப்பட்ட விவரங்கள் (பெயர், phone, முகவரி, ID) உள்ள பக்கங்களை அனுப்பாதீங்க. பாடநூல் / குறிப்புகள் மட்டும்.','Uploaded files are public on GitHub. Do not send pages with personal details (name, phone, address, IDs) – only textbooks / notes.'],
- upGo:['GitHub-ல் திற','Open GitHub'],upNeedSub:['பாடம் / புத்தகம் பெயர் போடுங்க','Enter the subject / book name'],upThx:['நன்றி! கோப்புகளை இணைத்து Submit அழுத்துங்க.','Thanks! Attach the files and tap Submit.'],
- upNotT:['#{n} நிலை: {s}','#{n} status: {s}'],
+ upSteps:[['பாடம் / புத்தகம் பெயர் போட்டு, PDF / புகைப்படங்களைத் தேர்ந்தெடுங்க.','“அனுப்பு” அழுத்துங்க.','தினமும் இரவு Claude படித்து, புதிய கேள்விகளைச் சேர்க்கும். நிலை இங்கே தெரியும்.'],['Enter the subject / book name and choose the PDF / photos.','Tap “Upload”.','Every night Claude reads them and adds the new questions. The status shows here.']],
+ upPrivT:['கவனிக்க:','Please note:'],upPriv:['கோப்புகள் தனிப்பட்டவை – நீங்களும் admin-உம் மட்டுமே பார்க்க முடியும். ஆனாலும் தனிப்பட்ட விவரங்கள் (பெயர், phone, முகவரி, ID) உள்ள பக்கங்களை அனுப்பாதீங்க – பாடநூல் / குறிப்புகள் மட்டும்.','Files are private – only you and the admin can see them. Still, do not send pages with personal details (name, phone, address, IDs) – only textbooks / notes.'],
+ upGo:['அனுப்பு','Upload'],upNeedSub:['பாடம் / புத்தகம் பெயர் போடுங்க','Enter the subject / book name'],upThx:['அனுப்பியாச்சு ✔ இன்று இரவு Claude படிக்கும்.','Uploaded ✔ Claude reads it tonight.'],
+ upNotT:['{t} – நிலை: {s}','{t} – status: {s}'],
  bkT:['காப்புப் பிரதி (Backup)','Backup'],bkP:['உங்க முன்னேற்றம் இந்த phone-ல மட்டும் இருக்கு. Phone மாத்தினா / browser data அழிச்சா போயிடும் – வாரம் ஒரு தடவை backup எடுத்து Drive / WhatsApp-ல சேமிங்க.','Your progress lives only on this phone. A new phone or cleared browser data loses it – save a backup weekly to Drive / WhatsApp.'],
  bkOut:['Backup எடு','Save backup'],bkIn:['Restore','Restore'],bkLast:['கடைசி backup: {d}','Last backup: {d}'],bkDone:['Backup கோப்பு சேமிக்கப்பட்டது ✔','Backup file saved ✔'],bkAsk:['இந்த backup-ஆல இப்போ இருக்குற data மாற்றப்படும். சரியா?','This replaces the data on this phone with the backup. Continue?'],bkBad:['இது சரியான backup கோப்பு இல்ல','Not a valid backup file'],
  rvT:['மறுபார்வை (இன்று)','Revision due today'],rvD:['தவறியவை 1, 3, 7, 21 நாள் கழிச்சு திரும்ப வரும் – நினைவுல நிக்கும்','Wrong answers return after 1, 3, 7, 21 days – so they stick'],rvNone:['இன்னைக்கு மறுபார்வை இல்லை','Nothing due today'],rvNext:['அடுத்த மறுபார்வை: {d}','Next revision: {d}'],
@@ -480,12 +479,14 @@ const sayOne=(text,lang)=>new Promise(res=>{if(!synth)return setTimeout(res,600)
   u.onerror=e=>{if(hf&&e.error!=='interrupted'&&e.error!=='canceled'){hf.ttsErr=e.error||'error';hfStatus()}fin()};
   if(hf)(hf.utts=hf.utts||[]).push(u);if(synth.paused)synth.resume();synth.speak(u)}catch(e){if(hf){hf.ttsErr='exception';hfStatus()}res()}});
 /* Speak in short pieces: Chrome on Android drops long utterances. */
-async function sayP(text,lang){const parts=Array.isArray(text)?text:String(text).split(/(?<=[.?!])\s+/).filter(Boolean);for(const x of parts){if(!hf||hf.paused)return;await sayOne(x,lang)}if(hf&&hf.utts&&hf.utts.length>40)hf.utts=hf.utts.slice(-10)}
+async function sayP(text,lang){const parts=Array.isArray(text)?text:String(text).split(/(?<=[.?!])\s+/).filter(Boolean);for(const x of parts){if(!hf||hf.paused)return;if(typeof x==='number'){await new Promise(r=>setTimeout(r,x));continue}await sayOne(x,lang)}if(hf&&hf.utts&&hf.utts.length>40)hf.utts=hf.utts.slice(-10)}
 const hasTaVoice=()=>!synth||!synth.getVoices().length||!!voiceFor('ta');
 const TTS_HELP={ta:'இந்த போனில் தமிழ் குரல் இல்லை அல்லது வேலை செய்யவில்லை. Settings → Accessibility (அல்லது System → Languages) → Text-to-speech → Google → ⚙️ → Install voice data → தமிழ் – பதிவிறக்கி, ஆப்பை மறுபடி திறக்கவும்.',en:'Tamil voice missing or not working on this phone. Settings → Accessibility (or System → Languages) → Text-to-speech → Google → ⚙️ → Install voice data → Tamil. Then reopen the app.'};
 const hfLang=()=>EN()?'en':'ta';
 const hfAlive=tok=>hf&&hf.tok===tok&&!hf.paused;
-const qSpeech=it=>{const ab=EN()?['A','B','C','D']:LET_TA;return [it.q.q.replace(/____+/g,EN()?' blank ':' கோடிட்ட இடம் '),...it.opts.map((o,j)=>ab[j]+', '+o.t)]};
+/* Question, a clear pause, then each option as "letter … option" with a pause between options (numbers = pause in ms). */
+const qSpeech=it=>{const ab=EN()?['A','B','C','D']:LET_TA,out=[it.q.q.replace(/____+/g,EN()?' blank ':' கோடிட்ட இடம் '),1100];
+ it.opts.forEach((o,j)=>out.push(ab[j]+'.',250,o.t,j<it.opts.length-1?800:400));return out};
 /* Map what the user said to an option index, or a command. */
 const NUMW=[['ஒன்று','ஒன்னு','ஒண்ணு','முதல்','1','one','first','won'],['இரண்டு','ரெண்டு','இரண்டாவது','2','two','second','to','too'],['மூன்று','மூணு','மூன்றாவது','3','three','third','tree'],['நான்கு','நாலு','நான்காவது','4','four','fourth','for']];
 const LETW=[['அ','a','ay','eh','ஏ','எ'],['ஆ','b','bee','be','பி'],['இ','c','see','sea','si','சி'],['ஈ','d','dee','di','டி']];
@@ -765,34 +766,49 @@ function share(){const n=(MOT().buddy||'').replace(/\D/g,'');window.open(`https:
    A scheduled Claude job reads the attached PDF/photos, adds new (non-duplicate) questions to
    questions/community.json and reports status on the issue; the app shows that status here. ---------- */
 let upStd=0;
-function upCard(){const mine=Object.values(st.ups||{}).sort((a,b)=>b.n-a.n);
+function upCard(){const mine=Object.values(st.ups||{}).sort((a,b)=>(b.at||b.n||0)-(a.at||a.n||0));
  return `<div class="sec"><p class="label">${L('upT')}</p><div class="card stack">
  <p class="mute">${L('upP')}</p>
  <button id="upOpen" class="pri" style="width:100%">${ic('up',18)} ${L('upBtn')}</button>
- ${mine.length?`<div class="stack" style="gap:8px">${mine.slice(0,8).map(u=>`<a class="uprow" href="${esc(u.u)}" target="_blank" rel="noopener"><span class="xs ${u.s==='added'?'ok':u.s==='rej'?'bad':''}">${L('ups_'+u.s)}</span><span class="grow" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">#${u.n} ${esc(u.t)}</span>${ic('right',16)}</a>`).join('')}</div>`:''}
- ${st.settings.gh?`<p class="mute sm">${L('upGh',{u:esc(st.settings.gh)})} <button class="ghost" id="upRefresh" style="min-height:32px;padding:0 8px;font-size:13px">${L('refresh')}</button></p>`:`<p class="mute sm">${L('upNoGh')}</p>`}
- <a class="mute sm" href="https://github.com/${REPO}/issues?q=is%3Aissue+author%3A%40me" target="_blank" rel="noopener">${L('upAll')} ↗</a></div></div>`}
+ ${mine.length?`<p class="label" style="margin:4px 0 0">${L('upMine')}</p><div class="stack" style="gap:8px">${mine.slice(0,8).map(u=>`<div class="uprow" style="align-items:flex-start"><span class="xs ${u.s==='added'||u.s==='fixed'?'ok':u.s==='rej'?'bad':''}" style="flex:none;white-space:nowrap">${L('ups_'+u.s)}</span><span class="grow" style="min-width:0"><span style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${u.k==='rep'?'⚠ ':'📎 '}${esc(u.t)}</span>${u.r?`<span class="mute sm" style="display:block;margin-top:2px">${esc(u.r)}</span>`:''}</span></div>`).join('')}</div>`:''}
+ ${C().uid?`<p class="mute sm"><button class="ghost" id="upRefresh" style="min-height:32px;padding:0 8px;font-size:13px">${L('refresh')}</button></p>`:''}</div></div>`}
 function upSheet(){sheet(`<div class="scrim" data-close="1"></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="upT"><div class="in" style="max-height:86vh;overflow:auto"><div class="grab"></div>
  <h2 id="upT" style="margin-bottom:8px">${L('upBtn')}</h2>
- <p class="label">${L('std')}</p><div class="chips wrap">${[6,7,8,9,10,11,12,0].map(s=>`<button data-ups="${s}" aria-pressed="${upStd===s}">${s?s:L('other')}</button>`).join('')}</div>
+ ${cloudOn()&&C().uid?`<p class="label">${L('std')}</p><div class="chips wrap">${[6,7,8,9,10,11,12,0].map(s=>`<button data-ups="${s}" aria-pressed="${upStd===s}">${s?s:L('other')}</button>`).join('')}</div>
  <label class="label" for="upS" style="display:block;margin-top:12px">${L('upSub')}</label><input id="upS" placeholder="${esc(L('upSubPh'))}" maxlength="60">
  <label class="label" for="upN" style="display:block;margin-top:12px">${L('upNote')}</label><input id="upN" placeholder="${esc(L('upNotePh'))}" maxlength="200">
+ <label class="label" for="upF" style="display:block;margin-top:12px">${L('upFiles')}</label><input id="upF" type="file" multiple accept="application/pdf,image/jpeg,image/png,image/webp">
  <ol class="mute sm" style="margin:14px 0 0;padding-left:20px;line-height:1.6">${W.upSteps[EN()?1:0].map(x=>`<li>${x}</li>`).join('')}</ol>
  <div class="card" style="margin-top:12px;background:var(--accSoft);border-color:transparent"><p class="sm"><b>${L('upPrivT')}</b> ${L('upPriv')}</p></div>
- <button class="pri" id="upGo" style="width:100%;margin-top:14px">${L('upGo')} ↗</button></div></div>`)}
-function upGo(){const sub=$('upS').value.trim(),note=$('upN').value.trim();if(!sub)return toast(L('upNeedSub'));
- const body=[`### ${EN()?'Question bank upload':'கேள்வி வங்கி பதிவேற்றம்'}`,'',`- std: ${upStd||'other'}`,`- subject: ${sub}`,`- note: ${note||'-'}`,`- app: v${APPV}`,'',
-  '📎 '+(EN()?'Attach your PDF / photos BELOW this line (drag & drop, paste, or tap "Paste, drop, or click to add files"). Max 25 MB each. Big book? Send one chapter per upload.':'இந்த வரிக்குக் கீழே PDF / புகைப்படங்களை இணைக்கவும் (இழுத்து விடுங்கள், paste செய்யுங்கள், அல்லது "Paste, drop, or click to add files" அழுத்துங்கள்). ஒவ்வொன்றும் 25 MB வரை. பெரிய புத்தகம் என்றால் ஒரு பாடம் ஒரு upload.'),''].join('\n');
- const title=`[Question bank] ${upStd?'Std '+upStd:'Other'} – ${sub}`.slice(0,120);
- window.open(`https://github.com/${REPO}/issues/new?labels=bank-upload&title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`,'_blank','noopener');unsheet();toast(L('upThx'))}
-/* Status of my uploads and question reports, read from the public GitHub API (needs the user's GitHub username). */
-const upState=(lb,state)=>lb.includes('added')?'added':lb.includes('needs-help')||lb.includes('needs-check')?'help':lb.includes('rejected')||lb.includes('duplicate')||lb.includes('wontfix')?'rej':lb.includes('processing')?'proc':state==='closed'?'closed':'wait';
-async function fetchUps(force){const u=st.settings.gh;if(!u||!navigator.onLine)return;if(!force&&st.upsAt&&Date.now()-st.upsAt<3*3600e3)return;
- try{const r=await fetch(`https://api.github.com/repos/${REPO}/issues?state=all&creator=${encodeURIComponent(u)}&per_page=40`,{headers:{Accept:'application/vnd.github+json'}});if(!r.ok)return;
-  const a=await r.json(),old=st.ups||{},now={};
-  for(const i of a){const lb=(i.labels||[]).map(l=>l.name),k=lb.includes('bank-upload')?'up':lb.includes('question-report')?'rep':null;if(!k)continue;
-   const s=upState(lb,i.state);now[i.number]={n:i.number,k,t:i.title.replace(/^\[[^\]]*\]\s*/,''),s,c:i.comments,u:i.html_url};
-   const o=old[i.number];if(o&&(o.s!==s||o.c!==i.comments))notify(L('upNotT',{n:i.number,s:L('ups_'+s)}),now[i.number].t,'up'+i.number)}
+ <p id="upMsg" class="sm" role="status" style="margin-top:10px"></p>
+ <button class="pri" id="upGo" style="width:100%;margin-top:8px">${ic('up',18)} ${L('upGo')}</button>`
+ :`<p class="mute" style="margin:8px 0 14px">${L('upNeedIn')}</p><button class="pri" id="upSignIn" style="width:100%">☁️ ${L('cloudTurnOn')}</button>`}</div></div>`)}
+const UP_TYPES={'application/pdf':'pdf','image/jpeg':'jpg','image/png':'png','image/webp':'webp'},UP_MAX=30*1024*1024;
+const rnd=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(b=>b.toString(16).padStart(2,'0')).join('');
+let upBusy=false;
+async function upGo(){if(upBusy)return;const sub=$('upS').value.trim(),note=$('upN').value.trim(),fs=[...($('upF').files||[])];
+ if(!sub)return toast(L('upNeedSub'));if(!fs.length)return toast(L('upNeedF'));if(fs.length>10||fs.some(f=>!UP_TYPES[f.type]||f.size>UP_MAX||!f.size))return toast(L('upBad'));
+ if(!C().uid)return upSheet();upBusy=true;const btn=$('upGo'),msg=$('upMsg');btn.disabled=true;const paths=[];
+ try{await sbFresh();const uid=C().uid;
+  for(let i=0;i<fs.length;i++){const f=fs[i];msg.textContent=L('upSending',{i:i+1,n:fs.length});
+   const base=(f.name.replace(/\.[^.]*$/,'').normalize('NFKD').replace(/[^A-Za-z0-9_-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40))||'file';
+   const path=`${uid}/${Date.now()}-${rnd(6)}-${base}.${UP_TYPES[f.type]}`;
+   const r=await fetch(`${CLOUD.url}/storage/v1/object/lb-uploads/${path}`,{method:'POST',headers:{apikey:CLOUD.key,Authorization:'Bearer '+C().at,'Content-Type':f.type,'x-upsert':'false'},body:f});
+   if(!r.ok){let m='HTTP '+r.status;try{const j=await r.json();m=j.message||j.error||m}catch(e){}throw new Error(m)}
+   paths.push(path)}
+  const row=await sbFetch('/rest/v1/lb_uploads',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({std:upStd,subject:sub,note,files:paths,app_v:APPV})});
+  const u=Array.isArray(row)?row[0]:row;if(u&&u.id){st.ups=st.ups||{};st.ups['u'+u.id]={k:'up',id:u.id,t:(upStd?upStd+' · ':'')+sub,s:'wait',r:'',at:Date.now()};save()}
+  unsheet();toast(L('upThx'));render()}
+ catch(e){msg.textContent=L('upFail')+' '+e.message;btn.disabled=false}
+ upBusy=false}
+/* Status of my uploads and question reports, read from Supabase (row-level security: each user sees only their own rows). */
+const upMap={new:'wait',processing:'proc',added:'added','needs-help':'help',rejected:'rej'},repMap={open:'wait',fixed:'fixed',rejected:'rej','needs-check':'help'};
+async function fetchUps(force){if(!cloudOn()||!C().uid||!navigator.onLine)return;if(!force&&st.upsAt&&Date.now()-st.upsAt<3*3600e3)return;
+ try{const [ups,reps]=await Promise.all([sbFetch('/rest/v1/lb_uploads?select=id,std,subject,status,added,reply,created_at&order=id.desc&limit=30'),sbFetch('/rest/v1/lb_reports?select=id,qid,kind,status,reply,created_at&order=id.desc&limit=30')]);
+  const old=st.ups||{},now={};for(const k in old)if(/^\d+$/.test(k))now[k]=old[k];   // keep old GitHub-era entries as they were
+  const put=(key,o)=>{const p=old[key];now[key]=o;if(p&&(p.s!==o.s||(p.r||'')!==(o.r||'')))notify(L('upNotT',{t:o.t,s:L('ups_'+o.s)}),o.r||'',key)};
+  for(const u of ups||[])put('u'+u.id,{k:'up',id:u.id,t:(u.std?u.std+' · ':'')+u.subject+(u.added?` (+${u.added})`:''),s:upMap[u.status]||'wait',r:u.reply||'',at:Date.parse(u.created_at)||0});
+  for(const x of reps||[])put('r'+x.id,{k:'rep',id:x.id,t:`${x.qid} · ${W[x.kind]?L(x.kind):x.kind}`,s:repMap[x.status]||'wait',r:x.reply||'',at:Date.parse(x.created_at)||0});
   st.ups=now;st.upsAt=Date.now();save();if((location.hash||'')==='#test'&&!qz)render()}catch(e){}}
 
 /* ---------- App updates: installed apps are told when a new version is deployed ---------- */
@@ -902,11 +918,13 @@ function repSheet(id){const q=QBY(id);if(!q)return;st.reps=st.reps||{};
  <button class="pri" id="rSend" data-rid="${q.id}" style="width:100%;margin-top:14px">${L('repSend')}</button>
  <p class="mute sm" style="margin-top:10px">${L('repHow')}</p>
  <p class="mute sm" style="margin-top:10px">${L('repCopy')} <button class="ghost" id="rCopy" data-rid="${q.id}" style="min-height:36px;padding:4px 10px;font-size:14px;color:var(--brand)">${L('copy')}</button></p></div></div>`)}
-function sendRep(id,copyOnly){const q=QBY(id);if(!q)return;const kind=(document.querySelector('input[name=rk]:checked')||{}).value||'repA',note=$('rN').value.trim(),body=repText(q,kind,note);
+async function sendRep(id,copyOnly){const q=QBY(id);if(!q)return;const kind=(document.querySelector('input[name=rk]:checked')||{}).value||'repA',note=$('rN').value.trim().slice(0,300),body=repText(q,kind,note);
  if(copyOnly){navigator.clipboard?.writeText(body).then(()=>toast(L('copied'))).catch(()=>toast(body.slice(0,80)));return}
- const title=`[கேள்வி ${q.id}] ${W[kind][1]}: ${q.q.slice(0,60)}`;
- const u=`https://github.com/${REPO}/issues/new?labels=question-report&title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
- window.open(u,'_blank','noopener');st.reps[q.id]=dk();save();unsheet();toast(L('repThx'))}
+ if(!cloudOn()||!navigator.onLine)return toast(L('repCopy'));const b=$('rSend');if(b)b.disabled=true;
+ try{const signed=!!C().uid;const row=await sbFetch('/rest/v1/lb_reports',{method:'POST',headers:{Prefer:signed?'return=representation':'return=minimal'},body:JSON.stringify({qid:q.id,kind,note,app_v:APPV})},signed);
+  const r=Array.isArray(row)?row[0]:null;if(r&&r.id){st.ups=st.ups||{};st.ups['r'+r.id]={k:'rep',id:r.id,t:`${q.id} · ${L(kind)}`,s:'wait',r:'',at:Date.now()}}
+  st.reps[q.id]=dk();save();unsheet();toast(L('repThx'))}
+ catch(e){if(b)b.disabled=false;toast(L('cloudFail')+' '+e.message)}}
 
 /* ---------- Schedule (tap a time to change it) ---------- */
 function vPlan(){const t=day(),now=hm(),S2=sortedSched(),nx=S2.find(s=>s.t>=now&&!t.done.includes(s.id));
@@ -950,7 +968,6 @@ function vSet(){const s=st.settings;
   <div class="li"><label for="sG">${L('goal')}</label><input id="sG" type="number" min="10" step="5" value="${esc(s.goal)}"></div>
   <div class="li"><label for="sE">${L('examL')}</label><input id="sE" value="${esc(s.exam)}" style="max-width:220px;text-align:right"></div>
   <div class="li"><label for="sD">${L('examD')}</label><input id="sD" type="date" value="${esc(s.examDate)}"></div>
-  <div class="li"><label for="sGh">${L('ghL')}</label><input id="sGh" value="${esc(s.gh)}" placeholder="${esc(L('ghPh'))}" autocapitalize="off" autocomplete="off" spellcheck="false" style="max-width:170px;text-align:right"></div></div>
  <p class="label sec">${L('waterT')}</p><div class="list">
   <div class="li"><label for="wS">${L('from')}</label><input id="wS" type="time" value="${s.wS}"></div>
   <div class="li"><label for="wE">${L('to')}</label><input id="wE" type="time" value="${s.wE}"></div>
@@ -1064,8 +1081,8 @@ document.addEventListener('click',async e=>{
  if(id==='xTog'&&xe){xCollect();xe.on=!xe.on;return xSave()}
  if(id==='share')return share();
  // uploads
- if(id==='upOpen')return upSheet();if(d.ups!=null){upStd=+d.ups;const v=[$('upS').value,$('upN').value];upSheet();$('upS').value=v[0];$('upN').value=v[1];return}
- if(id==='upGo')return upGo();if(id==='upRefresh'){toast(L('refresh')+'…');return fetchUps(true)}
+ if(id==='upOpen')return upSheet();if(d.ups!=null){upStd=+d.ups;document.querySelectorAll('[data-ups]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.ups===upStd));return}
+ if(id==='upGo')return upGo();if(id==='upSignIn'){unsheet();location.hash='#settings';return}if(id==='upRefresh'){toast(L('refresh')+'…');return fetchUps(true)}
  if(d.tone){MOT().tone=d.tone;save();render();const sc=scold([L('exDefName')]);unlock();return say(sc[0],sc[1],true)}
  // test filters
  if(d.fstd!=null){if(d.fstd==='all')F.std=[];else{const v=+d.fstd,k=F.std.indexOf(v);k<0?F.std.push(v):F.std.splice(k,1)}F.t=0;F.i=0;F.l='';save();return render()}
@@ -1094,7 +1111,7 @@ document.addEventListener('click',async e=>{
  // settings
  if(id==='wkX'){st.wkSeen=wkEnd();save();return render()}
  if(id==='wkSh')return wkShare();
- if(id==='sv'){const s=st.settings;s.name=$('sN').value.trim();s.goal=Math.max(10,+$('sG').value||60);s.exam=$('sE').value.trim();s.examDate=$('sD').value;s.wS=$('wS').value||'07:00';s.wE=$('wE').value||'21:00';s.wEvery=Math.max(15,+$('wV').value||45);s.gh=$('sGh').value.trim().replace(/^@/,'').replace(/[^A-Za-z0-9-]/g,'');if($('sB'))MOT().buddy=$('sB').value.trim();save();fetchUps(true);render();return toast(L('saved'))}
+ if(id==='sv'){const s=st.settings;s.name=$('sN').value.trim();s.goal=Math.max(10,+$('sG').value||60);s.exam=$('sE').value.trim();s.examDate=$('sD').value;s.wS=$('wS').value||'07:00';s.wE=$('wE').value||'21:00';s.wEvery=Math.max(15,+$('wV').value||45);if($('sB'))MOT().buddy=$('sB').value.trim();save();fetchUps(true);render();return toast(L('saved'))}
  if(id==='ics')return downloadIcs();
  if(id==='reOb')return showOb();
  if(id==='bkOut')return backup();if(id==='bkIn')return $('bkFile').click();

@@ -1,8 +1,8 @@
 {
- "v": "2.6.1",
- "sw": "padippu-v2.6.1",
+ "v": "2.7.0",
+ "sw": "padippu-v2.7.0",
  "notes": {
-  "ta": "🎧 கை இல்லா பயிற்சி சரிசெய்தல்: கேள்வி வாசிக்காத பிரச்சனை சரி. குரல் வேலை செய்யாவிட்டால் காரணத்தையும் தீர்வையும் காட்டும். \"🔊 குரலைச் சோதி\" பொத்தான் சேர்க்கப்பட்டது.",
-  "en": "🎧 Hands-free fix: questions are read aloud reliably; if the voice fails the app now shows why and how to fix it. Added a \"Test the voice\" button."
+  "ta": "📤 பிழை சொல்வதும் கேள்வி வங்கி upload-உம் இப்போ app-லேயே – GitHub கணக்கு தேவையில்ல. Upload கோப்புகள் தனிப்பட்டவை. நிலை app-ல் தெரியும்.",
+  "en": "📤 Reporting a mistake and uploading a question bank now happen inside the app – no GitHub account needed. Uploaded files are private, and their status shows in the app."
  }
 }
