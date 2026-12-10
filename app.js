@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.5.1';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.6.0';
 const DEF={settings:{name:'',goal:60,wS:'07:00',wE:'21:00',wEvery:45,exam:'TNPSC Group 4',examDate:'',sound:true,sm:'',lang:'',ob:false,tpl:'home',gh:'',mot:{}},
  sched:null,days:{},commitAt:'',pledge:'',hist:[],wrong:{},first:'',qv:0,filt:{},exams:[],ups:{},seenV:''};
 let st;try{st=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||'{}'));st.settings=Object.assign({},DEF.settings,st.settings)}catch(e){st=JSON.parse(JSON.stringify(DEF))}
@@ -455,6 +455,114 @@ function wkCard(){const end=wkEnd();if(!end||st.wkSeen===end)return '';const w=w
  <button id="wkSh" style="width:100%;margin-top:10px">${ic('send',18)} ${L('wkShare')}</button>`:`<p class="mute" style="margin-top:8px">${L('wkNone')}</p>`}</div>`}
 function wkShare(){const w=wkStats(wkEnd()||dk()),t=L('wkTxt',{nm:nmc()?nmc()+' ':'',q:w.q,a:w.a,m:w.min,d:w.days})+'\nhttps://karthitv89.github.io/learning-buddy/';
  if(navigator.share)navigator.share({text:t}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}
+/* ---- v2.6 Hands-free: reads questions aloud; voice-answer mode listens for the answer, listen-only mode reads the answer. ---- */
+Object.assign(W,{
+ hfT:['கை இல்லா பயிற்சி','Hands-free practice'],hfD:['சமைக்கும்போதும் வேலை செய்யும்போதும் – கேள்வியைக் கேட்டு, குரலால் பதில் சொல்லுங்கள்','While cooking or working – listen and answer by voice'],
+ hfMode:['முறை','Mode'],hfVoice:['🎙️ குரல் பதில்','🎙️ Answer by voice'],hfVoiceD:['"அ", "ஒன்று" அல்லது விடையையே சொல்லுங்கள்','Say "A", "one" or the answer itself'],
+ hfListen:['🎧 கேட்க மட்டும்','🎧 Listen only'],hfListenD:['கேள்வி, பிறகு விடை – பேசத் தேவையில்லை','Question, then the answer – no speaking needed'],
+ hfSecs:['பதில் சொல்ல நேரம்','Time to answer'],hfExp:['விளக்கத்தையும் படி','Also read the explanation'],hfN:['கேள்விகள்','Questions'],
+ hfStart:['தொடங்கு','Start'],hfNoMic:['இந்த உலாவியில் குரல் அறிதல் இல்லை. Android-இல் Chrome பயன்படுத்துங்கள் – அல்லது "கேட்க மட்டும்" முறை.','Voice answers need Chrome on Android. You can still use "Listen only".'],
+ hfNoTts:['இந்தப் போனில் வாசிக்கும் குரல் இல்லை','This phone has no text-to-speech voice'],
+ hfTips:['குறிப்பு: இணையம் தேவை · ஆப் திறந்தே இருக்கட்டும் · கட்டளைகள்: "மீண்டும்", "அடுத்து", "நிறுத்து"','Tips: needs internet · keep the app open · commands: "repeat", "next", "stop"'],
+ hfSpeak:['வாசிக்கிறேன்…','Reading…'],hfHear:['கேட்கிறேன்… {s} வி','Listening… {s}s'],hfThink:['யோசியுங்கள்…','Think…'],hfHeard:['கேட்டது: {t}','Heard: {t}'],
+ hfRep:['மீண்டும்','Repeat'],hfSkip:['அடுத்து','Skip'],hfStop:['நிறுத்து','Stop'],hfPause:['இடைநிறுத்து','Pause'],hfResume:['தொடர்','Resume'],
+ hfDone:['கை இல்லா பயிற்சி முடிந்தது','Hands-free session finished'],hfMicErr:['மைக் அனுமதி இல்லை – "கேட்க மட்டும்" முறைக்கு மாறுகிறேன்','No microphone permission – switching to "Listen only"']
+});
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const HF=()=>st.hf||(st.hf={m:SR?'v':'l',s:15,x:true,n:20});
+let hf=null;   // running session state
+const LET_TA=['அ','ஆ','இ','ஈ'];
+const sayP=(text,lang)=>new Promise(res=>{if(!synth)return setTimeout(res,600);let v=voiceFor(lang);if(!v&&lang==='ta'&&synth.getVoices().length)v=null;
+ try{const u=new SpeechSynthesisUtterance(text);u.lang=lang==='ta'?'ta-IN':'en-IN';if(v)u.voice=v;u.rate=lang==='ta'?.92:1;let done=false;const fin=()=>{if(!done){done=true;clearTimeout(t);res()}};
+  const t=setTimeout(fin,Math.min(60e3,2500+text.length*140));u.onend=fin;u.onerror=fin;hf&&(hf.utt=u);synth.speak(u)}catch(e){res()}});
+const hfLang=()=>EN()?'en':'ta';
+const hfAlive=tok=>hf&&hf.tok===tok&&!hf.paused;
+const qSpeech=it=>{const ab=EN()?['A','B','C','D']:LET_TA;return it.q.q.replace(/____+/g,EN()?' blank ':' கோடிட்ட இடம் ')+'. '+it.opts.map((o,j)=>ab[j]+'. '+o.t).join('. ')};
+/* Map what the user said to an option index, or a command. */
+const NUMW=[['ஒன்று','ஒன்னு','ஒண்ணு','முதல்','1','one','first','won'],['இரண்டு','ரெண்டு','இரண்டாவது','2','two','second','to','too'],['மூன்று','மூணு','மூன்றாவது','3','three','third','tree'],['நான்கு','நாலு','நான்காவது','4','four','fourth','for']];
+const LETW=[['அ','a','ay','eh','ஏ','எ'],['ஆ','b','bee','be','பி'],['இ','c','see','sea','si','சி'],['ஈ','d','dee','di','டி']];
+const CMD={rep:['மீண்டும்','மறுபடி','திரும்ப','repeat','again'],next:['அடுத்து','அடுத்தது','next','skip','பாஸ்'],stop:['நிறுத்து','நிறுத்தவும்','stop','போதும்']};
+function bigr(s){const a=[];for(let i=0;i<s.length-1;i++)a.push(s.slice(i,i+2));return a}
+function dice(a,b){if(!a||!b)return 0;if(a===b)return 1;const A=bigr(a),B=bigr(b);if(!A.length||!B.length)return 0;const m=new Map();A.forEach(x=>m.set(x,(m.get(x)||0)+1));let n=0;B.forEach(x=>{const c=m.get(x);if(c){n++;m.set(x,c-1)}});return 2*n/(A.length+B.length)}
+function hfParse(alts,it){
+ for(const raw of alts){const t=norm(raw),w=t.split(' ').filter(Boolean),ws=new Set(w);
+  for(const k in CMD)if(CMD[k].some(c=>t===norm(c)||ws.has(norm(c))))return{cmd:k};
+  const tail=w.slice(-1)[0]||'';
+  for(let j=0;j<4;j++){const L=LETW[j].map(norm),N=NUMW[j].map(norm);
+   if(w.length<=3&&(L.includes(t)||L.includes(tail)&&/^(option|ஆப்ஷன்|விடை|answer)/.test(t)))return{pick:j};
+   if(w.length<=3&&(N.includes(t)||N.some(x=>ws.has(x))&&/^(option|ஆப்ஷன்|விடை|answer|number|எண்)/.test(t)||N.includes(tail)&&w.length<=2))return{pick:j}}}
+ for(const raw of alts){const t=norm(raw).replace(/ /g,'');const ex=it.opts.findIndex(o=>norm(o.t).replace(/ /g,'')===t);if(ex>=0)return{pick:ex}}
+ let best=-1,bs=0,second=0;
+ for(const raw of alts){const t=norm(raw).replace(/ /g,'');it.opts.forEach((o,j)=>{const ot=norm(o.t).replace(/ /g,'');let sc=dice(t,ot);if(ot.length>=3&&t.includes(ot))sc=Math.max(sc,.95);if(t.length>=3&&ot.includes(t))sc=Math.max(sc,.8);
+  if(sc>bs){if(best!==j)second=bs;bs=sc;best=j}else if(j!==best&&sc>second)second=sc})}
+ return bs>=.6&&bs-second>=.15?{pick:best}:null}
+function hfListen(it,tok){return new Promise(res=>{if(!SR)return res({none:true});let r;try{r=new SR()}catch(e){return res({none:true})}
+ r.lang=EN()?'en-IN':'ta-IN';r.interimResults=true;r.maxAlternatives=5;r.continuous=true;let done=false,left=HF().s;
+ const end=v=>{if(done)return;done=true;clearInterval(cd);try{r.abort()}catch(e){}hf&&(hf.rec=null);res(v)};
+ const cd=setInterval(()=>{if(!hfAlive(tok))return end({cancel:true});left--;hf.left=left;hfStatus();if(left<=0)end({none:true})},1000);
+ r.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){const R=e.results[i],alts=[...R].map(a=>a.transcript);hf.heard=alts[0];hfStatus();const p=hfParse(alts,it);if(p&&(R.isFinal||p.pick!=null&&alts[0].length>0))return end(p)}};
+ r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed')end({denied:true});else if(e.error==='no-speech'||e.error==='aborted'){}else end({none:true})};
+ r.onend=()=>{if(!done&&hfAlive(tok)){try{r.start()}catch(e){end({none:true})}}};
+ hf.rec=r;hf.left=left;hf.heard='';try{r.start()}catch(e){end({none:true})}})}
+function hfStatus(){const el=$('hfSt');if(!el||!hf)return;el.textContent=hf.phase==='speak'?L('hfSpeak'):hf.phase==='listen'?L('hfHear',{s:Math.max(0,hf.left|0)}):hf.phase==='think'?L('hfThink'):'';const h=$('hfHeard');if(h)h.textContent=hf.heard?L('hfHeard',{t:hf.heard}):''}
+async function hfRun(){const tok=hf.tok;
+ while(hfAlive(tok)&&qz&&qz.i<qz.items.length){const it=qz.items[qz.i];hf.heard='';hf.tries=hf.tries||0;
+  hf.phase='speak';render();await sayP(qSpeech(it),hfLang());if(!hfAlive(tok))return;
+  if(hf.m==='l'){hf.phase='think';hfStatus();await new Promise(r=>setTimeout(r,5000));if(!hfAlive(tok))return;
+   hf.phase='speak';hf.reveal=true;render();await sayP((EN()?'Answer: ':'விடை: ')+ans(it.q)+(HF().x&&it.q.e?'. '+it.q.e:''),hfLang());if(!hfAlive(tok))return;
+   hf.reveal=false;qz.i++;continue}
+  beep2();hf.phase='listen';render();const r=await hfListen(it,tok);if(!hfAlive(tok))return;
+  if(r.denied){toast(L('hfMicErr'));hf.m='l';qz.mode='hl';continue}
+  if(r.cmd==='stop')return hfEnd();
+  if(r.cmd==='rep'){continue}
+  if(r.cmd==='next'||(r.none&&hf.tries>=1)){it.skip=true;hf.tries=0;qz.i++;continue}
+  if(r.none){hf.tries++;continue}
+  hf.tries=0;it.pick=r.pick;const ok=it.opts[r.pick].c;hf.phase='speak';render();
+  await sayP(ok?(EN()?'Correct!':'சரி!'):(EN()?'Wrong. The answer is ':'தவறு. சரியான விடை: ')+(ok?'':ans(it.q))+(HF().x&&it.q.e?'. '+it.q.e:''),hfLang());if(!hfAlive(tok))return;
+  qz.i++}
+ if(hfAlive(tok))hfEnd()}
+function beep2(){try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=990;g.gain.setValueAtTime(.0001,ac.currentTime);g.gain.exponentialRampToValueAtTime(.3,ac.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.18);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.2)}catch(e){}}
+async function hfWake(){try{if(navigator.wakeLock&&hf&&!hf.paused)hf.wl=await navigator.wakeLock.request('screen')}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&hf)hfWake()});
+async function hfBegin(){const o=HF();if(!synth)return toast(L('hfNoTts'));if(o.m==='v'&&!SR)o.m='l';save();unsheet();
+ await ensureStds(F.std);let p=shuffle(pool()).slice(0,o.n);if(!p.length)return toast(L('noQ'));
+ qz=mkQz(o.m==='v'?'hf':'hl',p,F.sp);hf={tok:Math.random(),m:o.m,g:o.m==='v',phase:'speak',tries:0};unlock();hfWake();if(location.hash!=='#test')location.hash='#test';render();scrollTo(0,0);hfRun()}
+function hfHalt(){if(!hf)return;hf.tok=null;try{synth&&synth.cancel()}catch(e){}try{hf.rec&&hf.rec.abort()}catch(e){}try{hf.wl&&hf.wl.release()}catch(e){}}
+function hfEnd(){const g=hf&&hf.g;hfHalt();hf=null;if(!qz)return render();
+ if(g){for(const x of qz.items)if(x.skip&&x.pick==null){st.wrong[x.q.id]=(st.wrong[x.q.id]||0)+1;srsMark(x.q.id,false)}
+  if(qz.items.some(x=>x.pick!=null)){finish();return toast(L('hfDone'))}}
+ qz=null;save();render();toast(L('hfDone'))}
+function hfPause(){if(!hf)return;if(hf.paused){hf.paused=false;hf.tok=Math.random();hfWake();hfRun()}else{hf.paused=true;try{synth&&synth.cancel()}catch(e){}try{hf.rec&&hf.rec.abort()}catch(e){}hf.phase='';}render()}
+function hfSheet(){const o=HF(),c=(a,v,cur,l)=>`<button data-${a}="${v}" aria-pressed="${String(cur)===String(v)}">${l}</button>`;
+ sheet(`<div class="scrim" data-close="1"></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="hfH"><h2 id="hfH">🎧 ${L('hfT')}</h2><p class="mute" style="margin:4px 0 14px">${L('hfD')}</p>
+ <p class="label">${L('hfMode')}</p><div class="stack" style="gap:8px">
+  <button class="mode${o.m==='v'?' on':''}" data-hfm="v" aria-pressed="${o.m==='v'}" ${SR?'':'disabled style="opacity:.5"'}><span><b>${L('hfVoice')}</b><small>${SR?L('hfVoiceD'):L('hfNoMic')}</small></span></button>
+  <button class="mode${o.m==='l'?' on':''}" data-hfm="l" aria-pressed="${o.m==='l'}"><span><b>${L('hfListen')}</b><small>${L('hfListenD')}</small></span></button></div>
+ ${o.m==='v'?`<p class="label" style="margin-top:14px">${L('hfSecs')}</p><div class="chips">${[10,15,20].map(s=>c('hfs',s,o.s,s+'s')).join('')}</div>`:''}
+ <p class="label" style="margin-top:14px">${L('hfN')}</p><div class="chips">${[10,20,50].map(n=>c('hfn',n,o.n,n)).join('')}</div>
+ <label class="tog" style="margin-top:8px"><input type="checkbox" id="hfX" ${o.x?'checked':''}><span>${L('hfExp')}</span></label>
+ <p class="mute sm" style="margin:10px 0">${L('hfTips')}</p>
+ <button class="pri" id="hfStart" style="width:100%">${ic('play',18)} ${L('hfStart')} · ${Math.min(o.n,pool().length)} Q</button></div>`)}
+function vHF(){const it=qz.items[Math.min(qz.i,qz.items.length-1)],n=qz.items.length,ab=EN()?'ABCD':'அஆஇஈ',show=it.pick!=null||(hf&&hf.reveal);
+ return `<div class="view hf"><div class="qtop"><button id="hfStop" aria-label="${L('hfStop')}">${ic('x',20)}</button><div class="bar"><i style="width:${qz.i/n*100}%"></i></div><span class="chip">${Math.min(qz.i+1,n)}/${n}</span></div>
+ <p class="label" style="margin-left:0">🎧 ${qz.mode==='hf'?L('hfVoice'):L('hfListen')} · ${qMeta(it.q)}</p>
+ <p class="qs">${esc(it.q.q)}</p>
+ ${it.opts.map((o,j)=>{const c=show?(o.c?'ok':(it.pick===j?'bad':'')):'';return `<button class="opt ${c}" data-hfo="${j}" ${show||qz.mode!=='hf'?'disabled':''}><span class="k">${ab[j]}</span><span>${esc(o.t)}</span>${c==='ok'?ic('check',20):c==='bad'?ic('x',20):'<span></span>'}</button>`}).join('')}
+ <div class="hfbar ${hf&&hf.phase==='listen'?'live':''}"><span class="mic">${hf&&hf.phase==='listen'?'🎙️':hf&&hf.paused?'⏸️':'🔊'}</span><div><b id="hfSt"></b><small id="hfHeard" class="mute"></small></div></div>
+ <div class="hfc"><button id="hfRep">${ic('redo',18)} ${L('hfRep')}</button><button id="hfPause">${hf&&hf.paused?L('hfResume'):L('hfPause')}</button><button id="hfSkip">${L('hfSkip')} ${ic('right',18)}</button></div></div>`}
+function hfClick(id,d){
+ if(id==='hfGo'){hfSheet();return true}
+ if(d.hfm){HF().m=d.hfm;save();hfSheet();return true}
+ if(d.hfs){HF().s=+d.hfs;save();hfSheet();return true}
+ if(d.hfn){HF().n=+d.hfn;save();hfSheet();return true}
+ if(id==='hfStart'){HF().x=!!($('hfX')&&$('hfX').checked);hfBegin();return true}
+ if(!hf&&!(qz&&(qz.mode==='hf'||qz.mode==='hl')))return false;
+ if(id==='hfStop'){hfEnd();return true}
+ if(id==='hfPause'){hfPause();return true}
+ if(id==='hfRep'||id==='hfSkip'){if(!hf)return true;if(id==='hfSkip'){const it=qz.items[qz.i];if(it&&it.pick==null)it.skip=true;qz.i++}hf.tok=Math.random();hf.paused=false;try{synth&&synth.cancel()}catch(e){}try{hf.rec&&hf.rec.abort()}catch(e){}hf.tries=0;hfRun();return true}
+ if(d.hfo!=null&&hf&&qz.mode==='hf'){const it=qz.items[qz.i];if(it.pick!=null)return true;it.pick=+d.hfo;hf.tok=Math.random();try{synth&&synth.cancel()}catch(e){}try{hf.rec&&hf.rec.abort()}catch(e){}const ok=it.opts[it.pick].c,tok=hf.tok;render();
+  sayP(ok?(EN()?'Correct!':'சரி!'):(EN()?'Wrong. The answer is ':'தவறு. சரியான விடை: ')+(ok?'':ans(it.q)),hfLang()).then(()=>{if(hfAlive(tok)){qz.i++;hfRun()}});return true}
+ return false}
 function vToday(){
  const t=day(),g=+st.settings.goal||60,ws=waterSlots(),now=hm(),p=Math.min(1,t.min/g),C=2*Math.PI*48;
  const next=sortedSched().find(s=>s.t>=now&&!t.done.includes(s.id));
@@ -497,7 +605,7 @@ const stdChips=(attr,cur)=>`<div class="chips wrap">${`<button data-${attr}="all
 const SPD=[45,30,20,10],exMin=n=>Math.max(1,Math.ceil(n*F.sp/60));
 const chip=(attr,val,cur,label)=>`<button data-${attr}="${esc(val)}" aria-pressed="${String(cur)===String(val)}">${esc(label)}</button>`;
 function vTest(){
- if(qz)return qz.done?vResult():vQ();
+ if(qz)return qz.done?vResult():(qz.mode==='hf'||qz.mode==='hl')?vHF():vQ();
  if(!IX)return `${top()}<div class="view"><p class="mute">${L('loadingQ')}</p></div>`;
  const ready=isLoaded(F.std);if(!ready)ensureStds(F.std).then(()=>{if((location.hash||'')==='#test'&&!qz)render()});
  const wc=Object.keys(st.wrong).length,dn=dueIds().length,last=st.hist.slice(-6).reverse(),n=ready?pool().length:'…';
@@ -518,6 +626,7 @@ function vTest(){
  ${mastery()}
  <div class="sec stack"><p class="label">${L('modes')}</p>
   <button class="mode" id="pr" ${n?'':'disabled style="opacity:.55"'}><span class="mi">${ic('book')}</span><span><b>${L('practice')}</b><small>${L('prD')}</small></span>${ic('right',18)}</button>
+  <button class="mode" id="hfGo" ${n?'':'disabled style="opacity:.55"'}><span class="mi">${ic('vol')}</span><span><b>🎧 ${L('hfT')}</b><small>${L('hfD')}</small></span>${ic('right',18)}</button>
   <div><div class="chips" style="margin-bottom:8px" aria-label="${esc(L('size'))}">${[20,50,100].map(k=>chip('fn',k,F.n,k+' Q · '+exMin(k)+' min')).join('')}</div>
   <p class="label">${L('speed')}</p><div class="chips" style="margin-bottom:8px">${SPD.map(k=>chip('fsp',k,F.sp,k+'s'+(k===45?' · '+L('spN'):k===10?' · '+L('spF'):''))).join('')}</div>
   <button class="mode e" id="ex" ${n?'':'disabled style="opacity:.55"'}><span class="mi">${ic('timer')}</span><span><b>${L('exN',{n:Math.min(F.n,n),m:exMin(F.n)})}</b><small>${L('exD')}</small></span>${ic('right',18)}</button></div>
@@ -900,15 +1009,16 @@ function render(){const r=(location.hash||'#today').slice(1),v=views[r]?r:'today
  document.documentElement.lang=en?'en':'ta';document.title=L('app');
  document.querySelectorAll('nav a').forEach((a,i)=>{a.innerHTML=ic(NI[i],22)+'<span>'+L('nav')[i]+'</span>';a.toggleAttribute('aria-current',a.hash==='#'+v)});
  $('nav').style.display=qz&&!qz.done&&v==='test'?'none':'';
- $('app').innerHTML=views[v]()}
+ $('app').innerHTML=views[v]();if(hf)hfStatus()}
 let qqT=0;document.addEventListener('input',e=>{if(e.target.id!=='qq')return;clearTimeout(qqT);const v=e.target.value;qqT=setTimeout(()=>{F.qq=v.trim();saveLocal();ensureStds(F.std).then(()=>{render();const el=$('qq');if(el){el.focus();const n=el.value.length;try{el.setSelectionRange(n,n)}catch(_){}}})},350)});
 document.addEventListener('change',e=>{const c=e.target;if(c.id==='bkFile'&&c.files[0])return restore(c.files[0]);if(c.dataset&&c.dataset.skip){const a=SK(),k=c.dataset.skip,i=a.indexOf(k);if(c.checked&&i<0)a.push(k);if(!c.checked&&i>=0)a.splice(i,1);save();return}if(c.dataset&&c.dataset.mot){MOT()[c.dataset.mot]=c.checked;save();render()}});
-addEventListener('hashchange',()=>{scrollTo(0,0);render()});
+addEventListener('hashchange',()=>{if(hf&&location.hash!=='#test')hfEnd();scrollTo(0,0);render()});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.lb[data-ed]')){e.preventDefault();editSheet(e.target.dataset.ed)}if(e.key==='Enter'&&e.target.id==='obN'){e.preventDefault();$('obN2').click()}});
 document.addEventListener('click',async e=>{
  const lb=e.target.closest('.lb[data-ed]');if(lb)return editSheet(lb.dataset.ed);
  const sc=e.target.closest('[data-close]');if(sc)return unsheet();
  const b=e.target.closest('button');if(!b)return;const id=b.id,t=day(),d=b.dataset;
+ if(hfClick(id,d))return;
  if(d.rep!=null)return repSheet(d.rep);if(id==='rSend')return sendRep(d.rid);if(id==='rCopy')return sendRep(d.rid,true);
  // onboarding
  if(d.oblang){ob.lang=d.oblang;return drawOb()}
