@@ -1,8 +1,8 @@
 {
- "v": "2.7.0",
- "sw": "padippu-v2.7.0",
+ "v": "2.8.0",
+ "sw": "padippu-v2.8.0",
  "notes": {
-  "ta": "📤 பிழை சொல்வதும் கேள்வி வங்கி upload-உம் இப்போ app-லேயே – GitHub கணக்கு தேவையில்ல. Upload கோப்புகள் தனிப்பட்டவை. நிலை app-ல் தெரியும்.",
-  "en": "📤 Reporting a mistake and uploading a question bank now happen inside the app – no GitHub account needed. Uploaded files are private, and their status shows in the app."
+  "ta": "👩‍🏫 வழிகாட்டிகள்: பெற்றோர் / ஆசிரியரை அழைப்புக் குறியீட்டுடன் சேருங்க. அவங்க உங்க முடிவுகளைப் பார்த்து, செய்தி, குரல் செய்தி, இலக்கு, வீட்டுப்பாடம் அனுப்பலாம். Settings → வழிகாட்டிகள்.",
+  "en": "👩‍🏫 Mentors: invite a parent or teacher with a code. They see your results and can send messages, voice notes, daily targets and homework. Settings → Mentors."
  }
 }
