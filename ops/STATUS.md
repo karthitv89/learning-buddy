@@ -23,11 +23,12 @@ If a run stops early (usage limit, crash), the next run, 5 hours later, picks up
 1. DONE 2026-12-09 – all banks Std 6–12 complete. Next: spot-check reported issues; optional extra questions for thinner iyals (e.g. Std 10 iyal 4, Std 11 iyal 7).
 2. Check the "Update now" bar on the live site after a deploy: https://karthitv89.github.io/learning-buddy/
 3. DONE 2026-12-10 – cloud backup live (v2.4.0).
-4. Improvement ideas (propose them as `idea` issues first if they are big):
-   - a search box for questions;
-   - English iyal names for Std 7–12;
-   - a Lighthouse PWA and accessibility audit;
-   - a weekly progress summary.
+4. APPROVED by owner 2026-12-10 (in chat) – build in this order, one per run, with tests and a version bump each:
+   a. Question search box: Tamil/English word search across Std 6–12, then "practise these".
+   b. Weekly progress summary card (Sundays): questions done, accuracy, best/weak iyals, exams kept vs missed, share button.
+   c. Extra questions for the thinnest iyals (start with Std 10 iyal 4, Std 11 iyal 7; list counts first, top up the lowest).
+   d. English iyal names for Std 7–12 + Lighthouse PWA/accessibility audit on mobile; fix what it finds.
+5. Future ideas: open as `idea` issues; the owner decides them in chat.
 
 ## Log
 - 2026-12-09:
