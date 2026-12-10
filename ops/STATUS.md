@@ -40,3 +40,9 @@ If a run stops early (usage limit, crash), the next run, 5 hours later, picks up
 - 2026-12-09: v2.2.0 – Std 12 complete (1150). All Std 6–12 done. Total 7535.
 - 2026-12-10: Cloud backup code added (email-code login, auto two-way merge sync, never drops data). Hidden until CLOUD url/key are set in app.js. Waiting for the owner to free a Supabase project slot (free limit 2 reached); schema is in ops/supabase/001_progress.sql.
 - 2026-12-10: v2.3.0 – spaced revision (1/3/7/21 days), per-iyal mastery bars, share-with-friends button, lazy loading per standard. Tests: ops/test/revision.js, ops/test/cloud.js.
+
+## 2026-12-10 — v2.4.0 cloud backup live
+- Supabase project **cambridge-academy** (gsszlmvuxmdpunyidgpk), separate tables `lb_progress` + `lb_progress_snapshots` (RLS: own rows only; anon revoked; 30 daily snapshots kept).
+- app.js CLOUD defaults set (publishable key only — safe in client). Client uses `/rest/v1/lb_progress`.
+- Owner still to do in dashboard: add `{{ .Token }}` to Magic Link + Confirm signup email templates; custom SMTP when users grow.
+- Cloud work is now approved: the 5h job may maintain it, but must never change tables of the cambridge-academy app itself.

@@ -636,7 +636,7 @@ function whatsNew(){if(st.seenV===APPV)return;const first=!st.seenV;st.seenV=APP
 
 /* ---------- Cloud backup (Supabase): email code login + automatic two-way sync, so progress survives a lost/changed phone.
    Offline-first: the phone copy is always used; changes are pushed when online. Merging never drops data. ---------- */
-const CLOUD=Object.assign({url:'',key:''},window.PADIPPU_CLOUD||{});   // filled at deploy time (project URL + publishable key; safe in the browser – row-level security protects data)
+const CLOUD=Object.assign({url:'https://gsszlmvuxmdpunyidgpk.supabase.co',key:'sb_publishable_64vuQTrtyEbzrjPMH5PYnw_NFJtLM8Y'},window.PADIPPU_CLOUD||{});   // Supabase project cambridge-academy, tables lb_progress*   // filled at deploy time (project URL + publishable key; safe in the browser – row-level security protects data)
 const cloudOn=()=>!!(CLOUD.url&&CLOUD.key);
 const C=()=>st.cloud||(st.cloud={});
 async function sbFetch(path,opt={},auth=true){const h=Object.assign({apikey:CLOUD.key,'Content-Type':'application/json'},opt.headers||{});
@@ -664,11 +664,11 @@ function mergeData(a,b){const o=JSON.parse(JSON.stringify(a)),uniq=(x,y,k)=>{con
 const portable=()=>{const d=JSON.parse(JSON.stringify(st));delete d.cloud;return d};
 let syncing=false,syncT=0;
 async function syncNow(force){if(!cloudOn()||!C().uid||syncing||!navigator.onLine)return;syncing=true;
- try{const c=C(),rows=await sbFetch(`/rest/v1/progress?user_id=eq.${c.uid}&select=data,updated_at`);
+ try{const c=C(),rows=await sbFetch(`/rest/v1/lb_progress?user_id=eq.${c.uid}&select=data,updated_at`);
   const srv=rows&&rows[0];
   if(srv&&srv.data&&(force||srv.updated_at!==c.last)){const keep=st.cloud;st=Object.assign({},DEF,mergeData(portable(),srv.data));st.cloud=keep;st.settings=Object.assign({},DEF.settings,st.settings);rebind()}
   const body={user_id:c.uid,data:portable(),app_v:APPV};
-  const up=await sbFetch('/rest/v1/progress?on_conflict=user_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=representation'},body:JSON.stringify(body)});
+  const up=await sbFetch('/rest/v1/lb_progress?on_conflict=user_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=representation'},body:JSON.stringify(body)});
   c.last=up&&up[0]&&up[0].updated_at;c.ok=Date.now();c.err='';c.dirty=false;saveLocal();if((location.hash||'')==='#settings'&&!$('sheet').classList.contains('on'))render()}
  catch(e){C().err=String(e.message||e).slice(0,120);if(e.status===401||e.status===403){const c=C();c.at='';c.exp=0}saveLocal()}
  finally{syncing=false}}

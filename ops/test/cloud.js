@@ -9,8 +9,8 @@ async function phone(init){const ctx=await b.newContext({viewport:{width:390,hei
   if(m==='OPTIONS')return J({});
   if(u.pathname==='/auth/v1/otp'){sent.push(JSON.parse(body).email);return J({})}
   if(u.pathname==='/auth/v1/verify'){const j=JSON.parse(body);if(j.token!=='123456')return J({msg:'Token has expired or is invalid'},403);return J({access_token:'AT',refresh_token:'RT',expires_in:3600,user:{id:'u1',email:j.email}})}
-  if(u.pathname==='/rest/v1/progress'&&m==='GET'){if(r.request().headers().authorization!=='Bearer AT')return J({message:'JWT'},401);return J(ROW?[ROW]:[])}
-  if(u.pathname==='/rest/v1/progress'&&m==='POST'){const j=JSON.parse(body);ROW={data:j.data,updated_at:new Date().toISOString()+Math.random()};return J([ROW],201)}
+  if(u.pathname==='/rest/v1/lb_progress'&&m==='GET'){if(r.request().headers().authorization!=='Bearer AT')return J({message:'JWT'},401);return J(ROW?[ROW]:[])}
+  if(u.pathname==='/rest/v1/lb_progress'&&m==='POST'){const j=JSON.parse(body);ROW={data:j.data,updated_at:new Date().toISOString()+Math.random()};return J([ROW],201)}
   return J({},404)});
  const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
  await p.addInitScript(([s,sb])=>{window.PADIPPU_CLOUD={url:sb,key:'k'};if(s&&!localStorage['padippu.v1'])localStorage['padippu.v1']=JSON.stringify(s)},[init,SB]);
