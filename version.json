@@ -1,8 +1,8 @@
 {
- "v": "2.5.0",
- "sw": "padippu-v2.5.0",
+ "v": "2.5.1",
+ "sw": "padippu-v2.5.1",
  "notes": {
-  "ta": "🔍 கேள்வி தேடல் · ⚙️ தேவையில்லாத கேள்வி வகைகளைத் தவிர்க்கலாம் (அமைப்புகள் → மேம்பட்டவை) · 📊 வாரச் சுருக்கம் · அமைப்புகளில் பதிப்பு எண்",
-  "en": "🔍 Question search · ⚙️ Skip question types you don't want (Settings → Advanced) · 📊 Weekly summary · Version shown in Settings"
+  "ta": "➕ 358 புதிய கேள்விகள் (6, 10, 11ஆம் வகுப்பு – குறைவான கேள்விகள் இருந்த 6 இயல்களுக்கு). மொத்தம் 7,893.",
+  "en": "➕ 358 new questions for the 6 thinnest iyals (Std 6, 10, 11). Total now 7,893."
  }
 }
