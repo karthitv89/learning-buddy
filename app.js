@@ -97,6 +97,11 @@ Object.assign(W,{
  noWrong:['இன்னும் தவறியவை இல்லை','Nothing wrong yet'],cont:['தொடர் →','Continue →'],
  dateFmt:['ta-IN','en-IN'],prefs:['விருப்பங்கள்','Preferences'],
  testTitle:['தமிழ் – 6 முதல் 12 வரை','Tamil – Std 6 to 12'],
+ tnT:['TNPSC முந்தைய வினாக்கள்','TNPSC previous papers'],tnD:['பொதுத் தமிழ் · 2022–2025 · அதிகாரப்பூர்வ விடைகள்','General Tamil · 2022–2025 · official keys'],
+ tnP:['உண்மையான TNPSC தேர்வுகளில் கேட்ட பொதுத் தமிழ் வினாக்கள். விடைகள் TNPSC இறுதி விடைக்குறிப்பிலிருந்து.','General Tamil questions from real TNPSC exams. Answers come from TNPSC’s final answer keys.'],
+ tnByEx:['தேர்வு வாரியாக','By exam'],tnByTp:['தலைப்பு வாரியாக','By topic'],tnExH:['உண்மைத் தேர்வு போல – அதே வரிசை, அதே நேரம், கடைசியில் மார்க்.','Like the real exam – same order, same pace, score at the end.'],tnTpH:['ஒவ்வொரு வினாவுக்கும் உடனே விடை காட்டும்.','Shows the answer after each question.'],
+ tnSrc:['ஒன்றுக்கு மேற்பட்ட விடை ஏற்கப்பட்ட வினாக்கள் சேர்க்கப்படவில்லை. மூலம்: tnpsc.gov.in','Questions with more than one accepted answer are left out. Source: tnpsc.gov.in'],tnFin:['இறுதி விடை','Final key'],tnTen:['தற்காலிக விடை','Tentative key'],
+ tnBest:['சிறந்தது','Best'],tnMin:['நிமி','min'],tnPB:['🏅 உங்கள் புதிய சிறந்த மதிப்பெண்!','🏅 New personal best!'],
  testHero:['6–12ஆம் வகுப்பு · 61 இயல் · TNPSC','Std 6–12 · 61 units · TNPSC'],qCount:['{n} கேள்விகள்','{n} questions'],
  doneN:['{a} / {b} முடிந்தது','{a} of {b} done'],
  qNote:['கேள்விகள்: தமிழ்நாடு 6 முதல் 12ஆம் வகுப்பு வரை தமிழ் பாடநூல்கள். ஆதாரம்: பாடநூல் புத்தக வினாக்கள், பாடப் பகுதி, திருக்குறள் – brainkart.in-ல் உள்ள பாடநூல் உரையிலிருந்து எடுக்கப்பட்டவை. சந்தேகம் இருந்தால் பாடநூலுடன் சரிபார்க்கவும்.','Questions: Tamil Nadu Std 6–12 Tamil textbooks, kept in Tamil because this is the Tamil paper. Sources: textbook book-back questions, lesson text and Thirukkural, taken from the textbook text on brainkart.in. If in doubt, check the textbook.'],
@@ -562,7 +567,7 @@ function hfSheet(){const o=HF(),c=(a,v,cur,l)=>`<button data-${a}="${v}" aria-pr
 function vHF(){const it=qz.items[Math.min(qz.i,qz.items.length-1)],n=qz.items.length,ab=EN()?'ABCD':'அஆஇஈ',show=it.pick!=null||(hf&&hf.reveal);
  return `<div class="view hf"><div class="qtop"><button id="hfStop" aria-label="${L('hfStop')}">${ic('x',20)}</button><div class="bar"><i style="width:${qz.i/n*100}%"></i></div><span class="chip">${Math.min(qz.i+1,n)}/${n}</span></div>
  <p class="label" style="margin-left:0">🎧 ${qz.mode==='hf'?L('hfVoice'):L('hfListen')} · ${qMeta(it.q)}</p>
- <p class="qs">${esc(it.q.q)}</p>
+ <p class="qs${it.q.p?' pl':''}">${esc(it.q.q)}</p>
  ${it.opts.map((o,j)=>{const c=show?(o.c?'ok':(it.pick===j?'bad':'')):'';return `<button class="opt ${c}" data-hfo="${j}" ${show||qz.mode!=='hf'?'disabled':''}><span class="k">${ab[j]}</span><span>${esc(o.t)}</span>${c==='ok'?ic('check',20):c==='bad'?ic('x',20):'<span></span>'}</button>`}).join('')}
  <p id="hfWarn" class="hfwarn" role="alert" hidden></p><div class="hfbar ${hf&&hf.phase==='listen'?'live':''}"><span class="mic">${hf&&hf.phase==='listen'?'🎙️':hf&&hf.paused?'⏸️':'🔊'}</span><div><b id="hfSt"></b><small id="hfHeard" class="mute"></small></div></div>
  <div class="hfc"><button id="hfRep">${ic('redo',18)} ${L('hfRep')}</button><button id="hfPause">${hf&&hf.paused?L('hfResume'):L('hfPause')}</button><button id="hfSkip">${L('hfSkip')} ${ic('right',18)}</button></div></div>`}
@@ -651,6 +656,7 @@ const chip=(attr,val,cur,label)=>`<button data-${attr}="${esc(val)}" aria-presse
 let fOpen=false,sOpen=false;
 function vTest(){
  if(qz)return qz.done?vResult():(qz.mode==='hf'||qz.mode==='hl')?vHF():vQ();
+ if(tnv)return vTN();
  if(!IX)return `${top()}<div class="view"><p class="mute">${L('loadingQ')}</p></div>`;
  const ready=isLoaded(F.std);if(!ready)ensureStds(F.std).then(()=>{if((location.hash||'')==='#test'&&!qz)render()});
  const wc=Object.keys(st.wrong).length,dn=dueIds().length,last=st.hist.slice(-6).reverse(),n=ready?pool().length:'…';
@@ -664,6 +670,7 @@ function vTest(){
   ${tile('pr','book','',L('practice'),L('prD'),n)}
   ${tile('ex','timer','e',L('exN',{n:Math.min(F.n,n||0),m:exMin(F.n)}),L('exD'),n)}
   ${tile('hfGo','vol','',`🎧 ${L('hfT')}`,L('hfD'),n)}
+  ${tile('tnGo','book','',`📜 ${L('tnT')}`,L('tnD'),1)}
   ${tile('rv','cal','',L('rvT')+(dn?' · '+dn:''),dn?L('rvD'):srsNext()?L('rvNext',{d:esc(srsNext())}):L('rvNone'),dn)}
   ${tile('wr','redo','w',L('wrongOnly')+(wc?' · '+wc:''),wc?L('wrD'):L('noWrong'),wc)}
  </div></div>
@@ -687,19 +694,43 @@ function vTest(){
  <p class="mute sm sec" style="padding:0 4px">${L('qNote')}</p></div>`;
 }
 const mkQz=(mode,p,sp)=>({mode,items:p.map(q=>({q,opts:shuffle(q.o.map((t,j)=>({t,c:j===q.a}))),pick:null})),i:0,done:false,end:mode==='ex'?Date.now()+Math.max(1,Math.ceil(p.length*sp/60))*60e3:0});
-async function startQuiz(mode){const ids=mode==='wr'?Object.keys(st.wrong):mode==='rv'?dueIds():null;
- await ensureStds(ids?[...new Set(ids.map(stdOfId))]:F.std);
- const due=mode==='rv'?new Set(ids):null;let p=mode==='wr'?(Q||[]).filter(q=>st.wrong[q.id]):due?(Q||[]).filter(q=>due.has(q.id)):pool();
+async function startQuiz(mode){const ids=mode==='wr'?Object.keys(st.wrong):mode==='rv'?dueIds():null,tnI=ids&&ids.some(i=>i.startsWith('tn-'));
+ await Promise.all([ensureStds(ids?[...new Set(ids.filter(i=>!i.startsWith('tn-')).map(stdOfId))]:F.std),tnI?loadTN():null]);const src=(Q||[]).concat(tnI&&TN?TN.q:[]);
+ const due=mode==='rv'?new Set(ids):null;let p=mode==='wr'?src.filter(q=>st.wrong[q.id]):due?src.filter(q=>due.has(q.id)):pool();
  p=shuffle(p);if(mode==='ex')p=p.slice(0,F.n);if(mode==='pr')p=p.slice(0,200);if(!p.length)return toast(L('noQ'));
  qz=mkQz(mode,p,F.sp);render()}
-const qMeta=q=>`${esc(stdName(q.s))}${termsOf(q.s).length>1?' · '+L('term')+' '+q.t:''}${q.s?' · '+L('iyal')+' '+q.i:''} · ${esc(q.l)}<span class="src ${(SRC[q.src]||SRC.lesson)[1]}">${L((SRC[q.src]||SRC.lesson)[0])}</span>`;
+/* ---------- TNPSC previous-year General Tamil (answers only from TNPSC's official keys) ---------- */
+let TN=null,TNP=null,tnv=null;const TB=()=>st.tnb||(st.tnb={});
+const loadTN=()=>TNP||(TNP=fetch('questions/tnpsc.json').then(r=>r.json()).then(d=>{d.byP={};d.papers.forEach(p=>d.byP[p.id]=p);TN=d;return d}).catch(()=>{TNP=null}));
+const tnNm=p=>p.nm[EN()?1:0]+' · '+p.y,tnD=d=>d.split('-').reverse().join('-');
+const tnMeta=q=>{const p=TN.byP[q.p],f=p.key==='final';return `${esc(tnNm(p))} · Q${q.n}<span class="src ${f?'k':'b'}">${L(f?'tnFin':'tnTen')}</span>`};
+function vTN(){
+ if(!TN){loadTN().then(()=>{if(tnv&&!qz)render()});return `${top()}<div class="view"><p class="mute">${L('loadingQ')}</p></div>`}
+ const ex=tnv!=='tp',bs=k=>{const b=TB()[k];return b?` · ${L('tnBest')} <b>${b.s}/${b.n}</b>`:''};
+ const row=(attr,id,title,sub,tag)=>`<button class="card tnr" data-${attr}="${id}"><span class="grow"><b>${title}</b>${tag||''}<br><span class="mute sm">${sub}</span></span>${ic('right',18)}</button>`;
+ const rows=ex?TN.papers.slice().sort((a,b)=>b.d.localeCompare(a.d)).map(p=>row('tnp',p.id,esc(tnNm(p)),`${tnD(p.d)} · ${L('qCount',{n:p.n})} · ${p.min} ${L('tnMin')}${bs(p.id)}`,p.key==='final'?'':` <span class="src b">${L('tnTen')}</span>`))
+  :TN.topics.filter(t=>t.n).map(t=>row('tnt',t.id,esc(t.nm[EN()?1:0]),L('qCount',{n:t.n})+bs('t:'+t.id)));
+ return `${top()}<div class="view"><button class="ghost" id="tnBack" style="min-height:40px;padding:0;margin-bottom:4px">${L('back')}</button>
+ <h1 style="margin:2px 0 6px">📜 ${L('tnT')}</h1><p class="mute" style="margin-bottom:14px">${L('tnP')}</p>
+ <div class="seg" role="group" style="margin-bottom:10px"><button data-tnv="ex" aria-pressed="${ex}">${L('tnByEx')}</button><button data-tnv="tp" aria-pressed="${!ex}">${L('tnByTp')}</button></div>
+ <p class="mute sm" style="margin:0 4px 12px">${ex?L('tnExH'):L('tnTpH')}</p>
+ <div class="stack">${rows.join('')}</div>
+ <p class="mute sm sec" style="padding:0 4px">${L('tnSrc')}</p></div>`}
+async function tnStart(kind,id){await loadTN();if(!TN)return toast(L('noQ'));let p,name,mode;
+ if(kind==='p'){p=TN.q.filter(q=>q.p===id).sort((a,b)=>a.n-b.n);mode='ex';name=tnNm(TN.byP[id])}
+ else{const t=TN.topics.find(x=>x.id===id);p=shuffle(TN.q.filter(q=>q.tp.includes(id)));mode='pr';name=t?t.nm[EN()?1:0]:''}
+ if(!p.length)return toast(L('noQ'));
+ qz=mkQz(mode,p,F.sp);qz.items.forEach(x=>x.opts=x.q.o.map((t,j)=>({t,c:j===x.q.a})));   // keep the paper's own A–D order
+ if(mode==='ex')qz.end=Date.now()+TN.byP[id].min*60e3;
+ qz.xname=name;qz.tn=kind==='p'?id:'t:'+id;render();scrollTo(0,0)}
+const qMeta=q=>q.p&&TN?tnMeta(q):`${esc(stdName(q.s))}${termsOf(q.s).length>1?' · '+L('term')+' '+q.t:''}${q.s?' · '+L('iyal')+' '+q.i:''} · ${esc(q.l)}<span class="src ${(SRC[q.src]||SRC.lesson)[1]}">${L((SRC[q.src]||SRC.lesson)[0])}</span>`;
 const ans=q=>q.o[q.a];
 function vQ(){
  const it=qz.items[qz.i],ex=qz.mode==='ex',shown=!ex&&it.pick!=null,left=ex?Math.max(0,qz.end-Date.now()):0,ab=EN()?'ABCD':'அஆஇஈ',n=qz.items.length,last=qz.i===n-1;
  const ok=shown&&it.opts[it.pick].c;
  return `<div class="view"><div class="qtop"><button id="quit" aria-label="${L('quit')}">${ic('x',20)}</button><div class="bar"><i style="width:${(qz.i+(it.pick!=null?1:0))/n*100}%"></i></div>${ex?`<span class="chip" id="clock">${ic('timer',14).replace('class="ic"','class="ic" style="display:inline;vertical-align:-2px"')} ${pad(Math.floor(left/60000))}:${pad(Math.floor(left/1000)%60)}</span>`:`<span class="chip">${qz.i+1}/${n}</span>`}</div>
  <p class="label" style="margin-left:0">${qMeta(it.q)}${ex?' · '+(qz.i+1)+'/'+n:''}</p>
- <p class="qs">${esc(it.q.q)}</p>
+ <p class="qs${it.q.p?' pl':''}">${esc(it.q.q)}</p>
  ${it.opts.map((o,j)=>{const c=shown?(o.c?'ok':(it.pick===j?'bad':'')):(it.pick===j?'sel':'');return `<button class="opt ${c}" data-o="${j}" ${shown?'disabled':''}><span class="k">${ab[j]}</span><span>${esc(o.t)}</span>${c==='ok'?ic('check',20):c==='bad'?ic('x',20):'<span></span>'}</button>`}).join('')}
  ${ex||!shown?`<div class="qnav">${qz.i?`<button id="prev" aria-label="${L('prev')}">${ic('left',20)}</button>`:'<span></span>'}${last?`<button class="pri" id="fin">${L('fin')}</button>`:`<button class="pri" id="nx" ${ex||it.pick!=null?'':'disabled style="opacity:.5"'}>${L('nx')}</button>`}</div>`:''}
  ${shown?`<div class="fb ${ok?'ok':'bad'}"><div class="in"><h3>${ic(ok?'check':'x',22)} ${ok?L('right').replace('✔ ',''):L('correctIs').replace('✘ ','')+esc(ans(it.q))}</h3>${it.q.e?`<p>${esc(it.q.e)}</p>`:'<p></p>'}<button class="ghost" data-rep="${it.q.id}" style="min-height:36px;padding:0;margin:-6px 0 8px;font-size:14px">${L('rep')}</button><button class="pri" id="${last?'fin':'nx'}" style="width:100%;${ok?'background:var(--ok)':'background:var(--acc)'};box-shadow:none">${last?L('fin'):L('cont')}</button></div></div><div style="height:170px"></div>`:''}</div>`;
@@ -709,7 +740,7 @@ function finish(){qz.done=true;const ans2=qz.items.filter(x=>x.pick!=null),s=qz.
  for(const x of ans2){if(isOk(x))delete st.wrong[x.q.id];else st.wrong[x.q.id]=(st.wrong[x.q.id]||0)+1;srsMark(x.q.id,isOk(x));mstMark(x.q,isOk(x))}
  if(qz.mode==='ex')for(const x of qz.items)if(x.pick==null){st.wrong[x.q.id]=(st.wrong[x.q.id]||0)+1;srsMark(x.q.id,false);mstMark(x.q,false)}
  const n=qz.mode==='ex'?qz.items.length:Math.max(1,ans2.length);
- st.hist.push({d:dk(),mode:qz.mode,s,n});if(qz.xid){const r=day().xr||(day().xr={});r[qz.xid]={s,n,p:Math.round(s/n*100),at:hm()}}if(qz.task){st.tasks=st.tasks||{};st.tasks[qz.task]={s,n,d:dk()}}day().tests++;day().min+=Math.min(30,Math.ceil(ans2.length*0.75));save();qz.score=s;qz.n=n;
+ st.hist.push({d:dk(),mode:qz.mode,s,n});if(qz.tn&&n){const b=TB()[qz.tn];if(!b||s/n>b.s/b.n){if(b)qz.pb=true;TB()[qz.tn]={s,n,d:dk()}}}if(qz.xid){const r=day().xr||(day().xr={});r[qz.xid]={s,n,p:Math.round(s/n*100),at:hm()}}if(qz.task){st.tasks=st.tasks||{};st.tasks[qz.task]={s,n,d:dk()}}day().tests++;day().min+=Math.min(30,Math.ceil(ans2.length*0.75));save();qz.score=s;qz.n=n;
  const p=Math.round(s/n*100),nm=nmc();
  say(p>=90?`${nm} அருமை! ${n}-க்கு ${s}. சூப்பர்!`:p>=70?`${nm} நல்ல முயற்சி. ${n}-க்கு ${s}. தவறியதை மறுபடி பாருங்க.`:`${nm} ${n}-க்கு ${s} தான். பாடத்தை ஒரு தடவை படிச்சிட்டு மறுபடி எழுதுங்க.`,
      p>=90?`${nm} excellent! ${s} out of ${n}.`:p>=70?`${nm} good effort. ${s} out of ${n}. Review the wrong ones.`:`${nm} only ${s} out of ${n}. Read the lesson once and try again.`);
@@ -718,10 +749,10 @@ function vResult(){const s=qz.score,n=qz.n,p=Math.round(s/n*100),C=2*Math.PI*70,
  const wrong=qz.items.filter(x=>x.pick!=null||qz.mode==='ex').filter(x=>!isOk(x));
  return `${top()}<div class="view stack">
  <div class="card" style="text-align:center"><div class="score"><svg width="170" height="170" viewBox="0 0 170 170"><circle cx="85" cy="85" r="70" fill="none" stroke="var(--line)" stroke-width="13"/><circle class="arc" cx="85" cy="85" r="70" fill="none" stroke="${col}" stroke-width="13" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-s/n)}" transform="rotate(-90 85 85)"/><text x="85" y="88" text-anchor="middle" font-family="Catamaran" font-weight="800" font-size="40" fill="var(--ink)">${s}/${n}</text><text x="85" y="112" text-anchor="middle" font-family="Inter" font-size="13" fill="var(--mute)">${p}%</text></svg></div>
- ${qz.xname?`<p class="mute">${esc(qz.xname)}</p>`:''}<button class="pri" id="again" style="width:100%;margin-top:8px">${ic('redo',18)} ${L('again')}</button>${MOT().share?`<button id="share" style="width:100%;margin-top:8px">${ic('send',18)} ${L('shareBtn')}</button>`:''}</div>
+ ${qz.xname?`<p class="mute">${esc(qz.xname)}</p>`:''}${qz.pb?`<p style="font-weight:700;color:var(--ok);margin-top:4px">${L('tnPB')}</p>`:''}<button class="pri" id="again" style="width:100%;margin-top:8px">${ic('redo',18)} ${L('again')}</button>${MOT().share?`<button id="share" style="width:100%;margin-top:8px">${ic('send',18)} ${L('shareBtn')}</button>`:''}</div>
  <div class="card tch${p<70?' strict':''}"><div class="av">${EN()?'T':'ஆ'}</div><div><div class="who">${L('teacher')}</div><div class="bub"><p>${esc((st.settings.name?st.settings.name+', ':'')+L(p>=90?'r90':p>=70?'r70':'rLow'))}</p></div></div></div>
  <p class="label sec">${L('wrongs')} · ${wrong.length}</p>
- <div class="card wl">${wrong.map(x=>`<p><b>${esc(x.q.q)}</b><br><span style="color:var(--ok);font-weight:600">${esc(ans(x.q))}</span> <span class="mute">· ${x.pick!=null?L('you')+': '+esc(x.opts[x.pick].t):L('noAns')}</span>${x.q.e?`<br><span class="mute sm">${esc(x.q.e)}</span>`:''}<br><span class="mute sm">${qMeta(x.q)}</span> <button class="ghost" data-rep="${x.q.id}" style="min-height:32px;padding:0 6px;font-size:13px">${L('rep')}</button></p>`).join('')||`<p>${L('none')}</p>`}</div></div>`}
+ <div class="card wl">${wrong.map(x=>`<p><b${x.q.p?' class="pl"':''}>${esc(x.q.q)}</b><br><span style="color:var(--ok);font-weight:600">${esc(ans(x.q))}</span> <span class="mute">· ${x.pick!=null?L('you')+': '+esc(x.opts[x.pick].t):L('noAns')}</span>${x.q.e?`<br><span class="mute sm">${esc(x.q.e)}</span>`:''}<br><span class="mute sm">${qMeta(x.q)}</span> <button class="ghost" data-rep="${x.q.id}" style="min-height:32px;padding:0 6px;font-size:13px">${L('rep')}</button></p>`).join('')||`<p>${L('none')}</p>`}</div></div>`}
 setInterval(()=>{if(qz&&qz.mode==='ex'&&!qz.done&&(location.hash||'#today')==='#test'){const l=qz.end-Date.now();if(l<=0){finish();return}const c=$('clock');if(c)c.lastChild.textContent=' '+pad(Math.floor(l/60000))+':'+pad(Math.floor(l/1000)%60)}},1000);
 
 /* ---------- Scheduled daily exams + motivation (report card, streak, badges, penalty, partner) ---------- */
@@ -931,7 +962,7 @@ const dueIds=()=>Object.keys(st.srs||{}).filter(k=>st.srs[k].due<=dk());
 const srsNext=()=>{const d=Object.values(st.srs||{}).map(r=>r.due).sort()[0];return d||''};
 /* ---------- Mastery per standard / iyal (right ÷ seen) ---------- */
 st.mst=st.mst||{};
-function mstMark(q,ok){const k=q.s+'|'+q.t+'|'+q.i,m=st.mst[k]||(st.mst[k]=[0,0]);m[1]++;if(ok)m[0]++;const dm=day().mi||(day().mi={}),w=dm[k]||(dm[k]=[0,0]);w[1]++;if(ok)w[0]++}
+function mstMark(q,ok){if(q.p)return;const k=q.s+'|'+q.t+'|'+q.i,m=st.mst[k]||(st.mst[k]=[0,0]);m[1]++;if(ok)m[0]++;const dm=day().mi||(day().mi={}),w=dm[k]||(dm[k]=[0,0]);w[1]++;if(ok)w[0]++}
 const pct=m=>m&&m[1]?Math.round(m[0]/m[1]*100):null;
 const barCol=p=>p==null?'var(--line)':p<50?'var(--acc)':p<75?'var(--brand)':'var(--ok)';
 function mastery(){const keys=Object.keys(st.mst);if(!keys.length)return '';const s1=one();let rows=[];
@@ -1410,6 +1441,8 @@ document.addEventListener('click',async e=>{
  if(d.fn!=null){F.n=+d.fn;save();return render()}
  if(d.fsp!=null){F.sp=+d.fsp;save();return render()}
  if(id==='pr'||id==='ex'||id==='wr'||id==='rv'){startQuiz(id);return scrollTo(0,0)}
+ if(id==='tnGo'){tnv='ex';render();return scrollTo(0,0)}if(id==='tnBack'){tnv=null;render();return scrollTo(0,0)}if(d.tnv){tnv=d.tnv;return render()}
+ if(d.tnp)return tnStart('p',d.tnp);if(d.tnt)return tnStart('t',d.tnt);
  if(id==='rvGo'){location.hash='#test';startQuiz('rv');return scrollTo(0,0)}
  if(d.mstd!=null){F.std=[+d.mstd];F.t=0;F.i=0;F.l='';save();render();return scrollTo(0,0)}
  if(d.mi){const[s1,t,i]=d.mi.split('|').map(Number);F.std=[s1];F.t=t;F.i=i;F.l='';save();render();return scrollTo(0,0)}
