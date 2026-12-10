@@ -7,7 +7,7 @@ A Tamil + English study companion for TNPSC aspirants (Group 1, 2, 2A, 4). It in
   - *பாடம்*: lesson text
   - *திருக்குறள்*: Thirukkural
 - **Filters** by term, unit, lesson and source. Practice mode shows the answer instantly; exam mode has 20, 50 or 100 questions on a timer; a wrong-answers-only mode repeats mistakes.
-- **⚠ Report a mistake** on any question. It opens a pre-filled GitHub issue with the label `question-report`.
+- **⚠ Report a mistake** on any question. The report is saved in the app's Supabase table `lb_reports` (no account needed).
 - **Onboarding** on first open: language, the name or pet name to be called by, daily goal, exam and date, and a day template.
 - **Teacher**: mixed tone, by name. Strict from the very next day after even one missed day. Weekly re-commitment.
 - **Voice reminders**: while the app is open, the teacher speaks out loud. On open, it reads out what you missed (water, tasks).
@@ -52,7 +52,7 @@ Everything is stored only on the phone, in `localStorage` key `padippu.v1`. Ther
 
 ## Fixing reported questions (admin)
 
-Reports arrive as GitHub issues labelled `question-report`. Each issue body contains the question `id`.
+Reports arrive in the Supabase table `lb_reports` (`qid`, `kind`, `note`, `status`). A scheduled Claude job works through the `open` ones.
 
 1. Check the claim against the textbook text.
 2. Edit that entry in `questions/<std>.json`:
@@ -61,9 +61,8 @@ Reports arrive as GitHub issues labelled `question-report`. Each issue body cont
    - Set `a` to the index of the correct option.
    - Add an explanation in `e` if helpful.
 3. Bump `VERSION` in `sw.js` (for example `padippu-v2.1.0`) so installed phones fetch the update.
-4. Commit with `Fix question #<id> (closes #<issue>)` and push to `main`. GitHub Pages redeploys automatically.
-
-If a report is wrong, comment with the textbook reference and close the issue.
+4. Commit with `Fix question <id>` and push to `main`. GitHub Pages redeploys automatically.
+5. Set the report's `status` to `fixed` (or `rejected` / `needs-check`) and write a short `reply`. Signed-in users see it in the app.
 
 Question sources: textbook lesson pages and book-back questions as published on brainkart.in (6th Tamil, terms 1–3). thamizhpozhil.com was cross-checked.
 
@@ -83,14 +82,17 @@ Installed Android apps with periodic background sync also get a notification whi
   - an honest WhatsApp report to a study partner.
 
 ## Question-bank uploads
-Users tap **Upload questions / a book**. That opens a GitHub issue labelled `bank-upload`, and they attach PDFs or photos to it.
-A scheduled Claude job then:
-- reads the files in isolation,
-- adds only new, verified questions to `questions/community.json` (`src: "user"`, `by: <issue number>`),
-- replies on the issue and sets the labels `processing`, `added`, `needs-help` or `rejected`.
+Users tap **Upload questions / a book**. They must be signed in to cloud backup.
+- Files (PDF / JPG / PNG / WEBP, up to 10, 30 MB each) go to the private storage bucket `lb-uploads`, under `<user id>/`.
+- A row goes into the table `lb_uploads`. Only the uploader and the admin can see the files.
 
-If users add their GitHub username in Settings, the app shows that status and notifies them when it changes.
-Uploaded files are public on GitHub, so the app warns users not to upload personal details.
+A scheduled Claude job then:
+- gets 10-minute download links through the edge function `lb-files` (single-use job token),
+- reads the files in isolation,
+- adds only new, verified questions to `questions/community.json` (`src: "user"`),
+- sets `status` (`processing`, `added`, `needs-help`, `rejected`), `added` and `reply`.
+
+The app shows each user the status of their own uploads and reports and notifies them when it changes.
 
 ## Data safety
 All progress is stored on the phone in `localStorage` (`padippu.v1`).

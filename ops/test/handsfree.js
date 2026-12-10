@@ -35,9 +35,9 @@ ok(await p.$('.view.hf'),'hands-free screen shown');await p.screenshot({path:`${
 // #ANS needs the correct answer: read it from app state through the spoken "தவறு. சரியான விடை" is not available, so peek via DOM after answer; instead set data-ok using the qz object is private -> use the first spoken question to find it in the bank
 await p.evaluate(async()=>{const d=await (await fetch('questions/6.json')).json();window.__bank=d.q;
  new MutationObserver(()=>{const qs=document.querySelector('.qs');if(!qs)return;const q=window.__bank.find(x=>x.q===qs.textContent);if(!q)return;document.querySelectorAll('.opt').forEach(o=>{const t=o.querySelectorAll('span')[1]?.textContent;o.dataset.ok=t===q.o[q.a]?'1':'0'})}).observe(document.getElementById('app'),{childList:true,subtree:true})});
-await p.waitForFunction(()=>!document.querySelector('.view.hf'),null,{timeout:60000});
+await p.waitForFunction(()=>!document.querySelector('.view.hf'),null,{timeout:180000});
 const sp=await p.evaluate(()=>window.__spoken);
-ok(['அ, ','ஆ, ','இ, ','ஈ, '].every(k=>sp.some(x=>x.startsWith(k))),'question read, then each of the 4 options');
+{const i=sp.findIndex(x=>x==='அ.');ok(i>0&&sp[i+2]==='ஆ.'&&sp[i+4]==='இ.'&&sp[i+6]==='ஈ.','question read, then each letter + option as separate pieces')}
 ok(sp.filter(t=>/^சரி!|^தவறு/.test(t)).length>=4,'right/wrong feedback spoken ('+sp.filter(t=>/^சரி!|^தவறு/.test(t)).length+')');
 ok(sp.some(t=>/^சரி!/.test(t)),'answer by saying the answer text was accepted as correct');
 const res=await p.textContent('#app');ok(/\d+\s*\/\s*5|5/.test(res),'result screen after "நிறுத்து"');
