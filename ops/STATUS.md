@@ -26,7 +26,7 @@ If a run stops early (usage limit, crash), the next run, 5 hours later, picks up
 4. Owner list 2026-12-10:
    a. DONE v2.5.0 – question search box.
    b. DONE v2.5.0 – weekly progress summary card (Sun/Mon).
-   c. TODO – extra questions for the thinnest iyals (6.3.1 = 60, 11.1.7 = 62, 6.2.1 = 72, 10.1.4 = 73, 11.1.8 = 79, 10.1.5 = 80; average 123). Top each up to ~110–120 from the textbook lesson; no changes to existing questions.
+   c. DONE v2.5.1 – +358 questions (6.3.1 +53, 6.2.1 +50, 10.1.4 +60, 10.1.5 +70, 11.1.7 +57, 11.1.8 +68); sources in ops/wip/extra/. Was: extra questions for the thinnest iyals (6.3.1 = 60, 11.1.7 = 62, 6.2.1 = 72, 10.1.4 = 73, 11.1.8 = 79, 10.1.5 = 80; average 123). Top each up to ~110–120 from the textbook lesson; no changes to existing questions.
    d. SKIPPED by owner – English iyal names for Std 7–12.
    d2. TODO – Lighthouse PWA/accessibility audit on mobile; fix what it finds.
    e. DONE v2.5.0 – version shown in Settings; skip-question-types option (Settings → Advanced).
@@ -59,3 +59,4 @@ If a run stops early (usage limit, crash), the next run, 5 hours later, picks up
 ## 2026-12-10 — how ideas reach the owner
 - Telegram is paused (owner's choice). The owner decides ideas in the Claude chat. Scheduled runs: record big ideas as `idea` issues (still needed as the record) and wait; do not build them until an owner comment approves. The owner's chat session copies decisions into the issue as a comment starting "✅ Owner approved" or "❌ Owner declined".
 - 2026-12-10: Cloud sign-in verified by owner (Gmail SMTP on cambridge-academy, OTP template has {{ .Token }}). First user row in lb_progress. Releases must also bump APPV in app.js (stored as app_v in the cloud row).
+- 2026-12-10: v2.5.1 – 358 extra questions appended with ops/wip/append.py (ids of existing questions unchanged; total 7,893). Next: Lighthouse audit (d2), then hands-free.
