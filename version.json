@@ -1,8 +1,8 @@
 {
- "v": "2.8.2",
- "sw": "padippu-v2.8.2",
+ "v": "2.9.0",
+ "sw": "padippu-v2.9.0",
  "notes": {
-  "ta": "🎧 கை இல்லா பயிற்சி: விடை சொன்ன பிறகு அடுத்த கேள்விக்கு முன் சிறு இடைவெளி.",
-  "en": "🎧 Hands-free: a short pause after the answer before the next question."
+  "ta": "✨ புதிய எளிய முகப்பு: இன்றைய ஒரே வேலை, ஆசிரியர் செய்திகள் மேலே, தேர்வு முறைகள் முதலில். தேர்வின் போது இடையூறு இல்லை.",
+  "en": "✨ Cleaner home: one task for today, mentor messages on top, test modes first. No interruptions during a quiz."
  }
 }
