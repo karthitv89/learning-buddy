@@ -50,3 +50,4 @@ If a run stops early (usage limit, crash), the next run, 5 hours later, picks up
 
 ## 2026-12-10 — how ideas reach the owner
 - Telegram is paused (owner's choice). The owner decides ideas in the Claude chat. Scheduled runs: record big ideas as `idea` issues (still needed as the record) and wait; do not build them until an owner comment approves. The owner's chat session copies decisions into the issue as a comment starting "✅ Owner approved" or "❌ Owner declined".
+- 2026-12-10: Cloud sign-in verified by owner (Gmail SMTP on cambridge-academy, OTP template has {{ .Token }}). First user row in lb_progress. Releases must also bump APPV in app.js (stored as app_v in the cloud row).
