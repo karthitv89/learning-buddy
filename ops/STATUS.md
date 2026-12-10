@@ -22,7 +22,7 @@ If a run stops early (usage limit, crash), the next run, 5 hours later, picks up
 ## Queue
 1. DONE 2026-12-09 – all banks Std 6–12 complete. Next: spot-check reported issues; optional extra questions for thinner iyals (e.g. Std 10 iyal 4, Std 11 iyal 7).
 2. Check the "Update now" bar on the live site after a deploy: https://karthitv89.github.io/learning-buddy/
-3. Cloud backup with Supabase: WAITING for the owner's decision (asked 2026-12-09). Do not start until they answer.
+3. DONE 2026-12-10 – cloud backup live (v2.4.0).
 4. Improvement ideas (propose them as `idea` issues first if they are big):
    - a search box for questions;
    - English iyal names for Std 7–12;
@@ -46,3 +46,6 @@ If a run stops early (usage limit, crash), the next run, 5 hours later, picks up
 - app.js CLOUD defaults set (publishable key only — safe in client). Client uses `/rest/v1/lb_progress`.
 - Owner still to do in dashboard: add `{{ .Token }}` to Magic Link + Confirm signup email templates; custom SMTP when users grow.
 - Cloud work is now approved: the 5h job may maintain it, but must never change tables of the cambridge-academy app itself.
+
+## 2026-12-10 — how ideas reach the owner
+- Telegram is paused (owner's choice). The owner decides ideas in the Claude chat. Scheduled runs: record big ideas as `idea` issues (still needed as the record) and wait; do not build them until an owner comment approves. The owner's chat session copies decisions into the issue as a comment starting "✅ Owner approved" or "❌ Owner declined".
