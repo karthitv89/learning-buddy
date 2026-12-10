@@ -24,11 +24,8 @@ If a run stops early (usage limit, crash), the next run, 5 hours later, picks up
 2. Check the "Update now" bar on the live site after a deploy: https://karthitv89.github.io/learning-buddy/
 3. Cloud backup with Supabase: WAITING for the owner's decision (asked 2026-12-09). Do not start until they answer.
 4. Improvement ideas (propose them as `idea` issues first if they are big):
-   - spaced-repetition review of wrong answers;
-   - per-iyal mastery bars;
    - a search box for questions;
    - English iyal names for Std 7–12;
-   - lazy-loading question files per standard;
    - a Lighthouse PWA and accessibility audit;
    - a weekly progress summary.
 
@@ -42,3 +39,4 @@ If a run stops early (usage limit, crash), the next run, 5 hours later, picks up
 - 2026-12-09: v2.1.5 – Std 9 complete (1104). Total 6385. Only Std 12 left.
 - 2026-12-09: v2.2.0 – Std 12 complete (1150). All Std 6–12 done. Total 7535.
 - 2026-12-10: Cloud backup code added (email-code login, auto two-way merge sync, never drops data). Hidden until CLOUD url/key are set in app.js. Waiting for the owner to free a Supabase project slot (free limit 2 reached); schema is in ops/supabase/001_progress.sql.
+- 2026-12-10: v2.3.0 – spaced revision (1/3/7/21 days), per-iyal mastery bars, share-with-friends button, lazy loading per standard. Tests: ops/test/revision.js, ops/test/cloud.js.
