@@ -28,6 +28,7 @@ If a run stops early (usage limit, crash), the next run, 5 hours later, picks up
    b. Weekly progress summary card (Sundays): questions done, accuracy, best/weak iyals, exams kept vs missed, share button.
    c. Extra questions for the thinnest iyals (start with Std 10 iyal 4, Std 11 iyal 7; list counts first, top up the lowest).
    d. English iyal names for Std 7–12 + Lighthouse PWA/accessibility audit on mobile; fix what it finds.
+   e. Small polish (do alongside a.): show "Version x.y.z" (APPV) at the bottom of Settings so users can confirm updates.
 5. Future ideas: open as `idea` issues; the owner decides them in chat.
 
 ## Log
