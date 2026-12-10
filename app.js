@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.6.0';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.6.1';
 const DEF={settings:{name:'',goal:60,wS:'07:00',wE:'21:00',wEvery:45,exam:'TNPSC Group 4',examDate:'',sound:true,sm:'',lang:'',ob:false,tpl:'home',gh:'',mot:{}},
  sched:null,days:{},commitAt:'',pledge:'',hist:[],wrong:{},first:'',qv:0,filt:{},exams:[],ups:{},seenV:''};
 let st;try{st=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||'{}'));st.settings=Object.assign({},DEF.settings,st.settings)}catch(e){st=JSON.parse(JSON.stringify(DEF))}
@@ -472,12 +472,20 @@ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const HF=()=>st.hf||(st.hf={m:SR?'v':'l',s:15,x:true,n:20});
 let hf=null;   // running session state
 const LET_TA=['அ','ஆ','இ','ஈ'];
-const sayP=(text,lang)=>new Promise(res=>{if(!synth)return setTimeout(res,600);let v=voiceFor(lang);if(!v&&lang==='ta'&&synth.getVoices().length)v=null;
- try{const u=new SpeechSynthesisUtterance(text);u.lang=lang==='ta'?'ta-IN':'en-IN';if(v)u.voice=v;u.rate=lang==='ta'?.92:1;let done=false;const fin=()=>{if(!done){done=true;clearTimeout(t);res()}};
-  const t=setTimeout(fin,Math.min(60e3,2500+text.length*140));u.onend=fin;u.onerror=fin;hf&&(hf.utt=u);synth.speak(u)}catch(e){res()}});
+const sayOne=(text,lang)=>new Promise(res=>{if(!synth)return setTimeout(res,600);const v=voiceFor(lang);
+ try{const u=new SpeechSynthesisUtterance(text);u.lang=lang==='ta'?'ta-IN':'en-IN';if(v)u.voice=v;u.rate=lang==='ta'?.92:1;u.volume=1;let done=false,started=false;
+  const fin=()=>{if(!done){done=true;clearTimeout(t);res()}};
+  const t=setTimeout(()=>{if(!started&&hf&&!hf.ttsErr){hf.ttsErr='silent';hfStatus()}fin()},Math.min(45e3,4000+text.length*160));
+  u.onstart=()=>{started=true;if(hf&&hf.ttsErr==='silent'){hf.ttsErr='';hfStatus()}};u.onend=fin;
+  u.onerror=e=>{if(hf&&e.error!=='interrupted'&&e.error!=='canceled'){hf.ttsErr=e.error||'error';hfStatus()}fin()};
+  if(hf)(hf.utts=hf.utts||[]).push(u);if(synth.paused)synth.resume();synth.speak(u)}catch(e){if(hf){hf.ttsErr='exception';hfStatus()}res()}});
+/* Speak in short pieces: Chrome on Android drops long utterances. */
+async function sayP(text,lang){const parts=Array.isArray(text)?text:String(text).split(/(?<=[.?!])\s+/).filter(Boolean);for(const x of parts){if(!hf||hf.paused)return;await sayOne(x,lang)}if(hf&&hf.utts&&hf.utts.length>40)hf.utts=hf.utts.slice(-10)}
+const hasTaVoice=()=>!synth||!synth.getVoices().length||!!voiceFor('ta');
+const TTS_HELP={ta:'இந்த போனில் தமிழ் குரல் இல்லை அல்லது வேலை செய்யவில்லை. Settings → Accessibility (அல்லது System → Languages) → Text-to-speech → Google → ⚙️ → Install voice data → தமிழ் – பதிவிறக்கி, ஆப்பை மறுபடி திறக்கவும்.',en:'Tamil voice missing or not working on this phone. Settings → Accessibility (or System → Languages) → Text-to-speech → Google → ⚙️ → Install voice data → Tamil. Then reopen the app.'};
 const hfLang=()=>EN()?'en':'ta';
 const hfAlive=tok=>hf&&hf.tok===tok&&!hf.paused;
-const qSpeech=it=>{const ab=EN()?['A','B','C','D']:LET_TA;return it.q.q.replace(/____+/g,EN()?' blank ':' கோடிட்ட இடம் ')+'. '+it.opts.map((o,j)=>ab[j]+'. '+o.t).join('. ')};
+const qSpeech=it=>{const ab=EN()?['A','B','C','D']:LET_TA;return [it.q.q.replace(/____+/g,EN()?' blank ':' கோடிட்ட இடம் '),...it.opts.map((o,j)=>ab[j]+', '+o.t)]};
 /* Map what the user said to an option index, or a command. */
 const NUMW=[['ஒன்று','ஒன்னு','ஒண்ணு','முதல்','1','one','first','won'],['இரண்டு','ரெண்டு','இரண்டாவது','2','two','second','to','too'],['மூன்று','மூணு','மூன்றாவது','3','three','third','tree'],['நான்கு','நாலு','நான்காவது','4','four','fourth','for']];
 const LETW=[['அ','a','ay','eh','ஏ','எ'],['ஆ','b','bee','be','பி'],['இ','c','see','sea','si','சி'],['ஈ','d','dee','di','டி']];
@@ -504,7 +512,7 @@ function hfListen(it,tok){return new Promise(res=>{if(!SR)return res({none:true}
  r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed')end({denied:true});else if(e.error==='no-speech'||e.error==='aborted'){}else end({none:true})};
  r.onend=()=>{if(!done&&hfAlive(tok)){try{r.start()}catch(e){end({none:true})}}};
  hf.rec=r;hf.left=left;hf.heard='';try{r.start()}catch(e){end({none:true})}})}
-function hfStatus(){const el=$('hfSt');if(!el||!hf)return;el.textContent=hf.phase==='speak'?L('hfSpeak'):hf.phase==='listen'?L('hfHear',{s:Math.max(0,hf.left|0)}):hf.phase==='think'?L('hfThink'):'';const h=$('hfHeard');if(h)h.textContent=hf.heard?L('hfHeard',{t:hf.heard}):''}
+function hfStatus(){const w=$('hfWarn');if(w&&hf){const bad=hf.ttsErr||(!hasTaVoice()&&!EN());w.hidden=!bad;w.textContent=bad?(EN()?TTS_HELP.en:TTS_HELP.ta)+(hf.ttsErr?' ['+hf.ttsErr+']':''):''}const el=$('hfSt');if(!el||!hf)return;el.textContent=hf.phase==='speak'?L('hfSpeak'):hf.phase==='listen'?L('hfHear',{s:Math.max(0,hf.left|0)}):hf.phase==='think'?L('hfThink'):'';const h=$('hfHeard');if(h)h.textContent=hf.heard?L('hfHeard',{t:hf.heard}):''}
 async function hfRun(){const tok=hf.tok;
  while(hfAlive(tok)&&qz&&qz.i<qz.items.length){const it=qz.items[qz.i];hf.heard='';hf.tries=hf.tries||0;
   hf.phase='speak';render();await sayP(qSpeech(it),hfLang());if(!hfAlive(tok))return;
@@ -524,15 +532,18 @@ async function hfRun(){const tok=hf.tok;
 function beep2(){try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=990;g.gain.setValueAtTime(.0001,ac.currentTime);g.gain.exponentialRampToValueAtTime(.3,ac.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.18);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.2)}catch(e){}}
 async function hfWake(){try{if(navigator.wakeLock&&hf&&!hf.paused)hf.wl=await navigator.wakeLock.request('screen')}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&hf)hfWake()});
-async function hfBegin(){const o=HF();if(!synth)return toast(L('hfNoTts'));if(o.m==='v'&&!SR)o.m='l';save();unsheet();
- await ensureStds(F.std);let p=shuffle(pool()).slice(0,o.n);if(!p.length)return toast(L('noQ'));
- qz=mkQz(o.m==='v'?'hf':'hl',p,F.sp);hf={tok:Math.random(),m:o.m,g:o.m==='v',phase:'speak',tries:0};unlock();hfWake();if(location.hash!=='#test')location.hash='#test';render();scrollTo(0,0);hfRun()}
+function hfBegin(){const o=HF();if(!synth)return toast(L('hfNoTts'));if(o.m==='v'&&!SR)o.m='l';save();unsheet();
+ const go=()=>{const p=shuffle(pool()).slice(0,o.n);if(!p.length)return toast(L('noQ'));
+  qz=mkQz(o.m==='v'?'hf':'hl',p,F.sp);hf={tok:Math.random(),m:o.m,g:o.m==='v',phase:'speak',tries:0,ttsErr:''};unlock();hfWake();
+  try{if(synth.paused)synth.resume()}catch(e){}
+  if(location.hash!=='#test')location.hash='#test';hfRun();scrollTo(0,0)};
+ if(isLoaded(F.std))go();else ensureStds(F.std).then(go)}
 function hfHalt(){if(!hf)return;hf.tok=null;try{synth&&synth.cancel()}catch(e){}try{hf.rec&&hf.rec.abort()}catch(e){}try{hf.wl&&hf.wl.release()}catch(e){}}
 function hfEnd(){const g=hf&&hf.g;hfHalt();hf=null;if(!qz)return render();
  if(g){for(const x of qz.items)if(x.skip&&x.pick==null){st.wrong[x.q.id]=(st.wrong[x.q.id]||0)+1;srsMark(x.q.id,false)}
   if(qz.items.some(x=>x.pick!=null)){finish();return toast(L('hfDone'))}}
  qz=null;save();render();toast(L('hfDone'))}
-function hfPause(){if(!hf)return;if(hf.paused){hf.paused=false;hf.tok=Math.random();hfWake();hfRun()}else{hf.paused=true;try{synth&&synth.cancel()}catch(e){}try{hf.rec&&hf.rec.abort()}catch(e){}hf.phase='';}render()}
+function hfPause(){if(!hf)return;if(hf.paused){hf.paused=false;hf.tok=Math.random();hfWake();setTimeout(hfRun,300)}else{hf.paused=true;try{synth&&synth.cancel()}catch(e){}try{hf.rec&&hf.rec.abort()}catch(e){}hf.phase='';}render()}
 function hfSheet(){const o=HF(),c=(a,v,cur,l)=>`<button data-${a}="${v}" aria-pressed="${String(cur)===String(v)}">${l}</button>`;
  sheet(`<div class="scrim" data-close="1"></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="hfH"><h2 id="hfH">🎧 ${L('hfT')}</h2><p class="mute" style="margin:4px 0 14px">${L('hfD')}</p>
  <p class="label">${L('hfMode')}</p><div class="stack" style="gap:8px">
@@ -541,27 +552,28 @@ function hfSheet(){const o=HF(),c=(a,v,cur,l)=>`<button data-${a}="${v}" aria-pr
  ${o.m==='v'?`<p class="label" style="margin-top:14px">${L('hfSecs')}</p><div class="chips">${[10,15,20].map(s=>c('hfs',s,o.s,s+'s')).join('')}</div>`:''}
  <p class="label" style="margin-top:14px">${L('hfN')}</p><div class="chips">${[10,20,50].map(n=>c('hfn',n,o.n,n)).join('')}</div>
  <label class="tog" style="margin-top:8px"><input type="checkbox" id="hfX" ${o.x?'checked':''}><span>${L('hfExp')}</span></label>
- <p class="mute sm" style="margin:10px 0">${L('hfTips')}</p>
+ <p class="mute sm" style="margin:10px 0">${L('hfTips')}</p>${!hasTaVoice()&&!EN()?`<p class="hfwarn">${TTS_HELP.ta}</p>`:''}<button id="hfTest" style="width:100%;margin-bottom:8px">${ic('vol',18)} ${L('testVoice')}</button>
  <button class="pri" id="hfStart" style="width:100%">${ic('play',18)} ${L('hfStart')} · ${Math.min(o.n,pool().length)} Q</button></div>`)}
 function vHF(){const it=qz.items[Math.min(qz.i,qz.items.length-1)],n=qz.items.length,ab=EN()?'ABCD':'அஆஇஈ',show=it.pick!=null||(hf&&hf.reveal);
  return `<div class="view hf"><div class="qtop"><button id="hfStop" aria-label="${L('hfStop')}">${ic('x',20)}</button><div class="bar"><i style="width:${qz.i/n*100}%"></i></div><span class="chip">${Math.min(qz.i+1,n)}/${n}</span></div>
  <p class="label" style="margin-left:0">🎧 ${qz.mode==='hf'?L('hfVoice'):L('hfListen')} · ${qMeta(it.q)}</p>
  <p class="qs">${esc(it.q.q)}</p>
  ${it.opts.map((o,j)=>{const c=show?(o.c?'ok':(it.pick===j?'bad':'')):'';return `<button class="opt ${c}" data-hfo="${j}" ${show||qz.mode!=='hf'?'disabled':''}><span class="k">${ab[j]}</span><span>${esc(o.t)}</span>${c==='ok'?ic('check',20):c==='bad'?ic('x',20):'<span></span>'}</button>`}).join('')}
- <div class="hfbar ${hf&&hf.phase==='listen'?'live':''}"><span class="mic">${hf&&hf.phase==='listen'?'🎙️':hf&&hf.paused?'⏸️':'🔊'}</span><div><b id="hfSt"></b><small id="hfHeard" class="mute"></small></div></div>
+ <p id="hfWarn" class="hfwarn" role="alert" hidden></p><div class="hfbar ${hf&&hf.phase==='listen'?'live':''}"><span class="mic">${hf&&hf.phase==='listen'?'🎙️':hf&&hf.paused?'⏸️':'🔊'}</span><div><b id="hfSt"></b><small id="hfHeard" class="mute"></small></div></div>
  <div class="hfc"><button id="hfRep">${ic('redo',18)} ${L('hfRep')}</button><button id="hfPause">${hf&&hf.paused?L('hfResume'):L('hfPause')}</button><button id="hfSkip">${L('hfSkip')} ${ic('right',18)}</button></div></div>`}
 function hfClick(id,d){
  if(id==='hfGo'){hfSheet();return true}
  if(d.hfm){HF().m=d.hfm;save();hfSheet();return true}
  if(d.hfs){HF().s=+d.hfs;save();hfSheet();return true}
  if(d.hfn){HF().n=+d.hfn;save();hfSheet();return true}
+ if(id==='hfTest'){try{synth.cancel();const u=new SpeechSynthesisUtterance(EN()?'This is how questions will be read.':'கேள்விகள் இப்படி வாசிக்கப்படும். அ. கம்பர். ஆ. இளங்கோவடிகள்.');u.lang=EN()?'en-IN':'ta-IN';const v=voiceFor(EN()?'en':'ta');if(v)u.voice=v;u.onerror=e=>toast('🔇 '+(e.error||'error')+' – '+(EN()?TTS_HELP.en:TTS_HELP.ta).slice(0,120));synth.speak(u)}catch(e){toast(L('hfNoTts'))}return true}
  if(id==='hfStart'){HF().x=!!($('hfX')&&$('hfX').checked);hfBegin();return true}
  if(!hf&&!(qz&&(qz.mode==='hf'||qz.mode==='hl')))return false;
  if(id==='hfStop'){hfEnd();return true}
  if(id==='hfPause'){hfPause();return true}
- if(id==='hfRep'||id==='hfSkip'){if(!hf)return true;if(id==='hfSkip'){const it=qz.items[qz.i];if(it&&it.pick==null)it.skip=true;qz.i++}hf.tok=Math.random();hf.paused=false;try{synth&&synth.cancel()}catch(e){}try{hf.rec&&hf.rec.abort()}catch(e){}hf.tries=0;hfRun();return true}
+ if(id==='hfRep'||id==='hfSkip'){if(!hf)return true;if(id==='hfSkip'){const it=qz.items[qz.i];if(it&&it.pick==null)it.skip=true;qz.i++}hf.tok=Math.random();hf.paused=false;try{synth&&synth.cancel()}catch(e){}try{hf.rec&&hf.rec.abort()}catch(e){}hf.tries=0;setTimeout(hfRun,300);return true}
  if(d.hfo!=null&&hf&&qz.mode==='hf'){const it=qz.items[qz.i];if(it.pick!=null)return true;it.pick=+d.hfo;hf.tok=Math.random();try{synth&&synth.cancel()}catch(e){}try{hf.rec&&hf.rec.abort()}catch(e){}const ok=it.opts[it.pick].c,tok=hf.tok;render();
-  sayP(ok?(EN()?'Correct!':'சரி!'):(EN()?'Wrong. The answer is ':'தவறு. சரியான விடை: ')+(ok?'':ans(it.q)),hfLang()).then(()=>{if(hfAlive(tok)){qz.i++;hfRun()}});return true}
+  setTimeout(()=>sayP(ok?(EN()?'Correct!':'சரி!'):(EN()?'Wrong. The answer is ':'தவறு. சரியான விடை: ')+(ok?'':ans(it.q)),hfLang()).then(()=>{if(hfAlive(tok)){qz.i++;hfRun()}}),300);return true}
  return false}
 function vToday(){
  const t=day(),g=+st.settings.goal||60,ws=waterSlots(),now=hm(),p=Math.min(1,t.min/g),C=2*Math.PI*48;
