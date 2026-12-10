@@ -12,22 +12,22 @@ await p.addInitScript(()=>{if(localStorage['padippu.v1'])return;localStorage['pa
  hist:[{d:'2026-12-08',mode:'pr',s:16,n:20},{d:'2026-12-12',mode:'ex',s:30,n:50},{d:'2026-11-20',mode:'pr',s:1,n:99}],
  days:{'2026-12-08':{min:40,water:3,tests:1,done:[],snooze:0,al:[],mi:{'10|1|4':[9,10],'7|1|2':[2,10]}},'2026-12-12':{min:25,water:2,tests:1,done:[],snooze:0,al:[],mi:{'10|1|4':[5,6]}}}})});
 const clr=()=>p.evaluate(()=>{const s=document.getElementById('sheet');if(s){s.classList.remove('on');s.innerHTML=''}});
-const count=async()=>+(await p.textContent('.filt p.mute b'));
+const count=async()=>+(await p.textContent('#qn'));
 await p.goto(U+'/#test');await p.waitForTimeout(1500);
-await clr();await p.click('[data-fstd="all"]');await p.waitForTimeout(2500);const all=await count();
-await clr();await p.fill('#qq','கம்பர');await p.waitForTimeout(1500);const sN=await count(),prev=await p.$$eval('.sq',a=>a.length);
+await clr();await (async()=>{if(!(await p.$('[data-fstd]')))await p.click('#fltGo')})();await p.click('[data-fstd="all"]');await p.waitForTimeout(2500);const all=await count();
+await clr();await (async()=>{if(!(await p.$('#qq')))await p.click('#srchGo')})();await p.fill('#qq','கம்பர');await p.waitForTimeout(1500);const sN=await count(),prev=await p.$$eval('.sq',a=>a.length);
 const focused=await p.evaluate(()=>document.activeElement&&document.activeElement.id);
 console.log(scheme,'| all',all,'| search கம்பர:',sN,'preview',prev,'focus kept',focused==='qq');
 await p.screenshot({path:`${SHOT}/v25-search-${scheme}.png`});
-await clr();await p.fill('#qq','zzzqqq');await p.waitForTimeout(1200);console.log(' no-match count',await count(),'msg',!!(await p.$('.srch')));
-await clr();await p.fill('#qq','');await p.waitForTimeout(1200);console.log(' cleared count back',await count()===all);
-await clr();await p.click('[data-fs="kural"]');await p.waitForTimeout(300);const k0=await count();
+await clr();await (async()=>{if(!(await p.$('#qq')))await p.click('#srchGo')})();await p.fill('#qq','zzzqqq');await p.waitForTimeout(1200);console.log(' no-match count',await count(),'msg',!!(await p.$('.srch')));
+await clr();await (async()=>{if(!(await p.$('#qq')))await p.click('#srchGo')})();await p.fill('#qq','');await p.waitForTimeout(1200);console.log(' cleared count back',await count()===all);
+await clr();await (async()=>{if(!(await p.$('[data-fstd]')))await p.click('#fltGo')})();await p.click('[data-fs="kural"]');await p.waitForTimeout(300);const k0=await count();
 await p.goto(U+'/#settings');await p.waitForTimeout(500);
 console.log(' version line:',await p.textContent('#verL'));
 await clr();await p.click('.adv summary');await clr();await p.check('[data-skip="kAdh"]');await p.waitForTimeout(200);
 await p.screenshot({path:`${SHOT}/v25-advanced-${scheme}.png`,fullPage:true});
 await p.goto(U+'/#test');await p.waitForTimeout(1500);const k1=await count();
-console.log(' kural before',k0,'after skipping adhikaram',k1,'| note:',(await p.textContent('.filt p.mute')).replace(/\s+/g,' ').slice(-40));
+console.log(' kural before',k0,'after skipping adhikaram',k1,'| note:',(await p.textContent('.fsum .grow')).replace(/\s+/g,' ').slice(-40));
 await clr();await p.click('#pr');await p.waitForTimeout(300);let adh=0;for(let i=0;i<40;i++){const t=await p.textContent('.qs');if(/அதிகார/.test(t))adh++;const o=await p.$('.opt');if(!o)break;await clr();await o.click();await p.waitForTimeout(40);const nx=await p.$('#nx');if(!nx)break;await clr();await nx.click();await p.waitForTimeout(40)}
 console.log(' adhikaram questions seen in 40-question practice:',adh);
 await clr();await p.click('#quit').catch(()=>{});await p.waitForTimeout(200);

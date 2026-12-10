@@ -15,6 +15,6 @@ await p.click('#quit');await p.waitForTimeout(300);await p.click('#again');await
 console.log('mastery rows:',(await p.$$eval('.mrow',a=>a.map(x=>x.textContent.replace(/\s+/g,' ')))).slice(0,4).join(' / '));
 console.log('srs:',await p.evaluate(()=>JSON.stringify(JSON.parse(localStorage['padippu.v1']).srs).slice(0,150)));
 await p.screenshot({path:'/tmp/padippu-shots/'+scheme+'-mastery.png',fullPage:true});
-await p.click('[data-fstd="all"]');await p.waitForTimeout(1500);console.log('after All:',loads.length,'files; std-level rows',(await p.$$('.mrow')).length);
+await (async()=>{if(!(await p.$('[data-fstd]')))await p.click('#fltGo')})();await p.click('[data-fstd="all"]');await p.waitForTimeout(1500);console.log('after All:',loads.length,'files; std-level rows',(await p.$$('.mrow')).length);
 await p.goto(U+'/#settings');await p.waitForTimeout(400);console.log('share btn:',!!(await p.$('#shareApp')));
 console.log(scheme,'errors',errs);await ctx.close()}await b.close()})().catch(e=>{console.error(e);process.exit(1)});
