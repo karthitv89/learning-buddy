@@ -1,8 +1,8 @@
 {
- "v": "2.6.0",
- "sw": "padippu-v2.6.0",
+ "v": "2.6.1",
+ "sw": "padippu-v2.6.1",
  "notes": {
-  "ta": "🎧 கை இல்லா பயிற்சி: சமைக்கும்போதும் வேலை செய்யும்போதும் – கேள்வியை வாசிக்கும், நீங்கள் \"அ\", \"ஒன்று\" அல்லது விடையைச் சொல்லலாம். \"கேட்க மட்டும்\" முறையும் உண்டு. (தேர்வு → கை இல்லா பயிற்சி)",
-  "en": "🎧 Hands-free practice: the app reads questions aloud and you answer by voice (\"A\", \"one\" or the answer). Also a listen-only mode. (Test → Hands-free practice)"
+  "ta": "🎧 கை இல்லா பயிற்சி சரிசெய்தல்: கேள்வி வாசிக்காத பிரச்சனை சரி. குரல் வேலை செய்யாவிட்டால் காரணத்தையும் தீர்வையும் காட்டும். \"🔊 குரலைச் சோதி\" பொத்தான் சேர்க்கப்பட்டது.",
+  "en": "🎧 Hands-free fix: questions are read aloud reliably; if the voice fails the app now shows why and how to fix it. Added a \"Test the voice\" button."
  }
 }

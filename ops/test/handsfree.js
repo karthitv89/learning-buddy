@@ -37,7 +37,7 @@ await p.evaluate(async()=>{const d=await (await fetch('questions/6.json')).json(
  new MutationObserver(()=>{const qs=document.querySelector('.qs');if(!qs)return;const q=window.__bank.find(x=>x.q===qs.textContent);if(!q)return;document.querySelectorAll('.opt').forEach(o=>{const t=o.querySelectorAll('span')[1]?.textContent;o.dataset.ok=t===q.o[q.a]?'1':'0'})}).observe(document.getElementById('app'),{childList:true,subtree:true})});
 await p.waitForFunction(()=>!document.querySelector('.view.hf'),null,{timeout:60000});
 const sp=await p.evaluate(()=>window.__spoken);
-ok(sp.some(t=>/அ\. /.test(t)&&/ஈ\. /.test(t)),'question read with 4 options');
+ok(['அ, ','ஆ, ','இ, ','ஈ, '].every(k=>sp.some(x=>x.startsWith(k))),'question read, then each of the 4 options');
 ok(sp.filter(t=>/^சரி!|^தவறு/.test(t)).length>=4,'right/wrong feedback spoken ('+sp.filter(t=>/^சரி!|^தவறு/.test(t)).length+')');
 ok(sp.some(t=>/^சரி!/.test(t)),'answer by saying the answer text was accepted as correct');
 const res=await p.textContent('#app');ok(/\d+\s*\/\s*5|5/.test(res),'result screen after "நிறுத்து"');
