@@ -7,7 +7,7 @@ const DIR=process.env.APP_DIR||process.cwd(),TN=JSON.parse(fs.readFileSync(path.
 const ids=new Set(TN.q.map(q=>q.id));ok(ids.size===TN.q.length,`ids unique (${TN.q.length} questions)`);
 ok(TN.q.every(q=>q.o.length===4&&new Set(q.o).size===4&&q.a>=0&&q.a<4&&q.q.trim()),'every question: 4 different options, answer index 0–3');
 ok(TN.papers.every(p=>p.n===TN.q.filter(q=>q.p===p.id).length&&p.min>=60&&p.min<=90),'paper counts and minutes match');
-ok(TN.papers.every(p=>p.key==='final'),'all shipped papers use the final key');
+ok(TN.papers.every(p=>p.key==='final'||p.key==='tentative'),'every paper says final or tentative key');ok(TN.papers.filter(p=>p.key==='tentative').map(p=>p.id).sort().join()==='g2-2025,g2-2026','only Group 2 2025 and 2026 are tentative');
 ok(TN.q.every(q=>q.tp.length&&q.tp.every(t=>TN.topics.some(x=>x.id===t))),'every question has known topics');
 ok(TN.topics.find(t=>t.id==='bharathi').n>=5&&TN.topics.find(t=>t.id==='bdasan').n>=5,'Bharathiyar and Bharathidasan topics have questions');
 // ---- UI
@@ -21,7 +21,7 @@ const S=()=>p.evaluate(()=>JSON.parse(localStorage['padippu.v1']));
 await p.goto(U+'/#test');await p.waitForTimeout(1200);await clean();
 ok(!!await p.$('#tnGo'),'Test screen has the TNPSC tile');
 await p.click('#tnGo');await p.waitForSelector('[data-tnp]');
-ok((await p.$$('[data-tnp]')).length===TN.papers.length,`By exam lists ${TN.papers.length} papers`);
+ok((await p.$$('[data-tnp]')).length===TN.papers.length,`By exam lists ${TN.papers.length} papers`);{const f=await p.$$eval('[data-tnp]',a=>a.map(x=>[x.dataset.tnp,!!x.querySelector('.src.b')]));ok(f[0][0]==='g2-2026','newest paper (Group 2 2026) listed first');ok(f.every(([id,b])=>b===TN.papers.find(q=>q.id===id).key!=='final'),'tentative badge only on tentative papers')}
 ok(await p.getAttribute('[data-tnv="ex"]','aria-pressed')==='true','By exam tab selected first');
 // ---- exam: real order, timed, source label
 await p.click('[data-tnp="g2-2022"]');await p.waitForSelector('.qs');
