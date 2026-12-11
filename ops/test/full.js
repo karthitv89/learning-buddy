@@ -15,6 +15,7 @@ for(const scheme of ['light','dark']){
  await p.fill('#obN','செல்வி');await p.screenshot({path:S+scheme+'-ob1.png'});await p.click('#obN2');
  await p.click('[data-obgoal="45"]');await p.click('#obN2');
  await p.click('[data-obexam="TNPSC Group 4"]');await p.fill('#obD','2027-03-15');await p.click('#obN2');
+ await p.waitForSelector('[data-obwn]');await p.click('#obN2');
  await p.click('[data-obtpl=work]');await p.screenshot({path:S+scheme+'-ob4.png'});await p.click('#obN2');
  await p.waitForTimeout(600);await p.screenshot({path:S+scheme+'-today.png',fullPage:true});
  await p.goto(U+'/#test');await p.waitForTimeout(700);
