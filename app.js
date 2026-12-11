@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.15.1';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.15.2';
 /* ---------- Health logs: anonymous error reports so problems can be found and fixed (no names, no answers, no study data) ---------- */
 const HL={url:'https://gsszlmvuxmdpunyidgpk.supabase.co',key:'sb_publishable_64vuQTrtyEbzrjPMH5PYnw_NFJtLM8Y',q:[],seen:{},cr:[]};
 const DEV=(()=>{try{let d=localStorage.getItem('padippu.dev');if(!/^[a-z0-9]{10,24}$/.test(d||'')){d=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');localStorage.setItem('padippu.dev',d)}return d}catch(e){return 'nostorage00'}})();
