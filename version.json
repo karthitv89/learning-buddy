@@ -1,8 +1,8 @@
 {
- "v": "2.15.7",
- "sw": "padippu-v2.15.7",
+ "v": "2.15.8",
+ "sw": "padippu-v2.15.8",
  "notes": {
-  "ta": "📚 குறைவான கேள்விகள் இருந்த 7 இயல்களுக்கு 146 புதிய கேள்விகள் (6, 9, 10, 11 ஆம் வகுப்பு) – இப்போ ஒவ்வொன்றிலும் 119+ கேள்விகள்!",
-  "en": "📚 146 new questions for the 7 thinnest units (Std 6, 9, 10, 11) – each now has 119+ questions."
+  "ta": "🔤 எழுத்து அளவில் இரண்டு புதிய சிறிய அளவுகள்: “சிறிது”, “மிகச் சிறிது” (Settings → எழுத்து அளவு).",
+  "en": "🔤 Two new smaller text sizes: “Small” and “Smallest” (Settings → Text size)."
  }
 }
