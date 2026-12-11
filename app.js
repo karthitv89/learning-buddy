@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.14.2';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.15.0';
 /* ---------- Health logs: anonymous error reports so problems can be found and fixed (no names, no answers, no study data) ---------- */
 const HL={url:'https://gsszlmvuxmdpunyidgpk.supabase.co',key:'sb_publishable_64vuQTrtyEbzrjPMH5PYnw_NFJtLM8Y',q:[],seen:{},cr:[]};
 const DEV=(()=>{try{let d=localStorage.getItem('padippu.dev');if(!/^[a-z0-9]{10,24}$/.test(d||'')){d=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');localStorage.setItem('padippu.dev',d)}return d}catch(e){return 'nostorage00'}})();
@@ -37,6 +37,7 @@ if(!st.settings.sm)st.settings.sm=st.settings.sound===false?'mute':'voice';
 if(st.qv!==QV){st.wrong={};st.qv=QV}   // question ids changed with the new 1000+ bank
 if(!st.filt)st.filt={};
 st.exams=st.exams||[];st.ups=st.ups||{};
+{const S=st.settings;if(S.wN==null){const old=S.wS==='07:00'&&S.wE==='21:00'&&(+S.wEvery||45)===45;S.wN=old?8:Math.max(1,Math.min(20,oldSlots(S).length))}if(S.wOn==null)S.wOn=true}   // v2.15: glasses a day instead of 'every N minutes' (old default rang 19 times)
 st.settings.mot=Object.assign({tone:'strict',rate:true,badge:true,pen:true,share:false,buddy:''},st.settings.mot||{});
 const MOT=()=>st.settings.mot;
 if(st.idv!==3){const mig=o=>{const r={};for(const k in o||{})r[/^\d+$/.test(k)?'6-'+k:k]=o[k];return r};st.wrong=mig(st.wrong);st.reps=mig(st.reps);st.idv=3}   // ids are now "<standard>-<n>"
@@ -102,7 +103,7 @@ const W={
  icsNo:['இந்த பார்வையில் கோப்பு பதிவிறக்கம் இல்லை – கீழே உள்ள Google Calendar இணைப்புகளைப் பயன்படுத்துங்க.','Downloads are not available here – use the Google Calendar links below.'],
  gcal:['அல்லது Google Calendar-ல ஒவ்வொன்றாகச் சேர்','Or add them one by one to Google Calendar'],addLink:['சேர் →','Add →'],
  me:['என்னைப் பற்றி','About me'],name:['பெயர்','Name'],goal:['தினசரி படிப்பு இலக்கு (நிமிடம்)','Daily study goal (minutes)'],examL:['தேர்வு','Exam'],examD:['தேர்வு தேதி (தெரிந்தால்)','Exam date (if known)'],
- waterT:['தண்ணி நினைவூட்டல்','Water reminders'],from:['தொடக்கம்','From'],to:['முடிவு','To'],every:['இடைவெளி (நிமிடம்)','Every (minutes)'],
+ waterT:['தண்ணி நினைவூட்டல்','Water reminders'],wOnL:['தண்ணி நினைவூட்டல் வேணும்','Remind me to drink water'],wNL:['ஒரு நாளைக்கு எத்தனை டம்ளர்?','Glasses a day'],wGap:['{n} தடவை · ஒவ்வொரு {g}க்கு ஒருமுறை','{n} times · about every {g}'],wOffP:['தண்ணி நினைவூட்டல் நிறுத்தப்பட்டுள்ளது. வேணும்னா மேலே ஆன் பண்ணுங்க.','Water reminders are off. Switch them on above any time.'],wDoc:['🩺 பொதுவாக மருத்துவர்கள் சொல்வது: பெரியவர்களுக்கு ஒரு நாளைக்கு சுமார் 8 டம்ளர் (2 – 2.5 லிட்டர்) போதும். வெயில், கடின வேலை, உடற்பயிற்சி இருந்தா கொஞ்சம் அதிகம். சிறுநீரகம், இதயம் தொடர்பான நோய் இருந்தா உங்க மருத்துவர் சொல்லும் அளவைப் பின்பற்றுங்க.','🩺 The usual advice: about 8 glasses (2 – 2.5 litres) a day is enough for most adults; a little more in hot weather, hard work or exercise. If you have kidney or heart problems, follow the amount your doctor gives you.'],obWaterT:['💧 தண்ணி நினைவூட்டல்','💧 Water reminders'],obWaterP:['படிக்கும்போது தண்ணி குடிக்க மறந்துடுவோம். எத்தனை தடவை நினைவூட்டணும்?','It is easy to forget water while studying. How often should I remind you?'],wYes:['வேணும்','Yes, remind me'],wNo:['வேண்டாம்','No thanks'],from:['தொடக்கம்','From'],to:['முடிவு','To'],every:['இடைவெளி (நிமிடம்)','Every (minutes)'],
  sound:['App திறந்திருக்கும்போது சத்தம் + அலர்ட்','Sound + alert while the app is open'],save:['சேமி','Save'],saved:['சேமிச்சாச்சு','Saved'],
  icsOk:['கோப்பைத் திறந்து “Add/சேர்” அழுத்துங்க','Open the file and tap “Add”'],icsFail:['பதிவிறக்கம் நடக்கல – கீழே உள்ள Google Calendar இணைப்புகளைப் பயன்படுத்துங்க','Download did not happen – use the Google Calendar links below'],
  waterAl:['தண்ணி குடிங்க 💧','Drink water 💧'],waterBody:['ஒரு டம்ளர். இப்போவே.','One glass. Right now.'],timeUp:['நேரம் ஆச்சு: ','It\'s time: '],
@@ -328,7 +329,12 @@ function pastDays(n){const out=[];const d=new Date();for(let i=1;i<=n;i++){const
 function streak(){let s=studied(dk())?1:0;for(const k of pastDays(365)){if(studied(k))s++;else break}return s}
 function missRun(){let m=0;for(const k of pastDays(60)){if(studied(k))break;m++}return m}
 function missTotal(n){return pastDays(n).filter(k=>!studied(k)).length}
-function waterSlots(){const s=st.settings,a=toM(s.wS||'07:00'),c=toM(s.wE||'21:00');const out=[];for(let m=a;m<=c;m+=Math.max(15,+s.wEvery||45))out.push(fromM(m));return out}
+function oldSlots(s){const a=toMm(s.wS||'07:00'),c=toMm(s.wE||'21:00'),o=[];for(let m=a;m<=c;m+=Math.max(15,+s.wEvery||45))o.push(m);return o}
+function toMm(t){const[h,m]=String(t).split(':').map(Number);return h*60+(m||0)}
+const WN=()=>Math.max(1,Math.min(20,+st.settings.wN||8));
+function wSlotsOf(on,n,wS,wE){if(!on)return[];const a=toMm(wS||'07:00'),c=toMm(wE||'21:00');if(n<=1||c<=a)return[fromM(a)];const g=(c-a)/(n-1),o=[];for(let i=0;i<n;i++)o.push(fromM(Math.round((a+g*i)/5)*5));return[...new Set(o)]}
+function waterSlots(){const s=st.settings;return wSlotsOf(s.wOn!==false,WN(),s.wS,s.wE)}
+const gapTxt=sl=>{if(sl.length<2)return'';const g=toMm(sl[1])-toMm(sl[0]),h=Math.floor(g/60),m=g%60;return EN()?(h?h+' h ':'')+(m?m+' min':''):(h?h+' மணி ':'')+(m?m+' நிமிடம்':'')};
 function daysLeft(){if(!st.settings.examDate)return null;const t=new Date(st.settings.examDate+'T00:00');return Math.ceil((t-new Date())/864e5)}
 const needCommit=()=>!st.commitAt||(new Date()-new Date(st.commitAt+'T00:00'))/864e5>=7;
 const sortedSched=()=>st.sched.slice().sort((a,b)=>a.t<b.t?-1:1);
@@ -697,7 +703,7 @@ function vToday(){
  return `${top()}<div class="view">
  <section class="hero td">${KOLAM}<div class="tdh"><div><p class="date">${esc(date)}</p><h1>${st.settings.name?L('hello')+esc(st.settings.name):L('app')}</h1></div>
   <svg class="ring" viewBox="0 0 76 76" role="img" aria-label="${L('goalRing')} ${Math.round(p*100)}%"><circle cx="38" cy="38" r="30" fill="none" stroke="rgb(255 255 255/.2)" stroke-width="7"/><circle class="arc" cx="38" cy="38" r="30" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}" transform="rotate(-90 38 38)"/><text x="38" y="40" text-anchor="middle" font-family="Catamaran" font-weight="800" font-size="20" fill="#fff">${t.min}</text><text x="38" y="53" text-anchor="middle" font-family="Inter" font-size="9" fill="rgb(255 255 255/.8)">/ ${g} min</text></svg></div>
-  <div class="pills"><span>${ic('flame',16)}<b>${streak()}</b> ${L('pDays')}</span><span>${ic('quiz',16)}<b>${t.tests}</b> ${L('pTests')}</span><span>${ic('drop',16)}<b>${t.water}</b>/${ws.length}</span></div></section>
+  <div class="pills"><span>${ic('flame',16)}<b>${streak()}</b> ${L('pDays')}</span><span>${ic('quiz',16)}<b>${t.tests}</b> ${L('pTests')}</span>${ws.length?`<span>${ic('drop',16)}<b>${t.water}</b>/${ws.length}</span>`:''}</div></section>
  <div class="sec stack">
  ${taskCard()}
  ${mkCard(1)}
@@ -706,7 +712,7 @@ function vToday(){
  ${planSec()}
  <div class="sec stack">${teacherCard()}</div>
  ${setupCard()}
- <div class="sec"><div class="card wrow"><span class="wi">${ic('drop',20)}</span><span class="grow"><b>${L('waterT2')}</b> <span class="mute sm">${L('ofGl',{a:t.water,b:ws.length})}</span></span><button id="w1" aria-label="${esc(L('drank'))}">${ic('plus',18)} 1</button></div></div>
+ ${ws.length?`<div class="sec"><div class="card wrow"><span class="wi">${ic('drop',20)}</span><span class="grow"><b>${L('waterT2')}</b> <span class="mute sm">${L('ofGl',{a:t.water,b:ws.length})}</span></span><button id="w1" aria-label="${esc(L('drank'))}">${ic('plus',18)} 1</button></div></div>`:''}
  </div>`;
 }
 /* The one thing to do now: mentor homework, else revision due, else the 2-minute start. */
@@ -1243,10 +1249,13 @@ function vSet(){const s=st.settings;
   <div class="li"><label for="sG">${L('goal')}</label><input id="sG" type="number" min="10" step="5" value="${esc(s.goal)}"></div>
   <div class="li"><label for="sE">${L('examL')}</label><input id="sE" value="${esc(s.exam)}" style="max-width:220px;text-align:right"></div>
   <div class="li"><label for="sD">${L('examD')}</label><input id="sD" type="date" value="${esc(s.examDate)}"></div>
- <p class="label sec">${L('waterT')}</p><div class="list">
+ <p class="label sec">${L('waterT')}</p><div class="card" id="wCard"><label class="tog"><input type="checkbox" id="wOn" ${s.wOn!==false?'checked':''}><span>${L('wOnL')}</span></label>
+  ${s.wOn!==false?`<p class="label" style="margin:12px 0 4px">${L('wNL')}</p><div class="chips wrap">${[4,6,8,10,12].map(n=>`<button data-wn="${n}" aria-pressed="${WN()===n}">${n}</button>`).join('')}</div>
+  <div class="list" style="margin-top:8px"><div class="li"><label for="wN">${L('wNL')}</label><input id="wN" type="number" min="1" max="20" value="${WN()}"></div>
   <div class="li"><label for="wS">${L('from')}</label><input id="wS" type="time" value="${s.wS}"></div>
-  <div class="li"><label for="wE">${L('to')}</label><input id="wE" type="time" value="${s.wE}"></div>
-  <div class="li"><label for="wV">${L('every')}</label><input id="wV" type="number" min="15" step="5" value="${s.wEvery}"></div></div>
+  <div class="li"><label for="wE">${L('to')}</label><input id="wE" type="time" value="${s.wE}"></div></div>
+  <p class="mute sm" id="wGapT" style="margin:8px 0 0">${L('wGap',{n:waterSlots().length,g:gapTxt(waterSlots())})}</p>`:`<p class="mute sm" style="margin:8px 0 0">${L('wOffP')}</p>`}
+  <p class="sm" style="margin:10px 0 0;opacity:.85">${L('wDoc')}</p></div>
  <button id="sv" class="pri" style="width:100%;margin-top:18px">${ic('check',18)} ${L('save')}</button>
  <p class="label sec">${L('bkT')}</p><div class="card"><p class="mute sm" style="margin-bottom:10px">${L('bkP')}</p>
   <div class="two"><button id="bkOut">${ic('dl',18)} ${L('bkOut')}</button><button id="bkIn">${ic('up',18)} ${L('bkIn')}</button></div>
@@ -1271,8 +1280,8 @@ function downloadIcs(){const b=new Blob([buildIcs()],{type:'text/calendar;charse
 
 /* ---------- Onboarding (first open) ---------- */
 let ob=null;
-function showOb(){ob={step:0,lang:st.settings.lang||'',name:st.settings.name,goal:+st.settings.goal||60,exam:st.settings.exam,date:st.settings.examDate,tpl:st.settings.tpl||'home'};drawOb()}
-function drawOb(){const S=5,s=ob.step;if(ob.lang)st.settings.lang=ob.lang;
+function showOb(){const S0=st.settings;ob={wOn:S0.wOn!==false,wN:WN(),wS:S0.wS,wE:S0.wE,step:0,lang:st.settings.lang||'',name:st.settings.name,goal:+st.settings.goal||60,exam:st.settings.exam,date:st.settings.examDate,tpl:st.settings.tpl||'home'};drawOb()}
+function drawOb(){const S=6,s=ob.step;if(ob.lang)st.settings.lang=ob.lang;
  const dots=`<div class="dots" aria-hidden="true">${Array.from({length:S},(_,i)=>`<i class="${i<=s?'on':''}"></i>`).join('')}</div>`;
  const back=s?`<button class="back" id="obB">${L('back')}</button>`:'';
  const exams=['TNPSC Group 4','TNPSC Group 2 / 2A','TNPSC Group 1','TNPSC Group 1, 2, 2A, 4'];
@@ -1284,7 +1293,9 @@ function drawOb(){const S=5,s=ob.step;if(ob.lang)st.settings.lang=ob.lang;
   <label for="obG">${L('goal')}</label><input id="obG" type="number" min="10" step="5" value="${ob.goal}">`;
  if(s===3)h=`<h1>${L('obExamT')}</h1><p class="lead">${L('obExamP')}</p><div class="pills">${exams.map(x=>`<button data-obexam="${esc(x)}" aria-pressed="${ob.exam===x}">${esc(x)}</button>`).join('')}</div>
   <label for="obE">${L('examL')}</label><input id="obE" value="${esc(ob.exam)}"><label for="obD">${L('obDateL')}</label><input id="obD" type="date" value="${esc(ob.date)}">`;
- if(s===4)h=`<h1>${L('obTplT')}</h1><p class="lead">${L('obTplP')}</p><div class="pills" style="display:grid;gap:8px">${[['home','tplHome','tplHomeD'],['work','tplWork','tplWorkD'],['full','tplFull','tplFullD']].map(([k,a,b])=>`<button data-obtpl="${k}" aria-pressed="${ob.tpl===k}" style="justify-content:flex-start;text-align:left;border-radius:16px;min-height:58px;flex-direction:column;align-items:flex-start;gap:0"><b>${L(a)}</b><small style="opacity:.8;font-weight:500">${L(b)}</small></button>`).join('')}</div>
+ if(s===4){const sl=wSlotsOf(ob.wOn,ob.wN,ob.wS,ob.wE);h=`<h1>${L('obWaterT')}</h1><p class="lead">${L('obWaterP')}</p><div class="big2"><button data-obwon="1" aria-pressed="${ob.wOn}">${L('wYes')}</button><button data-obwon="0" aria-pressed="${!ob.wOn}">${L('wNo')}</button></div>
+  ${ob.wOn?`<label>${L('wNL')}</label><div class="pills">${[4,6,8,10,12].map(n=>`<button data-obwn="${n}" aria-pressed="${ob.wN===n}">${n}</button>`).join('')}</div><label for="obWS">${L('from')}</label><input id="obWS" type="time" value="${esc(ob.wS)}"><label for="obWE">${L('to')}</label><input id="obWE" type="time" value="${esc(ob.wE)}"><p class="lead" style="margin-top:10px">${L('wGap',{n:sl.length,g:gapTxt(sl)})}</p>`:''}<p class="lead" style="font-size:14px;margin-top:12px">${L('wDoc')}</p>`}
+ if(s===5)h=`<h1>${L('obTplT')}</h1><p class="lead">${L('obTplP')}</p><div class="pills" style="display:grid;gap:8px">${[['home','tplHome','tplHomeD'],['work','tplWork','tplWorkD'],['full','tplFull','tplFullD']].map(([k,a,b])=>`<button data-obtpl="${k}" aria-pressed="${ob.tpl===k}" style="justify-content:flex-start;text-align:left;border-radius:16px;min-height:58px;flex-direction:column;align-items:flex-start;gap:0"><b>${L(a)}</b><small style="opacity:.8;font-weight:500">${L(b)}</small></button>`).join('')}</div>
   <h3 style="margin:22px 0 6px">${L('obRemT')}</h3><p class="lead" style="margin-bottom:12px">${L('obRemP')}</p>
   <div class="pills">${[['voice','smVoice'],['beep','smBeep'],['mute','smMute']].map(([k,a])=>`<button data-sm="${k}" aria-pressed="${SM()===k}">${L(a)}</button>`).join('')}</div>
   ${('Notification' in window)&&Notification.permission==='default'?`<button id="nPerm" class="pills" style="margin-top:12px;width:100%;min-height:48px;border-radius:16px;background:rgb(255 255 255/.12);color:#fff;border:1px solid rgb(255 255 255/.3)">${L('allowN')}</button>`:''}`;
@@ -1297,8 +1308,9 @@ function obCollect(){const s=ob.step;
  if(s===1){ob.name=$('obN').value.trim();if(!ob.name){toast(L('needName'));return false}}
  if(s===2)ob.goal=Math.max(10,+$('obG').value||60);
  if(s===3){ob.exam=$('obE').value.trim()||ob.exam;ob.date=$('obD').value}
+ if(s===4&&$('obWS')){ob.wS=$('obWS').value||'07:00';ob.wE=$('obWE').value||'21:00'}
  return true}
-function obFinish(){const S=st.settings;S.lang=ob.lang||'ta';S.name=ob.name;S.goal=ob.goal;S.exam=ob.exam;S.examDate=ob.date;
+function obFinish(){const S=st.settings;S.lang=ob.lang||'ta';S.name=ob.name;S.goal=ob.goal;S.exam=ob.exam;S.examDate=ob.date;S.wOn=ob.wOn;S.wN=ob.wN;S.wS=ob.wS;S.wE=ob.wE;
  if(S.tpl!==ob.tpl||!st.sched.length){S.tpl=ob.tpl;st.sched=mkSched(ob.tpl)}S.ob=true;if(!st.obAt)st.obAt=dk()+'T'+hm();save();ob=null;$('ob').innerHTML='';
  unlock();say(W.greet[0].replace('{n}',S.name),W.greet[1].replace('{n}',S.name));location.hash='#today';render();askNotif()}
 async function askNotif(){try{if('Notification' in window&&Notification.permission==='default'){await Notification.requestPermission();render();if(ob)drawOb()}regPeriodic()}catch(e){}}
@@ -1603,7 +1615,7 @@ function render(){const r=(location.hash||'#today').slice(1),v=views[r]?r:'today
  if(!(qz&&!qz.done)&&notify.q&&notify.q.length){const q=notify.q;notify.q=[];q.forEach(a=>notify(...a))}
  if(!(qz&&!qz.done)&&alertSheet.q){const a=alertSheet.q;alertSheet.q=null;setTimeout(()=>alertSheet(a),400)}}
 let qqT=0;document.addEventListener('input',e=>{if(e.target.id!=='qq')return;clearTimeout(qqT);const v=e.target.value;qqT=setTimeout(()=>{F.qq=v.trim();saveLocal();ensureStds(F.std).then(()=>{render();const el=$('qq');if(el){el.focus();const n=el.value.length;try{el.setSelectionRange(n,n)}catch(_){}}})},350)});
-document.addEventListener('change',e=>{const c=e.target;if(c.id==='bkFile'&&c.files[0])return restore(c.files[0]);if(c.dataset&&c.dataset.skip){const a=SK(),k=c.dataset.skip,i=a.indexOf(k);if(c.checked&&i<0)a.push(k);if(!c.checked&&i>=0)a.splice(i,1);save();return}if(c.dataset&&c.dataset.mot){MOT()[c.dataset.mot]=c.checked;save();render()}});
+document.addEventListener('change',e=>{const c=e.target;if(c.id==='bkFile'&&c.files[0])return restore(c.files[0]);if(c.dataset&&c.dataset.skip){const a=SK(),k=c.dataset.skip,i=a.indexOf(k);if(c.checked&&i<0)a.push(k);if(!c.checked&&i>=0)a.splice(i,1);save();return}if(c.id==='wOn'){st.settings.wOn=c.checked;save();render();return toast(c.checked?'💧 ✔':'💧 ✕')}if(c.dataset&&c.dataset.mot){MOT()[c.dataset.mot]=c.checked;save();render()}});
 addEventListener('hashchange',()=>{if(mtJoinHash())return;if(hf&&location.hash!=='#test')hfEnd();scrollTo(0,0);render()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sheet').classList.contains('on')&&$('sheet').querySelector('.scrim[data-close]')){unsheet();return}if((e.key==='Enter'||e.key===' ')&&e.target.matches('.lb[data-ed]')){e.preventDefault();editSheet(e.target.dataset.ed)}if(e.key==='Enter'&&e.target.id==='obN'){e.preventDefault();$('obN2').click()}});
 document.addEventListener('click',async e=>{
@@ -1621,7 +1633,9 @@ document.addEventListener('click',async e=>{
  if(d.obgoal){ob.goal=+d.obgoal;return drawOb()}
  if(d.obexam){ob.exam=d.obexam;return drawOb()}
  if(d.obtpl){ob.tpl=d.obtpl;return drawOb()}
- if(id==='obN2'){if(!obCollect())return;if(ob.step===4)return obFinish();ob.step++;return drawOb()}
+ if(d.obwon!=null){if($('obWS')){ob.wS=$('obWS').value||ob.wS;ob.wE=$('obWE').value||ob.wE}ob.wOn=d.obwon==='1';return drawOb()}
+ if(d.obwn){if($('obWS')){ob.wS=$('obWS').value||ob.wS;ob.wE=$('obWE').value||ob.wE}ob.wN=+d.obwn;return drawOb()}
+ if(id==='obN2'){if(!obCollect())return;if(ob.step===5)return obFinish();ob.step++;return drawOb()}
  if(id==='obB'){obCollect();ob.step--;return drawOb()}
  if(d.sm){st.settings.sm=d.sm;st.settings.sound=d.sm!=='mute';save();if(d.sm==='voice'){unlock();say(`${nmc()} நான் இப்படித்தான் பேசுவேன்.`,`${nmc()} this is how I will talk to you.`)}else if(d.sm==='beep'){unlock();beep()}if(ob)return drawOb();return render()}
  if(id==='nPerm')return askNotif();
@@ -1631,6 +1645,7 @@ document.addEventListener('click',async e=>{
  if(id==='inst'&&deferred){deferred.prompt();try{await deferred.userChoice}catch(_){}deferred=null;return render()}
  if(id==='sayT'||id==='tv'){unlock();const T=teacher();if(!say(T.l.join(' '),T.l.join(' '),true))toast('🔇');else if(!voiceFor(EN()?'en':'ta')&&!EN())toast(L('noVoice'));return}
  if(id==='showMiss')return missedReport(true);
+ if(d.wn){st.settings.wN=+d.wn;save();render();return}
  if(id==='w1'){t.water++;save();render();return toast(L('niceWater')+t.water+' / '+waterSlots().length)}
  if(id==='plOk'){st.pledge=$('pl').value.trim();st.commitAt=dk();save();unsheet();render();return toast(L('committed'))}
  if(/^c(Send|Back|Verify|Sync|Out|Later|Go)$/.test(id))return cloudClick(id);
@@ -1692,7 +1707,7 @@ document.addEventListener('click',async e=>{
  // settings
  if(id==='wkX'){st.wkSeen=wkEnd();save();return render()}
  if(id==='wkSh')return wkShare();
- if(id==='sv'){const s=st.settings;s.name=$('sN').value.trim();if(meId()&&asStudent().length&&s.name!==(asStudent()[0].student_name||''))rpc('lb_set_name',{p_name:s.name}).then(()=>mtLoad(true)).catch(()=>{});s.goal=Math.max(10,+$('sG').value||60);s.exam=$('sE').value.trim();s.examDate=$('sD').value;s.wS=$('wS').value||'07:00';s.wE=$('wE').value||'21:00';s.wEvery=Math.max(15,+$('wV').value||45);if($('sB'))MOT().buddy=$('sB').value.trim();save();fetchUps(true);render();return toast(L('saved'))}
+ if(id==='sv'){const s=st.settings;s.name=$('sN').value.trim();if(meId()&&asStudent().length&&s.name!==(asStudent()[0].student_name||''))rpc('lb_set_name',{p_name:s.name}).then(()=>mtLoad(true)).catch(()=>{});s.goal=Math.max(10,+$('sG').value||60);s.exam=$('sE').value.trim();s.examDate=$('sD').value;if($('wS')){s.wS=$('wS').value||'07:00';s.wE=$('wE').value||'21:00';s.wN=Math.max(1,Math.min(20,Math.round(+$('wN').value)||8))}if($('sB'))MOT().buddy=$('sB').value.trim();save();fetchUps(true);render();return toast(L('saved'))}
  if(id==='ics')return downloadIcs();
  if(id==='reOb')return showOb();
  if(id==='bkOut')return backup();if(id==='bkIn')return $('bkFile').click();
