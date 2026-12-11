@@ -30,7 +30,7 @@ await p.click('#fltGo');await p.click('#srchGo');await p.waitForTimeout(200);ok(
 await p.click('#pr');await p.waitForTimeout(500);
 ok(await p.$eval('#nav',e=>getComputedStyle(e).display==='none'),'Quiz: tab bar hidden (focus mode)');
 await p.screenshot({path:`${SHOT}/v29-quiz-${scheme}.png`});
-await p.click('#quit').catch(()=>{});await p.waitForTimeout(300);if(await p.$('#again'))await p.click('#again');
+await p.click('#quit').then(async()=>{await p.waitForTimeout(150);const x=await p.$('#exSub');if(x)await x.click()}).catch(()=>{});await p.waitForTimeout(300);if(await p.$('#again'))await p.click('#again');
 await p.goto(U+'/#settings');await p.waitForTimeout(500);await clr();ok(!!(await p.$('#upOpen')),'Settings: upload card is here');
 ok(errs.length===0,'no page errors '+JSON.stringify(errs));await ctx.close()}
 await b.close();console.log(fails?'FAILED '+fails:'ALL OK');process.exit(fails?1:0)})();

@@ -29,7 +29,7 @@ const clr=()=>p.evaluate(()=>{const s=document.getElementById('sheet');if(s&&!s.
 await p.goto(U+'/#test');await p.waitForTimeout(1500);await clr();await p.click('#pr');await p.waitForTimeout(400);await clr();await p.click('[data-o="0"]');await p.waitForTimeout(300);
 await p.click('[data-rep]');await p.waitForTimeout(300);await p.check('input[value=repO]');await p.fill('#rN','இரண்டு சரி');await p.screenshot({path:`${SHOT}/v27-report-${scheme}.png`});
 await p.click('#rSend');await p.waitForTimeout(600);
-const r1=REPS[0];console.log(scheme,'| anon report:',r1&&JSON.stringify({qid:r1.row.qid,kind:r1.row.kind,note:r1.row.note,auth:r1.auth,prefer:r1.prefer}),'| toast',await p.textContent('.toast').catch(()=>''));await p.click('#quit');await p.waitForTimeout(300);await p.click('#again');await p.waitForTimeout(300);
+const r1=REPS[0];console.log(scheme,'| anon report:',r1&&JSON.stringify({qid:r1.row.qid,kind:r1.row.kind,note:r1.row.note,auth:r1.auth,prefer:r1.prefer}),'| toast',await p.textContent('.toast').catch(()=>''));await p.click('#quit').then(async()=>{await p.waitForTimeout(150);const x=await p.$('#exSub');if(x)await x.click()});await p.waitForTimeout(300);await p.click('#again');await p.waitForTimeout(300);
 // 2) upload without sign-in → asks to sign in
 await p.goto(U+'/#settings');await p.waitForTimeout(600);await clr();console.log(' github username field gone:',!(await p.$('#sGh')));
 await p.goto(U+'/#settings');await p.waitForTimeout(600);await clr();
@@ -40,7 +40,7 @@ await p.click('#upSignIn');await p.waitForTimeout(400);console.log(' went to',aw
 await p.fill('#cEmail','a@b.c');await p.click('#cSend');await p.waitForTimeout(300);await p.fill('#cCode','123456');await p.click('#cVerify');await p.waitForTimeout(1200);
 // 3) signed-in report
 await p.goto(U+'/#test');await p.waitForTimeout(800);await clr();await p.click('#pr');await p.waitForTimeout(400);await clr();await p.click('[data-o="1"]');await p.waitForTimeout(300);await p.click('[data-rep]');await p.waitForTimeout(300);await p.click('#rSend');await p.waitForTimeout(600);
-await p.click('#quit');await p.waitForTimeout(300);await p.click('#again');await p.waitForTimeout(300);console.log(' signed report auth:',REPS[1]&&REPS[1].auth,REPS[1]&&REPS[1].prefer);
+await p.click('#quit').then(async()=>{await p.waitForTimeout(150);const x=await p.$('#exSub');if(x)await x.click()});await p.waitForTimeout(300);await p.click('#again');await p.waitForTimeout(300);console.log(' signed report auth:',REPS[1]&&REPS[1].auth,REPS[1]&&REPS[1].prefer);
 // 4) upload: bad file, then good files
 await p.goto(U+'/#settings');await p.waitForTimeout(600);await clr();await p.click('#upOpen');await p.waitForTimeout(300);
 await p.click('[data-ups="7"]');await p.fill('#upS','7ஆம் வகுப்பு அறிவியல்');await p.fill('#upN','பக்கம் 1-10');

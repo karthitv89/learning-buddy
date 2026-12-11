@@ -25,7 +25,7 @@ for(const scheme of ['light','dark']){
  await p.screenshot({path:S+scheme+'-q.png'});
  await p.click('[data-rep]');await p.waitForTimeout(300);await p.screenshot({path:S+scheme+'-report.png'});
  await p.click('[data-close]',{position:{x:20,y:20}});
- await p.click('#quit');await p.waitForTimeout(300);await p.screenshot({path:S+scheme+'-result.png',fullPage:true});
+ await p.click('#quit').then(async()=>{await p.waitForTimeout(150);const x=await p.$('#exSub');if(x)await x.click()});await p.waitForTimeout(300);await p.screenshot({path:S+scheme+'-result.png',fullPage:true});
  await p.goto(U+'/#plan');await p.waitForTimeout(400);
  const t0=await p.textContent('.tbtn >> nth=0');
  await p.click('.tbtn >> nth=0');await p.waitForTimeout(200);await p.click('[data-step="15"]');await p.screenshot({path:S+scheme+'-edit.png'});await p.click('#eOk');
@@ -50,7 +50,7 @@ for(const scheme of ['light','dark']){
  await p.goto(U+'/#test');await p.waitForTimeout(300);if(await p.$('#again'))await p.click('#again');await p.goto(U+'/#settings');await p.waitForTimeout(300);await p.click('#upOpen');await p.waitForTimeout(200);await p.screenshot({path:S+scheme+'-upload.png'});await p.click('[data-close]',{position:{x:20,y:20}});
  await p.goto(U+'/#settings');await p.waitForTimeout(400);await p.click('[data-sm=mute]');await p.waitForTimeout(4000);await p.screenshot({path:S+scheme+'-settings.png',fullPage:true});
  await p.goto(U+'/#test');await p.waitForTimeout(300);if(await p.$('#again'))await p.click('#again');await (async()=>{if(!(await p.$('[data-fstd]')))await p.click('#fltGo')})();await p.click('[data-fsp="10"]');await p.waitForTimeout(200);console.log(scheme,'speed btn:',(await p.textContent('#ex b')));await p.click('#ex');await p.waitForTimeout(300);await p.screenshot({path:S+scheme+'-exam.png'});
- await p.click('#quit');
+ await p.click('#quit').then(async()=>{await p.waitForTimeout(150);const x=await p.$('#exSub');if(x)await x.click()});
  const sw=await p.evaluate(async()=>{const r=await navigator.serviceWorker.ready;return !!r.active});console.log('sw active',sw);await p.waitForTimeout(1500);
 
  if(scheme==='light'){SWV='padippu-v9.9.9';await p.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration();await r.update()}).catch(e=>console.log('SW update fetch not routable in test:',e.message.slice(0,60)));

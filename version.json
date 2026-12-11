@@ -1,8 +1,8 @@
 {
- "v": "2.11.0",
- "sw": "padippu-v2.11.0",
+ "v": "2.12.0",
+ "sw": "padippu-v2.12.0",
  "notes": {
-  "ta": "🏆 புதிது: ஞாயிறு சவால் – ஒவ்வொரு ஞாயிறும் காலை 6 முதல் இரவு 10:59 வரை, எல்லோருக்கும் அதே 50 TNPSC வினாக்கள், 45 நிமிடம். கடந்த வாரத்தை விட எவ்வளவு முன்னேறினீர்கள் என்று பார்க்கலாம்; விரும்பினால் மட்டும் “எத்தனை % பேரை விட முன்னே” – பெயர்கள் இல்லை. தேர்வின் நடுவில் நினைவூட்டல்கள் இனி குறுக்கிடாது.",
-  "en": "🏆 New: Sunday Challenge – every Sunday 6 am–10:59 pm, the same 50 TNPSC questions for everyone, 45 minutes. See how much you improved since last week; if you choose, see “ahead of N%” – no names, no list. Reminders no longer pop up in the middle of a quiz."
+  "ta": "⭐ கடினமான வினாக்களைச் சேமித்து “சேமித்தவை”யில் மீண்டும் பயிற்சி செய்யலாம். 🧭 தேர்வில் “வினா வரைபடம்” – எந்த வினாவுக்கும் நேரடியாகச் செல்லலாம். முடிவுத் திரையில் சரி / தவறு / விடுபட்டது / நேரம், எல்லா வினாக்களுக்கும் முழு மறுபார்வை. ✕ அழுத்தினால்: தொடர் / சமர்ப்பி / சேமிக்காமல் வெளியேறு.",
+  "en": "⭐ Save tricky questions and practise them again from “Saved”. 🧭 Question map in exams – jump to any question. Result screen now shows right / wrong / skipped / time and a full review of every question. ✕ now asks: keep going, submit now, or leave without saving."
  }
 }
