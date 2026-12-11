@@ -1,8 +1,8 @@
 {
- "v": "2.13.0",
- "sw": "padippu-v2.13.0",
+ "v": "2.13.1",
+ "sw": "padippu-v2.13.1",
  "notes": {
-  "ta": "🛟 புதிது: அமைப்பில் “உதவி & பிரச்சனைகள்” – ஏதாவது சரியாக வேலை செய்யவில்லை என்றால் நேரடியாகச் சொல்லலாம். பிழைகள் தானாக (பெயர் இல்லாமல்) எங்களுக்கு வரும், விரைவாகச் சரிசெய்ய. விரும்பினால் அணைக்கலாம்.",
-  "en": "🛟 New: “Help & problems” in Settings – tell us directly when something doesn’t work. Errors now reach us automatically (no name, no answers) so we can fix them fast. You can switch this off."
+  "ta": "🔁 ஒவ்வொரு தேர்வுக்கும் பக்கத்திலேயே: எத்தனை முறை எழுதினீர்கள், கடைசி மதிப்பெண், சிறந்த மதிப்பெண், சிறிய முன்னேற்றக் கோடு. 📊 தட்டினால் எல்லா முயற்சிகளும். முடிவுத் திரையில் “கடந்த முறை → இப்போது”.",
+  "en": "🔁 Next to every test: how many times you took it, last score, best score and a mini trend. 📊 Tap for every attempt. The result screen shows “last time → now”."
  }
 }
