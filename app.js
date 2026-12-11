@@ -2,7 +2,34 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.12.0';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.13.0';
+/* ---------- Health logs: anonymous error reports so problems can be found and fixed (no names, no answers, no study data) ---------- */
+const HL={url:'https://gsszlmvuxmdpunyidgpk.supabase.co',key:'sb_publishable_64vuQTrtyEbzrjPMH5PYnw_NFJtLM8Y',q:[],seen:{},cr:[]};
+const DEV=(()=>{try{let d=localStorage.getItem('padippu.dev');if(!/^[a-z0-9]{10,24}$/.test(d||'')){d=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');localStorage.setItem('padippu.dev',d)}return d}catch(e){return 'nostorage00'}})();
+const crumb=t=>{HL.cr.push([Math.round(performance.now()/1e3),String(t).slice(0,60)]);if(HL.cr.length>25)HL.cr.shift()};
+const uaS=()=>{const u=navigator.userAgent,b=/SamsungBrowser/.test(u)?'Samsung':/EdgA?\//.test(u)?'Edge':/Firefox\//.test(u)?'Firefox':/CriOS|Chrome\//.test(u)?'Chrome':/Safari\//.test(u)?'Safari':'Other',a=/Android ([\d.]+)/.exec(u),i=/OS (\d+)[_.]/.exec(u);
+ let m='web';try{if(matchMedia('(display-mode: standalone)').matches)m='app'}catch(e){}return `${b} ${a?'Android'+a[1]:i?'iOS'+i[1]:/Windows/.test(u)?'Windows':/Mac OS/.test(u)?'Mac':/Linux/.test(u)?'Linux':'other'} ${m}`.slice(0,80)};
+const fpOf=t=>{t=t.replace(/\d+/g,'#').replace(/https?:\/\/[^\s)]+?\/(?=[^/\s)]*(\s|\)|:|$))/g,'');let h=5381;for(const c of t)h=Math.imul(h,33)^c.charCodeAt(0);return 'e'+(h>>>0).toString(36)};
+const hlLive=()=>!/\.test$/.test(location.hostname)||localStorage.getItem('padippu.logtest')==='1';   // tests never write to the real log
+const hlOff=()=>{try{return JSON.parse(localStorage.getItem('padippu.v1')||'{}').settings.noLog===true}catch(e){return false}};
+function logIt(lvl,kind,msg,stack,ctx,contact){try{
+ if(lvl!=='user'&&hlOff())return;msg=String(msg||'?').slice(0,600);stack=stack?String(stack).slice(0,3000):null;
+ const fp=lvl==='user'?'u'+Date.now().toString(36)+DEV.slice(0,4):fpOf(kind+':'+msg+'|'+(stack||'').split('\n').slice(0,3).join('|'));
+ const old=HL.q.find(e=>e.fp===fp);if(old){old.n=Math.min(1000,old.n+1);return}if(HL.seen[fp]&&lvl!=='user')return;HL.seen[fp]=1;
+ HL.q.push({lvl,kind,msg,stack,fp,n:1,dev:DEV,app_v:APPV,ua:uaS(),view:(location.hash||'#today').slice(0,40),crumbs:HL.cr.slice(-(lvl==='user'?25:15)),ctx:Object.assign({on:navigator.onLine,t:new Date().toISOString().slice(0,16)},ctx||{}),contact:contact||undefined});
+ if(HL.q.length>30)HL.q.shift();try{localStorage.setItem('padippu.logq',JSON.stringify(HL.q))}catch(e){}
+ clearTimeout(HL.tm);HL.tm=setTimeout(hlFlush,lvl==='user'?0:4000)}catch(e){}}
+try{HL.q=JSON.parse(localStorage.getItem('padippu.logq')||'[]').slice(-30)}catch(e){HL.q=[]}
+async function hlFlush(){if(!HL.q.length||!navigator.onLine||HL.busy||!hlLive())return;HL.busy=1;const b=HL.q.slice(0,20);
+ try{const r=await fetch(HL.url+'/rest/v1/rpc/lb_log',{method:'POST',keepalive:true,headers:{apikey:HL.key,'Content-Type':'application/json'},body:JSON.stringify({p:b})});
+  if(r.ok){HL.q=HL.q.slice(b.length);localStorage.setItem('padippu.logq',JSON.stringify(HL.q))}}catch(e){}HL.busy=0}
+async function hlPing(){try{const d=new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10);if(localStorage.getItem('padippu.pd')===d||!navigator.onLine||hlOff()||!hlLive())return;
+ const r=await fetch(HL.url+'/rest/v1/rpc/lb_ping_dev',{method:'POST',headers:{apikey:HL.key,'Content-Type':'application/json'},body:JSON.stringify({p_dev:DEV,p_v:APPV,p_ua:uaS()})});if(r.ok)localStorage.setItem('padippu.pd',d)}catch(e){}}
+addEventListener('error',e=>{if(e.target&&e.target!==window&&e.target.tagName){const t=e.target;return logIt('warn','res',`${t.tagName} failed: ${(t.src||t.href||'').replace(/^https?:\/\/[^/]+/,'').slice(0,200)}`)}
+ logIt('error','js',e.message,e.error&&e.error.stack,{at:(e.filename||'').replace(/^https?:\/\/[^/]+/,'')+':'+e.lineno+':'+e.colno})},true);
+addEventListener('unhandledrejection',e=>{const r=e.reason;if(r&&r.name==='AbortError')return;logIt('error','promise',r&&r.message||String(r),r&&r.stack)});
+addEventListener('online',()=>hlFlush());document.addEventListener('visibilitychange',()=>{if(document.hidden)hlFlush()});
+setTimeout(()=>{hlFlush();hlPing()},6000);
 const DEF={settings:{name:'',goal:60,wS:'07:00',wE:'21:00',wEvery:45,exam:'TNPSC Group 4',examDate:'',sound:true,sm:'',lang:'',ob:false,tpl:'home',gh:'',mot:{}},
  sched:null,days:{},commitAt:'',pledge:'',hist:[],wrong:{},first:'',qv:0,filt:{},exams:[],ups:{},seenV:''};
 let st;try{st=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||'{}'));st.settings=Object.assign({},DEF.settings,st.settings)}catch(e){st=JSON.parse(JSON.stringify(DEF))}
@@ -99,6 +126,10 @@ Object.assign(W,{
  dateFmt:['ta-IN','en-IN'],prefs:['விருப்பங்கள்','Preferences'],
  testTitle:['தமிழ் – 6 முதல் 12 வரை','Tamil – Std 6 to 12'],
  mkT:['ஞாயிறு சவால்','Sunday Challenge'],
+ hlT:['உதவி & பிரச்சனைகள்','Help & problems'],hlP:['ஏதாவது சரியாக வேலை செய்யவில்லையா? சொல்லுங்கள் – நாங்கள் சரி செய்கிறோம்.','Something not working? Tell us – we will fix it.'],hlBtn:['பிரச்சனையைச் சொல்லுங்கள்','Report a problem'],
+ hlLog:['பிழை அறிக்கைகளை அனுப்பு','Send error reports'],hlLogD:['பெயர், பதில்கள் எதுவும் இல்லை – பிழை விவரம் மட்டும்','No name or answers – only what went wrong'],hlDev:['உங்கள் சாதனக் குறியீடு','Your device code'],
+ hlSh:['🛟 என்ன நடந்தது?','🛟 What happened?'],hlPh:['உதா: “தேர்வு முடிந்ததும் திரை வெறுமையாக உள்ளது”','e.g. “After the test the screen goes blank”'],hlC:['தொடர்புக்கு (விருப்பம்) – மின்னஞ்சல் / போன்','Contact (optional) – email / phone'],
+ hlSendB:['அனுப்பு','Send'],hlOk:['நன்றி! உங்கள் செய்தி கிடைத்தது. சரிசெய்ததும் புதிய பதிப்பில் வரும் 🙏','Thanks! We got it. The fix will come in an update 🙏'],hlNo:['இன்னும் கொஞ்சம் விவரம் எழுதுங்கள்','Please write a little more'],hlOff:['இணையம் இல்லை – இணைந்ததும் தானாக அனுப்பப்படும்','Offline – it will be sent when you are back online'],
  bmAdd:['⭐ சேமித்தேன் – “சேமித்தவை”யில் மீண்டும் பார்க்கலாம்','⭐ Saved – find it again in “Saved”'],bmDel:['சேமிப்பிலிருந்து நீக்கினேன்','Removed from Saved'],bmBtn:['இந்த வினாவைச் சேமி','Save this question'],
  bmT:['⭐ சேமித்தவை','⭐ Saved questions'],bmD:['நீங்கள் குறித்து வைத்த கடினமான வினாக்கள்','The tricky ones you starred'],bmNone:['வினாவில் ☆ தட்டி சேமிக்கலாம்','Tap ☆ on any question to keep it'],
  mapBtn:['வினா வரைபடம்','Question map'],mapT:['🧭 வினா வரைபடம்','🧭 Question map'],mapDone:['பதில்','Answered'],mapLeft:['விடுபட்டது','Not yet'],mapNow:['இப்போது','Now'],
@@ -987,7 +1018,7 @@ const C=()=>st.cloud||(st.cloud={});
 async function sbFetch(path,opt={},auth=true){const h=Object.assign({apikey:CLOUD.key,'Content-Type':'application/json'},opt.headers||{});
  if(auth){await sbFresh();if(C().at)h.Authorization='Bearer '+C().at}
  const r=await fetch(CLOUD.url+path,Object.assign({},opt,{headers:h}));const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
- if(!r.ok)throw Object.assign(new Error((j&&(j.msg||j.message||j.error_description||j.error))||('HTTP '+r.status)),{status:r.status});return j}
+ if(!r.ok){if(r.status>=500||r.status===404)logIt('warn','api',`${path.split('?')[0]} → ${r.status} ${(j&&(j.message||j.msg||j.error))||''}`.slice(0,300));throw Object.assign(new Error((j&&(j.msg||j.message||j.error_description||j.error))||('HTTP '+r.status)),{status:r.status})}return j}
 async function sbFresh(){const c=C();if(!c.rt||c.exp&&Date.now()<c.exp-60e3)return;
  const j=await fetch(CLOUD.url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:CLOUD.key,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:c.rt})}).then(r=>r.ok?r.json():null).catch(()=>null);
  if(j&&j.access_token)sbSession(j)}
@@ -1136,6 +1167,9 @@ function vSet(){const s=st.settings;
   <div class="two"><button id="bkOut">${ic('dl',18)} ${L('bkOut')}</button><button id="bkIn">${ic('up',18)} ${L('bkIn')}</button></div>
   <input type="file" id="bkFile" accept="application/json,.json" hidden>${st.bkAt?`<p class="mute sm" style="margin-top:8px">${L('bkLast',{d:esc(st.bkAt)})}</p>`:''}</div>
  <p class="label sec">${L('advT')}</p>${skipCard()}
+ <p class="label sec">${L('hlT')}</p><div class="card"><p class="mute sm" style="margin-bottom:10px">${L('hlP')}</p><button id="hlGo" class="pri" style="width:100%">🛟 ${L('hlBtn')}</button>
+  <div class="row" style="justify-content:space-between;margin-top:12px;flex-wrap:nowrap;gap:10px"><span class="sm grow">${L('hlLog')}<br><span class="mute" style="font-size:12px">${L('hlLogD')}</span></span><button id="hlTog" class="${st.settings.noLog?'':'pri'}" aria-pressed="${!st.settings.noLog}" style="flex:none;min-width:72px">${st.settings.noLog?L('mkOff'):L('mkOn')}</button></div>
+  <p class="mute" style="font-size:12px;margin-top:10px">${L('hlDev')}: <b style="font-family:monospace;letter-spacing:.5px">${DEV}</b></p></div>
  <button id="reOb" class="ghost" style="width:100%;margin-top:10px">${L('rerun')}</button>
  <p class="mute sm" id="verL" style="text-align:center;margin:16px 0 4px">${L('app')} · ${L('verL')} ${APPV}</p></div>`}
 /* Backup / restore: everything lives in localStorage on this phone, so let people keep a copy (new phone, cleared browser). */
@@ -1467,7 +1501,16 @@ Object.assign(W,{
  fltT:['என்ன படிக்கப் போறீங்க','What you\'ll study'],fltCh:['மாற்று','Change'],fltDone:['முடிந்தது','Done'],exOpt:['தேர்வு அமைப்பு','Exam settings']
 });
 const views={today:vToday,test:vTest,plan:vPlan,settings:vSet,mentors:vMentors,teach:vTeach},NI=['home','quiz','cal','set'];
-function render(){const r=(location.hash||'#today').slice(1),v=views[r]?r:'today',en=EN();
+function helpSheet(){sheet(`<div class="scrim" data-close="1"></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="hlH"><div class="in"><div class="grab"></div><h3 id="hlH">${L('hlSh')}</h3>
+ <textarea id="hlTx" rows="5" maxlength="600" placeholder="${esc(L('hlPh'))}" style="width:100%;margin:12px 0 8px"></textarea>
+ <input id="hlCt" maxlength="120" placeholder="${esc(L('hlC'))}" style="width:100%" autocomplete="email">
+ <p class="mute" style="font-size:12px;margin:8px 0 12px">${L('hlDev')}: <b style="font-family:monospace">${DEV}</b> · v${APPV}</p>
+ <button class="pri" id="hlSend" style="width:100%">${ic('send',18)} ${L('hlSendB')}</button></div></div>`);setTimeout(()=>{const t=$('hlTx');t&&t.focus()},100)}
+function helpSend(){const t=($('hlTx').value||'').trim(),c=($('hlCt').value||'').trim();if(t.length<5)return toast(L('hlNo'));
+ let sz=0;try{sz=(localStorage.getItem(KEY)||'').length}catch(e){}
+ logIt('user','help',t,null,{lang:st.settings.lang,std:(st.filt&&st.filt.std||[]).join(','),qz:qz?(qz.mode+':'+(qz.i+1)+'/'+qz.items.length):null,kb:Math.round(sz/1024),sw:!!(navigator.serviceWorker&&navigator.serviceWorker.controller),cloud:!!(C().uid),scr:innerWidth+'x'+innerHeight},c.slice(0,120));
+ unsheet();toast(navigator.onLine?L('hlOk'):L('hlOff'))}
+function render(){const r=(location.hash||'#today').slice(1),v=views[r]?r:'today',en=EN();if(render.lv!==v){render.lv=v;crumb('view '+v)}
  document.documentElement.lang=en?'en':'ta';tsApply();document.title=L('app');
  document.querySelectorAll('nav a').forEach((a,i)=>{a.innerHTML=ic(NI[i],22)+'<span>'+L('nav')[i]+'</span>';a.toggleAttribute('aria-current',a.hash==='#'+v)});
  $('nav').style.display=qz&&!qz.done&&v==='test'?'none':'';
@@ -1481,7 +1524,8 @@ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.tar
 document.addEventListener('click',async e=>{
  const lb=e.target.closest('.lb[data-ed]');if(lb)return editSheet(lb.dataset.ed);
  const sc=e.target.closest('[data-close]');if(sc)return unsheet();
- const b=e.target.closest('button');if(!b)return;const id=b.id,t=day(),d=b.dataset;
+ const b=e.target.closest('button');if(!b)return;const id=b.id,t=day(),d=b.dataset;crumb('tap '+(id||Object.keys(d).map(k=>k+'='+String(d[k]).slice(0,12)).join(',')||b.className.slice(0,20)));
+ if(id==='hlGo')return helpSheet();if(id==='hlSend')return helpSend();if(id==='hlTog'){st.settings.noLog=!st.settings.noLog;save();return render()}
  if(hfClick(id,d))return;
  if(await mtClick(b,id,d))return;
  if(d.rep!=null)return repSheet(d.rep);if(id==='rSend')return sendRep(d.rid);if(id==='rCopy')return sendRep(d.rid,true);
@@ -1578,5 +1622,5 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){
   const watch=w=>w&&w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)showUpd(w)});
   if(reg.waiting&&navigator.serviceWorker.controller)showUpd(reg.waiting);
   reg.addEventListener('updatefound',()=>watch(reg.installing));
-  const chk=()=>{if(navigator.onLine)reg.update().catch(()=>{})};setInterval(chk,30*60e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})}).catch(()=>{})}
+  const chk=()=>{if(navigator.onLine)reg.update().catch(()=>{})};setInterval(chk,30*60e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})}).catch(e=>logIt('warn','sw','register failed: '+(e&&e.message)))}
 })();
