@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.13.3';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.14.0';
 /* ---------- Health logs: anonymous error reports so problems can be found and fixed (no names, no answers, no study data) ---------- */
 const HL={url:'https://gsszlmvuxmdpunyidgpk.supabase.co',key:'sb_publishable_64vuQTrtyEbzrjPMH5PYnw_NFJtLM8Y',q:[],seen:{},cr:[]};
 const DEV=(()=>{try{let d=localStorage.getItem('padippu.dev');if(!/^[a-z0-9]{10,24}$/.test(d||'')){d=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');localStorage.setItem('padippu.dev',d)}return d}catch(e){return 'nostorage00'}})();
@@ -125,7 +125,9 @@ Object.assign(W,{
  noWrong:['இன்னும் தவறியவை இல்லை','Nothing wrong yet'],cont:['தொடர் →','Continue →'],
  dateFmt:['ta-IN','en-IN'],prefs:['விருப்பங்கள்','Preferences'],
  testTitle:['தமிழ் – 6 முதல் 12 வரை','Tamil – Std 6 to 12'],
- mkT:['ஞாயிறு சவால்','Sunday Challenge'],close:['மூடு','Close'],toTests:['தேர்வுகள்','Tests'],
+ mkT:['ஞாயிறு சவால்','Sunday Challenge'],close:['மூடு','Close'],
+ winOther:['🔕 Reminder வேற ஒரு window-ல அடிக்குது. இங்கே சத்தம் வராது.','🔕 Reminders ring in another window of this app. This one stays quiet.'],winHere:['இங்கே அடிக்கட்டும்','Ring here'],
+ instUse:['📲 App-ஐ install பண்ணிட்டீங்க! Home screen-ல இருக்கிற App-ஐ திறங்க – reminder அங்கே தான் அடிக்கும்.','📲 You installed the app! Open it from your home screen – reminders ring there, not in this tab.'],instHere:['இங்கேயே பயன்படுத்து','Use here anyway'],toTests:['தேர்வுகள்','Tests'],
  atN:['🔁 {n} முறை','🔁 {n}×'],atLast:['கடைசி','last'],atBest:['சிறந்தது','best'],atNone:['இன்னும் எழுதவில்லை','Not taken yet'],atHist:['📊 முயற்சிகள்','📊 Attempts'],
  atThis:['இந்தத் தேர்வு','This test'],atNo:['{n}வது முயற்சி','Attempt {n}'],atUp:['கடந்த முறையை விட +{d} 🚀 மீண்டும் மீண்டும் எழுதுவதுதான் மனதில் பதியும் வழி!','+{d} since last time 🚀 Repeating is how it sticks!'],
  atSame:['கடந்த முறை போலவே – அடுத்த முறை ஒரு படி மேலே!','Same as last time – one step higher next time!'],atDown:['இந்த முறை {d} குறைவு – பரவாயில்லை, தவறியவற்றைப் பார்த்துவிட்டு மீண்டும்!','{d} lower this time – fine, review the misses and go again!'],
@@ -363,6 +365,7 @@ function say(ta,en,force){
  return true}
 if(synth)synth.onvoiceschanged=()=>{};
 async function notify(title,body,tag){
+ if(!winOwn())return;   // one window rings, the others stay quiet
  if(qz&&!qz.done&&/^m[tj]/.test(tag||'')){(notify.q=notify.q||[]).push([title,body,tag]);return}
  try{if(!('Notification' in window)||Notification.permission!=='granted')return;
   const o={body,tag:tag||'padippu',renotify:true,icon:'icons/icon-192.png',badge:'icons/badge-96.png',vibrate:SM()==='mute'?[]:[300,150,300],data:{url:'./'}};
@@ -392,11 +395,11 @@ function alertSheet(a){ // a={title,body,kind,ta,en}
  <div class="tch${t.snooze>=2?' strict':''}"><div class="av">${EN()?'T':'ஆ'}</div><div><div class="who">${L('says')}</div><div class="bub"><h2 id="alT">${esc(a.title)}</h2><p class="mute" style="margin-top:6px">${esc(a.body)}</p></div></div></div>
  <div class="two" style="margin-top:18px"><button class="ghost" id="aLater">${ic('clock',18)} ${L('later')}</button><button class="pri" id="aDo">${ic(a.kind==='water'?'drop':'check',18)} ${a.kind==='water'?L('drankBtn'):L('startBtn')}</button></div>
  <p class="mute" id="aMsg" style="text-align:center;margin-top:12px"></p></div></div>`);
- $('aDo').onclick=()=>{if(a.kind==='exam'){if(synth)synth.cancel();return startExam(a.xid)}if(a.kind==='water'){t.water++;save()}else if(a.id&&!t.done.includes(a.id)&&a.kind!=='study'){t.done.push(a.id);save()}unsheet();if(synth)synth.cancel();if(a.kind==='study')startSit();else render()};
- $('aLater').onclick=()=>{t.snooze++;save();$('aMsg').textContent=t.snooze>=3?L('later3'):L('later1');if(synth)synth.cancel();const x=openAlert;setTimeout(()=>{unsheet();render()},1800);snoozeQ.push({at:Date.now()+5*60e3,a:x})};
+ $('aDo').onclick=()=>{const t=day();if(a.kind==='exam'){if(synth)synth.cancel();return startExam(a.xid)}if(a.kind==='water'){t.water++;save()}else if(a.id&&!t.done.includes(a.id)&&a.kind!=='study'){t.done.push(a.id);save()}unsheet();if(synth)synth.cancel();if(a.kind==='study')startSit();else render()};
+ $('aLater').onclick=()=>{const t=day();t.snooze++;save();$('aMsg').textContent=t.snooze>=3?L('later3'):L('later1');if(synth)synth.cancel();const x=openAlert;setTimeout(()=>{unsheet();render()},1800);snoozeQ.push({at:Date.now()+5*60e3,a:x})};
 }
 function tick(){
- if(tm)return;const now=toM(hm()),t=day();
+ if(tm||!winOwn())return;const now=toM(hm()),t=day();
  // re-nag an alert nobody answered
  if(openAlert&&Date.now()-openAlert.last>=5*60e3){openAlert.last=Date.now();openAlert.n++;beep();const nm=nmc();say(L('sayAgain',{n:nm})+' '+openAlert.ta,openAlert.en+' '+W.sayAgain[1].replace('{n}',nm),false);notify(openAlert.title,openAlert.body,openAlert.kind);return}
  if(openAlert||$('sheet').classList.contains('on'))return;
@@ -412,12 +415,43 @@ function tick(){
  const i=snoozeQ.findIndex(x=>x.at<=Date.now());if(i>=0){const x=snoozeQ.splice(i,1)[0];alertSheet(x.a)}
 }
 setInterval(tick,15000);
+/* ---------- One window rings ----------
+ Same browser, several windows/tabs (or the installed app + a browser tab): only ONE owns the reminders,
+ so water/exam alerts never come twice. The installed app wins; otherwise the newest window. Others stay
+ quiet with a "Ring here" bar. A browser tab, while the app was used installed in the last 14 days, shows
+ "open the installed app" and stays quiet unless the student taps "Use here anyway".
+ Data typed in one window is merged into the others (storage event), so nothing is lost between them. */
+const OWN='padippu.owner',INST='padippu.inst',isSA=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+const WIN={id:Math.random().toString(36).slice(2,10),sa:isSA(),f:false};
+const ownRec=()=>{try{return JSON.parse(localStorage.getItem(OWN)||'null')}catch(e){return null}};
+const instRecent=()=>{const v=+localStorage.getItem(INST)||0;return !!v&&Date.now()-v<14*864e5};
+const winOwn=()=>{if(winMuted())return false;const o=ownRec();return !o||o.id===WIN.id};
+const winMuted=()=>!WIN.sa&&!WIN.f&&instRecent();   // browser tab while the installed app is in use
+function winClaim(){try{localStorage.setItem(OWN,JSON.stringify({id:WIN.id,sa:WIN.sa,f:WIN.f,at:Date.now()}))}catch(e){}}
+function winBeat(boot){if(WIN.sa)try{localStorage.setItem(INST,String(Date.now()))}catch(e){}
+ const o=ownRec(),stale=!o||Date.now()-(o.at||0)>90e3;   // hidden tabs tick slowly – be patient
+ if(o&&o.id===WIN.id)return winClaim();
+ if(WIN.f||(stale||boot&&!o.sa||WIN.sa&&!o.sa&&!o.f)&&!winMuted())winClaim()}
+winBeat(true);setInterval(()=>winBeat(),15e3);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)winBeat()});
+addEventListener('pagehide',()=>{const o=ownRec();if(o&&o.id===WIN.id)try{localStorage.removeItem(OWN)}catch(e){}});
+function winBar(){if(qz&&!qz.done)return '';
+ if(winMuted()&&!sessionStorage.getItem('padippu.instX'))return `<div class="card winb"><p>${L('instUse')}</p><div class="two"><button class="ghost sm" id="winX">${ic('x',16)} ${L('close')}</button><button class="sm" id="winHere">${L('instHere')}</button></div></div>`;
+ if(!winOwn()&&!winMuted())return `<div class="card winb"><p>${L('winOther')}</p><button class="sm" id="winHere">${ic('bell',16)} ${L('winHere')}</button></div>`;
+ return ''}
+const winKey=()=>(winOwn()?'o':'n')+(winMuted()?'m':'')+(sessionStorage.getItem('padippu.instX')?'x':'');
+const calm=()=>!(qz&&!qz.done)&&!$('sheet').classList.contains('on')&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
+addEventListener('storage',e=>{
+ if(e.key===OWN){const o=ownRec();if(o&&o.id!==WIN.id)WIN.f=false;if(render.wk!==winKey()&&calm())render();return}
+ if(e.key===KEY&&e.newValue){try{const o=JSON.parse(e.newValue),c=st.cloud;st=mergeData(st,o);
+   if(o.cloud&&(o.cloud.exp||0)>((c&&c.exp)||0))st.cloud=o.cloud;   // the other window refreshed the login
+   if(calm())render()}catch(_){}}});
 /* What did you miss while the app was closed? Read it out loud on open. */
 function missed(){const t=day(),now=toM(hm()),from=st.obAt&&st.obAt.slice(0,10)===dk()?toM(st.obAt.slice(11,16)):-1;   // don't blame slots before the app was set up
  const passed=waterSlots().filter(w=>toM(w)<now-10&&toM(w)>from).length;
  const w=Math.max(0,passed-t.water),tasks=sortedSched().filter(s=>toM(s.t)<now-10&&toM(s.t)>from&&!t.done.includes(s.id));return{w,tasks,x:missedEx(dk()).filter(x=>toM(x.t)>from)}}
 function missedReport(force){
- if(!st.settings.ob||tm||qz&&!qz.done)return;const t=day();if(!force&&t.rep&&Date.now()-t.rep<45*60e3)return;
+ if(!st.settings.ob||tm||qz&&!qz.done||!winOwn())return;const t=day();if(!force&&t.rep&&Date.now()-t.rep<45*60e3)return;
  const m=missed();if(!m.w&&!m.tasks.length&&!m.x.length)return;t.rep=Date.now();save();
  const nm=nmc(),tl=m.tasks.map(lbl),tsTa=tl.slice(0,3).join(', '),tsEn=tsTa;
  const sx=m.x.length?scold(m.x.map(x=>x.name)):['',''];
@@ -1560,7 +1594,7 @@ function render(){const r=(location.hash||'#today').slice(1),v=views[r]?r:'today
  document.documentElement.lang=en?'en':'ta';tsApply();document.title=L('app');
  document.querySelectorAll('nav a').forEach((a,i)=>{a.innerHTML=ic(NI[i],22)+'<span>'+L('nav')[i]+'</span>';a.toggleAttribute('aria-current',a.hash==='#'+v)});
  $('nav').style.display=qz&&!qz.done&&v==='test'?'none':'';
- $('app').innerHTML=views[v]();if(hf)hfStatus();navGuard();
+ render.wk=winKey();$('app').innerHTML=winBar()+views[v]();if(hf)hfStatus();navGuard();
  if(!(qz&&!qz.done)&&notify.q&&notify.q.length){const q=notify.q;notify.q=[];q.forEach(a=>notify(...a))}
  if(!(qz&&!qz.done)&&alertSheet.q){const a=alertSheet.q;alertSheet.q=null;setTimeout(()=>alertSheet(a),400)}}
 let qqT=0;document.addEventListener('input',e=>{if(e.target.id!=='qq')return;clearTimeout(qqT);const v=e.target.value;qqT=setTimeout(()=>{F.qq=v.trim();saveLocal();ensureStds(F.std).then(()=>{render();const el=$('qq');if(el){el.focus();const n=el.value.length;try{el.setSelectionRange(n,n)}catch(_){}}})},350)});
@@ -1571,6 +1605,7 @@ document.addEventListener('click',async e=>{
  const lb=e.target.closest('.lb[data-ed]');if(lb)return editSheet(lb.dataset.ed);
  const sc=e.target.closest('[data-close]');if(sc)return unsheet();
  const b=e.target.closest('button');if(!b)return;const id=b.id,t=day(),d=b.dataset;crumb('tap '+(id||Object.keys(d).map(k=>k+'='+String(d[k]).slice(0,12)).join(',')||b.className.slice(0,20)));
+ if(id==='winHere'){WIN.f=true;winClaim();toast(L('winHere')+' ✔');return render()}if(id==='winX'){sessionStorage.setItem('padippu.instX','1');return render()}
  if(id==='rsBack'){qz=null;return render()}if(id==='goBack'){location.hash='#today';return}
  if(id==='hlGo')return helpSheet();if(id==='hlSend')return helpSend();if(id==='hlTog'){st.settings.noLog=!st.settings.noLog;save();return render()}
  if(hfClick(id,d))return;
