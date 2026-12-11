@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.13.0';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.13.1';
 /* ---------- Health logs: anonymous error reports so problems can be found and fixed (no names, no answers, no study data) ---------- */
 const HL={url:'https://gsszlmvuxmdpunyidgpk.supabase.co',key:'sb_publishable_64vuQTrtyEbzrjPMH5PYnw_NFJtLM8Y',q:[],seen:{},cr:[]};
 const DEV=(()=>{try{let d=localStorage.getItem('padippu.dev');if(!/^[a-z0-9]{10,24}$/.test(d||'')){d=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');localStorage.setItem('padippu.dev',d)}return d}catch(e){return 'nostorage00'}})();
@@ -126,6 +126,10 @@ Object.assign(W,{
  dateFmt:['ta-IN','en-IN'],prefs:['விருப்பங்கள்','Preferences'],
  testTitle:['தமிழ் – 6 முதல் 12 வரை','Tamil – Std 6 to 12'],
  mkT:['ஞாயிறு சவால்','Sunday Challenge'],
+ atN:['🔁 {n} முறை','🔁 {n}×'],atLast:['கடைசி','last'],atBest:['சிறந்தது','best'],atNone:['இன்னும் எழுதவில்லை','Not taken yet'],atHist:['📊 முயற்சிகள்','📊 Attempts'],
+ atThis:['இந்தத் தேர்வு','This test'],atNo:['{n}வது முயற்சி','Attempt {n}'],atUp:['கடந்த முறையை விட +{d} 🚀 மீண்டும் மீண்டும் எழுதுவதுதான் மனதில் பதியும் வழி!','+{d} since last time 🚀 Repeating is how it sticks!'],
+ atSame:['கடந்த முறை போலவே – அடுத்த முறை ஒரு படி மேலே!','Same as last time – one step higher next time!'],atDown:['இந்த முறை {d} குறைவு – பரவாயில்லை, தவறியவற்றைப் பார்த்துவிட்டு மீண்டும்!','{d} lower this time – fine, review the misses and go again!'],
+ atFirst:['முதல் முயற்சி! இதே தேர்வை மீண்டும் எழுதி முன்னேற்றத்தைப் பாருங்கள்.','First attempt! Take it again later and watch yourself improve.'],atTrend:['முன்னேற்றம்','Progress'],
  hlT:['உதவி & பிரச்சனைகள்','Help & problems'],hlP:['ஏதாவது சரியாக வேலை செய்யவில்லையா? சொல்லுங்கள் – நாங்கள் சரி செய்கிறோம்.','Something not working? Tell us – we will fix it.'],hlBtn:['பிரச்சனையைச் சொல்லுங்கள்','Report a problem'],
  hlLog:['பிழை அறிக்கைகளை அனுப்பு','Send error reports'],hlLogD:['பெயர், பதில்கள் எதுவும் இல்லை – பிழை விவரம் மட்டும்','No name or answers – only what went wrong'],hlDev:['உங்கள் சாதனக் குறியீடு','Your device code'],
  hlSh:['🛟 என்ன நடந்தது?','🛟 What happened?'],hlPh:['உதா: “தேர்வு முடிந்ததும் திரை வெறுமையாக உள்ளது”','e.g. “After the test the screen goes blank”'],hlC:['தொடர்புக்கு (விருப்பம்) – மின்னஞ்சல் / போன்','Contact (optional) – email / phone'],
@@ -730,13 +734,13 @@ function vTest(){
   ${(()=>{const bn=Object.keys(BM()).length;return tile('bm','star','s',L('bmT')+(bn?' · '+bn:''),bn?L('bmD'):L('bmNone'),bn)})()}
  </div></div>
  <div class="sec"><div class="card fsum">
-  <div class="row" style="flex-wrap:nowrap"><span class="grow"><span class="label" style="margin:0">${L('fltT')}</span><br><b>${esc(sum)}</b> <span class="mute sm">· <b id="qn">${n}</b> ${L('qCount',{n:''}).trim()}</span>${SK().length?`<br><span class="mute sm">${L('skipOn',{n:SK().length})} · <a href="#settings">${L('skipCh')}</a></span>`:''}</span>
+  <div class="row" style="flex-wrap:nowrap"><span class="grow"><span class="label" style="margin:0">${L('fltT')}</span><br><b>${esc(sum)}</b> <span class="mute sm">· <b id="qn">${n}</b> ${L('qCount',{n:''}).trim()}</span>${SK().length?`<br><span class="mute sm">${L('skipOn',{n:SK().length})} · <a href="#settings">${L('skipCh')}</a></span>`:''}${(()=>{const k='ex:'+fKey(),k2='pr:'+fKey(),a=attOf(k).length?k:attOf(k2).length?k2:'';return a?`<br><button class="ghost atf" data-att="${esc(a)}" data-attn="${esc(L('atThis')+' · '+sum)}">${attLine(a,1)}</button>`:''})()}</span>
   <button class="ib" id="srchGo" aria-label="${esc(L('srchT'))}" aria-pressed="${!!(sOpen||F.qq)}">${ic('search',20)}</button><button id="fltGo" class="${fOpen?'pri':''}" style="flex:none">${fOpen?L('fltDone'):L('fltCh')}</button></div>
   ${sOpen||F.qq?`<div class="filt" style="margin-top:12px">${srchBox()}</div>`:''}
   ${fOpen?`<div class="filt" style="margin-top:14px">
   <div><p class="label">${L('std')} <span class="mute" style="text-transform:none;letter-spacing:0">· ${L('stdMulti')}</span></p>${stdChips('fstd',F.std)}</div>
   ${s1!=null&&ts.length>1?`<div><p class="label">${L('term')}</p><div class="chips">${chip('ft',0,F.t,L('all'))}${ts.map(t=>chip('ft',t,F.t,L('term')+' '+t)).join('')}</div></div>`:''}
-  ${s1!=null&&t1?`<div><p class="label">${L('iyal')}</p><div class="chips">${chip('fi',0,F.i,L('all'))}${iyalsOf(s1,t1).map(i=>chip('fi',i,F.i,i+' · '+iyalName(s1,t1,i))).join('')}</div></div>`:''}
+  ${s1!=null&&t1?`<div><p class="label">${L('iyal')}</p><div class="chips">${chip('fi',0,F.i,L('all'))}${iyalsOf(s1,t1).map(i=>chip('fi',i,F.i,(()=>{const c=['ex','pr'].reduce((m,md)=>m+(ATT()[md+':f:'+s1+'.'+t1+'.'+i]||[]).length,0);return c?'🔁'+c+' · ':''})()+i+' · '+iyalName(s1,t1,i))).join('')}</div></div>`:''}
   ${lessons.length?`<div><p class="label">${L('lesson')}</p><div class="chips">${chip('fl','',F.l,L('all'))}${lessons.map(l=>chip('fl',l,F.l,l)).join('')}</div></div>`:''}
   <div><p class="label">${L('source')}</p><div class="chips">${chip('fs','',F.s,L('all'))}${Object.keys(SRC).map(k=>chip('fs',k,F.s,L(SRC[k][0]))).join('')}</div></div>
   <div><p class="label">${L('exOpt')} · ${L('size')}</p><div class="chips">${[20,50,100].map(k=>chip('fn',k,F.n,k+' Q · '+exMin(k)+' min')).join('')}</div></div>
@@ -748,8 +752,20 @@ function vTest(){
  ${last.length?`<div class="sec"><p class="gh">${L('recent')}</p><div class="card stack">${last.map(h=>{const p=Math.round(h.s/h.n*100);return `<div><div class="row" style="justify-content:space-between"><span class="sm mute">${esc(h.d)} · ${h.mode==='ex'?'Exam':h.mode==='mk'?'🏆 '+L('mkT'):L('pr')}</span><b>${h.s}/${h.n}</b></div><div class="bar" style="margin-top:6px"><i style="width:${p}%;background:${p>=70?'var(--ok)':'var(--acc)'}"></i></div></div>`}).join('')}</div></div>`:''}
  <p class="mute sm sec" style="padding:0 4px">${L('qNote')}</p></div>`;
 }
-const mkQz=(mode,p,sp)=>({mode,t0:Date.now(),items:p.map(q=>({q,opts:shuffle(q.o.map((t,j)=>({t,c:j===q.a}))),pick:null})),i:0,done:false,end:mode==='ex'?Date.now()+Math.max(1,Math.ceil(p.length*sp/60))*60e3:0});
+const mkQz=(mode,p,sp)=>({mode,t0:Date.now(),fk:fKey(),items:p.map(q=>({q,opts:shuffle(q.o.map((t,j)=>({t,c:j===q.a}))),pick:null})),i:0,done:false,end:mode==='ex'?Date.now()+Math.max(1,Math.ceil(p.length*sp/60))*60e3:0});
 const BM=()=>st.bm||(st.bm={});
+/* ---------- Attempt history per test: how many times, every score (owner request: repetition is how it sticks) ---------- */
+const ATT=()=>st.att||(st.att={});
+const fKey=()=>'f:'+(F.std.length?F.std.slice().sort((a,b)=>a-b).join('+'):'all')+'.'+(F.t||0)+'.'+(F.i||0)+(F.l?'.'+F.l:'')+(F.s?'.'+F.s:'')+(F.qq?'.q':'');
+function attKey(z){if(z.mk)return 'mk';if(z.tn)return 'tn:'+z.tn;if(z.xid)return 'x:'+z.xid;if(z.mode==='bm'||z.mode==='wr'||z.mode==='rv')return z.mode;if(z.mode==='ex'||z.mode==='pr')return z.mode+':'+(z.fk||fKey());return ''}
+const attOf=k=>{const a=ATT()[k]||[];if(!a.length&&k.startsWith('tn:')){const b=TB()[k.slice(3)];if(b)return [{d:b.d,s:b.s,n:b.n}]}return a};
+function attLine(k,small){const a=attOf(k);if(!a.length)return small?'':`<span class="mute">${L('atNone')}</span>`;const l=a[a.length-1],b=a.reduce((m,x)=>x.s/x.n>m.s/m.n?x:m,a[0]);
+ const sp=a.slice(-8).map(x=>`<i style="height:${Math.max(12,Math.round(x.s/x.n*100))}%" class="${x===l?'l':''}"></i>`).join('');
+ return `<span class="atl"><b>${L('atN',{n:a.length})}</b> · ${L('atLast')} <b>${l.s}/${l.n}</b>${a.length>1?` · ${L('atBest')} <b>${b.s}/${b.n}</b>`:''}</span>${a.length>1?`<span class="spk" aria-hidden="true">${sp}</span>`:''}`}
+function attSheet(k,title){const a=attOf(k).slice().reverse(),b=Math.max(...a.map(x=>x.s/x.n));
+ sheet(`<div class="scrim" data-close="1"></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="atH"><div class="in"><div class="grab"></div><h3 id="atH">${L('atHist')}</h3><p class="mute sm" style="margin:4px 0 12px">${esc(title||'')}</p>
+ ${a.length>1?`<div class="atc">${a.slice(0,20).reverse().map(x=>`<i style="height:${Math.max(6,Math.round(x.s/x.n*100))}%" title="${esc(x.d)} ${x.s}/${x.n}" class="${x.s/x.n===b?'b':''}"></i>`).join('')}</div><p class="mute sm" style="text-align:center;margin:4px 0 10px">${L('atTrend')} →</p>`:''}
+ <div class="atlst">${a.map((x,j)=>`<div class="row"><span class="atn">#${a.length-j}</span><span class="grow"><b>${x.s}/${x.n}</b> <span class="mute sm">· ${Math.round(x.s/x.n*100)}%${x.t?` · ${Math.floor(x.t/60)}:${pad(x.t%60)}`:''}</span></span><span class="mute sm">${esc(x.d)}${x.at?' '+esc(x.at):''}</span>${x.s/x.n===b?' 🏆':''}</div>`).join('')}</div></div></div>`)}
 function bmToggle(id){if(BM()[id]){delete BM()[id];toast(L('bmDel'))}else{BM()[id]=Date.now();toast(L('bmAdd'))}save()}
 async function startQuiz(mode){const ids=mode==='wr'?Object.keys(st.wrong):mode==='rv'?dueIds():mode==='bm'?Object.keys(BM()):null,tnI=ids&&ids.some(i=>i.startsWith('tn-'));
  await Promise.all([ensureStds(ids?[...new Set(ids.filter(i=>!i.startsWith('tn-')).map(stdOfId))]:F.std),tnI?loadTN():null]);const src=(Q||[]).concat(tnI&&TN?TN.q:[]);
@@ -764,9 +780,9 @@ const tnMeta=q=>{const p=TN.byP[q.p],f=p.key==='final';return `${esc(tnNm(p))} �
 function vTN(){
  if(!TN){loadTN().then(()=>{if(tnv&&!qz)render()});return `${top()}<div class="view"><p class="mute">${L('loadingQ')}</p></div>`}
  const ex=tnv!=='tp',bs=k=>{const b=TB()[k];return b?` · ${L('tnBest')} <b>${b.s}/${b.n}</b>`:''};
- const row=(attr,id,title,sub,tag)=>`<button class="card tnr" data-${attr}="${id}"><span class="grow"><b>${title}</b>${tag||''}<br><span class="mute sm">${sub}</span></span>${ic('right',18)}</button>`;
- const rows=ex?TN.papers.slice().sort((a,b)=>b.d.localeCompare(a.d)).map(p=>row('tnp',p.id,esc(tnNm(p)),`${tnD(p.d)} · ${L('qCount',{n:p.n})} · ${p.min} ${L('tnMin')}${bs(p.id)}`,p.key==='final'?'':` <span class="src b">${L('tnTen')}</span>`))
-  :TN.topics.filter(t=>t.n).map(t=>row('tnt',t.id,esc(t.nm[EN()?1:0]),L('qCount',{n:t.n})+bs('t:'+t.id)));
+ const row=(attr,id,title,sub,tag,k)=>`<div class="card tnr tnw"><button class="tnm" data-${attr}="${id}"><span class="grow"><b>${title}</b>${tag||''}<br><span class="mute sm">${sub}</span><br><span class="sm">${attLine(k)}</span></span>${ic('right',18)}</button>${attOf(k).length?`<button class="ghost atb" data-att="${esc(k)}" data-attn="${esc(title)}" aria-label="${esc(L('atHist'))}">📊</button>`:''}</div>`;
+ const rows=ex?TN.papers.slice().sort((a,b)=>b.d.localeCompare(a.d)).map(p=>row('tnp',p.id,esc(tnNm(p)),`${tnD(p.d)} · ${L('qCount',{n:p.n})} · ${p.min} ${L('tnMin')}`,p.key==='final'?'':` <span class="src b">${L('tnTen')}</span>`,'tn:'+p.id))
+  :TN.topics.filter(t=>t.n).map(t=>row('tnt',t.id,esc(t.nm[EN()?1:0]),L('qCount',{n:t.n}),'','tn:t:'+t.id));
  return `${top()}<div class="view"><button class="ghost" id="tnBack" style="min-height:40px;padding:0;margin-bottom:4px">${L('back')}</button>
  <h1 style="margin:2px 0 6px">📜 ${L('tnT')}</h1><p class="mute" style="margin-bottom:14px">${L('tnP')}</p>
  <div class="seg" role="group" style="margin-bottom:10px"><button data-tnv="ex" aria-pressed="${ex}">${L('tnByEx')}</button><button data-tnv="tp" aria-pressed="${!ex}">${L('tnByTp')}</button></div>
@@ -836,7 +852,7 @@ function finish(){qz.done=true;qz.secs=Math.round((Date.now()-(qz.t0||Date.now()
  for(const x of ans2){if(isOk(x))delete st.wrong[x.q.id];else st.wrong[x.q.id]=(st.wrong[x.q.id]||0)+1;srsMark(x.q.id,isOk(x));mstMark(x.q,isOk(x))}
  if(qz.mode==='ex')for(const x of qz.items)if(x.pick==null){st.wrong[x.q.id]=(st.wrong[x.q.id]||0)+1;srsMark(x.q.id,false);mstMark(x.q,false)}
  const n=qz.mode==='ex'?qz.items.length:Math.max(1,ans2.length);
- st.hist.push({d:dk(),mode:qz.mk?'mk':qz.mode,s,n});if(qz.mk&&!MK().r[qz.mk]){const pv=mkPrev(qz.mk),best=Math.max(-1,...Object.values(MK().r).map(r=>r.s/r.n));MK().r[qz.mk]={s,n,secs:Math.round((Date.now()-qz.t0)/1e3),pend:1};qz.mkPB=pv&&s/n>best;setTimeout(()=>mkSync(qz&&qz.mk||mkWk()),0)}if(qz.tn&&n){const b=TB()[qz.tn];if(!b||s/n>b.s/b.n){if(b)qz.pb=true;TB()[qz.tn]={s,n,d:dk()}}}if(qz.xid){const r=day().xr||(day().xr={});r[qz.xid]={s,n,p:Math.round(s/n*100),at:hm()}}if(qz.task){st.tasks=st.tasks||{};st.tasks[qz.task]={s,n,d:dk()}}day().tests++;day().min+=Math.min(30,Math.ceil(ans2.length*0.75));save();qz.score=s;qz.n=n;
+ st.hist.push({d:dk(),mode:qz.mk?'mk':qz.mode,s,n});{const k=attKey(qz);if(k&&n){const A=ATT(),a=A[k]||(A[k]=[]),pv=a[a.length-1];qz.att={k,no:a.length+1,pv};a.push({d:dk(),at:hm(),s,n,t:qz.secs||0});if(a.length>40)a.splice(0,a.length-40)}}if(qz.mk&&!MK().r[qz.mk]){const pv=mkPrev(qz.mk),best=Math.max(-1,...Object.values(MK().r).map(r=>r.s/r.n));MK().r[qz.mk]={s,n,secs:Math.round((Date.now()-qz.t0)/1e3),pend:1};qz.mkPB=pv&&s/n>best;setTimeout(()=>mkSync(qz&&qz.mk||mkWk()),0)}if(qz.tn&&n){const b=TB()[qz.tn];if(!b||s/n>b.s/b.n){if(b)qz.pb=true;TB()[qz.tn]={s,n,d:dk()}}}if(qz.xid){const r=day().xr||(day().xr={});r[qz.xid]={s,n,p:Math.round(s/n*100),at:hm()}}if(qz.task){st.tasks=st.tasks||{};st.tasks[qz.task]={s,n,d:dk()}}day().tests++;day().min+=Math.min(30,Math.ceil(ans2.length*0.75));save();qz.score=s;qz.n=n;
  const p=Math.round(s/n*100),nm=nmc();
  say(p>=90?`${nm} அருமை! ${n}-க்கு ${s}. சூப்பர்!`:p>=70?`${nm} நல்ல முயற்சி. ${n}-க்கு ${s}. தவறியதை மறுபடி பாருங்க.`:`${nm} ${n}-க்கு ${s} தான். பாடத்தை ஒரு தடவை படிச்சிட்டு மறுபடி எழுதுங்க.`,
      p>=90?`${nm} excellent! ${s} out of ${n}.`:p>=70?`${nm} good effort. ${s} out of ${n}. Review the wrong ones.`:`${nm} only ${s} out of ${n}. Read the lesson once and try again.`);
@@ -845,7 +861,7 @@ function vResult(){const s=qz.score,n=qz.n,p=Math.round(s/n*100),C=2*Math.PI*70,
  const wrong=qz.items.filter(x=>x.pick!=null||qz.mode==='ex').filter(x=>!isOk(x));
  return `${top()}<div class="view stack">
  <div class="card" style="text-align:center"><div class="score"><svg width="170" height="170" viewBox="0 0 170 170"><circle cx="85" cy="85" r="70" fill="none" stroke="var(--line)" stroke-width="13"/><circle class="arc" cx="85" cy="85" r="70" fill="none" stroke="${col}" stroke-width="13" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-s/n)}" transform="rotate(-90 85 85)"/><text x="85" y="88" text-anchor="middle" font-family="Catamaran" font-weight="800" font-size="40" fill="var(--ink)">${s}/${n}</text><text x="85" y="112" text-anchor="middle" font-family="Inter" font-size="13" fill="var(--mute)">${p}%</text></svg></div>
- ${qz.xname?`<p class="mute">${esc(qz.xname)}</p>`:''}${qz.mk?`${qz.mkPB?`<p class="mkpb">${L('mkPB')}</p>`:''}${mkLines(qz.mk).map(x=>`<p class="mkl">${esc(x)}</p>`).join('')}`:''}${qz.pb?`<p style="font-weight:700;color:var(--ok);margin-top:4px">${L('tnPB')}</p>`:''}<button class="pri" id="again" style="width:100%;margin-top:8px">${ic('redo',18)} ${L('again')}</button>${MOT().share?`<button id="share" style="width:100%;margin-top:8px">${ic('send',18)} ${L('shareBtn')}</button>`:''}</div>
+ ${qz.xname?`<p class="mute">${esc(qz.xname)}</p>`:''}${qz.mk?`${qz.mkPB?`<p class="mkpb">${L('mkPB')}</p>`:''}${mkLines(qz.mk).map(x=>`<p class="mkl">${esc(x)}</p>`).join('')}`:''}${qz.pb?`<p style="font-weight:700;color:var(--ok);margin-top:4px">${L('tnPB')}</p>`:''}${qz.att?(()=>{const A=qz.att,pv=A.pv,dl=pv?Math.round((s/n-pv.s/pv.n)*n):0;return `<p class="atr"><button class="ghost" data-att="${esc(A.k)}" data-attn="${esc(qz.xname||'')}">🔁 ${L('atNo',{n:A.no})}${pv?` · ${pv.s}/${pv.n} → <b>${s}/${n}</b>`:''}</button><br><span>${pv?(dl>0?L('atUp',{d:dl}):dl===0?L('atSame'):L('atDown',{d:-dl})):L('atFirst')}</span></p>`})():''}<button class="pri" id="again" style="width:100%;margin-top:8px">${ic('redo',18)} ${L('again')}</button>${MOT().share?`<button id="share" style="width:100%;margin-top:8px">${ic('send',18)} ${L('shareBtn')}</button>`:''}</div>
  <div class="card tch${p<70?' strict':''}"><div class="av">${EN()?'T':'ஆ'}</div><div><div class="who">${L('teacher')}</div><div class="bub"><p>${esc((st.settings.name?st.settings.name+', ':'')+L(p>=90?'r90':p>=70?'r70':'rLow'))}</p></div></div></div>
  ${rsStats()}
  ${rvList()}</div>`}
@@ -1581,6 +1597,7 @@ document.addEventListener('click',async e=>{
  if(id==='mkGo')return mkStart(!!d.mkp);if(id==='mkOpt')return mkOptSheet(false);
  if(d.mko!=null){MK().opt=d.mko==='1';save();unsheet();const r=MK().r[mkWk()];if(r&&MK().opt){r.pend=r.pend||(r.beat==null&&r.total==null?1:0);mkSync(mkWk(),1)}if(d.then)return mkStart(false);return render()}
  if(id==='tnGo'){tnv='ex';render();return scrollTo(0,0)}if(id==='tnBack'){tnv=null;render();return scrollTo(0,0)}if(d.tnv){tnv=d.tnv;return render()}
+ if(d.att!=null)return attSheet(d.att,d.attn);
  if(d.tnp)return tnStart('p',d.tnp);if(d.tnt)return tnStart('t',d.tnt);
  if(id==='rvGo'){location.hash='#test';startQuiz('rv');return scrollTo(0,0)}
  if(d.mstd!=null){F.std=[+d.mstd];F.t=0;F.i=0;F.l='';save();render();return scrollTo(0,0)}
