@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.14.0';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.14.1';
 /* ---------- Health logs: anonymous error reports so problems can be found and fixed (no names, no answers, no study data) ---------- */
 const HL={url:'https://gsszlmvuxmdpunyidgpk.supabase.co',key:'sb_publishable_64vuQTrtyEbzrjPMH5PYnw_NFJtLM8Y',q:[],seen:{},cr:[]};
 const DEV=(()=>{try{let d=localStorage.getItem('padippu.dev');if(!/^[a-z0-9]{10,24}$/.test(d||'')){d=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');localStorage.setItem('padippu.dev',d)}return d}catch(e){return 'nostorage00'}})();
@@ -566,7 +566,7 @@ Object.assign(W,{
  hfT:['கை இல்லா பயிற்சி','Hands-free practice'],hfD:['சமைக்கும்போதும் வேலை செய்யும்போதும் – கேள்வியைக் கேட்டு, குரலால் பதில் சொல்லுங்கள்','While cooking or working – listen and answer by voice'],
  hfMode:['முறை','Mode'],hfVoice:['🎙️ குரல் பதில்','🎙️ Answer by voice'],hfVoiceD:['"அ", "ஒன்று" அல்லது விடையையே சொல்லுங்கள்','Say "A", "one" or the answer itself'],
  hfListen:['🎧 கேட்க மட்டும்','🎧 Listen only'],hfListenD:['கேள்வி, பிறகு விடை – பேசத் தேவையில்லை','Question, then the answer – no speaking needed'],
- hfSecs:['பதில் சொல்ல நேரம்','Time to answer'],hfExp:['விளக்கத்தையும் படி','Also read the explanation'],hfN:['கேள்விகள்','Questions'],
+ hfSecs:['பதில் சொல்ல நேரம்','Time to answer'],hfRate:['வாசிப்பு வேகம்','Reading speed'],hfRateS:['கை இல்லா பயிற்சி – வாசிப்பு வேகம்','Hands-free practice – reading speed'],hfExp:['விளக்கத்தையும் படி','Also read the explanation'],hfN:['கேள்விகள்','Questions'],
  hfStart:['தொடங்கு','Start'],hfNoMic:['இந்த உலாவியில் குரல் அறிதல் இல்லை. Android-இல் Chrome பயன்படுத்துங்கள் – அல்லது "கேட்க மட்டும்" முறை.','Voice answers need Chrome on Android. You can still use "Listen only".'],
  hfNoTts:['இந்தப் போனில் வாசிக்கும் குரல் இல்லை','This phone has no text-to-speech voice'],
  hfTips:['குறிப்பு: இணையம் தேவை · ஆப் திறந்தே இருக்கட்டும் · கட்டளைகள்: "மீண்டும்", "அடுத்து", "நிறுத்து"','Tips: needs internet · keep the app open · commands: "repeat", "next", "stop"'],
@@ -575,13 +575,14 @@ Object.assign(W,{
  hfDone:['கை இல்லா பயிற்சி முடிந்தது','Hands-free session finished'],hfMicErr:['மைக் அனுமதி இல்லை – "கேட்க மட்டும்" முறைக்கு மாறுகிறேன்','No microphone permission – switching to "Listen only"']
 });
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-const HF=()=>st.hf||(st.hf={m:SR?'v':'l',s:15,x:true,n:20});
+const HF=()=>st.hf||(st.hf={m:SR?'v':'l',s:15,x:true,n:20,r:1});
+const RATES=[.5,.75,1,1.25,1.5,1.75,2],hfR=()=>{const r=+HF().r;return RATES.includes(r)?r:1},rLbl=r=>r+'x';
 let hf=null;   // running session state
 const LET_TA=['அ','ஆ','இ','ஈ'];
 const sayOne=(text,lang)=>new Promise(res=>{if(!synth)return setTimeout(res,600);const v=voiceFor(lang);
- try{const u=new SpeechSynthesisUtterance(text);u.lang=lang==='ta'?'ta-IN':'en-IN';if(v)u.voice=v;u.rate=lang==='ta'?.92:1;u.volume=1;let done=false,started=false;
+ try{const u=new SpeechSynthesisUtterance(text);u.lang=lang==='ta'?'ta-IN':'en-IN';if(v)u.voice=v;u.rate=(lang==='ta'?.92:1)*hfR();u.volume=1;let done=false,started=false;
   const fin=()=>{if(!done){done=true;clearTimeout(t);res()}};
-  const t=setTimeout(()=>{if(!started&&hf&&!hf.ttsErr){hf.ttsErr='silent';hfStatus()}fin()},Math.min(45e3,4000+text.length*160));
+  const t=setTimeout(()=>{if(!started&&hf&&!hf.ttsErr){hf.ttsErr='silent';hfStatus()}fin()},Math.min(90e3,4000+text.length*160/hfR()));
   u.onstart=()=>{started=true;if(hf&&hf.ttsErr==='silent'){hf.ttsErr='';hfStatus()}};u.onend=fin;
   u.onerror=e=>{if(hf&&e.error!=='interrupted'&&e.error!=='canceled'){hf.ttsErr=e.error||'error';hfStatus()}fin()};
   if(hf)(hf.utts=hf.utts||[]).push(u);if(synth.paused)synth.resume();synth.speak(u)}catch(e){if(hf){hf.ttsErr='exception';hfStatus()}res()}});
@@ -661,6 +662,7 @@ function hfSheet(){const o=HF(),c=(a,v,cur,l)=>`<button data-${a}="${v}" aria-pr
   <button class="mode${o.m==='v'?' on':''}" data-hfm="v" aria-pressed="${o.m==='v'}" ${SR?'':'disabled style="opacity:.5"'}><span><b>${L('hfVoice')}</b><small>${SR?L('hfVoiceD'):L('hfNoMic')}</small></span></button>
   <button class="mode${o.m==='l'?' on':''}" data-hfm="l" aria-pressed="${o.m==='l'}"><span><b>${L('hfListen')}</b><small>${L('hfListenD')}</small></span></button></div>
  ${o.m==='v'?`<p class="label" style="margin-top:14px">${L('hfSecs')}</p><div class="chips">${[10,15,20].map(s=>c('hfs',s,o.s,s+'s')).join('')}</div>`:''}
+ <p class="label" style="margin-top:14px">${L('hfRate')}</p><div class="chips wrap">${RATES.map(r=>c('hfr',r,hfR(),rLbl(r))).join('')}</div>
  <p class="label" style="margin-top:14px">${L('hfN')}</p><div class="chips">${[10,20,50].map(n=>c('hfn',n,o.n,n)).join('')}</div>
  <label class="tog" style="margin-top:8px"><input type="checkbox" id="hfX" ${o.x?'checked':''}><span>${L('hfExp')}</span></label>
  <p class="mute sm" style="margin:10px 0">${L('hfTips')}</p>${!hasTaVoice()&&!EN()?`<p class="hfwarn">${TTS_HELP.ta}</p>`:''}<button id="hfTest" style="width:100%;margin-bottom:8px">${ic('vol',18)} ${L('testVoice')}</button>
@@ -671,13 +673,16 @@ function vHF(){const it=qz.items[Math.min(qz.i,qz.items.length-1)],n=qz.items.le
  <p class="qs${it.q.p?' pl':''}">${esc(it.q.q)}</p>
  ${it.opts.map((o,j)=>{const c=show?(o.c?'ok':(it.pick===j?'bad':'')):'';return `<button class="opt ${c}" data-hfo="${j}" ${show||qz.mode!=='hf'?'disabled':''}><span class="k">${ab[j]}</span><span>${esc(o.t)}</span>${c==='ok'?ic('check',20):c==='bad'?ic('x',20):'<span></span>'}</button>`}).join('')}
  <p id="hfWarn" class="hfwarn" role="alert" hidden></p><div class="hfbar ${hf&&hf.phase==='listen'?'live':''}"><span class="mic">${hf&&hf.phase==='listen'?'🎙️':hf&&hf.paused?'⏸️':'🔊'}</span><div><b id="hfSt"></b><small id="hfHeard" class="mute"></small></div></div>
- <div class="hfc"><button id="hfRep">${ic('redo',18)} ${L('hfRep')}</button><button id="hfPause">${hf&&hf.paused?L('hfResume'):L('hfPause')}</button><button id="hfSkip">${L('hfSkip')} ${ic('right',18)}</button></div></div>`}
+ <div class="hfc"><button id="hfRep">${ic('redo',18)} ${L('hfRep')}</button><button id="hfPause">${hf&&hf.paused?L('hfResume'):L('hfPause')}</button><button id="hfSkip">${L('hfSkip')} ${ic('right',18)}</button></div>
+ <p class="label" style="margin:14px 0 4px">⚡ ${L('hfRate')}</p><div class="chips wrap">${RATES.map(r=>`<button data-hfr="${r}" aria-pressed="${r===hfR()}">${rLbl(r)}</button>`).join('')}</div></div>`}
 function hfClick(id,d){
  if(id==='hfGo'){hfSheet();return true}
  if(d.hfm){HF().m=d.hfm;save();hfSheet();return true}
  if(d.hfs){HF().s=+d.hfs;save();hfSheet();return true}
  if(d.hfn){HF().n=+d.hfn;save();hfSheet();return true}
- if(id==='hfTest'){try{synth.cancel();const u=new SpeechSynthesisUtterance(EN()?'This is how questions will be read.':'கேள்விகள் இப்படி வாசிக்கப்படும். அ. கம்பர். ஆ. இளங்கோவடிகள்.');u.lang=EN()?'en-IN':'ta-IN';const v=voiceFor(EN()?'en':'ta');if(v)u.voice=v;u.onerror=e=>toast('🔇 '+(e.error||'error')+' – '+(EN()?TTS_HELP.en:TTS_HELP.ta).slice(0,120));synth.speak(u)}catch(e){toast(L('hfNoTts'))}return true}
+ if(d.hfrs){HF().r=+d.hfrs;save();render();try{synth.cancel();const u=new SpeechSynthesisUtterance(EN()?'This is the new speed.':'இது புதிய வேகம்.');u.lang=EN()?'en-IN':'ta-IN';u.rate=(EN()?1:.92)*hfR();const v=voiceFor(EN()?'en':'ta');if(v)u.voice=v;synth.speak(u)}catch(e){}return true}
+ if(d.hfr){HF().r=+d.hfr;save();if(!qz||qz.mode!=='hf'&&qz.mode!=='hl'||!hf)hfSheet();else{if(hf.phase==='speak'&&!hf.paused){hf.tok=Math.random();try{synth&&synth.cancel()}catch(e){}hf.tries=0;setTimeout(hfRun,300)}render()}return true}
+ if(id==='hfTest'){try{synth.cancel();const u=new SpeechSynthesisUtterance(EN()?'This is how questions will be read.':'கேள்விகள் இப்படி வாசிக்கப்படும். அ. கம்பர். ஆ. இளங்கோவடிகள்.');u.lang=EN()?'en-IN':'ta-IN';u.rate=(EN()?1:.92)*hfR();const v=voiceFor(EN()?'en':'ta');if(v)u.voice=v;u.onerror=e=>toast('🔇 '+(e.error||'error')+' – '+(EN()?TTS_HELP.en:TTS_HELP.ta).slice(0,120));synth.speak(u)}catch(e){toast(L('hfNoTts'))}return true}
  if(id==='hfStart'){HF().x=!!($('hfX')&&$('hfX').checked);hfBegin();return true}
  if(!hf&&!(qz&&(qz.mode==='hf'||qz.mode==='hl')))return false;
  if(id==='hfStop'){hfEnd();return true}
@@ -1223,7 +1228,7 @@ function vSet(){const s=st.settings;
  <div class="stack">${cloudCard()}${mtSetCard()}${upCard()}${installCard(false)}
  <button class="card" id="shareApp" style="width:100%;text-align:left;display:flex;gap:12px;align-items:center"><span class="mi" style="width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--okSoft);color:var(--ok);flex:none">${ic('send',20)}</span><span style="flex:1"><b>${L('shareAppT')}</b><br><span class="mute sm">${L('shareAppP')}</span></span>${ic('right',18)}</button>
  <div class="card" id="tsCard"><h3 style="margin-bottom:4px">${L('tsT')}</h3><p class="mute sm" style="margin-bottom:10px">${L('tsP')}</p><div class="seg3" role="group" aria-label="${esc(L('tsT'))}">${['s','m','l'].map(k=>`<button data-ts="${k}" aria-pressed="${tsK()===k}"><span style="font:800 ${Math.round(17*TS[k])}px var(--fd)">அ</span><small>${L('ts'+k.toUpperCase())}</small></button>`).join('')}</div><p class="qs tsd" style="margin:12px 0 0">${L('tsDemo')}</p></div>
- <div class="card"><h3 style="margin-bottom:10px">${L('smT')}</h3>${smSeg()}<button id="tv" style="width:100%;margin-top:10px">${ic('vol',18)} ${L('testVoice')}</button>${notifBtn()}</div>
+ <div class="card"><h3 style="margin-bottom:10px">${L('smT')}</h3>${smSeg()}<button id="tv" style="width:100%;margin-top:10px">${ic('vol',18)} ${L('testVoice')}</button>${notifBtn()}<p class="label" style="margin:14px 0 4px">🎧 ${L('hfRateS')}</p><div class="chips wrap">${RATES.map(r=>`<button data-hfrs="${r}" aria-pressed="${r===hfR()}">${rLbl(r)}</button>`).join('')}</div></div>
  <div class="card rem"><div class="row" style="gap:12px"><span style="width:44px;height:44px;border-radius:14px;background:rgb(255 255 255/.16);display:grid;place-items:center">${ic('bell')}</span><div style="flex:1"><h3>${L('remT')}</h3><p class="mute sm">${L('remSub')}</p></div></div>
   <p style="margin:14px 0;font-size:15px;opacity:.92">${L('remP',{w:waterSlots().length,s:st.sched.length})}</p>
   <button class="pri" id="ics">${ic('dl',18)} ${L('ics')}</button>
