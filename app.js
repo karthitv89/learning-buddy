@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.10.1';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.11.0';
 const DEF={settings:{name:'',goal:60,wS:'07:00',wE:'21:00',wEvery:45,exam:'TNPSC Group 4',examDate:'',sound:true,sm:'',lang:'',ob:false,tpl:'home',gh:'',mot:{}},
  sched:null,days:{},commitAt:'',pledge:'',hist:[],wrong:{},first:'',qv:0,filt:{},exams:[],ups:{},seenV:''};
 let st;try{st=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||'{}'));st.settings=Object.assign({},DEF.settings,st.settings)}catch(e){st=JSON.parse(JSON.stringify(DEF))}
@@ -98,6 +98,15 @@ Object.assign(W,{
  noWrong:['இன்னும் தவறியவை இல்லை','Nothing wrong yet'],cont:['தொடர் →','Continue →'],
  dateFmt:['ta-IN','en-IN'],prefs:['விருப்பங்கள்','Preferences'],
  testTitle:['தமிழ் – 6 முதல் 12 வரை','Tamil – Std 6 to 12'],
+ mkT:['ஞாயிறு சவால்','Sunday Challenge'],mkOpenT:['🔔 இப்போது திறந்துள்ளது!','🔔 Open now!'],mkOpenD:['எல்லோருக்கும் அதே 50 வினாக்கள் · 45 நிமி · இரவு 10 மணி வரை','Same 50 questions for everyone · 45 min · until 10 pm'],
+ mkGo:['சவாலை ஏற்கிறேன் ⚔️','I accept the challenge ⚔️'],mkNextT:['அடுத்த சவால்: ஞாயிறு காலை 6 மணி','Next challenge: Sunday 6 am'],mkIn:['இன்னும் {t}','in {t}'],mkDH:['{d} நாள் {h} மணி','{d}d {h}h'],mkHM:['{h} மணி {m} நிமி','{h}h {m}m'],
+ mkMine:['இந்த வாரம் உங்கள் மதிப்பெண்','Your score this week'],mkBeat:['இந்த வாரம் {b}% பேரை விட அதிகம் 🎯','Better than {b}% of players this week 🎯'],mkUp:['கடந்த வாரத்தை விட +{d} 👏','+{d} from last week 👏'],
+ mkSame:['கடந்த வாரம் போலவே – நிலையாக இருக்கீங்க','Same as last week – steady'],mkTough:['இந்த வாரம் கடினம் – பரவாயில்லை. தவறியதைப் பார்த்தால் அடுத்த வாரம் மேலே!','A tough week – that’s okay. Review the misses and climb next week!'],
+ mkLow:['ஒவ்வொரு ஞாயிறும் ஒரு படி மேலே. அடுத்த வாரம் இலக்கு: +5','Every Sunday is one step up. Next week’s target: +5'],mkFirst:['முதல் சவால் முடிந்தது! இதுதான் உங்கள் தொடக்கப் புள்ளி.','First challenge done! This is your starting point.'],
+ mkPlayers:['{t} பேர் கலந்துகொண்டனர்','{t} players so far'],mkFew:['இன்னும் சிலர் எழுதியதும் ஒப்பீடு தெரியும்','Comparison shows once a few more have played'],mkSolo:['தரவரிசை இல்லாமல் – உங்களுக்கு மட்டும்','No ranking – just for you'],mkCloud:['☁️ Cloud-ல் உள்நுழைந்தால் மற்றவர்களுடன் ஒப்பிடலாம்','☁️ Sign in to Cloud to compare with others'],
+ mkRow:['🔥 {k} ஞாயிறு தொடர்ந்து','🔥 {k} Sundays in a row'],mkPB:['🏅 புதிய சாதனை!','🏅 New record!'],mkAgain:['மீண்டும் பயிற்சி (மதிப்பெண் மாறாது)','Practise again (score stays)'],mkLast:['கடந்த சவால்','Last challenge'],
+ mkOptT:['தரவரிசையில் சேரலாமா?','Join the weekly ranking?'],mkOptP:['உங்கள் மதிப்பெண் மட்டும் பகிரப்படும் – பெயர் இல்லை, பட்டியல் இல்லை. “நீங்கள் 62% பேரை விட அதிகம்” என்பது போல மட்டும் தெரியும். முதல் முயற்சி மட்டுமே கணக்கில்.','Only your score is shared – no name, no list. You just see something like “better than 62% of players”. Only your first try counts.'],
+ mkOptY:['சேர்கிறேன் 🙌','Join 🙌'],mkOptN:['எனக்கு மட்டும்','Just for me'],mkRank:['தரவரிசை','Ranking'],mkOn:['ஆன்','on'],mkOff:['ஆஃப்','off'],
  tnT:['TNPSC முந்தைய வினாக்கள்','TNPSC previous papers'],tnD:['பொதுத் தமிழ் · 2022–2025 · அதிகாரப்பூர்வ விடைகள்','General Tamil · 2022–2025 · official keys'],
  tnP:['உண்மையான TNPSC தேர்வுகளில் கேட்ட பொதுத் தமிழ் வினாக்கள். விடைகள் TNPSC இறுதி விடைக்குறிப்பிலிருந்து.','General Tamil questions from real TNPSC exams. Answers come from TNPSC’s final answer keys.'],
  tnByEx:['தேர்வு வாரியாக','By exam'],tnByTp:['தலைப்பு வாரியாக','By topic'],tnExH:['உண்மைத் தேர்வு போல – அதே வரிசை, அதே நேரம், கடைசியில் மார்க்.','Like the real exam – same order, same pace, score at the end.'],tnTpH:['ஒவ்வொரு வினாவுக்கும் உடனே விடை காட்டும்.','Shows the answer after each question.'],
@@ -321,6 +330,7 @@ let snoozeQ=[],openAlert=null;
 const sheet=h=>{$('sheet').innerHTML=h;$('sheet').classList.add('on')};
 const unsheet=()=>{$('sheet').classList.remove('on');$('sheet').innerHTML='';openAlert=null};
 function alertSheet(a){ // a={title,body,kind,ta,en}
+ if(qz&&!qz.done){alertSheet.q=a;return}   // never over a running quiz – shown when it ends
  const t=day();openAlert=Object.assign({},a,{last:Date.now(),n:1});
  beep();say(a.ta,a.en);notify(a.title,a.body,a.kind);
  sheet(`<div class="scrim"></div><div class="panel" role="alertdialog" aria-modal="true" aria-labelledby="alT"><div class="in"><div class="grab"></div>
@@ -596,6 +606,7 @@ function vToday(){
   <div class="pills"><span>${ic('flame',16)}<b>${streak()}</b> ${L('pDays')}</span><span>${ic('quiz',16)}<b>${t.tests}</b> ${L('pTests')}</span><span>${ic('drop',16)}<b>${t.water}</b>/${ws.length}</span></div></section>
  <div class="sec stack">
  ${taskCard()}
+ ${mkCard(1)}
  ${mtToday()}
  </div>
  ${planSec()}
@@ -668,6 +679,7 @@ function vTest(){
  const tile=(id,icn,cls,title,sub,on)=>`<button class="tile${cls?' '+cls:''}" id="${id}" ${on?'':'disabled'}><span class="mi">${ic(icn)}</span><b>${title}</b><small>${sub}</small></button>`;
  return `${top()}<div class="view">
  <section class="hero tst">${KOLAM}<p class="date">${L('testHero')}</p><h1>${L('testTitle')}</h1><p style="opacity:.85">${L('qCount',{n:totalQ()})}</p></section>
+ <div class="sec">${mkCard()}</div>
  <div class="sec"><p class="gh">${L('modes')}</p><div class="tiles">
   ${tile('pr','book','',L('practice'),L('prD'),n)}
   ${tile('ex','timer','e',L('exN',{n:Math.min(F.n,n||0),m:exMin(F.n)}),L('exD'),n)}
@@ -692,7 +704,7 @@ function vTest(){
  </div></div>
  ${exList()}
  ${mastery()}
- ${last.length?`<div class="sec"><p class="gh">${L('recent')}</p><div class="card stack">${last.map(h=>{const p=Math.round(h.s/h.n*100);return `<div><div class="row" style="justify-content:space-between"><span class="sm mute">${esc(h.d)} · ${h.mode==='ex'?'Exam':L('pr')}</span><b>${h.s}/${h.n}</b></div><div class="bar" style="margin-top:6px"><i style="width:${p}%;background:${p>=70?'var(--ok)':'var(--acc)'}"></i></div></div>`}).join('')}</div></div>`:''}
+ ${last.length?`<div class="sec"><p class="gh">${L('recent')}</p><div class="card stack">${last.map(h=>{const p=Math.round(h.s/h.n*100);return `<div><div class="row" style="justify-content:space-between"><span class="sm mute">${esc(h.d)} · ${h.mode==='ex'?'Exam':h.mode==='mk'?'🏆 '+L('mkT'):L('pr')}</span><b>${h.s}/${h.n}</b></div><div class="bar" style="margin-top:6px"><i style="width:${p}%;background:${p>=70?'var(--ok)':'var(--acc)'}"></i></div></div>`}).join('')}</div></div>`:''}
  <p class="mute sm sec" style="padding:0 4px">${L('qNote')}</p></div>`;
 }
 const mkQz=(mode,p,sp)=>({mode,items:p.map(q=>({q,opts:shuffle(q.o.map((t,j)=>({t,c:j===q.a}))),pick:null})),i:0,done:false,end:mode==='ex'?Date.now()+Math.max(1,Math.ceil(p.length*sp/60))*60e3:0});
@@ -725,6 +737,45 @@ async function tnStart(kind,id){await loadTN();if(!TN)return toast(L('noQ'));let
  qz=mkQz(mode,p,F.sp);qz.items.forEach(x=>x.opts=x.q.o.map((t,j)=>({t,c:j===x.q.a})));   // keep the paper's own A–D order
  if(mode==='ex')qz.end=Date.now()+TN.byP[id].min*60e3;
  qz.xname=name;qz.tn=kind==='p'?id:'t:'+id;render();scrollTo(0,0)}
+/* ---------- ஞாயிறு சவால் (Sunday Challenge): the same 50 TNPSC questions for everyone, Sunday 6 am–10 pm India time.
+   Only the first try counts; ranking is opt-in and shows only "better than N%" – never names or a list. ---------- */
+const MK=()=>st.mk||(st.mk={opt:null,r:{}});
+const istNow=()=>new Date(Date.now()+5.5*3600e3);   // read with UTC getters = India time
+const mkWk=(d=istNow())=>{const t=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())),n=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-n);const y=t.getUTCFullYear();return y+'-W'+pad(Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7))};
+const mkOpen=(d=istNow())=>d.getUTCDay()===0&&d.getUTCHours()>=6&&d.getUTCHours()<22;
+function mkWait(){const d=istNow(),t=new Date(d);t.setUTCHours(6,0,0,0);let a=(7-d.getUTCDay())%7;if(!a&&d.getUTCHours()>=6)a=7;t.setUTCDate(t.getUTCDate()+a);
+ const m=Math.max(1,Math.round((t-d)/6e4)),dd=Math.floor(m/1440),h=Math.floor(m%1440/60);return dd?L('mkDH',{d:dd,h}):L('mkHM',{h,m:m%60})}
+function mkPick(wk){let h=2166136261;for(const c of wk)h=Math.imul(h^c.charCodeAt(0),16777619);
+ const rnd=()=>{h=h+0x6D2B79F5|0;let t=h;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296};
+ const a=TN.q.filter(q=>TN.byP[q.p].key==='final').sort((x,y)=>x.id<y.id?-1:1);for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,50)}
+const mkPrev=wk=>{const k=Object.keys(MK().r).filter(x=>x<wk).sort().pop();return k?MK().r[k]:null};
+function mkRow(){let k=0;const d=istNow();if(!MK().r[mkWk(d)])d.setUTCDate(d.getUTCDate()-7);for(;k<60&&MK().r[mkWk(d)];k++)d.setUTCDate(d.getUTCDate()-7);return k}
+const mkCan=()=>MK().opt&&cloudOn()&&meId();
+function mkLines(wk){const r=MK().r[wk];if(!r)return [];const pv=mkPrev(wk),p=r.s/r.n,out=[];
+ if(pv){const dl=Math.round((p-pv.s/pv.n)*r.n);out.push(dl>0?L('mkUp',{d:dl}):dl===0?L('mkSame'):L('mkTough'))}else out.push(L('mkFirst'));
+ if(!MK().opt)out.push(L('mkSolo'));else if(!cloudOn()||!meId())out.push(L('mkCloud'));
+ else if(r.beat!=null&&p>=.5)out.push(L('mkBeat',{b:r.beat}));else if(r.beat==null&&r.total!=null)out.push(L('mkFew'));
+ if(p<.5&&!(pv&&p>pv.s/pv.n))out.push(L('mkLow'));
+ if(r.total)out.push(L('mkPlayers',{t:r.total}));return out}
+function mkSync(wk,force){const r=MK().r[wk];if(!r||!mkCan()||wk!==mkWk())return;
+ if(r.pend){if(!mkOpen())return;r.pend=0;rpc('lb_mock_submit',{p_wk:wk,p_score:r.s,p_n:r.n,p_secs:r.secs||0}).then(j=>{Object.assign(r,{beat:j.beat,total:j.total,ft:Date.now()});save();render()}).catch(()=>{r.pend=1;save()});return}
+ if(!force&&Date.now()-(r.ft||0)<6e5)return;r.ft=Date.now();rpc('lb_mock_stats',{p_wk:wk}).then(j=>{if(j&&j.mine!=null){r.beat=j.beat;r.total=j.total;save();render()}}).catch(()=>{})}
+function mkCard(home){const wk=mkWk(),r=MK().r[wk],open=mkOpen(),k=mkRow();
+ if(home&&!open&&!r)return '';if(r)mkSync(wk);
+ const rank=`<button class="ghost mkr" id="mkOpt">${L('mkRank')}: ${MK().opt?L('mkOn'):L('mkOff')}</button>`;
+ const head=`<div class="mkh"><span class="mkt">🏆 ${L('mkT')}</span>${k>=2?`<span class="mkk">${L('mkRow',{k})}</span>`:''}</div>`;
+ if(r)return `<div class="card mk done">${head}<p class="mute sm" style="margin-top:6px">${L('mkMine')}</p><p class="mks">${r.s}<small>/${r.n}</small></p>${mkLines(wk).map(x=>`<p class="mkl">${esc(x)}</p>`).join('')}
+  <div class="row" style="margin-top:10px;justify-content:space-between">${open?`<button id="mkGo" data-mkp="1" style="flex:1">${L('mkAgain')}</button>`:''}${rank}</div></div>`;
+ if(open)return `<div class="card mk live">${head}<p class="mko">${L('mkOpenT')}</p><p class="sm" style="opacity:.9">${L('mkOpenD')}</p><button class="pri" id="mkGo" style="width:100%;margin-top:12px">${L('mkGo')}</button><div style="text-align:right">${rank}</div></div>`;
+ const last=mkPrev(wk+'~');
+ return `<div class="card mk wait">${head}<p style="margin-top:6px"><b>${L('mkNextT')}</b></p><p class="mkc">⏳ ${L('mkIn',{t:mkWait()})}</p>${last?`<p class="mute sm">${L('mkLast')}: <b>${last.s}/${last.n}</b></p>`:''}<div style="text-align:right">${rank}</div></div>`}
+function mkOptSheet(then){sheet(`<div class="scrim" data-close="1"></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="mkoH"><div class="in"><div class="grab"></div><h3 id="mkoH">🏆 ${L('mkOptT')}</h3><p class="mute" style="margin:8px 0 16px">${L('mkOptP')}</p>
+ <button class="pri" data-mko="1" data-then="${then?1:''}" style="width:100%">${L('mkOptY')}</button><button data-mko="0" data-then="${then?1:''}" style="width:100%;margin-top:8px">${L('mkOptN')}</button></div></div>`)}
+async function mkStart(practice){await loadTN();if(!TN)return toast(L('noQ'));const wk=mkWk();
+ if(!practice&&!MK().r[wk]&&!mkOpen())return render();
+ if(!practice&&MK().opt==null)return mkOptSheet(true);
+ const p=mkPick(wk);qz=mkQz(practice?'pr':'ex',p,F.sp);qz.items.forEach(x=>x.opts=x.q.o.map((t,j)=>({t,c:j===x.q.a})));
+ if(!practice){qz.end=Date.now()+45*60e3;qz.mk=wk;qz.t0=Date.now()}qz.xname=L('mkT')+' · '+wk;location.hash='#test';render();scrollTo(0,0)}
 const qMeta=q=>q.p&&TN?tnMeta(q):`${esc(stdName(q.s))}${termsOf(q.s).length>1?' · '+L('term')+' '+q.t:''}${q.s?' · '+L('iyal')+' '+q.i:''} · ${esc(q.l)}<span class="src ${(SRC[q.src]||SRC.lesson)[1]}">${L((SRC[q.src]||SRC.lesson)[0])}</span>`;
 const ans=q=>q.o[q.a];
 function vQ(){
@@ -742,7 +793,7 @@ function finish(){qz.done=true;const ans2=qz.items.filter(x=>x.pick!=null),s=qz.
  for(const x of ans2){if(isOk(x))delete st.wrong[x.q.id];else st.wrong[x.q.id]=(st.wrong[x.q.id]||0)+1;srsMark(x.q.id,isOk(x));mstMark(x.q,isOk(x))}
  if(qz.mode==='ex')for(const x of qz.items)if(x.pick==null){st.wrong[x.q.id]=(st.wrong[x.q.id]||0)+1;srsMark(x.q.id,false);mstMark(x.q,false)}
  const n=qz.mode==='ex'?qz.items.length:Math.max(1,ans2.length);
- st.hist.push({d:dk(),mode:qz.mode,s,n});if(qz.tn&&n){const b=TB()[qz.tn];if(!b||s/n>b.s/b.n){if(b)qz.pb=true;TB()[qz.tn]={s,n,d:dk()}}}if(qz.xid){const r=day().xr||(day().xr={});r[qz.xid]={s,n,p:Math.round(s/n*100),at:hm()}}if(qz.task){st.tasks=st.tasks||{};st.tasks[qz.task]={s,n,d:dk()}}day().tests++;day().min+=Math.min(30,Math.ceil(ans2.length*0.75));save();qz.score=s;qz.n=n;
+ st.hist.push({d:dk(),mode:qz.mk?'mk':qz.mode,s,n});if(qz.mk&&!MK().r[qz.mk]){const pv=mkPrev(qz.mk),best=Math.max(-1,...Object.values(MK().r).map(r=>r.s/r.n));MK().r[qz.mk]={s,n,secs:Math.round((Date.now()-qz.t0)/1e3),pend:1};qz.mkPB=pv&&s/n>best;setTimeout(()=>mkSync(qz&&qz.mk||mkWk()),0)}if(qz.tn&&n){const b=TB()[qz.tn];if(!b||s/n>b.s/b.n){if(b)qz.pb=true;TB()[qz.tn]={s,n,d:dk()}}}if(qz.xid){const r=day().xr||(day().xr={});r[qz.xid]={s,n,p:Math.round(s/n*100),at:hm()}}if(qz.task){st.tasks=st.tasks||{};st.tasks[qz.task]={s,n,d:dk()}}day().tests++;day().min+=Math.min(30,Math.ceil(ans2.length*0.75));save();qz.score=s;qz.n=n;
  const p=Math.round(s/n*100),nm=nmc();
  say(p>=90?`${nm} அருமை! ${n}-க்கு ${s}. சூப்பர்!`:p>=70?`${nm} நல்ல முயற்சி. ${n}-க்கு ${s}. தவறியதை மறுபடி பாருங்க.`:`${nm} ${n}-க்கு ${s} தான். பாடத்தை ஒரு தடவை படிச்சிட்டு மறுபடி எழுதுங்க.`,
      p>=90?`${nm} excellent! ${s} out of ${n}.`:p>=70?`${nm} good effort. ${s} out of ${n}. Review the wrong ones.`:`${nm} only ${s} out of ${n}. Read the lesson once and try again.`);
@@ -751,7 +802,7 @@ function vResult(){const s=qz.score,n=qz.n,p=Math.round(s/n*100),C=2*Math.PI*70,
  const wrong=qz.items.filter(x=>x.pick!=null||qz.mode==='ex').filter(x=>!isOk(x));
  return `${top()}<div class="view stack">
  <div class="card" style="text-align:center"><div class="score"><svg width="170" height="170" viewBox="0 0 170 170"><circle cx="85" cy="85" r="70" fill="none" stroke="var(--line)" stroke-width="13"/><circle class="arc" cx="85" cy="85" r="70" fill="none" stroke="${col}" stroke-width="13" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-s/n)}" transform="rotate(-90 85 85)"/><text x="85" y="88" text-anchor="middle" font-family="Catamaran" font-weight="800" font-size="40" fill="var(--ink)">${s}/${n}</text><text x="85" y="112" text-anchor="middle" font-family="Inter" font-size="13" fill="var(--mute)">${p}%</text></svg></div>
- ${qz.xname?`<p class="mute">${esc(qz.xname)}</p>`:''}${qz.pb?`<p style="font-weight:700;color:var(--ok);margin-top:4px">${L('tnPB')}</p>`:''}<button class="pri" id="again" style="width:100%;margin-top:8px">${ic('redo',18)} ${L('again')}</button>${MOT().share?`<button id="share" style="width:100%;margin-top:8px">${ic('send',18)} ${L('shareBtn')}</button>`:''}</div>
+ ${qz.xname?`<p class="mute">${esc(qz.xname)}</p>`:''}${qz.mk?`${qz.mkPB?`<p class="mkpb">${L('mkPB')}</p>`:''}${mkLines(qz.mk).map(x=>`<p class="mkl">${esc(x)}</p>`).join('')}`:''}${qz.pb?`<p style="font-weight:700;color:var(--ok);margin-top:4px">${L('tnPB')}</p>`:''}<button class="pri" id="again" style="width:100%;margin-top:8px">${ic('redo',18)} ${L('again')}</button>${MOT().share?`<button id="share" style="width:100%;margin-top:8px">${ic('send',18)} ${L('shareBtn')}</button>`:''}</div>
  <div class="card tch${p<70?' strict':''}"><div class="av">${EN()?'T':'ஆ'}</div><div><div class="who">${L('teacher')}</div><div class="bub"><p>${esc((st.settings.name?st.settings.name+', ':'')+L(p>=90?'r90':p>=70?'r70':'rLow'))}</p></div></div></div>
  <p class="label sec">${L('wrongs')} · ${wrong.length}</p>
  <div class="card wl">${wrong.map(x=>`<p><b${x.q.p?' class="pl"':''}>${esc(x.q.q)}</b><br><span style="color:var(--ok);font-weight:600">${esc(ans(x.q))}</span> <span class="mute">· ${x.pick!=null?L('you')+': '+esc(x.opts[x.pick].t):L('noAns')}</span>${x.q.e?`<br><span class="mute sm">${esc(x.q.e)}</span>`:''}<br><span class="mute sm">${qMeta(x.q)}</span> <button class="ghost" data-rep="${x.q.id}" style="min-height:32px;padding:0 6px;font-size:13px">${L('rep')}</button></p>`).join('')||`<p>${L('none')}</p>`}</div></div>`}
@@ -1384,7 +1435,8 @@ function render(){const r=(location.hash||'#today').slice(1),v=views[r]?r:'today
  document.querySelectorAll('nav a').forEach((a,i)=>{a.innerHTML=ic(NI[i],22)+'<span>'+L('nav')[i]+'</span>';a.toggleAttribute('aria-current',a.hash==='#'+v)});
  $('nav').style.display=qz&&!qz.done&&v==='test'?'none':'';
  $('app').innerHTML=views[v]();if(hf)hfStatus();
- if(!(qz&&!qz.done)&&notify.q&&notify.q.length){const q=notify.q;notify.q=[];q.forEach(a=>notify(...a))}}
+ if(!(qz&&!qz.done)&&notify.q&&notify.q.length){const q=notify.q;notify.q=[];q.forEach(a=>notify(...a))}
+ if(!(qz&&!qz.done)&&alertSheet.q){const a=alertSheet.q;alertSheet.q=null;setTimeout(()=>alertSheet(a),400)}}
 let qqT=0;document.addEventListener('input',e=>{if(e.target.id!=='qq')return;clearTimeout(qqT);const v=e.target.value;qqT=setTimeout(()=>{F.qq=v.trim();saveLocal();ensureStds(F.std).then(()=>{render();const el=$('qq');if(el){el.focus();const n=el.value.length;try{el.setSelectionRange(n,n)}catch(_){}}})},350)});
 document.addEventListener('change',e=>{const c=e.target;if(c.id==='bkFile'&&c.files[0])return restore(c.files[0]);if(c.dataset&&c.dataset.skip){const a=SK(),k=c.dataset.skip,i=a.indexOf(k);if(c.checked&&i<0)a.push(k);if(!c.checked&&i>=0)a.splice(i,1);save();return}if(c.dataset&&c.dataset.mot){MOT()[c.dataset.mot]=c.checked;save();render()}});
 addEventListener('hashchange',()=>{if(mtJoinHash())return;if(hf&&location.hash!=='#test')hfEnd();scrollTo(0,0);render()});
@@ -1445,6 +1497,8 @@ document.addEventListener('click',async e=>{
  if(d.fsp!=null){F.sp=+d.fsp;save();return render()}
  if(id==='pr'||id==='ex'||id==='wr'||id==='rv'){startQuiz(id);return scrollTo(0,0)}
  if(d.ts){st.settings.ts=d.ts;save();return render()}if(id==='tsGo'){const o=['s','m','l'];st.settings.ts=o[(o.indexOf(tsK())+1)%3];save();toast(L('tsT')+': '+L('ts'+tsK().toUpperCase()));return render()}
+ if(id==='mkGo')return mkStart(!!d.mkp);if(id==='mkOpt')return mkOptSheet(false);
+ if(d.mko!=null){MK().opt=d.mko==='1';save();unsheet();const r=MK().r[mkWk()];if(r&&MK().opt){r.pend=r.pend||(r.beat==null&&r.total==null?1:0);mkSync(mkWk(),1)}if(d.then)return mkStart(false);return render()}
  if(id==='tnGo'){tnv='ex';render();return scrollTo(0,0)}if(id==='tnBack'){tnv=null;render();return scrollTo(0,0)}if(d.tnv){tnv=d.tnv;return render()}
  if(d.tnp)return tnStart('p',d.tnp);if(d.tnt)return tnStart('t',d.tnt);
  if(id==='rvGo'){location.hash='#test';startQuiz('rv');return scrollTo(0,0)}
