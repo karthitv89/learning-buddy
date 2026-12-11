@@ -1,8 +1,8 @@
 {
- "v": "2.14.0",
- "sw": "padippu-v2.14.0",
+ "v": "2.14.1",
+ "sw": "padippu-v2.14.1",
  "notes": {
-  "ta": "🔔 இனி reminder ஒரு தடவை தான்: App ரெண்டு window-ல திறந்திருந்தாலும் தண்ணி / தேர்வு நினைவூட்டல் ஒரே இடத்தில் தான் அடிக்கும் (install பண்ண App-க்கு முன்னுரிமை). மற்ற window-ல “இங்கே அடிக்கட்டும்” பட்டன். Browser-ல திறந்தா “Install பண்ண App-ஐ திறங்க” என்று சொல்லும்.",
-  "en": "🔔 Reminders now come only once: even with the app open in two windows, water and exam alerts ring in one place (the installed app first). Other windows show a “Ring here” button. Opening it in the browser after installing now says “open the installed app”."
+  "ta": "⚡ கை இல்லா பயிற்சியில் வாசிப்பு வேகம்: 0.5x, 0.75x, 1x, 1.25x, 1.5x, 1.75x, 2x. தொடங்கும் முன், கேட்கும்போதே, அல்லது அமைப்புகள் → ஒலி-யில் மாற்றலாம்.",
+  "en": "⚡ Reading speed in hands-free practice: 0.5x, 0.75x, 1x, 1.25x, 1.5x, 1.75x, 2x. Change it before you start, while listening, or in Settings → Sound."
  }
 }
