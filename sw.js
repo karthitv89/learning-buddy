@@ -1,6 +1,6 @@
 /* Service worker: makes the app work fully offline after the first visit.
    On every deploy bump VERSION here AND "sw"/"v" in version.json – installed apps then show “Update available”. */
-const VERSION='padippu-v2.12.0';
+const VERSION='padippu-v2.13.0';
 const ASSETS=['./','index.html','app.js','questions/index.json','questions/tnpsc.json','manifest.json','fonts/fonts.css',  'fonts/Catamaran-latin-2.woff2',  'fonts/Catamaran-latin-ext-1.woff2',  'fonts/Catamaran-tamil-0.woff2',  'fonts/Inter-latin-4.woff2',  'fonts/Inter-latin-ext-3.woff2',  'fonts/NotoSansTamil-latin-7.woff2',  'fonts/NotoSansTamil-latin-ext-6.woff2',  'fonts/NotoSansTamil-tamil-5.woff2',
   'icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png','icons/badge-96.png'];
 /* Install: cache the app + every question file listed in questions/index.json. Do NOT activate on our own:
@@ -11,7 +11,7 @@ self.addEventListener('message',e=>{if(e.data==='skip')self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VERSION&&k!=='padippu-state').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 /* Cache first (instant + offline). A version's files never change; new files arrive with the next VERSION.
    version.json always goes to the network – it is how the app learns that an update exists. */
-self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);if(u.origin!==location.origin||u.pathname.endsWith('/version.json'))return;
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);if(u.origin!==location.origin||u.pathname.endsWith('/version.json')||/\/admin(\.html|\.js)?$/.test(u.pathname))return;   // support console: always live, never cached
   const key=r.mode==='navigate'?'index.html':r;
   e.respondWith(caches.open(VERSION).then(async c=>{const hit=await c.match(key,{ignoreSearch:true});if(hit)return hit;
     const res=await fetch(r).catch(()=>null);if(res&&res.ok&&res.type==='basic')c.put(key,res.clone());

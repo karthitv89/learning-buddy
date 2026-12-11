@@ -1,8 +1,8 @@
 {
- "v": "2.12.0",
- "sw": "padippu-v2.12.0",
+ "v": "2.13.0",
+ "sw": "padippu-v2.13.0",
  "notes": {
-  "ta": "⭐ கடினமான வினாக்களைச் சேமித்து “சேமித்தவை”யில் மீண்டும் பயிற்சி செய்யலாம். 🧭 தேர்வில் “வினா வரைபடம்” – எந்த வினாவுக்கும் நேரடியாகச் செல்லலாம். முடிவுத் திரையில் சரி / தவறு / விடுபட்டது / நேரம், எல்லா வினாக்களுக்கும் முழு மறுபார்வை. ✕ அழுத்தினால்: தொடர் / சமர்ப்பி / சேமிக்காமல் வெளியேறு.",
-  "en": "⭐ Save tricky questions and practise them again from “Saved”. 🧭 Question map in exams – jump to any question. Result screen now shows right / wrong / skipped / time and a full review of every question. ✕ now asks: keep going, submit now, or leave without saving."
+  "ta": "🛟 புதிது: அமைப்பில் “உதவி & பிரச்சனைகள்” – ஏதாவது சரியாக வேலை செய்யவில்லை என்றால் நேரடியாகச் சொல்லலாம். பிழைகள் தானாக (பெயர் இல்லாமல்) எங்களுக்கு வரும், விரைவாகச் சரிசெய்ய. விரும்பினால் அணைக்கலாம்.",
+  "en": "🛟 New: “Help & problems” in Settings – tell us directly when something doesn’t work. Errors now reach us automatically (no name, no answers) so we can fix them fast. You can switch this off."
  }
 }
