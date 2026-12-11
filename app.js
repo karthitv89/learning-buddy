@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.13.1';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.13.2';
 /* ---------- Health logs: anonymous error reports so problems can be found and fixed (no names, no answers, no study data) ---------- */
 const HL={url:'https://gsszlmvuxmdpunyidgpk.supabase.co',key:'sb_publishable_64vuQTrtyEbzrjPMH5PYnw_NFJtLM8Y',q:[],seen:{},cr:[]};
 const DEV=(()=>{try{let d=localStorage.getItem('padippu.dev');if(!/^[a-z0-9]{10,24}$/.test(d||'')){d=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');localStorage.setItem('padippu.dev',d)}return d}catch(e){return 'nostorage00'}})();
@@ -707,7 +707,26 @@ const inStd=(q,a)=>!a||!a.length||a.includes(q.s);
 const one=()=>F.std.length===1?F.std[0]:null;
 const tSel=()=>{const s1=one();if(s1==null)return 0;const ts=termsOf(s1);return ts.length===1?ts[0]:F.t};
 const pool=()=>{const s1=one(),t=tSel();return (Q||[]).filter(q=>inStd(q,F.std)&&(s1==null||((!t||q.t===t)&&(!F.i||q.i===F.i)&&(!F.l||q.l===F.l)))&&(!F.s||q.src===F.s)&&kindOk(q)&&srchOk(q))};
-const stdChips=(attr,cur)=>`<div class="chips wrap">${`<button data-${attr}="all" aria-pressed="${!cur.length}">${L('all')}</button>`}${haveStds().map(s=>`<button data-${attr}="${s}" aria-pressed="${cur.includes(s)}">${esc(s?stdShort(s):L('community'))}</button>`).join('')}</div>`;
+/* ---------- Book covers: one cover per class, drawn here (owner request; own design in the textbooks' colours, no emblem) ---------- */
+const CVP={6:['#0f9d8a','#065f55','#ffd166'],7:['#7b3fe4','#3f1d8f','#ffcf5c'],8:['#f26b1d','#a33a06','#fff1c1'],9:['#2f62e8','#16338f','#ffd84d'],10:['#e23d4b','#8c1622','#ffe08a'],11:['#2e9e48','#14562a','#ffe39a'],12:['#9c2a6b','#561038','#ffd27a'],0:['#5b6478','#2b3142','#ffd166']};
+function cover(sd,w=54){const c=CVP[sd]||CVP[0],h=Math.round(w*1.36),id='cv'+sd+'_'+w,m=[
+ // motifs: kolam dots, lamp, palm leaf, sun, lotus, temple tower, quill
+ `<g fill="${c[2]}" opacity=".9">${[0,1,2].map(r=>[0,1,2].map(k=>`<circle cx="${26+k*12}" cy="${86+r*12}" r="2.2"/>`).join('')).join('')}</g><path d="M26 86q6-6 12 0t12 0M26 98q6 6 12 0t12 0" stroke="${c[2]}" fill="none" stroke-width="1.6" opacity=".8"/>`,
+ `<path d="M38 80c-5 6-5 11 0 14 5-3 5-8 0-14z" fill="${c[2]}"/><path d="M30 96h16l-3 6H33zM36 102h4v10h-4zM29 112h18v4H29z" fill="#fff" opacity=".9"/>`,
+ `<g transform="rotate(-18 38 98)"><rect x="18" y="92" width="40" height="11" rx="5.5" fill="${c[2]}"/><path d="M23 97.5h30" stroke="${c[1]}" stroke-width="1.2" stroke-dasharray="3 2"/></g><circle cx="22" cy="104" r="2" fill="#fff"/>`,
+ `<circle cx="38" cy="100" r="9" fill="${c[2]}"/>${[0,45,90,135,180,225,270,315].map(a=>`<path d="M38 100l0-16" stroke="${c[2]}" stroke-width="2" stroke-linecap="round" transform="rotate(${a} 38 100)" opacity=".7"/>`).join('')}`,
+ `<path d="M38 88c-6 7-6 14 0 20 6-6 6-13 0-20zM38 108c-9-2-15-8-15-15 8 1 13 6 15 15zM38 108c9-2 15-8 15-15-8 1-13 6-15 15z" fill="${c[2]}"/><path d="M24 112h28" stroke="#fff" stroke-width="2" opacity=".6"/>`,
+ `<path d="M28 116V102l4-3v-5l3-2v-5l3-3 3 3v5l3 2v5l4 3v14z" fill="${c[2]}"/><path d="M35 116v-6a3 3 0 0 1 6 0v6" fill="${c[1]}"/>`,
+ `<path d="M48 82c-14 6-20 18-21 30l4-1c1-10 6-20 17-29z" fill="${c[2]}"/><path d="M27 112l-3 5" stroke="#fff" stroke-width="2"/><path d="M22 117h20" stroke="#fff" stroke-width="1.4" opacity=".7"/>`][((sd||13)-6)%7];
+ return `<svg class="cov" width="${w}" height="${h}" viewBox="0 0 76 104" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs>
+ <rect width="76" height="104" rx="5" fill="url(#${id})"/><rect width="6" height="104" fill="#000" opacity=".18"/><rect x="6" width="1.2" height="104" fill="#fff" opacity=".25"/>
+ <text x="41" y="22" text-anchor="middle" font-family="Catamaran,sans-serif" font-weight="800" font-size="17" fill="#fff">தமிழ்</text>
+ <rect x="22" y="28" width="38" height="1.4" rx=".7" fill="${c[2]}"/>
+ <text x="41" y="62" text-anchor="middle" font-family="Catamaran,sans-serif" font-weight="800" font-size="${sd?30:22}" fill="${c[2]}">${sd||'★'}</text>
+ <text x="41" y="74" text-anchor="middle" font-family="Catamaran,sans-serif" font-weight="700" font-size="7.5" fill="#fff" opacity=".9">${sd?'வகுப்பு':'பயனர்'}</text>
+ <g transform="translate(19 37) scale(.58)">${m}</g></svg>`}
+const shelf=(sds,max=4)=>sds.length?`<span class="shelf">${sds.slice(0,max).map(x=>cover(x,26)).join('')}${sds.length>max?`<b>+${sds.length-max}</b>`:''}</span>`:'';
+const stdChips=(attr,cur)=>`<div class="books">${`<button class="bk all" data-${attr}="all" aria-pressed="${!cur.length}"><span class="stk">${[12,9,6].map(x=>cover(x,40)).join('')}</span><span>${L('all')}</span></button>`}${haveStds().map(s=>`<button class="bk" data-${attr}="${s}" aria-pressed="${cur.includes(s)}">${cover(s,54)}<span>${esc(s?stdShort(s):L('community'))}</span></button>`).join('')}</div>`;
 const SPD=[45,30,20,10],exMin=n=>Math.max(1,Math.ceil(n*F.sp/60));
 const chip=(attr,val,cur,label)=>`<button data-${attr}="${esc(val)}" aria-pressed="${String(cur)===String(val)}">${esc(label)}</button>`;
 let fOpen=false,sOpen=false;
@@ -734,7 +753,7 @@ function vTest(){
   ${(()=>{const bn=Object.keys(BM()).length;return tile('bm','star','s',L('bmT')+(bn?' · '+bn:''),bn?L('bmD'):L('bmNone'),bn)})()}
  </div></div>
  <div class="sec"><div class="card fsum">
-  <div class="row" style="flex-wrap:nowrap"><span class="grow"><span class="label" style="margin:0">${L('fltT')}</span><br><b>${esc(sum)}</b> <span class="mute sm">· <b id="qn">${n}</b> ${L('qCount',{n:''}).trim()}</span>${SK().length?`<br><span class="mute sm">${L('skipOn',{n:SK().length})} · <a href="#settings">${L('skipCh')}</a></span>`:''}${(()=>{const k='ex:'+fKey(),k2='pr:'+fKey(),a=attOf(k).length?k:attOf(k2).length?k2:'';return a?`<br><button class="ghost atf" data-att="${esc(a)}" data-attn="${esc(L('atThis')+' · '+sum)}">${attLine(a,1)}</button>`:''})()}</span>
+  <div class="row" style="flex-wrap:nowrap">${fOpen?'':shelf(F.std.length?F.std.slice().sort((x,y)=>x-y):[])}<span class="grow"><span class="label" style="margin:0">${L('fltT')}</span><br><b>${esc(sum)}</b> <span class="mute sm">· <b id="qn">${n}</b> ${L('qCount',{n:''}).trim()}</span>${SK().length?`<br><span class="mute sm">${L('skipOn',{n:SK().length})} · <a href="#settings">${L('skipCh')}</a></span>`:''}${(()=>{const k='ex:'+fKey(),k2='pr:'+fKey(),a=attOf(k).length?k:attOf(k2).length?k2:'';return a?`<br><button class="ghost atf" data-att="${esc(a)}" data-attn="${esc(L('atThis')+' · '+sum)}">${attLine(a,1)}</button>`:''})()}</span>
   <button class="ib" id="srchGo" aria-label="${esc(L('srchT'))}" aria-pressed="${!!(sOpen||F.qq)}">${ic('search',20)}</button><button id="fltGo" class="${fOpen?'pri':''}" style="flex:none">${fOpen?L('fltDone'):L('fltCh')}</button></div>
   ${sOpen||F.qq?`<div class="filt" style="margin-top:12px">${srchBox()}</div>`:''}
   ${fOpen?`<div class="filt" style="margin-top:14px">
