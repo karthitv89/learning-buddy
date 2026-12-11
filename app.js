@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.13.2';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.13.3';
 /* ---------- Health logs: anonymous error reports so problems can be found and fixed (no names, no answers, no study data) ---------- */
 const HL={url:'https://gsszlmvuxmdpunyidgpk.supabase.co',key:'sb_publishable_64vuQTrtyEbzrjPMH5PYnw_NFJtLM8Y',q:[],seen:{},cr:[]};
 const DEV=(()=>{try{let d=localStorage.getItem('padippu.dev');if(!/^[a-z0-9]{10,24}$/.test(d||'')){d=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');localStorage.setItem('padippu.dev',d)}return d}catch(e){return 'nostorage00'}})();
@@ -125,7 +125,7 @@ Object.assign(W,{
  noWrong:['இன்னும் தவறியவை இல்லை','Nothing wrong yet'],cont:['தொடர் →','Continue →'],
  dateFmt:['ta-IN','en-IN'],prefs:['விருப்பங்கள்','Preferences'],
  testTitle:['தமிழ் – 6 முதல் 12 வரை','Tamil – Std 6 to 12'],
- mkT:['ஞாயிறு சவால்','Sunday Challenge'],
+ mkT:['ஞாயிறு சவால்','Sunday Challenge'],close:['மூடு','Close'],toTests:['தேர்வுகள்','Tests'],
  atN:['🔁 {n} முறை','🔁 {n}×'],atLast:['கடைசி','last'],atBest:['சிறந்தது','best'],atNone:['இன்னும் எழுதவில்லை','Not taken yet'],atHist:['📊 முயற்சிகள்','📊 Attempts'],
  atThis:['இந்தத் தேர்வு','This test'],atNo:['{n}வது முயற்சி','Attempt {n}'],atUp:['கடந்த முறையை விட +{d} 🚀 மீண்டும் மீண்டும் எழுதுவதுதான் மனதில் பதியும் வழி!','+{d} since last time 🚀 Repeating is how it sticks!'],
  atSame:['கடந்த முறை போலவே – அடுத்த முறை ஒரு படி மேலே!','Same as last time – one step higher next time!'],atDown:['இந்த முறை {d} குறைவு – பரவாயில்லை, தவறியவற்றைப் பார்த்துவிட்டு மீண்டும்!','{d} lower this time – fine, review the misses and go again!'],
@@ -371,8 +371,19 @@ async function notify(title,body,tag){
 
 /* ---------- Alerts (while the app is open or alive in the background) ---------- */
 let snoozeQ=[],openAlert=null;
-const sheet=h=>{$('sheet').innerHTML=h;$('sheet').classList.add('on')};
-const unsheet=()=>{$('sheet').classList.remove('on');$('sheet').innerHTML='';openAlert=null};
+const sheet=h=>{$('sheet').innerHTML=h;$('sheet').classList.add('on');const pn=$('sheet').querySelector('.panel .in');if(pn&&$('sheet').querySelector('.scrim[data-close]')&&!pn.querySelector('.shx'))pn.insertAdjacentHTML('afterbegin',`<button class="shx" data-close="1" aria-label="${esc(L('close'))}">${ic('x',18)}</button>`);navGuard()};
+/* Phone/browser Back: while something is open (sheet, test, result, TNPSC list) Back first closes/leaves that, never the app or a running test. */
+const isDeep=()=>$('sheet').classList.contains('on')||!!qz||!!tnv;
+function navGuard(){navGuard.href=location.href;try{const pd=history.state&&history.state.pd;if(isDeep()&&!pd)history.pushState({pd:1},'');}catch(e){}}
+addEventListener('popstate',e=>{if(e.state&&e.state.pd)return;if(location.href!==navGuard.href)return;   // address changed = page navigation (hashchange handles it), not Back over our own step
+ if($('sheet').classList.contains('on')){if(!openAlert||$('sheet').querySelector('.scrim[data-close]'))unsheet();else unsheet()}
+ else if(qz&&!qz.done&&(qz.mode==='hf'||qz.mode==='hl')){hfEnd()}
+ else if(qz&&!qz.done){if(qz.items.some(x=>x.pick!=null)||qz.mk)exitSheet();else{qz=null}}
+ else if(qz&&qz.done){qz=null}
+ else if(tnv){tnv=null}
+ else return;
+ crumb('back');if(!$('sheet').classList.contains('on')||qz&&!qz.done)render();navGuard()});
+const unsheet=()=>{$('sheet').classList.remove('on');$('sheet').innerHTML='';openAlert=null;navGuard()};
 function alertSheet(a){ // a={title,body,kind,ta,en}
  if(qz&&!qz.done){alertSheet.q=a;return}   // never over a running quiz – shown when it ends
  const t=day();openAlert=Object.assign({},a,{last:Date.now(),n:1});
@@ -878,7 +889,7 @@ function finish(){qz.done=true;qz.secs=Math.round((Date.now()-(qz.t0||Date.now()
  if(typeof mtDirty==='function')mtDirty();render()}
 function vResult(){const s=qz.score,n=qz.n,p=Math.round(s/n*100),C=2*Math.PI*70,col=p>=70?'var(--ok)':'var(--acc)';
  const wrong=qz.items.filter(x=>x.pick!=null||qz.mode==='ex').filter(x=>!isOk(x));
- return `${top()}<div class="view stack">
+ return `${top()}<div class="view stack"><button class="ghost bkb" id="rsBack">${ic('left',18)} ${L('toTests')}</button>
  <div class="card" style="text-align:center"><div class="score"><svg width="170" height="170" viewBox="0 0 170 170"><circle cx="85" cy="85" r="70" fill="none" stroke="var(--line)" stroke-width="13"/><circle class="arc" cx="85" cy="85" r="70" fill="none" stroke="${col}" stroke-width="13" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-s/n)}" transform="rotate(-90 85 85)"/><text x="85" y="88" text-anchor="middle" font-family="Catamaran" font-weight="800" font-size="40" fill="var(--ink)">${s}/${n}</text><text x="85" y="112" text-anchor="middle" font-family="Inter" font-size="13" fill="var(--mute)">${p}%</text></svg></div>
  ${qz.xname?`<p class="mute">${esc(qz.xname)}</p>`:''}${qz.mk?`${qz.mkPB?`<p class="mkpb">${L('mkPB')}</p>`:''}${mkLines(qz.mk).map(x=>`<p class="mkl">${esc(x)}</p>`).join('')}`:''}${qz.pb?`<p style="font-weight:700;color:var(--ok);margin-top:4px">${L('tnPB')}</p>`:''}${qz.att?(()=>{const A=qz.att,pv=A.pv,dl=pv?Math.round((s/n-pv.s/pv.n)*n):0;return `<p class="atr"><button class="ghost" data-att="${esc(A.k)}" data-attn="${esc(qz.xname||'')}">🔁 ${L('atNo',{n:A.no})}${pv?` · ${pv.s}/${pv.n} → <b>${s}/${n}</b>`:''}</button><br><span>${pv?(dl>0?L('atUp',{d:dl}):dl===0?L('atSame'):L('atDown',{d:-dl})):L('atFirst')}</span></p>`})():''}<button class="pri" id="again" style="width:100%;margin-top:8px">${ic('redo',18)} ${L('again')}</button>${MOT().share?`<button id="share" style="width:100%;margin-top:8px">${ic('send',18)} ${L('shareBtn')}</button>`:''}</div>
  <div class="card tch${p<70?' strict':''}"><div class="av">${EN()?'T':'ஆ'}</div><div><div class="who">${L('teacher')}</div><div class="bub"><p>${esc((st.settings.name?st.settings.name+', ':'')+L(p>=90?'r90':p>=70?'r70':'rLow'))}</p></div></div></div>
@@ -1408,9 +1419,9 @@ function mtSetCard(){if(!cloudOn())return '';const n=asStudent().length,s=asMent
  return `<a class="card" href="#mentors" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit"><span class="mi" style="width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--accSoft)">${ic('users',20)}</span><span class="grow"><b>${L('mT')}</b><br><span class="mute sm">${n?n+' · '+asStudent().map(l=>esc(l.mentor_name||'')).join(', '):L('mNone')}${s?' · '+L('tT')+': '+s:''}</span></span>${ic('right',18)}</a>`}
 let invPerm='msg',lastCode='';
 function vMentors(){mtLoad();const me=meId();
- if(!cloudOn()||!me)return `${top()}<div class="view"><h1 style="margin:6px 0 16px">${L('mT')}</h1><div class="card"><p class="mute" style="margin-bottom:12px">${L('mP')}</p><p style="margin-bottom:12px">${L('mNeedIn')}</p><button class="pri" id="cGo" style="width:100%">☁️ ${L('cloudTurnOn')}</button></div></div>`;
+ if(!cloudOn()||!me)return `${top()}<div class="view"><button class="ghost bkb" id="goBack">${L('back')}</button><h1 style="margin:6px 0 16px">${L('mT')}</h1><div class="card"><p class="mute" style="margin-bottom:12px">${L('mP')}</p><p style="margin-bottom:12px">${L('mNeedIn')}</p><button class="pri" id="cGo" style="width:100%">☁️ ${L('cloudTurnOn')}</button></div></div>`;
  const mine=asStudent(),msgs=MT().msgs.filter(x=>x.student_id===me);
- return `${top()}<div class="view"><h1 style="margin:6px 0 6px">${L('mT')}</h1><p class="mute" style="margin-bottom:14px">${L('mP')}</p><div class="stack">
+ return `${top()}<div class="view"><button class="ghost bkb" id="goBack">${L('back')}</button><h1 style="margin:6px 0 6px">${L('mT')}</h1><p class="mute" style="margin-bottom:14px">${L('mP')}</p><div class="stack">
  ${mine.length?`<p class="label">${L('mMsgs')}</p>${mine.map(l=>{const th=msgs.filter(x=>x.mentor_id===l.mentor_id).slice(0,30).reverse();
   return `<div class="card"><h3>${esc(l.mentor_name||L('mMentor'))}</h3><div class="thread">${th.length?thread(th):`<p class="mute sm">${L('mNoMsgs')}</p>`}</div>
   <div class="row" style="gap:6px;margin-top:10px">${['🙏','👍','✅','😊'].map(e=>`<button class="ghost" data-sreact="${l.mentor_id}" data-e="${e}" style="min-height:40px;padding:0 10px;font-size:20px">${e}</button>`).join('')}</div>
@@ -1429,11 +1440,11 @@ const invUrl=c=>location.origin+location.pathname+'#join='+c;
 /* ---------- mentor dashboard ---------- */
 let tGrp='',tStu=null;
 function vTeach(){mtLoad();const me=meId(),m=MT();
- if(!cloudOn()||!me)return `${top()}<div class="view"><h1 style="margin:6px 0 16px">${L('tT')}</h1><div class="card"><p style="margin-bottom:12px">${L('mNeedIn')}</p><button class="pri" id="cGo" style="width:100%">☁️ ${L('cloudTurnOn')}</button></div></div>`;
+ if(!cloudOn()||!me)return `${top()}<div class="view"><button class="ghost bkb" id="goBack">${L('back')}</button><h1 style="margin:6px 0 16px">${L('tT')}</h1><div class="card"><p style="margin-bottom:12px">${L('mNeedIn')}</p><button class="pri" id="cGo" style="width:100%">☁️ ${L('cloudTurnOn')}</button></div></div>`;
  const ls=asMentor(),groups=[...new Set(ls.map(l=>l.grp).filter(Boolean))].sort(),sel=ls.filter(l=>!tGrp||l.grp===tGrp),al=mtAlerts().filter(a=>sel.some(l=>l.student_id===a.sid));
  const sm=l=>(m.sums[l.student_id]||{}).data||null;
  const rank=sel.map(l=>{const d=sm(l);return{l,v:d?Math.round(d.wk.q*d.wk.a/100):0,d}}).sort((a,b)=>b.v-a.v);
- return `${top()}<div class="view"><h1 style="margin:6px 0 14px">${L('tT')}</h1><div class="stack">
+ return `${top()}<div class="view"><button class="ghost bkb" id="goBack">${L('back')}</button><h1 style="margin:6px 0 14px">${L('tT')}</h1><div class="stack">
  <details class="card" ${ls.length?'':'open'}><summary><b>${L('tJoin')}</b></summary><div class="stack" style="margin-top:10px">
   <input id="tCode" maxlength="8" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="${esc(L('tCodePh'))}" value="${esc(m.pend||st.pendJoin||'')}" style="text-transform:uppercase;letter-spacing:2px">
   <label class="label" for="tName">${L('tName')}</label><input id="tName" maxlength="40" value="${esc(st.settings.name||'')}">
@@ -1549,17 +1560,18 @@ function render(){const r=(location.hash||'#today').slice(1),v=views[r]?r:'today
  document.documentElement.lang=en?'en':'ta';tsApply();document.title=L('app');
  document.querySelectorAll('nav a').forEach((a,i)=>{a.innerHTML=ic(NI[i],22)+'<span>'+L('nav')[i]+'</span>';a.toggleAttribute('aria-current',a.hash==='#'+v)});
  $('nav').style.display=qz&&!qz.done&&v==='test'?'none':'';
- $('app').innerHTML=views[v]();if(hf)hfStatus();
+ $('app').innerHTML=views[v]();if(hf)hfStatus();navGuard();
  if(!(qz&&!qz.done)&&notify.q&&notify.q.length){const q=notify.q;notify.q=[];q.forEach(a=>notify(...a))}
  if(!(qz&&!qz.done)&&alertSheet.q){const a=alertSheet.q;alertSheet.q=null;setTimeout(()=>alertSheet(a),400)}}
 let qqT=0;document.addEventListener('input',e=>{if(e.target.id!=='qq')return;clearTimeout(qqT);const v=e.target.value;qqT=setTimeout(()=>{F.qq=v.trim();saveLocal();ensureStds(F.std).then(()=>{render();const el=$('qq');if(el){el.focus();const n=el.value.length;try{el.setSelectionRange(n,n)}catch(_){}}})},350)});
 document.addEventListener('change',e=>{const c=e.target;if(c.id==='bkFile'&&c.files[0])return restore(c.files[0]);if(c.dataset&&c.dataset.skip){const a=SK(),k=c.dataset.skip,i=a.indexOf(k);if(c.checked&&i<0)a.push(k);if(!c.checked&&i>=0)a.splice(i,1);save();return}if(c.dataset&&c.dataset.mot){MOT()[c.dataset.mot]=c.checked;save();render()}});
 addEventListener('hashchange',()=>{if(mtJoinHash())return;if(hf&&location.hash!=='#test')hfEnd();scrollTo(0,0);render()});
-document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.lb[data-ed]')){e.preventDefault();editSheet(e.target.dataset.ed)}if(e.key==='Enter'&&e.target.id==='obN'){e.preventDefault();$('obN2').click()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sheet').classList.contains('on')&&$('sheet').querySelector('.scrim[data-close]')){unsheet();return}if((e.key==='Enter'||e.key===' ')&&e.target.matches('.lb[data-ed]')){e.preventDefault();editSheet(e.target.dataset.ed)}if(e.key==='Enter'&&e.target.id==='obN'){e.preventDefault();$('obN2').click()}});
 document.addEventListener('click',async e=>{
  const lb=e.target.closest('.lb[data-ed]');if(lb)return editSheet(lb.dataset.ed);
  const sc=e.target.closest('[data-close]');if(sc)return unsheet();
  const b=e.target.closest('button');if(!b)return;const id=b.id,t=day(),d=b.dataset;crumb('tap '+(id||Object.keys(d).map(k=>k+'='+String(d[k]).slice(0,12)).join(',')||b.className.slice(0,20)));
+ if(id==='rsBack'){qz=null;return render()}if(id==='goBack'){location.hash='#today';return}
  if(id==='hlGo')return helpSheet();if(id==='hlSend')return helpSend();if(id==='hlTog'){st.settings.noLog=!st.settings.noLog;save();return render()}
  if(hfClick(id,d))return;
  if(await mtClick(b,id,d))return;
