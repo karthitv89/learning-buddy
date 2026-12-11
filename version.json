@@ -1,8 +1,8 @@
 {
- "v": "2.13.3",
- "sw": "padippu-v2.13.3",
+ "v": "2.14.0",
+ "sw": "padippu-v2.14.0",
  "notes": {
-  "ta": "↩️ போனின் “பின்” பட்டன் இப்போது சரியாக வேலை செய்யும்: தேர்வின் நடுவில் அழுத்தினால் “தொடர் / சமர்ப்பி / வெளியேறு” கேட்கும்; முடிவு, TNPSC பட்டியல், பாப்-அப்களிலிருந்து ஒரு படி பின் செல்லும் – ஆப் மூடாது. ஒவ்வொரு பாப்-அப்பிலும் ✕, முடிவுத் திரையில் மேலே “← தேர்வுகள்”.",
-  "en": "↩️ The phone’s Back button now works properly: during a test it asks Keep going / Submit / Leave; from results, the TNPSC list and pop-ups it goes one step back – the app no longer closes. Every pop-up has a ✕, and results have “← Tests” at the top."
+  "ta": "🔔 இனி reminder ஒரு தடவை தான்: App ரெண்டு window-ல திறந்திருந்தாலும் தண்ணி / தேர்வு நினைவூட்டல் ஒரே இடத்தில் தான் அடிக்கும் (install பண்ண App-க்கு முன்னுரிமை). மற்ற window-ல “இங்கே அடிக்கட்டும்” பட்டன். Browser-ல திறந்தா “Install பண்ண App-ஐ திறங்க” என்று சொல்லும்.",
+  "en": "🔔 Reminders now come only once: even with the app open in two windows, water and exam alerts ring in one place (the installed app first). Other windows show a “Ring here” button. Opening it in the browser after installing now says “open the installed app”."
  }
 }
