@@ -1,8 +1,8 @@
 {
- "v": "2.15.4",
- "sw": "padippu-v2.15.4",
+ "v": "2.15.5",
+ "sw": "padippu-v2.15.5",
  "notes": {
-  "ta": "♿ App இன்னும் வேகமா திறக்கும்; screen reader (TalkBack) பயன்படுத்துறவங்களுக்கும் எளிதா இருக்கும் – பொத்தான், தலைப்புகளுக்குச் சரியான பெயர்கள்.",
-  "en": "♿ Opens a little faster and works better with screen readers (TalkBack): buttons, dialogs and headings now have proper names."
+  "ta": "📜 TNPSC பழைய வினாத்தாள்: குரூப் 4 – 2016 பொதுத்தமிழ் சேர்ந்தது (98 கேள்விகள், TNPSC இறுதி விடையுடன்). இப்போ 11 தாள்கள், 1073 கேள்விகள்!",
+  "en": "📜 Older TNPSC paper added: Group 4 2016 General Tamil (98 questions, checked against TNPSC's final key). Now 11 papers, 1073 questions."
  }
 }
