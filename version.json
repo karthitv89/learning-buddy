@@ -1,8 +1,8 @@
 {
- "v": "2.13.2",
- "sw": "padippu-v2.13.2",
+ "v": "2.13.3",
+ "sw": "padippu-v2.13.3",
  "notes": {
-  "ta": "📚 வகுப்பைத் தேர்வு செய்யும்போது இப்போது ஒவ்வொரு வகுப்புக்கும் அழகான தமிழ்ப் புத்தக அட்டை – ஒரு பார்வையிலேயே தெரியும்.",
-  "en": "📚 Each class now has its own Tamil book cover when you choose classes – easy to spot at a glance."
+  "ta": "↩️ போனின் “பின்” பட்டன் இப்போது சரியாக வேலை செய்யும்: தேர்வின் நடுவில் அழுத்தினால் “தொடர் / சமர்ப்பி / வெளியேறு” கேட்கும்; முடிவு, TNPSC பட்டியல், பாப்-அப்களிலிருந்து ஒரு படி பின் செல்லும் – ஆப் மூடாது. ஒவ்வொரு பாப்-அப்பிலும் ✕, முடிவுத் திரையில் மேலே “← தேர்வுகள்”.",
+  "en": "↩️ The phone’s Back button now works properly: during a test it asks Keep going / Submit / Leave; from results, the TNPSC list and pop-ups it goes one step back – the app no longer closes. Every pop-up has a ✕, and results have “← Tests” at the top."
  }
 }
