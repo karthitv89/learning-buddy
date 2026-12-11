@@ -1,8 +1,8 @@
 {
- "v": "2.13.1",
- "sw": "padippu-v2.13.1",
+ "v": "2.13.2",
+ "sw": "padippu-v2.13.2",
  "notes": {
-  "ta": "🔁 ஒவ்வொரு தேர்வுக்கும் பக்கத்திலேயே: எத்தனை முறை எழுதினீர்கள், கடைசி மதிப்பெண், சிறந்த மதிப்பெண், சிறிய முன்னேற்றக் கோடு. 📊 தட்டினால் எல்லா முயற்சிகளும். முடிவுத் திரையில் “கடந்த முறை → இப்போது”.",
-  "en": "🔁 Next to every test: how many times you took it, last score, best score and a mini trend. 📊 Tap for every attempt. The result screen shows “last time → now”."
+  "ta": "📚 வகுப்பைத் தேர்வு செய்யும்போது இப்போது ஒவ்வொரு வகுப்புக்கும் அழகான தமிழ்ப் புத்தக அட்டை – ஒரு பார்வையிலேயே தெரியும்.",
+  "en": "📚 Each class now has its own Tamil book cover when you choose classes – easy to spot at a glance."
  }
 }
