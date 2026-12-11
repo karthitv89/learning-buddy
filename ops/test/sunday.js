@@ -23,7 +23,7 @@ const base=cloud=>`{settings:{name:'K',lang:'ta',ob:true,sm:'mute',wS:'05:00',wE
 const seed=c=>new Function(`if(!localStorage['padippu.v1'])localStorage['padippu.v1']=JSON.stringify(${base(c)})`);
 const clean=p=>p.evaluate(()=>{const s=document.getElementById('sheet');if(s&&!s.querySelector('[data-mko]')){s.classList.remove('on');s.innerHTML=''}});
 const at=async(p,iso,hash)=>{await p.clock.setFixedTime(new Date(iso));await p.goto(U+'/'+hash);await p.reload();await p.waitForTimeout(900);await clean(p)};
-async function play(p,wk,right){const Q=pick(wk);for(let i=0;i<right;i++){await p.click(`.opt[data-o="${Q[i].a}"]`);await p.click('#nx')}await p.click('#quit');await p.waitForSelector('#again')}
+async function play(p,wk,right){const Q=pick(wk);for(let i=0;i<right;i++){await p.click(`.opt[data-o="${Q[i].a}"]`);await p.click('#nx')}await p.click('#quit').then(async()=>{await p.waitForTimeout(150);const x=await p.$('#exSub');if(x)await x.click()});await p.waitForSelector('#again')}
 const txt=(p,s)=>p.textContent(s).then(t=>t.replace(/\s+/g,' ').trim());
 
 // ---- A: opted-in, signed in
@@ -40,7 +40,7 @@ const sub=CALLS.find(c=>c.p_wk);ok(sub&&sub.p_wk==='2026-W50'&&sub.p_score===30&
 let res=await txt(p,'.view');ok(res.includes('60% பேரை விட'),'result: better than 60% (beats 3 of 5)');ok(res.includes('முதல் சவால்'),'first-time message');ok(!/\d+\.\s/.test(''),'');
 await clean(p);await p.click('#again');await at(p,'2026-12-13T07:00:00Z','#test');
 res=await txt(p,'.mk');ok(res.includes('30/50')&&res.includes('60%'),'card keeps score + percent: '+res.slice(0,80));
-await clean(p);await p.click('#mkGo');await p.waitForSelector('.qs');await p.click(`.opt[data-o="${(pick('2026-W50')[0].a+1)%4}"]`);await p.click('#quit');await p.waitForTimeout(300);if(await p.$('#again'))await clean(p);await p.click('#again');
+await clean(p);await p.click('#mkGo');await p.waitForSelector('.qs');await p.click(`.opt[data-o="${(pick('2026-W50')[0].a+1)%4}"]`);await p.click('#quit').then(async()=>{await p.waitForTimeout(150);const x=await p.$('#exSub');if(x)await x.click()});await p.waitForTimeout(300);if(await p.$('#again'))await clean(p);await p.click('#again');
 ok(CALLS.filter(c=>c.p_wk).length===1&&(await txt(p,'.mk')).includes('30/50'),'practice re-run does not change or resend the score');
 await at(p,'2026-12-13T17:00:00Z','#test');ok(!!await p.$('.mk.done')&&!await p.$('.mk.live'),'Sunday 10:30 pm: closed, result still shown');
 // next Sunday: improvement + record + streak

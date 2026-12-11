@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.11.0';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.12.0';
 const DEF={settings:{name:'',goal:60,wS:'07:00',wE:'21:00',wEvery:45,exam:'TNPSC Group 4',examDate:'',sound:true,sm:'',lang:'',ob:false,tpl:'home',gh:'',mot:{}},
  sched:null,days:{},commitAt:'',pledge:'',hist:[],wrong:{},first:'',qv:0,filt:{},exams:[],ups:{},seenV:''};
 let st;try{st=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||'{}'));st.settings=Object.assign({},DEF.settings,st.settings)}catch(e){st=JSON.parse(JSON.stringify(DEF))}
@@ -98,7 +98,16 @@ Object.assign(W,{
  noWrong:['இன்னும் தவறியவை இல்லை','Nothing wrong yet'],cont:['தொடர் →','Continue →'],
  dateFmt:['ta-IN','en-IN'],prefs:['விருப்பங்கள்','Preferences'],
  testTitle:['தமிழ் – 6 முதல் 12 வரை','Tamil – Std 6 to 12'],
- mkT:['ஞாயிறு சவால்','Sunday Challenge'],mkOpenT:['🔔 இப்போது திறந்துள்ளது!','🔔 Open now!'],mkOpenD:['எல்லோருக்கும் அதே 50 வினாக்கள் · 45 நிமி · இரவு 10 மணி வரை','Same 50 questions for everyone · 45 min · until 10 pm'],
+ mkT:['ஞாயிறு சவால்','Sunday Challenge'],
+ bmAdd:['⭐ சேமித்தேன் – “சேமித்தவை”யில் மீண்டும் பார்க்கலாம்','⭐ Saved – find it again in “Saved”'],bmDel:['சேமிப்பிலிருந்து நீக்கினேன்','Removed from Saved'],bmBtn:['இந்த வினாவைச் சேமி','Save this question'],
+ bmT:['⭐ சேமித்தவை','⭐ Saved questions'],bmD:['நீங்கள் குறித்து வைத்த கடினமான வினாக்கள்','The tricky ones you starred'],bmNone:['வினாவில் ☆ தட்டி சேமிக்கலாம்','Tap ☆ on any question to keep it'],
+ mapBtn:['வினா வரைபடம்','Question map'],mapT:['🧭 வினா வரைபடம்','🧭 Question map'],mapDone:['பதில்','Answered'],mapLeft:['விடுபட்டது','Not yet'],mapNow:['இப்போது','Now'],
+ mapGo:['விடுபட்ட {n} வினாக்களுக்கும் ஒரு வாய்ப்பு கொடுங்கள் – ஒவ்வொன்றும் ஒரு மதிப்பெண்!','{n} still open – each one is a mark waiting for you!'],mapAll:['எல்லாவற்றுக்கும் பதில் அளித்துவிட்டீர்கள் 🎯 ஒருமுறை சரிபார்த்து சமர்ப்பியுங்கள்.','All answered 🎯 Take one look back, then submit.'],
+ exT:['பாதியில் நிற்கலாமா?','Stop halfway?'],exP:['{a}/{n} முடிந்தது · {l} மீதம்','{a}/{n} done · {l} left'],exGo:['▶ தொடர்ந்து எழுதுகிறேன்','▶ Keep going'],exSub:['✅ இப்போதே சமர்ப்பி','✅ Submit now'],
+ exSubD:['விடுபட்டவை தவறாகக் கணக்கிடப்படும்','Unanswered ones count as wrong'],exLeave:['🚪 சேமிக்காமல் வெளியேறு','🚪 Leave without saving'],exLeaveD:['இந்த முயற்சி எங்கும் பதிவாகாது','This attempt won’t be recorded'],
+ exTeach:['இன்னும் கொஞ்சம் தான்! முடித்தால் எங்கே தவறுகிறீர்கள் என்று தெரியும் 💪','Almost there! Finishing shows you exactly where to improve 💪'],exMk:['ஞாயிறு சவாலில் முதல் முயற்சி மட்டுமே கணக்கு – பாதியில் விட்டால் இப்போதைய பதில்களுடன் சமர்ப்பிக்கப்படும்.','In the Sunday Challenge only the first try counts – leaving submits your answers so far.'],
+ rsOk:['சரி','Right'],rsBad:['தவறு','Wrong'],rsSkip:['விடுபட்டது','Skipped'],rsTime:['நேரம்','Time'],
+ rvAll:['எல்லாம்','All'],rvwT:['🔍 முழு மறுபார்வை','🔍 Full review'],rvEmpty:['இந்தப் பிரிவில் எதுவும் இல்லை 🎉','Nothing here 🎉'],rvYou:['உங்கள் பதில்','Your answer'],mkOpenT:['🔔 இப்போது திறந்துள்ளது!','🔔 Open now!'],mkOpenD:['எல்லோருக்கும் அதே 50 வினாக்கள் · 45 நிமி · இரவு 10 மணி வரை','Same 50 questions for everyone · 45 min · until 10 pm'],
  mkGo:['சவாலை ஏற்கிறேன் ⚔️','I accept the challenge ⚔️'],mkNextT:['அடுத்த சவால்: ஞாயிறு காலை 6 மணி','Next challenge: Sunday 6 am'],mkIn:['இன்னும் {t}','in {t}'],mkDH:['{d} நாள் {h} மணி','{d}d {h}h'],mkHM:['{h} மணி {m} நிமி','{h}h {m}m'],
  mkMine:['இந்த வாரம் உங்கள் மதிப்பெண்','Your score this week'],mkBeat:['இந்த வாரம் {b}% பேரை விட அதிகம் 🎯','Better than {b}% of players this week 🎯'],mkUp:['கடந்த வாரத்தை விட +{d} 👏','+{d} from last week 👏'],
  mkSame:['கடந்த வாரம் போலவே – நிலையாக இருக்கீங்க','Same as last week – steady'],mkTough:['இந்த வாரம் கடினம் – பரவாயில்லை. தவறியதைப் பார்த்தால் அடுத்த வாரம் மேலே!','A tough week – that’s okay. Review the misses and climb next week!'],
@@ -253,7 +262,7 @@ const termsOf=s=>META[s]?Object.keys(META[s].terms||{}).map(Number).sort():[];
 const iyalsOf=(s,t)=>META[s]&&META[s].terms[t]?Object.keys(META[s].terms[t]).map(Number).sort((a,b)=>a-b):[];
 
 /* ---------- Icons ---------- */
-const IP={search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',send:'<path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/>',up:'<path d="M12 19V5"/><path d="m5 12 7-7 7 7"/><path d="M4 21h16"/>',home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+const IP={star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',send:'<path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/>',up:'<path d="M12 19V5"/><path d="m5 12 7-7 7 7"/><path d="M4 21h16"/>',home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
  quiz:'<path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
  cal:'<rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/>',
  set:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
@@ -687,6 +696,7 @@ function vTest(){
   ${tile('tnGo','book','',`📜 ${L('tnT')}`,L('tnD'),1)}
   ${tile('rv','cal','',L('rvT')+(dn?' · '+dn:''),dn?L('rvD'):srsNext()?L('rvNext',{d:esc(srsNext())}):L('rvNone'),dn)}
   ${tile('wr','redo','w',L('wrongOnly')+(wc?' · '+wc:''),wc?L('wrD'):L('noWrong'),wc)}
+  ${(()=>{const bn=Object.keys(BM()).length;return tile('bm','star','s',L('bmT')+(bn?' · '+bn:''),bn?L('bmD'):L('bmNone'),bn)})()}
  </div></div>
  <div class="sec"><div class="card fsum">
   <div class="row" style="flex-wrap:nowrap"><span class="grow"><span class="label" style="margin:0">${L('fltT')}</span><br><b>${esc(sum)}</b> <span class="mute sm">· <b id="qn">${n}</b> ${L('qCount',{n:''}).trim()}</span>${SK().length?`<br><span class="mute sm">${L('skipOn',{n:SK().length})} · <a href="#settings">${L('skipCh')}</a></span>`:''}</span>
@@ -707,10 +717,12 @@ function vTest(){
  ${last.length?`<div class="sec"><p class="gh">${L('recent')}</p><div class="card stack">${last.map(h=>{const p=Math.round(h.s/h.n*100);return `<div><div class="row" style="justify-content:space-between"><span class="sm mute">${esc(h.d)} · ${h.mode==='ex'?'Exam':h.mode==='mk'?'🏆 '+L('mkT'):L('pr')}</span><b>${h.s}/${h.n}</b></div><div class="bar" style="margin-top:6px"><i style="width:${p}%;background:${p>=70?'var(--ok)':'var(--acc)'}"></i></div></div>`}).join('')}</div></div>`:''}
  <p class="mute sm sec" style="padding:0 4px">${L('qNote')}</p></div>`;
 }
-const mkQz=(mode,p,sp)=>({mode,items:p.map(q=>({q,opts:shuffle(q.o.map((t,j)=>({t,c:j===q.a}))),pick:null})),i:0,done:false,end:mode==='ex'?Date.now()+Math.max(1,Math.ceil(p.length*sp/60))*60e3:0});
-async function startQuiz(mode){const ids=mode==='wr'?Object.keys(st.wrong):mode==='rv'?dueIds():null,tnI=ids&&ids.some(i=>i.startsWith('tn-'));
+const mkQz=(mode,p,sp)=>({mode,t0:Date.now(),items:p.map(q=>({q,opts:shuffle(q.o.map((t,j)=>({t,c:j===q.a}))),pick:null})),i:0,done:false,end:mode==='ex'?Date.now()+Math.max(1,Math.ceil(p.length*sp/60))*60e3:0});
+const BM=()=>st.bm||(st.bm={});
+function bmToggle(id){if(BM()[id]){delete BM()[id];toast(L('bmDel'))}else{BM()[id]=Date.now();toast(L('bmAdd'))}save()}
+async function startQuiz(mode){const ids=mode==='wr'?Object.keys(st.wrong):mode==='rv'?dueIds():mode==='bm'?Object.keys(BM()):null,tnI=ids&&ids.some(i=>i.startsWith('tn-'));
  await Promise.all([ensureStds(ids?[...new Set(ids.filter(i=>!i.startsWith('tn-')).map(stdOfId))]:F.std),tnI?loadTN():null]);const src=(Q||[]).concat(tnI&&TN?TN.q:[]);
- const due=mode==='rv'?new Set(ids):null;let p=mode==='wr'?src.filter(q=>st.wrong[q.id]):due?src.filter(q=>due.has(q.id)):pool();
+ const due=mode==='rv'?new Set(ids):null;let p=mode==='wr'?src.filter(q=>st.wrong[q.id]):mode==='bm'?src.filter(q=>BM()[q.id]):due?src.filter(q=>due.has(q.id)):pool();
  p=shuffle(p);if(mode==='ex')p=p.slice(0,F.n);if(mode==='pr')p=p.slice(0,200);if(!p.length)return toast(L('noQ'));
  qz=mkQz(mode,p,F.sp);render()}
 /* ---------- TNPSC previous-year General Tamil (answers only from TNPSC's official keys) ---------- */
@@ -781,15 +793,15 @@ const ans=q=>q.o[q.a];
 function vQ(){
  const it=qz.items[qz.i],ex=qz.mode==='ex',shown=!ex&&it.pick!=null,left=ex?Math.max(0,qz.end-Date.now()):0,ab=EN()?'ABCD':'அஆஇஈ',n=qz.items.length,last=qz.i===n-1;
  const ok=shown&&it.opts[it.pick].c;
- return `<div class="view"><div class="qtop"><button id="quit" aria-label="${L('quit')}">${ic('x',20)}</button><button id="tsGo" class="tsb" aria-label="${esc(L('tsBtn'))}">அ<sup>${tsK()==='s'?'':tsK()==='m'?'+':'++'}</sup></button><div class="bar"><i style="width:${(qz.i+(it.pick!=null?1:0))/n*100}%"></i></div>${ex?`<span class="chip" id="clock">${ic('timer',14).replace('class="ic"','class="ic" style="display:inline;vertical-align:-2px"')} ${pad(Math.floor(left/60000))}:${pad(Math.floor(left/1000)%60)}</span>`:`<span class="chip">${qz.i+1}/${n}</span>`}</div>
+ return `<div class="view"><div class="qtop"><button id="quit" aria-label="${L('quit')}">${ic('x',20)}</button><button id="tsGo" class="tsb" aria-label="${esc(L('tsBtn'))}">அ<sup>${tsK()==='s'?'':tsK()==='m'?'+':'++'}</sup></button><button id="bmGo" class="tsb bmk${BM()[it.q.id]?' on':''}" aria-label="${esc(L('bmBtn'))}" aria-pressed="${!!BM()[it.q.id]}">${ic('star',20)}</button><div class="bar"><i style="width:${(qz.i+(it.pick!=null?1:0))/n*100}%"></i></div>${ex?`<span class="chip" id="clock">${ic('timer',14).replace('class="ic"','class="ic" style="display:inline;vertical-align:-2px"')} ${pad(Math.floor(left/60000))}:${pad(Math.floor(left/1000)%60)}</span>`:`<span class="chip">${qz.i+1}/${n}</span>`}</div>
  <p class="label" style="margin-left:0">${qMeta(it.q)}${ex?' · '+(qz.i+1)+'/'+n:''}</p>
  <p class="qs${it.q.p?' pl':''}">${esc(it.q.q)}</p>
  ${it.opts.map((o,j)=>{const c=shown?(o.c?'ok':(it.pick===j?'bad':'')):(it.pick===j?'sel':'');return `<button class="opt ${c}" data-o="${j}" ${shown?'disabled':''}><span class="k">${ab[j]}</span><span>${esc(o.t)}</span>${c==='ok'?ic('check',20):c==='bad'?ic('x',20):'<span></span>'}</button>`}).join('')}
- ${ex||!shown?`<div class="qnav">${qz.i?`<button id="prev" aria-label="${L('prev')}">${ic('left',20)}</button>`:'<span></span>'}${last?`<button class="pri" id="fin">${L('fin')}</button>`:`<button class="pri" id="nx" ${ex||it.pick!=null?'':'disabled style="opacity:.5"'}>${L('nx')}</button>`}</div>`:''}
+ ${ex||!shown?`<div class="qnav${ex?' x3':''}">${qz.i?`<button id="prev" aria-label="${L('prev')}">${ic('left',20)}</button>`:'<span></span>'}${ex?`<button id="mapGo" class="mapb" aria-label="${esc(L('mapBtn'))}">${ic('grid',18)} <b>${qz.items.filter(x=>x.pick!=null).length}</b>/${n}</button>`:''}${last?`<button class="pri" id="fin">${L('fin')}</button>`:`<button class="pri" id="nx" ${ex||it.pick!=null?'':'disabled style="opacity:.5"'}>${L('nx')}</button>`}</div>`:''}
  ${shown?`<div class="fb ${ok?'ok':'bad'}"><div class="in"><h3>${ic(ok?'check':'x',22)} ${ok?L('right').replace('✔ ',''):L('correctIs').replace('✘ ','')+esc(ans(it.q))}</h3>${it.q.e?`<p>${esc(it.q.e)}</p>`:'<p></p>'}<button class="ghost" data-rep="${it.q.id}" style="min-height:36px;padding:0;margin:-6px 0 8px;font-size:14px">${L('rep')}</button><button class="pri" id="${last?'fin':'nx'}" style="width:100%;${ok?'background:var(--ok)':'background:var(--acc)'};box-shadow:none">${last?L('fin'):L('cont')}</button></div></div><div style="height:170px"></div>`:''}</div>`;
 }
 const isOk=x=>x.pick!=null&&x.opts[x.pick].c;
-function finish(){qz.done=true;const ans2=qz.items.filter(x=>x.pick!=null),s=qz.items.filter(isOk).length;
+function finish(){qz.done=true;qz.secs=Math.round((Date.now()-(qz.t0||Date.now()))/1e3);const ans2=qz.items.filter(x=>x.pick!=null),s=qz.items.filter(isOk).length;
  for(const x of ans2){if(isOk(x))delete st.wrong[x.q.id];else st.wrong[x.q.id]=(st.wrong[x.q.id]||0)+1;srsMark(x.q.id,isOk(x));mstMark(x.q,isOk(x))}
  if(qz.mode==='ex')for(const x of qz.items)if(x.pick==null){st.wrong[x.q.id]=(st.wrong[x.q.id]||0)+1;srsMark(x.q.id,false);mstMark(x.q,false)}
  const n=qz.mode==='ex'?qz.items.length:Math.max(1,ans2.length);
@@ -804,8 +816,33 @@ function vResult(){const s=qz.score,n=qz.n,p=Math.round(s/n*100),C=2*Math.PI*70,
  <div class="card" style="text-align:center"><div class="score"><svg width="170" height="170" viewBox="0 0 170 170"><circle cx="85" cy="85" r="70" fill="none" stroke="var(--line)" stroke-width="13"/><circle class="arc" cx="85" cy="85" r="70" fill="none" stroke="${col}" stroke-width="13" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-s/n)}" transform="rotate(-90 85 85)"/><text x="85" y="88" text-anchor="middle" font-family="Catamaran" font-weight="800" font-size="40" fill="var(--ink)">${s}/${n}</text><text x="85" y="112" text-anchor="middle" font-family="Inter" font-size="13" fill="var(--mute)">${p}%</text></svg></div>
  ${qz.xname?`<p class="mute">${esc(qz.xname)}</p>`:''}${qz.mk?`${qz.mkPB?`<p class="mkpb">${L('mkPB')}</p>`:''}${mkLines(qz.mk).map(x=>`<p class="mkl">${esc(x)}</p>`).join('')}`:''}${qz.pb?`<p style="font-weight:700;color:var(--ok);margin-top:4px">${L('tnPB')}</p>`:''}<button class="pri" id="again" style="width:100%;margin-top:8px">${ic('redo',18)} ${L('again')}</button>${MOT().share?`<button id="share" style="width:100%;margin-top:8px">${ic('send',18)} ${L('shareBtn')}</button>`:''}</div>
  <div class="card tch${p<70?' strict':''}"><div class="av">${EN()?'T':'ஆ'}</div><div><div class="who">${L('teacher')}</div><div class="bub"><p>${esc((st.settings.name?st.settings.name+', ':'')+L(p>=90?'r90':p>=70?'r70':'rLow'))}</p></div></div></div>
- <p class="label sec">${L('wrongs')} · ${wrong.length}</p>
- <div class="card wl">${wrong.map(x=>`<p><b${x.q.p?' class="pl"':''}>${esc(x.q.q)}</b><br><span style="color:var(--ok);font-weight:600">${esc(ans(x.q))}</span> <span class="mute">· ${x.pick!=null?L('you')+': '+esc(x.opts[x.pick].t):L('noAns')}</span>${x.q.e?`<br><span class="mute sm">${esc(x.q.e)}</span>`:''}<br><span class="mute sm">${qMeta(x.q)}</span> <button class="ghost" data-rep="${x.q.id}" style="min-height:32px;padding:0 6px;font-size:13px">${L('rep')}</button></p>`).join('')||`<p>${L('none')}</p>`}</div></div>`}
+ ${rsStats()}
+ ${rvList()}</div>`}
+function rsStats(){const ex=qz.mode==='ex',its=qz.items.filter(x=>ex||x.pick!=null),ok=its.filter(isOk).length,sk=its.filter(x=>x.pick==null).length,bad=its.length-ok-sk,t=qz.secs||0;
+ const b=(c,v,l)=>`<div class="rs ${c}"><b>${v}</b><span>${l}</span></div>`;
+ return `<div class="rsg">${b('ok',ok,L('rsOk'))}${b('bad',bad,L('rsBad'))}${b('sk',sk,L('rsSkip'))}${b('tm',(t>=3600?Math.floor(t/3600)+':':'')+pad(Math.floor(t%3600/60))+':'+pad(t%60),L('rsTime'))}</div>`}
+function rvList(){const ex=qz.mode==='ex',its=qz.items.map((x,k)=>({x,k})).filter(o=>ex||o.x.pick!=null),ab=EN()?'ABCD':'அஆஇஈ';
+ const F2={all:()=>1,bad:o=>o.x.pick!=null&&!isOk(o.x),sk:o=>o.x.pick==null,bm:o=>BM()[o.x.q.id]};
+ if(!qz.rvf)qz.rvf=its.some(o=>!isOk(o.x))?'bad':'all';
+ const cnt=k=>its.filter(F2[k]).length,list=its.filter(F2[qz.rvf]);
+ const ch=(k,l)=>(k==='sk'&&!ex)?'':`<button class="${qz.rvf===k?' on':''}" data-rvf="${k}" aria-pressed="${qz.rvf===k}">${l} · ${cnt(k)}</button>`;
+ return `<div class="sec"><p class="gh">${L('rvwT')}</p><div class="chips rvc">${ch('all',L('rvAll'))}${ch('bad','❌ '+L('rsBad'))}${ch('sk','⏭ '+L('rsSkip'))}${ch('bm','⭐ '+L('bmT').replace('⭐ ',''))}</div>
+ <div class="stack" style="margin-top:10px">${list.map(({x,k})=>{const st2=x.pick==null?'sk':isOk(x)?'ok':'bad';return `<div class="card rv ${st2}"><div class="rvh"><span class="rvn">${k+1}</span><span class="mute sm grow">${qMeta(x.q)}</span><button class="ib bmk${BM()[x.q.id]?' on':''}" data-bm="${x.q.id}" aria-label="${esc(L('bmBtn'))}" aria-pressed="${!!BM()[x.q.id]}">${ic('star',18)}</button></div>
+ <p class="rvq${x.q.p?' pl':''}">${esc(x.q.q)}</p>${x.opts.map((o,j)=>`<div class="rvo${o.c?' ok':x.pick===j?' bad':''}"><span class="k">${ab[j]}</span><span class="grow">${esc(o.t)}</span>${o.c?ic('check',18):x.pick===j?ic('x',18):''}</div>`).join('')}
+ ${x.pick==null?`<p class="mute sm" style="margin-top:6px">⏭ ${L('noAns')}</p>`:''}${x.q.e?`<p class="rve">💡 ${esc(x.q.e)}</p>`:''}<button class="ghost" data-rep="${x.q.id}" style="min-height:32px;padding:0;font-size:13px">${L('rep')}</button></div>`}).join('')||`<div class="card"><p>${L('rvEmpty')}</p></div>`}</div></div>`}
+function exitSheet(){const n=qz.items.length,a=qz.items.filter(x=>x.pick!=null).length;
+ sheet(`<div class="scrim" data-close="1"></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="exH"><div class="in"><div class="grab"></div><h3 id="exH">${L('exT')}</h3>
+ <div class="bar" style="margin:12px 0 6px"><i style="width:${a/n*100}%"></i></div><p class="mute sm">${L('exP',{a,n,l:n-a})}</p>
+ <p class="exq">${esc(qz.mk?L('exMk'):L('exTeach'))}</p>
+ <button class="pri" data-close="1" style="width:100%">${L('exGo')}</button>
+ <button id="exSub" style="width:100%;margin-top:8px;flex-direction:column;gap:0">${L('exSub')}<small class="mute">${L('exSubD')}</small></button>
+ ${qz.mk?'':`<button id="exLeave" class="ghost exl" style="width:100%;margin-top:4px;flex-direction:column;gap:0">${L('exLeave')}<small class="mute">${L('exLeaveD')}</small></button>`}</div></div>`)}
+function mapSheet(){const n=qz.items.length,left=qz.items.filter(x=>x.pick==null).length;
+ sheet(`<div class="scrim" data-close="1"></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="mpH"><div class="in"><div class="grab"></div><h3 id="mpH">${L('mapT')}</h3>
+ <p class="mute sm" style="margin:6px 0 10px">${left?L('mapGo',{n:left}):L('mapAll')}</p>
+ <div class="mpl"><span><i class="mq a"></i>${L('mapDone')}</span><span><i class="mq"></i>${L('mapLeft')}</span><span><i class="mq c"></i>${L('mapNow')}</span><span>⭐ ${L('bmT').replace('⭐ ','')}</span></div>
+ <div class="mpg">${qz.items.map((x,k)=>`<button class="mq${x.pick!=null?' a':''}${k===qz.i?' c':''}" data-qj="${k}" aria-label="${k+1}">${k+1}${BM()[x.q.id]?'<i>★</i>':''}</button>`).join('')}</div>
+ <button class="pri" id="exSub" style="width:100%;margin-top:14px">${L('exSub')}</button></div></div>`)}
 setInterval(()=>{if(qz&&qz.mode==='ex'&&!qz.done&&(location.hash||'#today')==='#test'){const l=qz.end-Date.now();if(l<=0){finish();return}const c=$('clock');if(c)c.lastChild.textContent=' '+pad(Math.floor(l/60000))+':'+pad(Math.floor(l/1000)%60)}},1000);
 
 /* ---------- Scheduled daily exams + motivation (report card, streak, badges, penalty, partner) ---------- */
@@ -1495,7 +1532,7 @@ document.addEventListener('click',async e=>{
  if(d.fs!=null){F.s=d.fs;save();return render()}
  if(d.fn!=null){F.n=+d.fn;save();return render()}
  if(d.fsp!=null){F.sp=+d.fsp;save();return render()}
- if(id==='pr'||id==='ex'||id==='wr'||id==='rv'){startQuiz(id);return scrollTo(0,0)}
+ if(id==='pr'||id==='ex'||id==='wr'||id==='rv'||id==='bm'){startQuiz(id);return scrollTo(0,0)}
  if(d.ts){st.settings.ts=d.ts;save();return render()}if(id==='tsGo'){const o=['s','m','l'];st.settings.ts=o[(o.indexOf(tsK())+1)%3];save();toast(L('tsT')+': '+L('ts'+tsK().toUpperCase()));return render()}
  if(id==='mkGo')return mkStart(!!d.mkp);if(id==='mkOpt')return mkOptSheet(false);
  if(d.mko!=null){MK().opt=d.mko==='1';save();unsheet();const r=MK().r[mkWk()];if(r&&MK().opt){r.pend=r.pend||(r.beat==null&&r.total==null?1:0);mkSync(mkWk(),1)}if(d.then)return mkStart(false);return render()}
@@ -1505,9 +1542,13 @@ document.addEventListener('click',async e=>{
  if(d.mstd!=null){F.std=[+d.mstd];F.t=0;F.i=0;F.l='';save();render();return scrollTo(0,0)}
  if(d.mi){const[s1,t,i]=d.mi.split('|').map(Number);F.std=[s1];F.t=t;F.i=i;F.l='';save();render();return scrollTo(0,0)}
  if(id==='shareApp')return shareApp();
+ if(id==='bmGo'&&qz&&!qz.done){bmToggle(qz.items[qz.i].q.id);return render()}if(d.bm!=null){bmToggle(d.bm);return render()}
+ if(d.rvf!=null&&qz){qz.rvf=d.rvf;return render()}
+ if(id==='mapGo'&&qz)return mapSheet();if(d.qj!=null&&qz&&!qz.done){unsheet();qz.i=+d.qj;scrollTo(0,0);return render()}
+ if(id==='exSub'&&qz&&!qz.done){unsheet();finish();return scrollTo(0,0)}if(id==='exLeave'&&qz&&!qz.done){unsheet();qz=null;return render()}
  if(d.o!=null&&qz){const it=qz.items[qz.i];if(qz.mode!=='ex'&&it.pick!=null)return;it.pick=+d.o;return render()}
  if(id==='nx'){if(qz.mode!=='ex'&&qz.items[qz.i].pick==null)return;qz.i++;scrollTo(0,0);return render()}if(id==='prev'){qz.i--;return render()}
- if(id==='fin'){finish();return scrollTo(0,0)}if(id==='quit'||id==='again'){if(id==='quit'&&qz&&!qz.done&&qz.items.some(x=>x.pick!=null)){finish();return scrollTo(0,0)}qz=null;return render()}
+ if(id==='fin'){finish();return scrollTo(0,0)}if(id==='quit'&&qz&&!qz.done&&(qz.items.some(x=>x.pick!=null)||qz.mk))return exitSheet();if(id==='quit'||id==='again'){qz=null;return render()}
  // schedule
  if(d.dn){const k=d.dn,i=t.done.indexOf(k);i<0?t.done.push(k):t.done.splice(i,1);save();return render()}
  if(d.ed)return editSheet(d.ed);

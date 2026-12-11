@@ -30,7 +30,7 @@ ok((await p.textContent('.qs')).trim()===P1[0].q,'exam starts at Q1 of the paper
 const lab=await p.textContent('.label');ok(/குரூப் 2 \/ 2A · 2022 · Q1/.test(lab)&&lab.includes('இறுதி விடை'),'source label: '+lab.trim());
 const op=await p.$$eval('.opt span:nth-child(2)',e=>e.map(x=>x.textContent));ok(JSON.stringify(op)===JSON.stringify(P1[0].o),'options keep the paper’s A–D order');
 const clk=await p.textContent('#clock');ok(/(89|90):/.test(clk),'timed like the real exam: '+clk.trim());
-await p.click(`.opt[data-o="${P1[0].a}"]`);await p.click('#quit');await p.waitForSelector('#again');
+await p.click(`.opt[data-o="${P1[0].a}"]`);await p.click('#quit').then(async()=>{await p.waitForTimeout(150);const x=await p.$('#exSub');if(x)await x.click()});await p.waitForSelector('#again');
 let st=await S();ok(st.tnb&&st.tnb['g2-2022']&&st.tnb['g2-2022'].s===1&&st.tnb['g2-2022'].n===100,'best score saved 1/100');
 ok(!Object.keys(st.mst||{}).some(k=>k.startsWith('undefined')),'textbook mastery not touched');
 ok(Object.keys(st.wrong).filter(k=>k.startsWith('tn-g2-2022-')).length===99,'unanswered exam questions go to wrong list');
@@ -42,7 +42,7 @@ const tb=await p.textContent('[data-tnt="bharathi"]');ok(tb.includes('பார�
 await p.click('[data-tnt="bharathi"]');await p.waitForSelector('.qs');
 const qt=(await p.textContent('.qs')).trim(),Q=TN.q.find(q=>q.q===qt);ok(Q&&Q.tp.includes('bharathi'),'topic quiz shows a Bharathiyar question');
 await p.click(`.opt[data-o="${Q.a}"]`);ok(!!await p.$('.fb.ok'),'answer feedback shown right away');
-await p.click('#quit');await p.waitForSelector('#again');await p.click('#again');await p.waitForSelector('[data-tnt]');
+await p.click('#quit').then(async()=>{await p.waitForTimeout(150);const x=await p.$('#exSub');if(x)await x.click()});await p.waitForSelector('#again');await p.click('#again');await p.waitForSelector('[data-tnt]');
 await p.click('#tnBack');await p.waitForSelector('#tnGo');ok(true,'Back returns to the Test screen');
 // ---- multi-line questions keep their lines
 const ml=TN.q.find(q=>q.p==='g4-2025'&&q.q.includes('\n'));ok(!!ml,'paper has multi-line questions');
@@ -50,7 +50,7 @@ const ml=TN.q.find(q=>q.p==='g4-2025'&&q.q.includes('\n'));ok(!!ml,'paper has mu
 await clean();await p.click('#wr');await p.waitForSelector('.qs');
 ok(/ · Q\d+/.test(await p.textContent('.label')),'wrong-only quiz includes TNPSC questions');
 const cls=await p.getAttribute('.qs','class');ok(cls.includes('pl'),'TNPSC question text keeps line breaks');
-await p.click('#quit');await p.waitForTimeout(300);
+await p.click('#quit').then(async()=>{await p.waitForTimeout(150);const x=await p.$('#exSub');if(x)await x.click()});await p.waitForTimeout(300);
 // ---- English
 await p.close();const p2=await ctx.newPage();p2.on('pageerror',e=>errs.push(e.message));await p2.goto(U+'/#plan');await p2.waitForTimeout(800);
 await p2.evaluate(()=>{const s=JSON.parse(localStorage['padippu.v1']);s.settings.lang='en';localStorage['padippu.v1']=JSON.stringify(s)});await p2.close();

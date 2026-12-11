@@ -30,7 +30,7 @@ await p.goto(U+'/#test');await p.waitForTimeout(1500);const k1=await count();
 console.log(' kural before',k0,'after skipping adhikaram',k1,'| note:',(await p.textContent('.fsum .grow')).replace(/\s+/g,' ').slice(-40));
 await clr();await p.click('#pr');await p.waitForTimeout(300);let adh=0;for(let i=0;i<40;i++){const t=await p.textContent('.qs');if(/அதிகார/.test(t))adh++;const o=await p.$('.opt');if(!o)break;await clr();await o.click();await p.waitForTimeout(40);const nx=await p.$('#nx');if(!nx)break;await clr();await nx.click();await p.waitForTimeout(40)}
 console.log(' adhikaram questions seen in 40-question practice:',adh);
-await clr();await p.click('#quit').catch(()=>{});await p.waitForTimeout(200);
+await clr();await p.click('#quit').then(async()=>{await p.waitForTimeout(150);const x=await p.$('#exSub');if(x)await x.click()}).catch(()=>{});await p.waitForTimeout(200);
 const keep=await p.evaluate(()=>JSON.parse(localStorage['padippu.v1']).settings.skip);console.log(' saved skip:',keep);
 await p.goto(U+'/#today');await p.waitForTimeout(800);
 const wk=await p.$('.wk');console.log(' weekly card:',wk?(await wk.innerText()).replace(/\s+/g,' ').slice(0,200):'MISSING');

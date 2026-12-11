@@ -11,7 +11,7 @@ for(let i=0;i<5;i++){await p.click('[data-o="0"]');const f=await p.$('#fin');if(
 await p.waitForTimeout(300);await p.click('#again');await p.waitForTimeout(500);
 // practice 10 Qs in std 10 to build mastery
 await p.click('#pr');await p.waitForTimeout(300);for(let i=0;i<10;i++){await p.click('[data-o="1"]');await p.waitForTimeout(50);const c=await p.$('.fb #nx');if(c)await c.click();else break}
-await p.click('#quit');await p.waitForTimeout(300);await p.click('#again');await p.waitForTimeout(400);
+await p.click('#quit').then(async()=>{await p.waitForTimeout(150);const x=await p.$('#exSub');if(x)await x.click()});await p.waitForTimeout(300);await p.click('#again');await p.waitForTimeout(400);
 console.log('mastery rows:',(await p.$$eval('.mrow',a=>a.map(x=>x.textContent.replace(/\s+/g,' ')))).slice(0,4).join(' / '));
 console.log('srs:',await p.evaluate(()=>JSON.stringify(JSON.parse(localStorage['padippu.v1']).srs).slice(0,150)));
 await p.screenshot({path:'/tmp/padippu-shots/'+scheme+'-mastery.png',fullPage:true});
