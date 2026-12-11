@@ -1,8 +1,8 @@
 {
- "v": "2.15.3",
- "sw": "padippu-v2.15.3",
+ "v": "2.15.4",
+ "sw": "padippu-v2.15.4",
  "notes": {
-  "ta": "📚 TNPSC பழைய வினாத்தாள்: குரூப் 4 – 2018 (11.02.2018) பொதுத்தமிழ் 97 வினாக்கள், இறுதி விடைக்குறிப்புடன். இப்போது மொத்தம் 975 வினாக்கள்.",
-  "en": "📚 TNPSC past papers: Group 4 – 2018 (11 Feb 2018) General Tamil, 97 questions with the final key. 975 questions in all now."
+  "ta": "♿ App இன்னும் வேகமா திறக்கும்; screen reader (TalkBack) பயன்படுத்துறவங்களுக்கும் எளிதா இருக்கும் – பொத்தான், தலைப்புகளுக்குச் சரியான பெயர்கள்.",
+  "en": "♿ Opens a little faster and works better with screen readers (TalkBack): buttons, dialogs and headings now have proper names."
  }
 }

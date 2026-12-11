@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.15.3';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.15.4';
 /* ---------- Health logs: anonymous error reports so problems can be found and fixed (no names, no answers, no study data) ---------- */
 const HL={url:'https://gsszlmvuxmdpunyidgpk.supabase.co',key:'sb_publishable_64vuQTrtyEbzrjPMH5PYnw_NFJtLM8Y',q:[],seen:{},cr:[]};
 const DEV=(()=>{try{let d=localStorage.getItem('padippu.dev');if(!/^[a-z0-9]{10,24}$/.test(d||'')){d=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');localStorage.setItem('padippu.dev',d)}return d}catch(e){return 'nostorage00'}})();
@@ -464,7 +464,7 @@ function missedReport(force){
  const ta=[sx[0],nm&&!sx[0]?nm:'',m.w?W.sayMissW[0].replace('{n}',m.w):'',m.tasks.length?W.sayMissT[0].replace('{n}',m.tasks.length).replace('{t}',tsTa):'','இப்போவே ஆரம்பிங்க!'].filter(Boolean).join(' ');
  const en=[sx[1],nm&&!sx[1]?nm:'',m.w?W.sayMissW[1].replace('{n}',m.w):'',m.tasks.length?W.sayMissT[1].replace('{n}',m.tasks.length).replace('{t}',tsEn):'','Start right now!'].filter(Boolean).join(' ');
  beep();say(ta,en);
- sheet(`<div class="scrim"></div><div class="panel" role="alertdialog" aria-modal="true"><div class="in"><div class="grab"></div>
+ sheet(`<div class="scrim"></div><div class="panel" role="alertdialog" aria-modal="true" aria-label="${esc(L('missT'))}"><div class="in"><div class="grab"></div>
  <div class="tch strict"><div class="av">${EN()?'T':'ஆ'}</div><div><div class="who">${L('missT')}</div><div class="bub missed"><ul style="margin:0;padding-left:18px">
  ${m.x.map(x=>`<li><b>${L('missEx',{t:esc(x.t+' · '+x.name)})}</b></li>`).join('')}${m.w?`<li>${L('missWater',{n:m.w})}</li>`:''}${m.tasks.map(s=>`<li>${L('missTask',{t:esc(s.t+' · '+lbl(s))})}</li>`).join('')}</ul></div></div></div>
  <div class="two" style="margin-top:18px">${m.w?`<button id="mW">${ic('drop',18)} ${L('drankBtn')}</button>`:'<span></span>'}<button class="pri" id="mOk">${ic('check',18)} ${L('okGotIt')}</button></div>${m.x.length?`<button class="pri" data-xgo="${m.x[0].id}" style="width:100%;margin-top:10px;background:var(--acc)">${ic('play',18)} ${L('startBtn')} – ${esc(m.x[0].name)}</button>`:''}</div></div>`);
@@ -721,12 +721,12 @@ function taskCard(){const me=meId(),hw=cloudOn()&&me&&asStudent().length?MT().ms
  const tg=cloudOn()&&me?MT().msgs.find(x=>x.from_mentor&&x.student_id===me&&x.kind==='target'):null;
  let head,main,more=[];
  if(hw.length){const x=hw[0],b=x.body||{},late=b.due&&b.due<dk();head=`📝 ${L('tdHw')}${from(x)?' · '+esc(from(x)):''}`;
-  main=`<h3>${esc(b.title||L('mTask'))}</h3><p class="mute sm">${L('mTaskL',{n:b.n||0,s:b.sp||0})}${b.due?' · '+L('mDue',{d:fmtD(b.due)}):''}${late?` · <span class="bad">${L('mLate')}</span>`:''}</p>
+  main=`<h2 class="h3">${esc(b.title||L('mTask'))}</h2><p class="mute sm">${L('mTaskL',{n:b.n||0,s:b.sp||0})}${b.due?' · '+L('mDue',{d:fmtD(b.due)}):''}${late?` · <span class="bad">${L('mLate')}</span>`:''}</p>
   <button class="pri bigb" data-task="${x.id}">${ic('play',20)} ${L('mStart')}</button>`;
   for(const y of hw.slice(1,3))more.push(`<button class="trow" data-task="${y.id}"><span>📝 ${esc((y.body||{}).title||L('mTask'))}</span>${ic('right',16)}</button>`);
   if(dn)more.push(`<button class="trow" id="rvGo"><span>${ic('cal',16)} ${L('tdRvP',{n:dn})}</span>${ic('right',16)}</button>`)}
- else if(dn){head=`${ic('cal',14)} ${L('tdRv')}`;main=`<h3>${L('tdRvP',{n:dn})}</h3><p class="mute sm">${L('rvWhy')}</p><button class="pri bigb" id="rvGo">${ic('play',20)} ${L('tdStart')}</button>`}
- else{head=`⏱ ${L('tdTask')}`;main=`<h3>${L('sit')}</h3><p class="mute sm">${L('sitSub')}</p><button class="pri bigb" id="sit">${ic('play',20)} ${L('tdStart')}</button>`}
+ else if(dn){head=`${ic('cal',14)} ${L('tdRv')}`;main=`<h2 class="h3">${L('tdRvP',{n:dn})}</h2><p class="mute sm">${L('rvWhy')}</p><button class="pri bigb" id="rvGo">${ic('play',20)} ${L('tdStart')}</button>`}
+ else{head=`⏱ ${L('tdTask')}`;main=`<h2 class="h3">${L('sit')}</h2><p class="mute sm">${L('sitSub')}</p><button class="pri bigb" id="sit">${ic('play',20)} ${L('tdStart')}</button>`}
  if(main.indexOf('id="sit"')<0)more.push(`<button class="trow" id="sit"><span>⏱ ${L('sit')}</span>${ic('right',16)}</button>`);
  const tgt=tg?(()=>{const t=day(),q=st.hist.filter(h=>h.d===dk()).reduce((a,h)=>a+h.n,0),b=tg.body||{},pc=Math.min(100,Math.round(((b.q?q/b.q:1)+(b.m?t.min/b.m:1))*50));
   return `<div class="tgt"><div class="row" style="justify-content:space-between"><span class="sm"><b>🎯 ${L('mTgt')}</b> ${L('mTgtL',{q:b.q||0,m:b.m||0})}</span><b class="sm">${pc}%</b></div><div class="bar"><i style="width:${pc}%"></i></div><span class="mbt">${L('mTgtNow',{q,m:t.min})}</span></div>`})():'';
@@ -737,17 +737,17 @@ function planSec(){const t=day(),now=hm(),next=sortedSched().find(s=>s.t>=now&&!
  if(next)rows.push(`<div class="prow"><span class="tbox">${next.t}</span><span class="grow"><b>${esc(lbl(next))}</b><br><span class="mute sm">${L('next')}</span></span></div>`);
  else rows.push(`<div class="prow"><span class="tbox">✓</span><span class="grow mute">${L('dayDone')}</span></div>`);
  if(has)rows.push(`<button class="prow miss" id="showMiss"><span class="tbox">!</span><span class="grow"><b>${L('missT')}</b><br><span class="sm">${[...m.x.map(x=>esc(x.t+' '+x.name)),m.w?L('missWater',{n:m.w}):'',m.tasks.length?esc(m.tasks.map(lbl).slice(0,2).join(', '))+(m.tasks.length>2?' …':''):''].filter(Boolean).join(' · ')}</span></span>${ic('right',16)}</button>`);
- return `<div class="sec"><p class="gh">${L('tdPlan')}</p><div class="stack">${wkCard()}${st.exams.length?rcCard():''}<div class="card plan">${rows.join('')}</div></div></div>`}
+ return `<div class="sec"><h2 class="gh">${L('tdPlan')}</h2><div class="stack">${wkCard()}${st.exams.length?rcCard():''}<div class="card plan">${rows.join('')}</div></div></div>`}
 /* Everything that only needs doing once (or weekly), in one card that disappears when done. */
 function setupCard(){const it=[],perm='Notification' in window?Notification.permission:'denied';
  const row=(icn,title,sub,btn,done)=>({done,h:`<div class="srow${done?' done':''}"><span class="si">${done?ic('check',18):ic(icn,18)}</span><span class="grow"><b>${title}</b>${sub?`<br><span class="mute sm">${sub}</span>`:''}</span>${done?'':btn}</div>`});
  if(cloudOn()&&st.cloudNo!==dk())it.push(row('up','☁️ '+L('cloudNudgeT'),L('cloudNudgeP'),`<span class="sb wide"><button class="ghost sm" id="cLater">${L('later')}</button><button class="pri sm" id="cGo">${L('cloudTurnOn')}</button></span>`,!!C().uid));
  it.push(row('flame',L(st.commitAt?'recommitT':'firstT'),st.pledge&&!needCommit()?'“'+esc(st.pledge)+'”':'',`<button class="pri sm" id="plOpen">${L('suWrite')}</button>`,!needCommit()));
- it.push(row('timer',L('xSetT'),'',`<button class="sm" id="xAdd">${ic('plus',16)}</button>`,!!st.exams.length));
+ it.push(row('timer',L('xSetT'),'',`<button class="sm" id="xAdd" aria-label="${esc(L('exAdd'))}">${ic('plus',16)}</button>`,!!st.exams.length));
  if(perm!=='denied'||!standalone())it.push(row('bell',L('suNotif'),L('suNotifP'),`<button class="sm" id="nPerm">${L('suAllow')}</button>`,perm==='granted'||perm==='denied'));
- it.push(row('phone',L('instT'),deferred?'':(isIOS?L('instIos'):L('instAnd')),deferred?`<button class="sm" id="inst">${ic('dl',16)}</button>`:'',standalone()));
+ it.push(row('phone',L('instT'),deferred?'':(isIOS?L('instIos'):L('instAnd')),deferred?`<button class="sm" id="inst" aria-label="${esc(L('instBtn'))}">${ic('dl',16)}</button>`:'',standalone()));
  const done=it.filter(x=>x.done).length;if(done===it.length)return '';
- return `<div class="sec"><div class="card setup"><div class="row" style="justify-content:space-between"><p class="gh" style="margin:0">${L('tdSetup',{a:done,b:it.length})}</p><span class="sbar"><i style="width:${Math.round(done/it.length*100)}%"></i></span></div>
+ return `<div class="sec"><div class="card setup"><div class="row" style="justify-content:space-between"><h2 class="gh" style="margin:0">${L('tdSetup',{a:done,b:it.length})}</h2><span class="sbar"><i style="width:${Math.round(done/it.length*100)}%"></i></span></div>
  <div class="stack" style="gap:2px;margin-top:8px">${it.filter(x=>!x.done).map(x=>x.h).join('')}</div></div></div>`}
 function pledgeSheet(){sheet(`<div class="scrim" data-close="1"></div><div class="panel" role="dialog" aria-modal="true"><div class="in"><div class="grab"></div><h3>${L(st.commitAt?'recommitT':'firstT')}</h3><p class="mute" style="margin:6px 0 12px">${L(st.commitAt?'recommitP':'firstP')}</p>
  <input id="pl" placeholder="${esc(L('pledgePh'))}" value="${esc(st.pledge)}"><button class="pri" id="plOk" style="width:100%;margin-top:10px">${ic('check',18)} ${L('commit')}</button></div></div>`)}
@@ -799,7 +799,7 @@ function vTest(){
  return `${top()}<div class="view">
  <section class="hero tst">${KOLAM}<p class="date">${L('testHero')}</p><h1>${L('testTitle')}</h1><p style="opacity:.85">${L('qCount',{n:totalQ()})}</p></section>
  <div class="sec">${mkCard()}</div>
- <div class="sec"><p class="gh">${L('modes')}</p><div class="tiles">
+ <div class="sec"><h2 class="gh">${L('modes')}</h2><div class="tiles">
   ${tile('pr','book','',L('practice'),L('prD'),n)}
   ${tile('ex','timer','e',L('exN',{n:Math.min(F.n,n||0),m:exMin(F.n)}),L('exD'),n)}
   ${tile('hfGo','vol','',`🎧 ${L('hfT')}`,L('hfD'),n)}
@@ -824,7 +824,7 @@ function vTest(){
  </div></div>
  ${exList()}
  ${mastery()}
- ${last.length?`<div class="sec"><p class="gh">${L('recent')}</p><div class="card stack">${last.map(h=>{const p=Math.round(h.s/h.n*100);return `<div><div class="row" style="justify-content:space-between"><span class="sm mute">${esc(h.d)} · ${h.mode==='ex'?'Exam':h.mode==='mk'?'🏆 '+L('mkT'):L('pr')}</span><b>${h.s}/${h.n}</b></div><div class="bar" style="margin-top:6px"><i style="width:${p}%;background:${p>=70?'var(--ok)':'var(--acc)'}"></i></div></div>`}).join('')}</div></div>`:''}
+ ${last.length?`<div class="sec"><h2 class="gh">${L('recent')}</h2><div class="card stack">${last.map(h=>{const p=Math.round(h.s/h.n*100);return `<div><div class="row" style="justify-content:space-between"><span class="sm mute">${esc(h.d)} · ${h.mode==='ex'?'Exam':h.mode==='mk'?'🏆 '+L('mkT'):L('pr')}</span><b>${h.s}/${h.n}</b></div><div class="bar" style="margin-top:6px"><i style="width:${p}%;background:${p>=70?'var(--ok)':'var(--acc)'}"></i></div></div>`}).join('')}</div></div>`:''}
  <p class="mute sm sec" style="padding:0 4px">${L('qNote')}</p></div>`;
 }
 const mkQz=(mode,p,sp)=>({mode,t0:Date.now(),fk:fKey(),items:p.map(q=>({q,opts:shuffle(q.o.map((t,j)=>({t,c:j===q.a}))),pick:null})),i:0,done:false,end:mode==='ex'?Date.now()+Math.max(1,Math.ceil(p.length*sp/60))*60e3:0});
@@ -948,7 +948,7 @@ function rvList(){const ex=qz.mode==='ex',its=qz.items.map((x,k)=>({x,k})).filte
  if(!qz.rvf)qz.rvf=its.some(o=>!isOk(o.x))?'bad':'all';
  const cnt=k=>its.filter(F2[k]).length,list=its.filter(F2[qz.rvf]);
  const ch=(k,l)=>(k==='sk'&&!ex)?'':`<button class="${qz.rvf===k?' on':''}" data-rvf="${k}" aria-pressed="${qz.rvf===k}">${l} · ${cnt(k)}</button>`;
- return `<div class="sec"><p class="gh">${L('rvwT')}</p><div class="chips rvc">${ch('all',L('rvAll'))}${ch('bad','❌ '+L('rsBad'))}${ch('sk','⏭ '+L('rsSkip'))}${ch('bm','⭐ '+L('bmT').replace('⭐ ',''))}</div>
+ return `<div class="sec"><h2 class="gh">${L('rvwT')}</h2><div class="chips rvc">${ch('all',L('rvAll'))}${ch('bad','❌ '+L('rsBad'))}${ch('sk','⏭ '+L('rsSkip'))}${ch('bm','⭐ '+L('bmT').replace('⭐ ',''))}</div>
  <div class="stack" style="margin-top:10px">${list.map(({x,k})=>{const st2=x.pick==null?'sk':isOk(x)?'ok':'bad';return `<div class="card rv ${st2}"><div class="rvh"><span class="rvn">${k+1}</span><span class="mute sm grow">${qMeta(x.q)}</span><button class="ib bmk${BM()[x.q.id]?' on':''}" data-bm="${x.q.id}" aria-label="${esc(L('bmBtn'))}" aria-pressed="${!!BM()[x.q.id]}">${ic('star',18)}</button></div>
  <p class="rvq${x.q.p?' pl':''}">${esc(x.q.q)}</p>${x.opts.map((o,j)=>`<div class="rvo${o.c?' ok':x.pick===j?' bad':''}"><span class="k">${ab[j]}</span><span class="grow">${esc(o.t)}</span>${o.c?ic('check',18):x.pick===j?ic('x',18):''}</div>`).join('')}
  ${x.pick==null?`<p class="mute sm" style="margin-top:6px">⏭ ${L('noAns')}</p>`:''}${x.q.e?`<p class="rve">💡 ${esc(x.q.e)}</p>`:''}<button class="ghost" data-rep="${x.q.id}" style="min-height:32px;padding:0;font-size:13px">${L('rep')}</button></div>`}).join('')||`<div class="card"><p>${L('rvEmpty')}</p></div>`}</div></div>`}
@@ -1143,13 +1143,13 @@ const syncSoon=()=>{if(!cloudOn()||!C().uid)return;C().dirty=true;clearTimeout(s
 function sbLogout(){const keep=C();st.cloud={};saveLocal();render();toast(L('cloudOut'));if(keep.at)fetch(CLOUD.url+'/auth/v1/logout',{method:'POST',headers:{apikey:CLOUD.key,Authorization:'Bearer '+keep.at}}).catch(()=>{})}
 let cloudStep={email:'',sent:false,busy:false};
 function cloudCard(){if(!cloudOn())return '';const c=C();
- if(c.uid)return `<div class="card"><div class="row" style="justify-content:space-between"><h3>☁️ ${L('cloudT')}</h3><span class="xs ok">${L('cloudOnTag')}</span></div>
+ if(c.uid)return `<div class="card"><div class="row" style="justify-content:space-between"><h2 class="h3">☁️ ${L('cloudT')}</h2><span class="xs ok">${L('cloudOnTag')}</span></div>
   <p class="mute sm" style="margin-top:6px">${esc(c.email||'')} · ${c.ok?L('cloudLast',{t:new Date(c.ok).toLocaleString(EN()?'en-IN':'ta-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}):L('cloudNever')}</p>
   ${c.err?`<p class="sm" style="color:var(--acc);margin-top:6px">${esc(c.err)}</p>`:''}
   <div class="two" style="margin-top:10px"><button id="cSync">${ic('redo',18)} ${L('cloudSync')}</button><button class="ghost" id="cOut">${L('cloudLogout')}</button></div></div>`;
- return `<div class="card" style="border-color:var(--brand)"><h3>☁️ ${L('cloudT')}</h3><p class="mute sm" style="margin:6px 0 10px">${L('cloudP')}</p>
-  ${cloudStep.sent?`<p class="sm" style="margin-bottom:8px">${L('cloudSent',{e:esc(cloudStep.email)})}</p><input id="cCode" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="123456"><div class="two" style="margin-top:10px"><button class="ghost" id="cBack">${L('back')}</button><button class="pri" id="cVerify" ${cloudStep.busy?'disabled':''}>${L('cloudVerify')}</button></div>`
-  :`<input id="cEmail" type="email" inputmode="email" autocomplete="email" placeholder="name@gmail.com" value="${esc(cloudStep.email)}"><button class="pri" id="cSend" style="width:100%;margin-top:10px" ${cloudStep.busy?'disabled':''}>${L('cloudSend')}</button>`}</div>`}
+ return `<div class="card" style="border-color:var(--brand)"><h2 class="h3">☁️ ${L('cloudT')}</h2><p class="mute sm" style="margin:6px 0 10px">${L('cloudP')}</p>
+  ${cloudStep.sent?`<p class="sm" style="margin-bottom:8px">${L('cloudSent',{e:esc(cloudStep.email)})}</p><input id="cCode" aria-label="Code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="123456"><div class="two" style="margin-top:10px"><button class="ghost" id="cBack">${L('back')}</button><button class="pri" id="cVerify" ${cloudStep.busy?'disabled':''}>${L('cloudVerify')}</button></div>`
+  :`<input id="cEmail" aria-label="Email" type="email" inputmode="email" autocomplete="email" placeholder="name@gmail.com" value="${esc(cloudStep.email)}"><button class="pri" id="cSend" style="width:100%;margin-top:10px" ${cloudStep.busy?'disabled':''}>${L('cloudSend')}</button>`}</div>`}
 function cloudNudge(){if(!cloudOn()||C().uid||st.cloudNo===dk())return '';
  return `<div class="card" style="border-color:var(--brand)"><p><b>☁️ ${L('cloudNudgeT')}</b></p><p class="mute sm" style="margin:4px 0 10px">${L('cloudNudgeP')}</p><div class="two"><button class="ghost" id="cLater">${L('later')}</button><button class="pri" id="cGo">${L('cloudTurnOn')}</button></div></div>`}
 async function cloudClick(id){
@@ -1212,7 +1212,7 @@ function vPlan(){const t=day(),now=hm(),S2=sortedSched(),nx=S2.find(s=>s.t>=now&
  <ul class="tl sec">${S2.map(s=>{const d=t.done.includes(s.id);return `<li class="${d?'done':''} ${s.t<now?'past':''} ${nx&&nx.id===s.id?'now':''}"><button class="tbtn" data-ed="${s.id}" aria-label="${esc(L('editT')+' '+s.t)}">${esc(s.t)}</button><span class="dot"></span><div class="it" style="grid-template-columns:minmax(0,1fr) auto"><span class="lb" data-ed="${s.id}" role="button" tabindex="0">${esc(lbl(s))}</span><button class="ib ${d?'':'ok'}" data-dn="${s.id}" aria-label="${d?'undo':'done'}">${ic(d?'undo':'check',18)}</button></div></li>`}).join('')}</ul>
  <div class="card sec"><p class="label" style="margin:0 0 10px">${L('shiftT')}</p><div class="row">${[-60,-30,30,60].map(m=>`<button class="grow" data-shift="${m}" style="flex:1">${m>0?'+':'−'}${Math.abs(m)>=60?Math.abs(m)/60+' '+L('hr'):Math.abs(m)+' min'}</button>`).join('')}</div>
   <button id="tplOpen" style="width:100%;margin-top:10px">${ic('cal',18)} ${L('tplBtn')}</button></div>
- <p class="label sec">${L('addT')}</p><div class="card"><div class="row"><input type="time" id="nt" value="${fromM(Math.ceil((toM(now)+30)/15)*15)}" style="max-width:130px"><input id="nl" class="grow" placeholder="${esc(L('addPh'))}" style="flex:1 1 160px"></div><button class="pri" id="add" style="width:100%;margin-top:10px">${ic('plus',18)} ${L('add')}</button></div></div>`}
+ <p class="label sec">${L('addT')}</p><div class="card"><div class="row"><input type="time" id="nt" aria-label="${esc(L('addT'))}" value="${fromM(Math.ceil((toM(now)+30)/15)*15)}" style="max-width:130px"><input id="nl" class="grow" placeholder="${esc(L('addPh'))}" aria-label="${esc(L('addPh'))}" style="flex:1 1 160px"></div><button class="pri" id="add" style="width:100%;margin-top:10px">${ic('plus',18)} ${L('add')}</button></div></div>`}
 function editSheet(id){const s=st.sched.find(x=>x.id===id);if(!s)return;
  sheet(`<div class="scrim" data-close="1"></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="edT"><div class="in"><div class="grab"></div><h2 id="edT" style="margin-bottom:16px">${L('editT')}</h2>
  <div class="stepper"><button data-step="-15" aria-label="−15 min">−15</button><input type="time" id="et" value="${esc(s.t)}" aria-label="time"><button data-step="15" aria-label="+15 min">+15</button></div>
@@ -1233,9 +1233,9 @@ function vSet(){const s=st.settings;
  return `${top()}<div class="view"><h1 style="margin:6px 0 16px">${L('nav')[3]}</h1>
  <div class="stack">${cloudCard()}${mtSetCard()}${upCard()}${installCard(false)}
  <button class="card" id="shareApp" style="width:100%;text-align:left;display:flex;gap:12px;align-items:center"><span class="mi" style="width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--okSoft);color:var(--ok);flex:none">${ic('send',20)}</span><span style="flex:1"><b>${L('shareAppT')}</b><br><span class="mute sm">${L('shareAppP')}</span></span>${ic('right',18)}</button>
- <div class="card" id="tsCard"><h3 style="margin-bottom:4px">${L('tsT')}</h3><p class="mute sm" style="margin-bottom:10px">${L('tsP')}</p><div class="seg3" role="group" aria-label="${esc(L('tsT'))}">${['s','m','l'].map(k=>`<button data-ts="${k}" aria-pressed="${tsK()===k}"><span style="font:800 ${Math.round(17*TS[k])}px var(--fd)">அ</span><small>${L('ts'+k.toUpperCase())}</small></button>`).join('')}</div><p class="qs tsd" style="margin:12px 0 0">${L('tsDemo')}</p></div>
- <div class="card"><h3 style="margin-bottom:10px">${L('smT')}</h3>${smSeg()}<button id="tv" style="width:100%;margin-top:10px">${ic('vol',18)} ${L('testVoice')}</button>${notifBtn()}<p class="label" style="margin:14px 0 4px">🎧 ${L('hfRateS')}</p><div class="chips wrap">${RATES.map(r=>`<button data-hfrs="${r}" aria-pressed="${r===hfR()}">${rLbl(r)}</button>`).join('')}</div></div>
- <div class="card rem"><div class="row" style="gap:12px"><span style="width:44px;height:44px;border-radius:14px;background:rgb(255 255 255/.16);display:grid;place-items:center">${ic('bell')}</span><div style="flex:1"><h3>${L('remT')}</h3><p class="mute sm">${L('remSub')}</p></div></div>
+ <div class="card" id="tsCard"><h2 class="h3" style="margin-bottom:4px">${L('tsT')}</h2><p class="mute sm" style="margin-bottom:10px">${L('tsP')}</p><div class="seg3" role="group" aria-label="${esc(L('tsT'))}">${['s','m','l'].map(k=>`<button data-ts="${k}" aria-pressed="${tsK()===k}"><span style="font:800 ${Math.round(17*TS[k])}px var(--fd)">அ</span><small>${L('ts'+k.toUpperCase())}</small></button>`).join('')}</div><p class="qs tsd" style="margin:12px 0 0">${L('tsDemo')}</p></div>
+ <div class="card"><h2 class="h3" style="margin-bottom:10px">${L('smT')}</h2>${smSeg()}<button id="tv" style="width:100%;margin-top:10px">${ic('vol',18)} ${L('testVoice')}</button>${notifBtn()}<p class="label" style="margin:14px 0 4px">🎧 ${L('hfRateS')}</p><div class="chips wrap">${RATES.map(r=>`<button data-hfrs="${r}" aria-pressed="${r===hfR()}">${rLbl(r)}</button>`).join('')}</div></div>
+ <div class="card rem"><div class="row" style="gap:12px"><span style="width:44px;height:44px;border-radius:14px;background:rgb(255 255 255/.16);display:grid;place-items:center">${ic('bell')}</span><div style="flex:1"><h2 class="h3">${L('remT')}</h2><p class="mute sm">${L('remSub')}</p></div></div>
   <p style="margin:14px 0;font-size:15px;opacity:.92">${L('remP',{w:waterSlots().length,s:st.sched.length})}</p>
   <button class="pri" id="ics">${ic('dl',18)} ${L('ics')}</button>
   <details style="margin-top:8px"><summary>${L('gcal')} ${ic('right',16)}</summary><div class="links">${gLinks()}</div></details>
@@ -1299,7 +1299,7 @@ function drawOb(){const S=6,s=ob.step;if(ob.lang)st.settings.lang=ob.lang;
   <h3 style="margin:22px 0 6px">${L('obRemT')}</h3><p class="lead" style="margin-bottom:12px">${L('obRemP')}</p>
   <div class="pills">${[['voice','smVoice'],['beep','smBeep'],['mute','smMute']].map(([k,a])=>`<button data-sm="${k}" aria-pressed="${SM()===k}">${L(a)}</button>`).join('')}</div>
   ${('Notification' in window)&&Notification.permission==='default'?`<button id="nPerm" class="pills" style="margin-top:12px;width:100%;min-height:48px;border-radius:16px;background:rgb(255 255 255/.12);color:#fff;border:1px solid rgb(255 255 255/.3)">${L('allowN')}</button>`:''}`;
- $('ob').innerHTML=`<div class="ob" role="dialog" aria-modal="true"><div class="in">${KOLAM}${dots}${h}
+ $('ob').innerHTML=`<div class="ob" role="dialog" aria-modal="true" aria-label="${esc(L('app'))}"><div class="in">${KOLAM}${dots}${h}
   <button class="wbtn" id="obN2" ${s===0&&!ob.lang?'disabled style="opacity:.5"':''}>${s===S-1?L('start'):(ob.lang?L('next2'):'அடுத்து · Next')} →</button>${back}</div></div>`;
  document.documentElement.lang=EN()?'en':'ta';
  const f=$('obN');if(f)setTimeout(()=>f.focus(),50);
@@ -1455,7 +1455,7 @@ function mtToday(){if(!cloudOn()||!meId())return '';const me=meId(),out=[],nl=MT
   const row=x=>{const l=MT().links.find(l=>l.student_id===x.student_id&&l.mentor_id===x.mentor_id),b=x.body||{},nm=l?linkName(l):'',when=new Date(x.created_at).toLocaleString(L('dateFmt'),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
    const body=x.kind==='text'?`<p>${esc(b.t||'')}</p>`:x.kind==='react'?`<p class="emo">${esc(b.e||'')}</p>`:`<button class="vbtn" data-play="${esc(b.p||'')}">${ic('play',16)} ${L('mPlay')} · ${Math.round(b.d||0)}s</button>`;
    return `<div class="mrw${x.seen_at?'':' new'}"><span class="mav">${esc((nm||'?').trim().charAt(0).toUpperCase())}</span><div class="grow"><p class="mn"><b>${esc(nm)}</b> · ${esc(when)}</p>${body}</div></div>`};
-  out.push(`<div class="card mtc"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><p class="gh" style="margin:0">${ic('users',16)} ${L('mT')}${un.filter(chat).length?` <span class="badge">${un.filter(chat).length}</span>`:''}</p><a class="sm lnk" href="#mentors">${L('mAll')} ›</a></div>
+  out.push(`<div class="card mtc"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2 class="gh" style="margin:0">${ic('users',16)} ${L('mT')}${un.filter(chat).length?` <span class="badge">${un.filter(chat).length}</span>`:''}</h2><a class="sm lnk" href="#mentors">${L('mAll')} ›</a></div>
   ${joins.map(l=>`<div class="mjn"><p><b>${esc(L('mJoinT',{n:l.mentor_name||'?'}))}</b></p><p class="mute sm">${L('mJoinP')}</p><div class="row" style="justify-content:flex-end;gap:6px;margin-top:6px"><button class="ghost sm" data-unlink="${l.id}">${L('mRemove')}</button><button class="pri sm" data-jok="${l.id}">${L('mJoinOk')}</button></div></div>`).join('')}
   ${shown.length?`<div class="mlist">${shown.map(row).join('')}</div>`:joins.length?'':`<p class="mute sm" style="margin-top:8px">${L('mNoMsgs')}</p>`}
   ${newM.length?'':shown.length?`<p class="mute sm" style="margin-top:6px">✓ ${L('mNoNew')}</p>`:''}</div>`);
