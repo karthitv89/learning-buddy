@@ -1,0 +1,26 @@
+// Hands-free listen-only: the student can still tap an answer; it is checked, spoken, saved, and the next question follows.
+const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
+const MT={'.html':'text/html; charset=utf-8','.js':'text/javascript','.json':'application/json','.css':'text/css','.woff2':'font/woff2','.png':'image/png'};const U='https://padippu.test';
+const MOCK=()=>{window.__spoken=[];const fake={speaking:false,pending:false,paused:false,getVoices:()=>[],cancel(){this._c=(this._c||0)+1},speak(u){const c=this._c;window.__spoken.push(u.text);setTimeout(()=>{if(this._c===c&&u.onend)u.onend()},30)},onvoiceschanged:null,addEventListener(){}};
+ Object.defineProperty(window,'speechSynthesis',{value:fake,configurable:true});delete window.SpeechRecognition;delete window.webkitSpeechRecognition};
+(async()=>{const b=await chromium.launch();let fails=0;const ok=(c,m)=>{console.log((c?'  ok  ':'  FAIL ')+m);if(!c)fails++};
+const ctx=await b.newContext({viewport:{width:390,height:844},ignoreHTTPSErrors:true,serviceWorkers:'block'});
+await ctx.route(U+'/**',r=>{let f=new URL(r.request().url()).pathname;if(f.endsWith('/'))f+='index.html';const fp=path.join(process.env.APP_DIR||process.cwd(),f);if(!fs.existsSync(fp))return r.fulfill({status:404,body:''});r.fulfill({status:200,contentType:MT[path.extname(fp)]||'application/octet-stream',body:fs.readFileSync(fp)})});
+const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.addInitScript(MOCK);
+await p.addInitScript(()=>{if(localStorage['padippu.v1'])return;localStorage['padippu.v1']=JSON.stringify({settings:{name:'T',lang:'ta',ob:true,sm:'mute',wS:'05:00',wE:'05:20',wEvery:60},sched:[],obAt:'2026-01-01T00:00',filt:{std:[6]}})});
+const clr=()=>p.evaluate(()=>{const s=document.getElementById('sheet');if(s&&!s.querySelector('#hfH')){s.classList.remove('on');s.innerHTML=''}});
+await p.goto(U+'/#test');await p.waitForTimeout(1200);await clr();await p.click('#hfGo');await p.click('[data-hfm="l"]');await p.click('[data-hfn="10"]');await p.click('#hfStart');
+await p.waitForSelector('.view.hf .opt');const q1=(await p.textContent('.qs')).trim();
+ok(await p.$eval('.view.hf .opt',e=>!e.disabled),'listen-only: answer buttons can be tapped');
+await p.click('.view.hf .opt');await p.waitForTimeout(150);
+ok(await p.$eval('.view.hf .opt',e=>e.disabled),'after a tap the answers lock and show right/wrong');
+ok(await p.$('.view.hf .opt.ok')!=null,'the correct answer is marked');
+await p.waitForFunction(()=>window.__spoken.some(t=>/^(சரி!|தவறு)/.test(t)),null,{timeout:5000});ok(true,'the result is spoken (சரி / தவறு)');
+await p.waitForFunction(q=>document.querySelector('.qs')&&document.querySelector('.qs').textContent.trim()!==q,q1,{timeout:8000});ok(true,'moves on to the next question');
+ok(await p.$eval('.view.hf .opt',e=>!e.disabled),'next question can be tapped too');
+await p.click('#hfStop');await p.waitForTimeout(500);
+const S=await p.evaluate(()=>JSON.parse(localStorage['padippu.v1']));const h=(S.hist||[]).slice(-1)[0];
+ok(h&&h.mode==='hl'&&h.n===1,'tapped answer saved in history, untapped ones not counted ('+JSON.stringify(h)+')');
+ok(Object.keys(S.wrong||{}).length<=1,'listened-only questions are not marked wrong ('+Object.keys(S.wrong||{}).length+')');
+ok(errs.length===0,'no page errors '+JSON.stringify(errs));
+await b.close();console.log(fails?`FAILED ${fails}`:'ALL OK');process.exit(fails?1:0)})();
