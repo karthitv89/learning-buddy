@@ -1,8 +1,8 @@
 {
- "v": "2.15.14",
- "sw": "padippu-v2.15.14",
+ "v": "2.15.15",
+ "sw": "padippu-v2.15.15",
  "notes": {
-  "ta": "🧹 TNPSC கேட்காத வினா வகைகளை மறைக்கும் வசதி தயார் (இன்னும் எதுவும் மறைக்கப்படவில்லை).",
-  "en": "🧹 Ready to hide question types TNPSC never asks (nothing hidden yet)."
+  "ta": "🎯 தேர்வுக்கு இன்னும் எத்தனை நாள் என்று இன்றைய பக்கத்தில் தெரியும் (அமைப்பு → தேர்வு நாள்).",
+  "en": "🎯 Today now counts down the days to your exam (Settings → exam date)."
  }
 }
