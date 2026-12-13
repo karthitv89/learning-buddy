@@ -8,7 +8,7 @@
   "id": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#141f7a",
+  "background_color": "#14245e",
   "theme_color": "#2a3fd0",
   "categories": ["education", "productivity"],
   "icons": [
