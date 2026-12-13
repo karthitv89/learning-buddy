@@ -38,6 +38,7 @@ If a run stops early (usage limit, crash), the next run, 5 hours later, picks up
       Schema changes for items 2–3 are owner-approved, but only as NEW objects named `lb_*` in project cambridge-academy; never alter or read other tables of that project. Show the SQL in the run summary.
    g. APPROVED by owner 2026-12-11 (chat), HEAVY – only in a session with the owner (token budget; scheduled runs skip it): full TNPSC papers – General Studies, aptitude/maths, GK. Read the official syllabus first; answers only from TNPSC final keys; every question gets a syllabus-unit label so tapping a group opens those questions.
    h. IDEA (owner 2026-12-11), discuss design before building: Duolingo-style game practice path with XP. Later (owner said not now): explanations of why an answer is right/wrong.
+   i. OWNER RULES 2026-12-13 (chat), HEAVY – session with the owner; waiting for the owner's syllabus file/link: TNPSC General Tamil fit – no questions on story content (கதைப் பகுதி) but yes on its author/source book and the author's other works; drop "which number kural" and short-story character-name questions (~23 kural-number, ~157 "கதை" questions to review); map questions to syllabus topics (பிரித்தெழுதுக, சேர்த்தெழுதுக…) with previous-year TNPSC counts per topic + school-book exercise questions; add Std 11–12 சிறப்புத் தமிழ் (Special Tamil) books.
 5. Future ideas: open as `idea` issues; the owner decides them in chat.
 
 ## Log
