@@ -22,7 +22,7 @@ async function refresh(){const j=await fetch(SB.url+'/auth/v1/token?grant_type=r
 const setSes=j=>{ses={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1e3,email:j.user&&j.user.email||ses&&ses.email};saveSes()};
 
 /* ---------- login ---------- */
-function vLogin(step){return `<div class="card login"><h1>🛟 Support console</h1><p class="mute">Study Buddy · admins only. Sign in with the email code (same as the app).</p>
+function vLogin(step){return `<div class="card login"><h1>🛟 Support console</h1><p class="mute">கல்வியே துணை · admins only. Sign in with the email code (same as the app).</p>
  ${step==='code'?`<p class="sm" style="margin-top:10px">Code sent to <b>${esc(email)}</b></p><input id="code" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code" maxlength="10"><button class="pri" id="verify" style="width:100%">Sign in</button><button id="back" style="width:100%;margin-top:8px">Use another email</button>`
  :`<input id="em" type="email" autocomplete="email" placeholder="you@example.com"><button class="pri" id="send" style="width:100%">Send code</button>`}</div>`}
 

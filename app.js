@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.15.12';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.15.13';
 /* ---------- Health logs: anonymous error reports so problems can be found and fixed (no names, no answers, no study data) ---------- */
 const HL={url:'https://gsszlmvuxmdpunyidgpk.supabase.co',key:'sb_publishable_64vuQTrtyEbzrjPMH5PYnw_NFJtLM8Y',q:[],seen:{},cr:[]};
 const DEV=(()=>{try{let d=localStorage.getItem('padippu.dev');if(!/^[a-z0-9]{10,24}$/.test(d||'')){d=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');localStorage.setItem('padippu.dev',d)}return d}catch(e){return 'nostorage00'}})();
@@ -514,7 +514,7 @@ function installCard(compact){
  ${deferred?`<button class="pri" id="inst" style="width:100%;margin-top:12px">${ic('dl',18)} ${L('instBtn')}</button>`:`<p class="mute sm" style="margin-top:10px">${isIOS?L('instIos'):L('instAnd')}</p>`}</div>`}
 
 /* ---------- Shared bits ---------- */
-const top=()=>`<div class="top"><div class="brand"><span class="logo">${ic('book',18)}</span>${L('app')}</div>
+const top=()=>`<div class="top"><div class="brand"><img class="logo" src="icons/icon-192.png" alt="" width="34" height="34">${L('app')}</div>
  <div class="seg" role="group" aria-label="Language"><button id="lTa" aria-pressed="${!EN()}">தமிழ்</button><button id="lEn" aria-pressed="${EN()}">EN</button></div></div>`;
 function teacherCard(){const T=teacher();return `<div class="card tch${T.strict?' strict':''}"><div class="av">${EN()?'T':'ஆ'}</div><div><div class="who">${L('teacher')}${T.strict?`<span class="tag">${L('strict').replace(/[()]/g,'')}</span>`:''}<button class="ib ghost" id="sayT" aria-label="${esc(L('testVoice'))}" style="margin-left:auto;width:34px;height:34px;min-height:34px">${ic('vol',18)}</button></div><div class="bub">${T.l.map(x=>`<p>${esc(x)}</p>`).join('')}</div></div></div>`}
 

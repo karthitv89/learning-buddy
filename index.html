@@ -12,7 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="படிப்பு">
+<meta name="apple-mobile-web-app-title" content="கல்வியே துணை">
 <script>try{var _d=JSON.parse(localStorage.getItem('padippu.v1')||'null');if(_d&&_d.settings&&_d.settings.ob)document.documentElement.classList.add('obd')}catch(e){}</script>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -45,7 +45,7 @@ p{margin:0}.mute{color:var(--mute);font-size:14px}.sm{font-size:13px}
 /* top bar */
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 0 12px}
 .brand{display:flex;align-items:center;gap:10px;font:800 18px var(--fd)}
-.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(150deg,var(--hero1),var(--hero2));display:grid;place-items:center;color:#fff;box-shadow:0 6px 16px -6px var(--brand)}
+.logo{width:34px;height:34px;border-radius:11px;display:block;flex:none;object-fit:cover;box-shadow:0 6px 16px -6px rgb(20 36 94/.6)}
 .seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px;box-shadow:var(--sh)}
 .seg button{border:0;background:none;color:var(--mute);font:600 14px var(--f);padding:7px 13px;border-radius:99px;min-height:36px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -311,7 +311,7 @@ html.obd .obs{display:none}
 </style>
 </head>
 <body>
-<main class="wrap" id="app"><div class="top"><div class="brand">கல்வியே துணை</div></div><p class="mute">ஏற்றுகிறது… Loading…</p></main>
+<main class="wrap" id="app"><div class="top"><div class="brand"><img class="logo" src="icons/icon-192.png" alt="" width="34" height="34">கல்வியே துணை</div></div><p class="mute">ஏற்றுகிறது… Loading…</p></main>
 <nav id="nav"><a href="#today"></a><a href="#test"></a><a href="#plan"></a><a href="#settings"></a></nav>
 <div class="sheet" id="sheet"></div>
 <div id="ob"><div class="ob obs" role="dialog" aria-modal="true" aria-label="கல்வியே துணை"><div class="in"><svg class="kolam" viewBox="0 0 180 180" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2.4"><rect x="36" y="36" width="28" height="28" rx="14" transform="rotate(45 50 50)"></rect><rect x="36" y="76" width="28" height="28" rx="14" transform="rotate(45 50 90)"></rect><rect x="36" y="116" width="28" height="28" rx="14" transform="rotate(45 50 130)"></rect><rect x="76" y="36" width="28" height="28" rx="14" transform="rotate(45 90 50)"></rect><rect x="76" y="76" width="28" height="28" rx="14" transform="rotate(45 90 90)"></rect><rect x="76" y="116" width="28" height="28" rx="14" transform="rotate(45 90 130)"></rect><rect x="116" y="36" width="28" height="28" rx="14" transform="rotate(45 130 50)"></rect><rect x="116" y="76" width="28" height="28" rx="14" transform="rotate(45 130 90)"></rect><rect x="116" y="116" width="28" height="28" rx="14" transform="rotate(45 130 130)"></rect><circle cx="90" cy="90" r="74"></circle></g><circle cx="30" cy="30" r="3.2" fill="#fff"></circle><circle cx="30" cy="70" r="3.2" fill="#fff"></circle><circle cx="30" cy="110" r="3.2" fill="#fff"></circle><circle cx="30" cy="150" r="3.2" fill="#fff"></circle><circle cx="70" cy="30" r="3.2" fill="#fff"></circle><circle cx="70" cy="70" r="3.2" fill="#fff"></circle><circle cx="70" cy="110" r="3.2" fill="#fff"></circle><circle cx="70" cy="150" r="3.2" fill="#fff"></circle><circle cx="110" cy="30" r="3.2" fill="#fff"></circle><circle cx="110" cy="70" r="3.2" fill="#fff"></circle><circle cx="110" cy="110" r="3.2" fill="#fff"></circle><circle cx="110" cy="150" r="3.2" fill="#fff"></circle><circle cx="150" cy="30" r="3.2" fill="#fff"></circle><circle cx="150" cy="70" r="3.2" fill="#fff"></circle><circle cx="150" cy="110" r="3.2" fill="#fff"></circle><circle cx="150" cy="150" r="3.2" fill="#fff"></circle></svg><div class="dots" aria-hidden="true"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><p class="lead" style="margin-top:6px">கல்வியே துணை · Study Buddy</p><h1>வணக்கம்! · Welcome!</h1><p class="lead">உங்களுக்கு எந்த மொழி வசதி? · Which language suits you?</p>
