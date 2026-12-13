@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.15.16';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.15.17';
 /* ---------- Health logs: anonymous error reports so problems can be found and fixed (no names, no answers, no study data) ---------- */
 const HL={url:'https://gsszlmvuxmdpunyidgpk.supabase.co',key:'sb_publishable_64vuQTrtyEbzrjPMH5PYnw_NFJtLM8Y',q:[],seen:{},cr:[]};
 const DEV=(()=>{try{let d=localStorage.getItem('padippu.dev');if(!/^[a-z0-9]{10,24}$/.test(d||'')){d=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');localStorage.setItem('padippu.dev',d)}return d}catch(e){return 'nostorage00'}})();
@@ -662,7 +662,7 @@ function hfBegin(){const o=HF();if(!synth)return toast(L('hfNoTts'));if(o.m==='v
  if(isLoaded(F.std))go();else ensureStds(F.std).then(go)}
 function hfHalt(){if(!hf)return;hf.tok=null;try{synth&&synth.cancel()}catch(e){}try{hf.rec&&hf.rec.abort()}catch(e){}try{hf.wl&&hf.wl.release()}catch(e){}}
 function hfEnd(){const g=hf&&hf.g;hfHalt();hf=null;if(!qz)return render();
- if(g){for(const x of qz.items)if(x.skip&&x.pick==null){st.wrong[x.q.id]=(st.wrong[x.q.id]||0)+1;srsMark(x.q.id,false)}
+ if(g){if(qz.mode==='hf')for(const x of qz.items)if(x.skip&&x.pick==null){st.wrong[x.q.id]=(st.wrong[x.q.id]||0)+1;srsMark(x.q.id,false)}
   if(qz.items.some(x=>x.pick!=null)){finish();return toast(L('hfDone'))}}
  qz=null;save();render();toast(L('hfDone'))}
 function hfPause(){if(!hf)return;if(hf.paused){hf.paused=false;hf.tok=Math.random();hfWake();setTimeout(hfRun,300)}else{hf.paused=true;try{synth&&synth.cancel()}catch(e){}try{hf.rec&&hf.rec.abort()}catch(e){}hf.phase='';}render()}
@@ -681,7 +681,7 @@ function vHF(){const it=qz.items[Math.min(qz.i,qz.items.length-1)],n=qz.items.le
  return `<div class="view hf"><div class="qtop"><button id="hfStop" aria-label="${L('hfStop')}">${ic('x',20)}</button><div class="bar"><i style="width:${qz.i/n*100}%"></i></div><span class="chip">${Math.min(qz.i+1,n)}/${n}</span></div>
  <p class="label" style="margin-left:0">🎧 ${qz.mode==='hf'?L('hfVoice'):L('hfListen')} · ${qMeta(it.q)}</p>
  <p class="qs${it.q.p?' pl':''}">${esc(it.q.q)}</p>
- ${it.opts.map((o,j)=>{const c=show?(o.c?'ok':(it.pick===j?'bad':'')):'';return `<button class="opt ${c}" data-hfo="${j}" ${show||qz.mode!=='hf'?'disabled':''}><span class="k">${ab[j]}</span><span>${esc(o.t)}</span>${c==='ok'?ic('check',20):c==='bad'?ic('x',20):'<span></span>'}</button>`}).join('')}
+ ${it.opts.map((o,j)=>{const c=show?(o.c?'ok':(it.pick===j?'bad':'')):'';return `<button class="opt ${c}" data-hfo="${j}" ${show?'disabled':''}><span class="k">${ab[j]}</span><span>${esc(o.t)}</span>${c==='ok'?ic('check',20):c==='bad'?ic('x',20):'<span></span>'}</button>`}).join('')}
  <p id="hfWarn" class="hfwarn" role="alert" hidden></p><div class="hfbar ${hf&&hf.phase==='listen'?'live':''}"><span class="mic">${hf&&hf.phase==='listen'?'🎙️':hf&&hf.paused?'⏸️':'🔊'}</span><div><b id="hfSt"></b><small id="hfHeard" class="mute"></small></div></div>
  <div class="hfc"><button id="hfRep">${ic('redo',18)} ${L('hfRep')}</button><button id="hfPause">${hf&&hf.paused?L('hfResume'):L('hfPause')}</button><button id="hfSkip">${L('hfSkip')} ${ic('right',18)}</button></div>
  <p class="label" style="margin:14px 0 4px">⚡ ${L('hfRate')}</p><div class="chips wrap">${RATES.map(r=>`<button data-hfr="${r}" aria-pressed="${r===hfR()}">${rLbl(r)}</button>`).join('')}</div></div>`}
@@ -698,8 +698,8 @@ function hfClick(id,d){
  if(id==='hfStop'){hfEnd();return true}
  if(id==='hfPause'){hfPause();return true}
  if(id==='hfRep'||id==='hfSkip'){if(!hf)return true;if(id==='hfSkip'){const it=qz.items[qz.i];if(it&&it.pick==null)it.skip=true;qz.i++}hf.tok=Math.random();hf.paused=false;try{synth&&synth.cancel()}catch(e){}try{hf.rec&&hf.rec.abort()}catch(e){}hf.tries=0;setTimeout(hfRun,300);return true}
- if(d.hfo!=null&&hf&&qz.mode==='hf'){const it=qz.items[qz.i];if(it.pick!=null)return true;it.pick=+d.hfo;hf.tok=Math.random();try{synth&&synth.cancel()}catch(e){}try{hf.rec&&hf.rec.abort()}catch(e){}const ok=it.opts[it.pick].c,tok=hf.tok;render();
-  setTimeout(()=>sayP(ok?(EN()?'Correct!':'சரி!'):(EN()?'Wrong. The answer is ':'தவறு. சரியான விடை: ')+(ok?'':ans(it.q)),hfLang()).then(()=>{if(hfAlive(tok)){qz.i++;hfRun()}}),300);return true}
+ if(d.hfo!=null&&hf&&(qz.mode==='hf'||qz.mode==='hl')){const it=qz.items[qz.i];if(it.pick!=null||hf.reveal)return true;it.pick=+d.hfo;hf.g=true;hf.paused=false;hf.tok=Math.random();try{synth&&synth.cancel()}catch(e){}try{hf.rec&&hf.rec.abort()}catch(e){}const ok=it.opts[it.pick].c,tok=hf.tok;render();
+  setTimeout(()=>sayP(ok?(EN()?'Correct!':'சரி!'):(EN()?'Wrong. The answer is ':'தவறு. சரியான விடை: ')+(ok?'':ans(it.q))+(HF().x&&it.q.e?'. '+it.q.e:''),hfLang()).then(()=>hfAlive(tok)&&hfGap()).then(()=>{if(hfAlive(tok)){qz.i++;hfRun()}}),300);return true}
  return false}
 /* Exam countdown on Today: uses the exam name and date the student already gave (welcome screen / Settings). */
 function examCard(){const n=daysLeft(),row=t=>`<div class="card" style="padding:4px 12px"><button class="trow" id="exAdd"><span>${t}</span>${ic('right',16)}</button></div>`;
