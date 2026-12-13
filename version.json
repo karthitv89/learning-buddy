@@ -1,8 +1,8 @@
 {
- "v": "2.15.13",
- "sw": "padippu-v2.15.13",
+ "v": "2.15.14",
+ "sw": "padippu-v2.15.14",
  "notes": {
-  "ta": "✨ புதிய “அ” சின்னம் இப்போ app-இன் மேல் பகுதியிலும் தெரியும்; iPhone-லும் “கல்வியே துணை” பெயர்.",
-  "en": "✨ The new “அ” logo now shows in the app header too, and iPhone home screens show “கல்வியே துணை”."
+  "ta": "🧹 TNPSC கேட்காத வினா வகைகளை மறைக்கும் வசதி தயார் (இன்னும் எதுவும் மறைக்கப்படவில்லை).",
+  "en": "🧹 Ready to hide question types TNPSC never asks (nothing hidden yet)."
  }
 }
