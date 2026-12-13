@@ -1,0 +1,26 @@
+// Exam countdown: Today shows days left to the exam date from Settings (profile), a tip and this week's questions.
+const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
+const MT={'.html':'text/html; charset=utf-8','.js':'text/javascript','.json':'application/json','.css':'text/css','.woff2':'font/woff2','.png':'image/png'};const U='https://padippu.test';
+const pad=n=>String(n).padStart(2,'0'),dk=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),plus=n=>dk(new Date(Date.now()+n*864e5));
+(async()=>{const b=await chromium.launch();let fails=0;const ok=(c,m)=>{console.log((c?'  ok  ':'  FAIL ')+m);if(!c)fails++};
+const ctx=await b.newContext({viewport:{width:390,height:844},ignoreHTTPSErrors:true,serviceWorkers:'block'});
+await ctx.route(U+'/**',r=>{let f=new URL(r.request().url()).pathname;if(f.endsWith('/'))f+='index.html';const fp=path.join(process.env.APP_DIR||process.cwd(),f);if(!fs.existsSync(fp))return r.fulfill({status:404,body:''});r.fulfill({status:200,contentType:MT[path.extname(fp)]||'application/octet-stream',body:fs.readFileSync(fp)})});
+const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.addInitScript(h=>{if(localStorage['padippu.v1'])return;localStorage['padippu.v1']=JSON.stringify({settings:{name:'T',lang:'ta',ob:true,sm:'mute',wS:'05:00',wE:'05:20',wEvery:60},sched:[],obAt:'2026-01-01T00:00',hist:h})},[{d:plus(-1),n:20,ok:15,min:10},{d:plus(-10),n:50,ok:40,min:20}]);
+const clean=()=>p.evaluate(()=>{const s=document.getElementById('sheet');if(s){s.classList.remove('on');s.innerHTML=''}});
+await p.goto(U+'/#today');await p.waitForTimeout(1200);await clean();
+ok(!!await p.$('#exAdd'),'Today invites to add an exam date');
+await p.click('#exAdd');await p.waitForTimeout(500);ok((await p.evaluate(()=>location.hash))==='#settings','button opens Settings');
+ok(await p.evaluate(()=>document.activeElement&&document.activeElement.id==='sD'),'exam date field is focused');
+await p.fill('#sE','TNPSC Group 2');await p.fill('#sD',plus(100));await p.click('#sv');await p.waitForTimeout(300);
+const sv=await p.evaluate(()=>JSON.parse(localStorage['padippu.v1']).settings);ok(sv.exam==='TNPSC Group 2'&&sv.examDate===plus(100),'exam and date saved');
+await p.goto(U+'/#today');await p.waitForTimeout(600);await clean();
+const t=await p.textContent('#exCard');ok(/100/.test(t)&&/Group 2/.test(t),'Today shows the exam name and 100 days left');
+ok(/நிதானமாக/.test(t),'far-away tip shown');ok(/இந்த வாரம்: 20/.test(t),'this week counts only the last 7 days (20)');
+await p.evaluate(d=>{const s=JSON.parse(localStorage['padippu.v1']);s.settings.examDate=d;localStorage['padippu.v1']=JSON.stringify(s)},plus(0));await p.reload();await p.waitForTimeout(900);await clean();
+ok(/இன்று தேர்வு/.test(await p.textContent('#exCard')),'exam day message');
+await p.evaluate(d=>{const s=JSON.parse(localStorage['padippu.v1']);s.settings.examDate=d;localStorage['padippu.v1']=JSON.stringify(s)},plus(-3));await p.reload();await p.waitForTimeout(900);await clean();
+ok(/முடிந்தது/.test(await p.textContent('#exAdd')),'past exam asks for the next date');
+const w=await p.evaluate(()=>document.documentElement.scrollWidth);ok(w<=390,'no sideways scroll ('+w+')');
+ok(errs.length===0,'no page errors '+JSON.stringify(errs));
+await b.close();console.log(fails?`FAILED ${fails}`:'ALL OK');process.exit(fails?1:0)})();
