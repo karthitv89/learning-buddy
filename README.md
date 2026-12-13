@@ -1,4 +1,4 @@
-# படிப்பு துணை · Study Buddy
+# கல்வியே துணை · Study Buddy
 
 A Tamil + English study companion for TNPSC aspirants (Group 1, 2, 2A, 4). It installs on a phone like an app and works fully offline after the first visit.
 
