@@ -1,8 +1,8 @@
-/* படிப்பு துணை · Study Buddy — offline-first PWA. All data stays on this phone (localStorage key padippu.v1). */
+/* கல்வியே துணை · Study Buddy — offline-first PWA. All data stays on this phone (localStorage key padippu.v1). */
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.15.9';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.15.10';
 /* ---------- Health logs: anonymous error reports so problems can be found and fixed (no names, no answers, no study data) ---------- */
 const HL={url:'https://gsszlmvuxmdpunyidgpk.supabase.co',key:'sb_publishable_64vuQTrtyEbzrjPMH5PYnw_NFJtLM8Y',q:[],seen:{},cr:[]};
 const DEV=(()=>{try{let d=localStorage.getItem('padippu.dev');if(!/^[a-z0-9]{10,24}$/.test(d||'')){d=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');localStorage.setItem('padippu.dev',d)}return d}catch(e){return 'nostorage00'}})();
@@ -71,7 +71,7 @@ const isStudy=s=>/படிப்பு|உட்கா|மறுபார்வ
 
 /* ---------- Words ---------- */
 const W={
- app:['படிப்பு துணை','Study Buddy'],hello:['வணக்கம், ','Hello, '],
+ app:['கல்வியே துணை','Study Buddy'],hello:['வணக்கம், ','Hello, '],
  nav:[['இன்று','தேர்வு','அட்டவணை','அமைப்பு'],['Today','Test','Schedule','Settings']],
  teacher:['டீச்சர்','Teacher'],strict:['(கண்டிப்பா)','(strict)'],
  sit:['உட்காரு – 2 நிமிஷம் மட்டும்','Sit down – just 2 minutes'],
@@ -262,7 +262,7 @@ Object.assign(W,{
  rvToday:['இன்று {n} கேள்வி மறுபார்வைக்கு','{n} questions due for revision today'],rvWhy:['தவறிய கேள்விகள் சரியான இடைவெளியில் திரும்ப வருது – 5 நிமிஷம் போதும்','Missed questions come back at the right time – 5 minutes is enough'],
  mstT:['வலிமை (Mastery)','Mastery'],weak:['பலவீனம்','weakest'],mstHint:['சரி ÷ எழுதியவை. ஒரு வரிசையைத் தொட்டா அந்தப் பகுதியை மட்டும் பயிற்சி செய்யலாம்.','Right ÷ answered. Tap a row to practise just that part.'],
  shareAppT:['நண்பர்களுக்கு அனுப்புங்க','Share with friends'],shareAppP:['WhatsApp-ல link + install செய்யும் முறை','Link + install steps on WhatsApp'],
- shareAppText:['📚 படிப்பு துணை – TNPSC தமிழ் (6–12ஆம் வகுப்பு) {n} கேள்விகள், தினசரி தேர்வு, நினைவூட்டல். இலவசம், internet இல்லாமலும் வேலை செய்யும்.\n👉 {u}\nAndroid: Chrome-ல் திறந்து “Install” அழுத்துங்க.\niPhone: Safari-ல் திறந்து Share → “Add to Home Screen”.','📚 Study Buddy – TNPSC Tamil (Std 6–12): {n} questions, daily exams, reminders. Free, works offline.\n👉 {u}\nAndroid: open in Chrome and tap “Install”.\niPhone: open in Safari → Share → “Add to Home Screen”.'],
+ shareAppText:['📚 கல்வியே துணை – TNPSC தமிழ் (6–12ஆம் வகுப்பு) {n} கேள்விகள், தினசரி தேர்வு, நினைவூட்டல். இலவசம், internet இல்லாமலும் வேலை செய்யும்.\n👉 {u}\nAndroid: Chrome-ல் திறந்து “Install” அழுத்துங்க.\niPhone: Safari-ல் திறந்து Share → “Add to Home Screen”.','📚 Study Buddy – TNPSC Tamil (Std 6–12): {n} questions, daily exams, reminders. Free, works offline.\n👉 {u}\nAndroid: open in Chrome and tap “Install”.\niPhone: open in Safari → Share → “Add to Home Screen”.'],
  updT:['புதிய பதிப்பு வந்திருக்கு','A new version is available'],updBtn:['இப்போ update','Update now'],updBody:['App-ஐ திறந்து “Update” அழுத்துங்க.','Open the app and tap “Update”.'],
 });
 Object.assign(W,{
@@ -528,7 +528,7 @@ Object.assign(W,{
  sk_author:['ஆசிரியர் / இயற்றியவர் யார்?','Who wrote it? (author)'],sk_year:['ஆண்டு / காலம்','Years and dates'],sk_gram:['பிரித்தல், சேர்த்தல், இலக்கணக் குறிப்பு','Split / join words, grammar notes'],sk_match:['பொருத்துக / வரிசைப்படுத்துக','Match / put in order'],
  wkT:['இந்த வாரச் சுருக்கம்','This week at a glance'],wkQ:['கேள்விகள்','Questions'],wkAcc:['சரியானவை','Accuracy'],wkMin:['படித்த நிமிடம்','Study minutes'],wkEx:['தேர்வுகள்','Exams'],wkDays:['படித்த நாட்கள்','Days studied'],
  wkBest:['சிறந்த இயல்','Strongest iyal'],wkWeak:['கவனம் தேவை','Needs work'],wkNone:['இந்த வாரம் பயிற்சி இல்லை. நாளை முதல் தொடங்குங்கள்!','No practice this week. Start again tomorrow!'],
- wkShare:['பகிர்','Share'],wkTxt:['📊 {nm}என் வாரச் சுருக்கம் – படிப்பு துணை\n{q} கேள்விகள் · {a}% சரி · {m} நிமிடம் · {d}/7 நாட்கள்','📊 {nm}my week on Study Buddy\n{q} questions · {a}% correct · {m} minutes · {d}/7 days'],
+ wkShare:['பகிர்','Share'],wkTxt:['📊 {nm}என் வாரச் சுருக்கம் – கல்வியே துணை\n{q} கேள்விகள் · {a}% சரி · {m} நிமிடம் · {d}/7 நாட்கள்','📊 {nm}my week on Study Buddy\n{q} questions · {a}% correct · {m} minutes · {d}/7 days'],
  verL:['பதிப்பு','Version']
 });
 const KINDS=[
@@ -1286,7 +1286,7 @@ function drawOb(){const S=6,s=ob.step;if(ob.lang)st.settings.lang=ob.lang;
  const back=s?`<button class="back" id="obB">${L('back')}</button>`:'';
  const exams=['TNPSC Group 4','TNPSC Group 2 / 2A','TNPSC Group 1','TNPSC Group 1, 2, 2A, 4'];
  let h='';
- if(s===0)h=`<p class="lead" style="margin-top:6px">படிப்பு துணை · Study Buddy</p><h1>${ob.lang?L('obHi'):'வணக்கம்! · Welcome!'}</h1><p class="lead">${ob.lang?L('obLang'):'உங்களுக்கு எந்த மொழி வசதி? · Which language suits you?'}</p>
+ if(s===0)h=`<p class="lead" style="margin-top:6px">கல்வியே துணை · Study Buddy</p><h1>${ob.lang?L('obHi'):'வணக்கம்! · Welcome!'}</h1><p class="lead">${ob.lang?L('obLang'):'உங்களுக்கு எந்த மொழி வசதி? · Which language suits you?'}</p>
   <div class="big2"><button data-oblang="ta" aria-pressed="${ob.lang==='ta'}">தமிழ்<small>Tamil</small></button><button data-oblang="en" aria-pressed="${ob.lang==='en'}">English<small>ஆங்கிலம்</small></button></div>`;
  if(s===1)h=`<h1>${L('obNameT')}</h1><p class="lead">${L('obNameP')}</p><input id="obN" value="${esc(ob.name)}" placeholder="${esc(L('obNamePh'))}" autocomplete="nickname" enterkeyhint="next" maxlength="30">`;
  if(s===2)h=`<h1>${L('obGoalT')}</h1><p class="lead">${L('obGoalP')}</p><div class="pills">${[30,45,60,90,120].map(g=>`<button data-obgoal="${g}" aria-pressed="${ob.goal===g}">${g} min</button>`).join('')}</div>
@@ -1334,7 +1334,7 @@ Object.assign(W,{
  mPv:['பார்க்க மட்டும்','View only'],mPm:['பார்க்க + செய்தி அனுப்ப','View + message'],
  mPvD:['முடிவுகள், வார அறிக்கை மட்டும்','Results and weekly report only'],mPmD:['+ செய்தி, குரல், இலக்கு, வீட்டுப்பாடம்','+ messages, voice, targets, homework'],
  mMake:['அழைப்புக் குறியீடு உருவாக்கு','Create invite code'],mJoinT:['{n} உங்க வழிகாட்டியா சேர்ந்தாங்க','{n} joined as your mentor'],mJoinP:['நீங்க அழைச்சவங்க இல்லையா? உடனே நீக்குங்க.','Not someone you invited? Remove them now.'],mJoinOk:['சரி, தெரியும்','OK, I know them'],mCode:['குறியீடு: {c}','Code: {c}'],mCodeP:['48 மணி நேரத்துக்கு, ஒரு தடவை மட்டும். இதை உங்க வழிகாட்டிக்கு அனுப்புங்க.','Valid 48 hours, one time. Send it to your mentor.'],
- mShare:['WhatsApp-ல் அனுப்பு','Send on WhatsApp'],mInvTxt:['படிப்பு துணை app-ல் என் வழிகாட்டியா இருங்க! இந்த link-ஐத் திறங்க (அல்லது “நான் வழிகாட்டி” → குறியீடு {c}):\n{u}','Be my mentor on the Study Buddy app! Open this link (or “I am a mentor” → code {c}):\n{u}'],
+ mShare:['WhatsApp-ல் அனுப்பு','Send on WhatsApp'],mInvTxt:['கல்வியே துணை app-ல் என் வழிகாட்டியா இருங்க! இந்த link-ஐத் திறங்க (அல்லது “நான் வழிகாட்டி” → குறியீடு {c}):\n{u}','Be my mentor on the Study Buddy app! Open this link (or “I am a mentor” → code {c}):\n{u}'],
  mOpenInv:['திறந்த அழைப்புகள்','Open invites'],mCancel:['ரத்து','Cancel'],
  mRemove:['நீக்கு','Remove'],mRemoveQ:['{n}-ஐ வழிகாட்டியிலிருந்து நீக்கவா? அவங்களால இனி எதுவும் பார்க்க முடியாது.','Remove {n} as your mentor? They will no longer see anything.'],
  mRemoved:['நீக்கப்பட்டது','Removed'],mMentor:['வழிகாட்டி','Mentor'],mMsgs:['செய்திகள்','Messages'],mNoMsgs:['இன்னும் செய்தி இல்லை','No messages yet'],
