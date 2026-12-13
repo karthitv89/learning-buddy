@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.15.14';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.15.15';
 /* ---------- Health logs: anonymous error reports so problems can be found and fixed (no names, no answers, no study data) ---------- */
 const HL={url:'https://gsszlmvuxmdpunyidgpk.supabase.co',key:'sb_publishable_64vuQTrtyEbzrjPMH5PYnw_NFJtLM8Y',q:[],seen:{},cr:[]};
 const DEV=(()=>{try{let d=localStorage.getItem('padippu.dev');if(!/^[a-z0-9]{10,24}$/.test(d||'')){d=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');localStorage.setItem('padippu.dev',d)}return d}catch(e){return 'nostorage00'}})();
@@ -72,6 +72,10 @@ const isStudy=s=>/படிப்பு|உட்கா|மறுபார்வ
 /* ---------- Words ---------- */
 const W={
  app:['கல்வியே துணை','Study Buddy'],hello:['வணக்கம், ','Hello, '],
+ exSet:['🎯 தேர்வு நாளைச் சேர்க்க','🎯 Add your exam date'],
+ exLeft:['இன்னும் {n} நாள்','{n} days left'],exTom:['நாளை தேர்வு!','Exam tomorrow!'],exToday:['இன்று தேர்வு! வாழ்த்துகள் 🌟','Exam today! All the best 🌟'],exPast:['தேர்வு முடிந்தது. அடுத்த தேர்வு நாளை அமைக்கலாம்.','The exam is over. You can set your next exam date.'],
+ exFar:['நிதானமாக, ஆனால் தினமும் கொஞ்சம். ஒவ்வொரு நாளும் சேரும்.','Calm and steady: a little every day adds up.'],exMid:['வாரம் ஒரு மாதிரித் தேர்வு எழுதுங்கள்; தவறியவற்றைத் திருப்புங்கள்.','One mock test a week, and revise what you missed.'],
+ exNear:['இப்போ புதியது வேண்டாம்: மாதிரித் தேர்வு + திருப்புதல் மட்டும்.','No new topics now: mock tests and revision only.'],exWk:['இந்த வாரம்: {n} வினாக்கள்','This week: {n} questions'],
  nav:[['இன்று','தேர்வு','அட்டவணை','அமைப்பு'],['Today','Test','Schedule','Settings']],
  teacher:['டீச்சர்','Teacher'],strict:['(கண்டிப்பா)','(strict)'],
  sit:['உட்காரு – 2 நிமிஷம் மட்டும்','Sit down – just 2 minutes'],
@@ -697,6 +701,12 @@ function hfClick(id,d){
  if(d.hfo!=null&&hf&&qz.mode==='hf'){const it=qz.items[qz.i];if(it.pick!=null)return true;it.pick=+d.hfo;hf.tok=Math.random();try{synth&&synth.cancel()}catch(e){}try{hf.rec&&hf.rec.abort()}catch(e){}const ok=it.opts[it.pick].c,tok=hf.tok;render();
   setTimeout(()=>sayP(ok?(EN()?'Correct!':'சரி!'):(EN()?'Wrong. The answer is ':'தவறு. சரியான விடை: ')+(ok?'':ans(it.q)),hfLang()).then(()=>{if(hfAlive(tok)){qz.i++;hfRun()}}),300);return true}
  return false}
+/* Exam countdown on Today: uses the exam name and date the student already gave (welcome screen / Settings). */
+function examCard(){const n=daysLeft(),row=t=>`<div class="card" style="padding:4px 12px"><button class="trow" id="exAdd"><span>${t}</span>${ic('right',16)}</button></div>`;
+ if(n==null)return row(L('exSet'));const nm=esc(st.settings.exam||'');
+ if(n<0)return row(`🎯 ${nm?nm+' · ':''}${L('exPast')}`);
+ const wk=st.hist.filter(h=>h.d>dk(new Date(Date.now()-7*864e5))).reduce((a,h)=>a+(h.n||0),0);
+ return `<div class="card" id="exCard">${nm?`<p class="label" style="margin:0 0 2px">🎯 ${nm}</p>`:''}<h2 class="h3">${n===0?L('exToday'):n===1?L('exTom'):L('exLeft',{n})}</h2>${n?`<p class="mute sm">${n>90?L('exFar'):n>30?L('exMid'):L('exNear')}</p>`:''}<p class="sm" style="margin-top:6px"><b>${L('exWk',{n:wk})}</b></p></div>`}
 function vToday(){
  const t=day(),g=+st.settings.goal||60,ws=waterSlots(),p=Math.min(1,t.min/g),C=2*Math.PI*30;
  const date=new Date().toLocaleDateString(L('dateFmt'),{weekday:'long',day:'numeric',month:'long'});
@@ -705,6 +715,7 @@ function vToday(){
   <svg class="ring" viewBox="0 0 76 76" role="img" aria-label="${L('goalRing')} ${Math.round(p*100)}%"><circle cx="38" cy="38" r="30" fill="none" stroke="rgb(255 255 255/.2)" stroke-width="7"/><circle class="arc" cx="38" cy="38" r="30" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}" transform="rotate(-90 38 38)"/><text x="38" y="40" text-anchor="middle" font-family="Catamaran" font-weight="800" font-size="20" fill="#fff">${t.min}</text><text x="38" y="53" text-anchor="middle" font-family="Inter" font-size="9" fill="rgb(255 255 255/.8)">/ ${g} min</text></svg></div>
   <div class="pills"><span>${ic('flame',16)}<b>${streak()}</b> ${L('pDays')}</span><span>${ic('quiz',16)}<b>${t.tests}</b> ${L('pTests')}</span>${ws.length?`<span>${ic('drop',16)}<b>${t.water}</b>/${ws.length}</span>`:''}</div></section>
  <div class="sec stack">
+ ${examCard()}
  ${taskCard()}
  ${mkCard(1)}
  ${mtToday()}
@@ -1679,6 +1690,7 @@ document.addEventListener('click',async e=>{
  if(d.fn!=null){F.n=+d.fn;save();return render()}
  if(d.fsp!=null){F.sp=+d.fsp;save();return render()}
  if(id==='pr'||id==='ex'||id==='wr'||id==='rv'||id==='bm'){startQuiz(id);return scrollTo(0,0)}
+ if(id==='exAdd'){location.hash='#settings';return setTimeout(()=>{const c=$('sD');if(c){c.scrollIntoView({block:'center'});c.focus()}},80)}
  if(d.ts){st.settings.ts=d.ts;save();return render()}if(id==='tsGo'){const o=TSO;st.settings.ts=o[(o.indexOf(tsK())+1)%o.length];save();toast(L('tsT')+': '+L('ts'+tsK().toUpperCase()));return render()}
  if(id==='mkGo')return mkStart(!!d.mkp);if(id==='mkOpt')return mkOptSheet(false);
  if(d.mko!=null){MK().opt=d.mko==='1';save();unsheet();const r=MK().r[mkWk()];if(r&&MK().opt){r.pend=r.pend||(r.beat==null&&r.total==null?1:0);mkSync(mkWk(),1)}if(d.then)return mkStart(false);return render()}
