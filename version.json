@@ -1,8 +1,8 @@
 {
- "v": "2.15.8",
- "sw": "padippu-v2.15.8",
+ "v": "2.15.9",
+ "sw": "padippu-v2.15.9",
  "notes": {
-  "ta": "🔤 எழுத்து அளவில் இரண்டு புதிய சிறிய அளவுகள்: “சிறிது”, “மிகச் சிறிது” (Settings → எழுத்து அளவு).",
-  "en": "🔤 Two new smaller text sizes: “Small” and “Smallest” (Settings → Text size)."
+  "ta": "⚡ App இப்போ வேகமாகத் திறக்கும் – முதல் திரை உடனே தெரியும்.",
+  "en": "⚡ The app opens faster – the first screen shows right away."
  }
 }
