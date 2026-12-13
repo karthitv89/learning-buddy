@@ -1,6 +1,6 @@
 {
- "v": "2.15.15",
- "sw": "padippu-v2.15.15",
+ "v": "2.15.16",
+ "sw": "padippu-v2.15.16",
  "notes": {
   "ta": "🎯 தேர்வுக்கு இன்னும் எத்தனை நாள் என்று இன்றைய பக்கத்தில் தெரியும் (அமைப்பு → தேர்வு நாள்).",
   "en": "🎯 Today now counts down the days to your exam (Settings → exam date)."
