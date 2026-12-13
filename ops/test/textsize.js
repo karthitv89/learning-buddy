@@ -13,6 +13,8 @@ ok(await p.getAttribute('[data-ts="s"]','aria-pressed')==='true','default is Nor
 const d0=await fsz('.tsd');
 await p.click('[data-ts="l"]');await p.waitForTimeout(200);const d2=await fsz('.tsd');
 ok(Math.abs(d2/d0-1.3)<0.02,`Extra large preview is 1.3× (${d0}→${d2})`);
+await p.click('[data-ts="xs"]');await p.waitForTimeout(200);{const d3=await fsz('.tsd');ok(Math.abs(d3/d0-0.8)<0.02,`Smallest preview is 0.8× (${d0}→${d3})`)}
+{const w=await p.evaluate(()=>document.documentElement.scrollWidth);ok(w<=390,'five size buttons fit (width '+w+')')}
 await p.click('[data-ts="s"]');
 // quiz: sizes before / after quick button
 await p.goto(U+'/#test');await p.waitForTimeout(1000);await clean();await p.click('#pr');await p.waitForSelector('.qs');
@@ -21,7 +23,9 @@ await p.click('#tsGo');await p.waitForTimeout(200);
 const q1=await fsz('.qs'),o1=await fsz('.opt');ok(Math.abs(q1/q0-1.15)<0.02&&Math.abs(o1/o0-1.15)<0.02,`quick button → Large (q ${q0}→${q1}, opt ${o0}→${o1})`);
 ok((await p.textContent('#tsGo')).includes('+'),'button shows the current size');
 const qtxt=await p.textContent('.qs');ok(qtxt.length>0,'still on the same question');
-await p.click('#tsGo');await p.click('#tsGo');await p.waitForTimeout(200);ok(Math.abs(await fsz('.qs')-q0)<0.5,'third tap cycles back to Normal');
+await p.click('#tsGo');await p.click('#tsGo');await p.click('#tsGo');await p.waitForTimeout(200);{const qs=await fsz('.qs');ok(Math.abs(qs/q0-0.9)<0.02,`cycles on to Small (q ${q0}→${qs})`)}
+ok((await p.textContent('#tsGo')).includes('−'),'button shows a smaller size');
+await p.click('#tsGo');await p.waitForTimeout(200);ok(Math.abs(await fsz('.qs')-q0)<0.5,'next tap cycles back to Normal');
 await p.click('#tsGo');await p.click('#tsGo');
 const opt=await p.$('.opt');await opt.click();await p.waitForSelector('.fb');ok(await fsz('.fb p')>=16*1.29,'answer explanation follows the size');
 const w=await p.evaluate(()=>document.documentElement.scrollWidth);ok(w<=390,'no sideways scroll at Extra large (width '+w+')');
