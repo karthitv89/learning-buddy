@@ -2,7 +2,7 @@
 <html lang="ta">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://gsszlmvuxmdpunyidgpk.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-T+yMhX8BChCvr3q9Ta+lT1Gu1IlKrOGvSmxMVL84Tds='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://gsszlmvuxmdpunyidgpk.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>படிப்பு துணை · Study Buddy</title>
@@ -13,6 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="படிப்பு">
+<script>try{var _d=JSON.parse(localStorage.getItem('padippu.v1')||'null');if(_d&&_d.settings&&_d.settings.ob)document.documentElement.classList.add('obd')}catch(e){}</script>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -236,6 +237,7 @@ details summary{cursor:pointer;font-weight:600;padding:10px 0;list-style:none;di
 @media(prefers-reduced-motion:no-preference){.ring .arc,.big .arc{transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)}.view{animation:in .28s ease both}.view.hf{animation:none}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
 
 /* ---- PWA additions ---- */
+html.obd .obs{display:none}
 .ob{position:fixed;inset:0;z-index:40;background:linear-gradient(160deg,var(--hero1),var(--hero2));color:#fff;overflow:auto;display:flex;flex-direction:column}
 .ob::before{content:"";position:fixed;inset:0;background:radial-gradient(rgb(255 255 255/.16) 1.3px,transparent 1.6px) 0 0/22px 22px;pointer-events:none}
 .ob .in{position:relative;max-width:480px;width:100%;margin:auto;padding:calc(28px + env(safe-area-inset-top)) 22px calc(28px + env(safe-area-inset-bottom))}
@@ -270,6 +272,7 @@ details summary{cursor:pointer;font-weight:600;padding:10px 0;list-style:none;di
 .tpl b{display:block}.tpl small{color:var(--mute);font-weight:500;font-size:13px}
 .seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--card2);padding:4px;border-radius:16px}
 .seg3 button{min-height:46px;border:0;background:none;font-size:13px;padding:6px 4px;border-radius:12px;flex-direction:column;gap:0;color:var(--mute)}
+.seg5{grid-template-columns:repeat(5,1fr)}.seg5 button{font-size:11.5px;padding:6px 2px;line-height:1.2}
 .seg3 button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
 .li.col{grid-template-columns:1fr}
 .inst{display:flex;gap:12px;align-items:center}
@@ -311,10 +314,9 @@ details summary{cursor:pointer;font-weight:600;padding:10px 0;list-style:none;di
 <main class="wrap" id="app"><div class="top"><div class="brand">படிப்பு துணை</div></div><p class="mute">ஏற்றுகிறது… Loading…</p></main>
 <nav id="nav"><a href="#today"></a><a href="#test"></a><a href="#plan"></a><a href="#settings"></a></nav>
 <div class="sheet" id="sheet"></div>
-<div id="ob"><div class="ob" role="dialog" aria-modal="true" aria-label="படிப்பு துணை"><div class="in"><svg class="kolam" viewBox="0 0 180 180" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2.4"><rect x="36" y="36" width="28" height="28" rx="14" transform="rotate(45 50 50)"></rect><rect x="36" y="76" width="28" height="28" rx="14" transform="rotate(45 50 90)"></rect><rect x="36" y="116" width="28" height="28" rx="14" transform="rotate(45 50 130)"></rect><rect x="76" y="36" width="28" height="28" rx="14" transform="rotate(45 90 50)"></rect><rect x="76" y="76" width="28" height="28" rx="14" transform="rotate(45 90 90)"></rect><rect x="76" y="116" width="28" height="28" rx="14" transform="rotate(45 90 130)"></rect><rect x="116" y="36" width="28" height="28" rx="14" transform="rotate(45 130 50)"></rect><rect x="116" y="76" width="28" height="28" rx="14" transform="rotate(45 130 90)"></rect><rect x="116" y="116" width="28" height="28" rx="14" transform="rotate(45 130 130)"></rect><circle cx="90" cy="90" r="74"></circle></g><circle cx="30" cy="30" r="3.2" fill="#fff"></circle><circle cx="30" cy="70" r="3.2" fill="#fff"></circle><circle cx="30" cy="110" r="3.2" fill="#fff"></circle><circle cx="30" cy="150" r="3.2" fill="#fff"></circle><circle cx="70" cy="30" r="3.2" fill="#fff"></circle><circle cx="70" cy="70" r="3.2" fill="#fff"></circle><circle cx="70" cy="110" r="3.2" fill="#fff"></circle><circle cx="70" cy="150" r="3.2" fill="#fff"></circle><circle cx="110" cy="30" r="3.2" fill="#fff"></circle><circle cx="110" cy="70" r="3.2" fill="#fff"></circle><circle cx="110" cy="110" r="3.2" fill="#fff"></circle><circle cx="110" cy="150" r="3.2" fill="#fff"></circle><circle cx="150" cy="30" r="3.2" fill="#fff"></circle><circle cx="150" cy="70" r="3.2" fill="#fff"></circle><circle cx="150" cy="110" r="3.2" fill="#fff"></circle><circle cx="150" cy="150" r="3.2" fill="#fff"></circle></svg><div class="dots" aria-hidden="true"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><p class="lead" style="margin-top:6px">படிப்பு துணை · Study Buddy</p><h1>வணக்கம்! · Welcome!</h1><p class="lead">உங்களுக்கு எந்த மொழி வசதி? · Which language suits you?</p>
+<div id="ob"><div class="ob obs" role="dialog" aria-modal="true" aria-label="படிப்பு துணை"><div class="in"><svg class="kolam" viewBox="0 0 180 180" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2.4"><rect x="36" y="36" width="28" height="28" rx="14" transform="rotate(45 50 50)"></rect><rect x="36" y="76" width="28" height="28" rx="14" transform="rotate(45 50 90)"></rect><rect x="36" y="116" width="28" height="28" rx="14" transform="rotate(45 50 130)"></rect><rect x="76" y="36" width="28" height="28" rx="14" transform="rotate(45 90 50)"></rect><rect x="76" y="76" width="28" height="28" rx="14" transform="rotate(45 90 90)"></rect><rect x="76" y="116" width="28" height="28" rx="14" transform="rotate(45 90 130)"></rect><rect x="116" y="36" width="28" height="28" rx="14" transform="rotate(45 130 50)"></rect><rect x="116" y="76" width="28" height="28" rx="14" transform="rotate(45 130 90)"></rect><rect x="116" y="116" width="28" height="28" rx="14" transform="rotate(45 130 130)"></rect><circle cx="90" cy="90" r="74"></circle></g><circle cx="30" cy="30" r="3.2" fill="#fff"></circle><circle cx="30" cy="70" r="3.2" fill="#fff"></circle><circle cx="30" cy="110" r="3.2" fill="#fff"></circle><circle cx="30" cy="150" r="3.2" fill="#fff"></circle><circle cx="70" cy="30" r="3.2" fill="#fff"></circle><circle cx="70" cy="70" r="3.2" fill="#fff"></circle><circle cx="70" cy="110" r="3.2" fill="#fff"></circle><circle cx="70" cy="150" r="3.2" fill="#fff"></circle><circle cx="110" cy="30" r="3.2" fill="#fff"></circle><circle cx="110" cy="70" r="3.2" fill="#fff"></circle><circle cx="110" cy="110" r="3.2" fill="#fff"></circle><circle cx="110" cy="150" r="3.2" fill="#fff"></circle><circle cx="150" cy="30" r="3.2" fill="#fff"></circle><circle cx="150" cy="70" r="3.2" fill="#fff"></circle><circle cx="150" cy="110" r="3.2" fill="#fff"></circle><circle cx="150" cy="150" r="3.2" fill="#fff"></circle></svg><div class="dots" aria-hidden="true"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><p class="lead" style="margin-top:6px">படிப்பு துணை · Study Buddy</p><h1>வணக்கம்! · Welcome!</h1><p class="lead">உங்களுக்கு எந்த மொழி வசதி? · Which language suits you?</p>
   <div class="big2"><button data-oblang="ta" aria-pressed="false">தமிழ்<small>Tamil</small></button><button data-oblang="en" aria-pressed="false">English<small>ஆங்கிலம்</small></button></div>
   <button class="wbtn" id="obN2" disabled="" style="opacity:.5">அடுத்து · Next →</button></div></div></div>
-<script>try{var d=JSON.parse(localStorage.getItem('padippu.v1')||'null');if(d&&d.settings&&d.settings.ob)document.getElementById('ob').innerHTML=''}catch(e){}</script>
 <noscript><style>#ob{display:none}</style><p style="padding:20px">இந்த app-க்கு JavaScript தேவை. / This app needs JavaScript.</p></noscript>
 <script src="app.js" defer></script>
 </body>
