@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.15.13';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.15.14';
 /* ---------- Health logs: anonymous error reports so problems can be found and fixed (no names, no answers, no study data) ---------- */
 const HL={url:'https://gsszlmvuxmdpunyidgpk.supabase.co',key:'sb_publishable_64vuQTrtyEbzrjPMH5PYnw_NFJtLM8Y',q:[],seen:{},cr:[]};
 const DEV=(()=>{try{let d=localStorage.getItem('padippu.dev');if(!/^[a-z0-9]{10,24}$/.test(d||'')){d=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');localStorage.setItem('padippu.dev',d)}return d}catch(e){return 'nostorage00'}})();
@@ -291,7 +291,7 @@ const idxP=fetch('questions/index.json').then(r=>r.json()).then(ix=>{IX=ix;Q=[];
 const allStds=()=>IX?IX.files.filter(f=>f.n).map(f=>f.s):[];
 const isLoaded=a=>IX&&(a&&a.length?a:allStds()).every(s=>META[s]||!(IX.files.find(f=>f.s===s)||{}).n);
 function ensureStds(list){return idxP.then(()=>Promise.all((list&&list.length?list:allStds()).map(s=>{if(META[s])return null;const f=IX.files.find(x=>x.s===s);if(!f||!f.n)return null;
- return LOADING[s]||(LOADING[s]=fetch('questions/'+f.file).then(r=>r.json()).then(d=>{d.q.forEach(q=>q.s=d.s);META[d.s]=d;Q=[].concat(...Object.keys(META).sort((a,b)=>a-b).map(k=>META[k].q))}).catch(()=>{delete LOADING[s]}))})))}
+ return LOADING[s]||(LOADING[s]=fetch('questions/'+f.file).then(r=>r.json()).then(d=>{d.q=d.q.filter(q=>!q.h);/* h:1 = not asked by TNPSC: kept in the file, never shown */d.q.forEach(q=>q.s=d.s);META[d.s]=d;Q=[].concat(...Object.keys(META).sort((a,b)=>a-b).map(k=>META[k].q))}).catch(()=>{delete LOADING[s]}))})))}
 const totalQ=()=>IX?IX.files.reduce((a,f)=>a+f.n,0):0;
 const haveStds=()=>allStds().sort((a,b)=>(a===0)-(b===0)||a-b);
 const stdName=s=>s?(EN()?'Std '+s:s+'ஆம் வகுப்பு'):L('community');
