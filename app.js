@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.15.17';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.16.0';
 /* ---------- Health logs: anonymous error reports so problems can be found and fixed (no names, no answers, no study data) ---------- */
 const HL={url:'https://gsszlmvuxmdpunyidgpk.supabase.co',key:'sb_publishable_64vuQTrtyEbzrjPMH5PYnw_NFJtLM8Y',q:[],seen:{},cr:[]};
 const DEV=(()=>{try{let d=localStorage.getItem('padippu.dev');if(!/^[a-z0-9]{10,24}$/.test(d||'')){d=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');localStorage.setItem('padippu.dev',d)}return d}catch(e){return 'nostorage00'}})();
@@ -160,7 +160,13 @@ Object.assign(W,{
  mkOptY:['சேர்கிறேன் 🙌','Join 🙌'],mkOptN:['எனக்கு மட்டும்','Just for me'],mkRank:['தரவரிசை','Ranking'],mkOn:['ஆன்','on'],mkOff:['ஆஃப்','off'],
  tnT:['TNPSC முந்தைய வினாக்கள்','TNPSC previous papers'],tnD:['பொதுத் தமிழ் · 2022–2025 · அதிகாரப்பூர்வ விடைகள்','General Tamil · 2022–2025 · official keys'],
  tnP:['உண்மையான TNPSC தேர்வுகளில் கேட்ட பொதுத் தமிழ் வினாக்கள். விடைகள் TNPSC இறுதி விடைக்குறிப்பிலிருந்து.','General Tamil questions from real TNPSC exams. Answers come from TNPSC’s final answer keys.'],
- tnByEx:['தேர்வு வாரியாக','By exam'],tnByTp:['தலைப்பு வாரியாக','By topic'],tnExH:['உண்மைத் தேர்வு போல – அதே வரிசை, அதே நேரம், கடைசியில் மார்க்.','Like the real exam – same order, same pace, score at the end.'],tnTpH:['ஒவ்வொரு வினாவுக்கும் உடனே விடை காட்டும்.','Shows the answer after each question.'],
+ tnByEx:['தேர்வு வாரியாக','By exam'],tnByTp:['தலைப்பு வாரியாக','By topic'],
+ gtT:['உங்கள் தேர்வை உருவாக்குங்கள்','Build your test'],gtD:['பாடங்கள், TNPSC தலைப்புகள், முந்தைய தாள்கள் – எதை வேண்டுமானாலும் சேர்த்துத் தொடங்குங்கள்','Mix lessons, TNPSC topics and past papers, then start'],
+ gtP:['வேண்டியவற்றைத் தொட்டுத் தேர்வு செய்யுங்கள். மூன்று பகுதிகளிலிருந்தும் சேர்க்கலாம்.','Tap what you want. You can mix from all three tabs.'],gtTc:['📚 பாடங்கள்','📚 Lessons'],gtTt:['🎯 தலைப்புகள்','🎯 Topics'],gtTp:['📜 தாள்கள்','📜 Papers'],
+ gtH:['தலைப்புகளைத் தொட்டுத் தேர்வு செய்யுங்கள், பிறகு தொடங்குங்கள். 🔥 = முந்தைய தேர்வுகளில் வந்த எண்ணிக்கை.','Tap topics to pick them, then start. 🔥 = times asked in past papers.'],
+ gtTop:['🔥 அதிகம் கேட்கப்பட்டவை','🔥 Most asked'],gtAll:['அனைத்தும்','All'],gtClr:['நீக்கு','Clear'],gtSel:['{t} தேர்வு · {n} வினா','{t} picked · {n} questions'],
+ gtPr:['பயிற்சி','Practice'],gtEx:['தேர்வு · {n} வினா','Exam · {n} Q'],gtOld:['2023-க்கு முந்தைய பாடத்திட்டம்: பழைய தாள்களில் மட்டும்.','Old syllabus: only in papers before 2023.'],
+ gtNone:['முதலில் ஒரு தலைப்பைத் தேர்வு செய்யுங்கள்','Pick a topic first'],gtName:['என் தேர்வு · {n} பகுதிகள்','My test · {n} parts'],tnExH:['உண்மைத் தேர்வு போல – அதே வரிசை, அதே நேரம், கடைசியில் மார்க்.','Like the real exam – same order, same pace, score at the end.'],tnTpH:['ஒவ்வொரு வினாவுக்கும் உடனே விடை காட்டும்.','Shows the answer after each question.'],
  tnSrc:['ஒன்றுக்கு மேற்பட்ட விடை ஏற்கப்பட்ட வினாக்கள் சேர்க்கப்படவில்லை. மூலம்: tnpsc.gov.in','Questions with more than one accepted answer are left out. Source: tnpsc.gov.in'],tnFin:['இறுதி விடை','Final key'],tnTen:['தற்காலிக விடை','Tentative key'],
  tnBest:['சிறந்தது','Best'],tnMin:['நிமி','min'],tnPB:['🏅 உங்கள் புதிய சிறந்த மதிப்பெண்!','🏅 New personal best!'],
  testHero:['6–12ஆம் வகுப்பு · 61 இயல் · TNPSC','Std 6–12 · 61 units · TNPSC'],qCount:['{n} கேள்விகள்','{n} questions'],
@@ -814,6 +820,7 @@ function vTest(){
   ${tile('pr','book','',L('practice'),L('prD'),n)}
   ${tile('ex','timer','e',L('exN',{n:Math.min(F.n,n||0),m:exMin(F.n)}),L('exD'),n)}
   ${tile('hfGo','vol','',`🎧 ${L('hfT')}`,L('hfD'),n)}
+  ${tile('gtGo','quiz','',`🎯 ${L('gtT')}`,L('gtD'),1)}
   ${tile('tnGo','book','',`📜 ${L('tnT')}`,L('tnD'),1)}
   ${tile('rv','cal','',L('rvT')+(dn?' · '+dn:''),dn?L('rvD'):srsNext()?L('rvNext',{d:esc(srsNext())}):L('rvNone'),dn)}
   ${tile('wr','redo','w',L('wrongOnly')+(wc?' · '+wc:''),wc?L('wrD'):L('noWrong'),wc)}
@@ -863,8 +870,34 @@ let TN=null,TNP=null,tnv=null;const TB=()=>st.tnb||(st.tnb={});
 const loadTN=()=>TNP||(TNP=fetch('questions/tnpsc.json').then(r=>r.json()).then(d=>{d.byP={};d.papers.forEach(p=>d.byP[p.id]=p);TN=d;return d}).catch(()=>{TNP=null}));
 const tnNm=p=>p.nm[EN()?1:0]+' · '+p.y,tnD=d=>d.split('-').reverse().join('-');
 const tnMeta=q=>{const p=TN.byP[q.p],f=p.key==='final';return `${esc(tnNm(p))} · Q${q.n}<span class="src ${f?'k':'b'}">${L(f?'tnFin':'tnTen')}</span>`};
+/* Build your own test: tick lessons (any class, any iyal), syllabus topics and past papers – all mixed – then start once. */
+const GTS=()=>st.gtSel||(st.gtSel=[]);let gtTab='c',gtStd=0;
+const gtCnt=()=>{const c={};if(TN)for(const q of TN.q)c[q.st]=(c[q.st]||0)+1;return c};
+function gtQs(sel){const out=new Map(),tp=new Set(sel.filter(k=>!/^[pc]:/.test(k))),pp=new Set(sel.filter(k=>k.startsWith('p:')).map(k=>k.slice(2))),cc=new Set(sel.filter(k=>k.startsWith('c:')).map(k=>k.slice(2)));
+ if(TN)for(const q of TN.q)if(tp.has(q.st)||pp.has(q.p))out.set(q.id,q);
+ if(cc.size)for(const q of Q||[])if(cc.has(q.s+'.'+q.t+'.'+q.i))out.set(q.id,q);
+ return [...out.values()]}
+const gtStds=sel=>[...new Set(sel.filter(k=>k.startsWith('c:')).map(k=>+k.slice(2).split('.')[0]))];
+function vGT(){const sel=GTS(),cnt=gtCnt(),on=k=>sel.includes(k),en=EN()?1:0;
+ const tog=(k,label,n,sub)=>`<button class="gtt" data-gts="${esc(k)}" aria-pressed="${on(k)}"><span class="gtc" aria-hidden="true">${on(k)?'✓':''}</span><span class="grow">${label}${sub?`<br><small class="mute">${sub}</small>`:''}</span><span class="gtn">${n}</span></button>`;
+ let body='';
+ if(gtTab==='t'){const top=TN.gt.filter(t=>t.u>0&&t.u<7).sort((a,b)=>cnt[b.id]-cnt[a.id]).slice(0,6).map(t=>t.id);
+  body=`<p class="mute sm" style="margin:0 4px 10px">${L('gtH')}</p><div class="chips wrap" style="margin-bottom:10px"><button data-gtq="top" aria-pressed="${top.every(on)}">${L('gtTop')}</button></div>`+
+  TN.gu.filter(u=>u.u).concat(TN.gu.filter(u=>!u.u)).map(u=>{const ts=TN.gt.filter(t=>t.u===u.u&&cnt[t.id]).sort((a,b)=>cnt[b.id]-cnt[a.id]);if(!ts.length)return '';const all=ts.every(t=>on(t.id));
+   return `<div class="card gtu"><div class="row" style="justify-content:space-between;gap:8px"><h2 class="h3" style="margin:0">${u.u?(en?'Unit ':'அலகு ')+u.u+' · ':''}${esc(u.nm[en])}</h2><button class="ghost gta" data-gtu="${u.u}">${all?L('gtClr'):L('gtAll')}</button></div>${u.u?'':`<p class="mute sm" style="margin:2px 0 0">${L('gtOld')}</p>`}<div class="gtl">${ts.map(t=>tog(t.id,esc(t.nm[en]),'🔥 '+cnt[t.id])).join('')}</div></div>`}).join('')}
+ else if(gtTab==='p'){body=`<div class="card"><div class="gtl" style="margin:0">${TN.papers.slice().sort((a,b)=>b.d.localeCompare(a.d)).map(p=>tog('p:'+p.id,esc(tnNm(p)),L('qCount',{n:p.n}),tnD(p.d))).join('')}</div></div>`}
+ else{const std=gtStd||(F.std[0])||6;
+  if(!META[std]){ensureStds([std]).then(()=>{if(tnv==='b')render()});}
+  body=`<div class="chips wrap" style="margin-bottom:10px">${allStds().map(x=>`<button data-gtstd="${x}" aria-pressed="${x===std}">${x}${EN()?'th':'ஆம்'}${sel.some(k=>k.startsWith('c:'+x+'.'))?' ✓':''}</button>`).join('')}</div>`+
+  (META[std]?termsOf(std).map(t=>`<div class="card gtu">${termsOf(std).length>1?`<h2 class="h3" style="margin:0">${L('term')} ${t}</h2>`:''}<div class="gtl">${iyalsOf(std,t).map(i=>{const k='c:'+std+'.'+t+'.'+i,n=META[std].q.filter(q=>q.t===t&&q.i===i).length;return tog(k,`${L('iyal')} ${i} · ${esc(iyalName(std,t,i))}`,n+' Q')}).join('')}</div></div>`).join(''):`<p class="mute">${L('loadingQ')}</p>`)}
+ const n=gtQs(sel).length,exn=Math.min(F.n||20,n),missing=gtStds(sel).some(x=>!META[x]);
+ if(missing)ensureStds(gtStds(sel)).then(()=>{if(tnv==='b')render()});
+ return `<div class="seg" role="group" style="margin-bottom:12px">${[['c','gtTc'],['t','gtTt'],['p','gtTp']].map(([k,l])=>`<button data-gttab="${k}" aria-pressed="${gtTab===k}">${L(l)}</button>`).join('')}</div>
+ <div class="stack">${body}</div>
+ <div class="gtbar${sel.length?' on':''}"><div class="row" style="justify-content:space-between"><b class="sm">${L('gtSel',{t:sel.length,n:missing?'…':n})}</b><button class="ghost gta" data-gtq="clr">✕ ${L('gtClr')}</button></div><div class="row" style="gap:8px"><button id="gtPr" class="grow">${L('gtPr')}</button><button id="gtEx" class="pri grow">${L('gtEx',{n:exn})}</button></div></div>`}
 function vTN(){
  if(!TN){loadTN().then(()=>{if(tnv&&!qz)render()});return `${top()}<div class="view"><p class="mute">${L('loadingQ')}</p></div>`}
+ if(tnv==='b')return `${top()}<div class="view"><button class="ghost" id="tnBack" style="min-height:40px;padding:0;margin-bottom:4px">${L('back')}</button><h1 style="margin:2px 0 6px">🎯 ${L('gtT')}</h1><p class="mute" style="margin-bottom:14px">${L('gtP')}</p>${vGT()}</div>`;
  const ex=tnv!=='tp',bs=k=>{const b=TB()[k];return b?` · ${L('tnBest')} <b>${b.s}/${b.n}</b>`:''};
  const row=(attr,id,title,sub,tag,k)=>`<div class="card tnr tnw"><button class="tnm" data-${attr}="${id}"><span class="grow"><b>${title}</b>${tag||''}<br><span class="mute sm">${sub}</span><br><span class="sm">${attLine(k)}</span></span>${ic('right',18)}</button>${attOf(k).length?`<button class="ghost atb" data-att="${esc(k)}" data-attn="${esc(title)}" aria-label="${esc(L('atHist'))}">📊</button>`:''}</div>`;
  const rows=ex?TN.papers.slice().sort((a,b)=>b.d.localeCompare(a.d)).map(p=>row('tnp',p.id,esc(tnNm(p)),`${tnD(p.d)} · ${L('qCount',{n:p.n})} · ${p.min} ${L('tnMin')}`,p.key==='final'?'':` <span class="src b">${L('tnTen')}</span>`,'tn:'+p.id))
@@ -873,8 +906,13 @@ function vTN(){
  <h1 style="margin:2px 0 6px">📜 ${L('tnT')}</h1><p class="mute" style="margin-bottom:14px">${L('tnP')}</p>
  <div class="seg" role="group" style="margin-bottom:10px"><button data-tnv="ex" aria-pressed="${ex}">${L('tnByEx')}</button><button data-tnv="tp" aria-pressed="${!ex}">${L('tnByTp')}</button></div>
  <p class="mute sm" style="margin:0 4px 12px">${ex?L('tnExH'):L('tnTpH')}</p>
+ ${ex?'':`<button class="card" data-tnv="tpb" style="width:100%;text-align:left;margin-bottom:12px;display:block"><b>🎯 ${L('gtT')}</b><br><span class="mute sm">${L('gtD')}</span></button>`}
  <div class="stack">${rows.join('')}</div>
  <p class="mute sm sec" style="padding:0 4px">${L('tnSrc')}</p></div>`}
+async function gtStart(mode){const sel=GTS();await Promise.all([loadTN(),ensureStds(gtStds(sel))]);let p=shuffle(gtQs(sel));if(!sel.length||!p.length)return toast(L('gtNone'));
+ p=mode==='ex'?p.slice(0,Math.min(F.n||20,p.length)):p.slice(0,200);
+ qz=mkQz(mode,p,F.sp);qz.items.forEach(x=>{if(x.q.p)x.opts=x.q.o.map((t,j)=>({t,c:j===x.q.a}))});   // TNPSC: keep the paper's A–D order
+ qz.fk='b:'+sel.slice().sort().join('+');qz.xname=sel.length===1&&TN.gt.find(t=>t.id===sel[0])?TN.gt.find(t=>t.id===sel[0]).nm[EN()?1:0]:L('gtName',{n:sel.length});render();scrollTo(0,0)}
 async function tnStart(kind,id){await loadTN();if(!TN)return toast(L('noQ'));let p,name,mode;
  if(kind==='p'){p=TN.q.filter(q=>q.p===id).sort((a,b)=>a.n-b.n);mode='ex';name=tnNm(TN.byP[id])}
  else{const t=TN.topics.find(x=>x.id===id);p=shuffle(TN.q.filter(q=>q.tp.includes(id)));mode='pr';name=t?t.nm[EN()?1:0]:''}
@@ -1694,8 +1732,13 @@ document.addEventListener('click',async e=>{
  if(d.ts){st.settings.ts=d.ts;save();return render()}if(id==='tsGo'){const o=TSO;st.settings.ts=o[(o.indexOf(tsK())+1)%o.length];save();toast(L('tsT')+': '+L('ts'+tsK().toUpperCase()));return render()}
  if(id==='mkGo')return mkStart(!!d.mkp);if(id==='mkOpt')return mkOptSheet(false);
  if(d.mko!=null){MK().opt=d.mko==='1';save();unsheet();const r=MK().r[mkWk()];if(r&&MK().opt){r.pend=r.pend||(r.beat==null&&r.total==null?1:0);mkSync(mkWk(),1)}if(d.then)return mkStart(false);return render()}
- if(id==='tnGo'){tnv='ex';render();return scrollTo(0,0)}if(id==='tnBack'){tnv=null;render();return scrollTo(0,0)}if(d.tnv){tnv=d.tnv;return render()}
+ if(id==='gtGo'){tnv='b';render();return scrollTo(0,0)}if(id==='tnGo'){tnv='ex';render();return scrollTo(0,0)}if(id==='tnBack'){tnv=null;render();return scrollTo(0,0)}if(d.tnv){if(d.tnv==='tpb'){tnv='b';gtTab='t'}else tnv=d.tnv;render();return scrollTo(0,0)}
  if(d.att!=null)return attSheet(d.att,d.attn);
+ if(d.gttab){gtTab=d.gttab;return render()}if(d.gtstd){gtStd=+d.gtstd;return render()}
+ if(d.gts){const a=GTS(),k=a.indexOf(d.gts);k<0?a.push(d.gts):a.splice(k,1);save();return render()}
+ if(d.gtu!=null){const ids=TN.gt.filter(t=>t.u===+d.gtu).map(t=>t.id),a=GTS(),all=ids.every(i=>a.includes(i));st.gtSel=all?a.filter(i=>!ids.includes(i)):[...new Set(a.concat(ids))];save();return render()}
+ if(d.gtq){const cnt={};for(const q of TN.q)cnt[q.st]=(cnt[q.st]||0)+1;st.gtSel=d.gtq==='top'?[...new Set(GTS().filter(k=>/^[pc]:/.test(k)).concat(TN.gt.filter(t=>t.u>0&&t.u<7).sort((a,b)=>cnt[b.id]-cnt[a.id]).slice(0,6).map(t=>t.id)))]:[];save();return render()}
+ if(id==='gtPr'||id==='gtEx')return gtStart(id==='gtPr'?'pr':'ex');
  if(d.tnp)return tnStart('p',d.tnp);if(d.tnt)return tnStart('t',d.tnt);
  if(id==='rvGo'){location.hash='#test';startQuiz('rv');return scrollTo(0,0)}
  if(d.mstd!=null){F.std=[+d.mstd];F.t=0;F.i=0;F.l='';save();render();return scrollTo(0,0)}
