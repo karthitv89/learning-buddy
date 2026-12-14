@@ -901,11 +901,12 @@ function vTN(){
  const ex=tnv!=='tp',bs=k=>{const b=TB()[k];return b?` · ${L('tnBest')} <b>${b.s}/${b.n}</b>`:''};
  const row=(attr,id,title,sub,tag,k)=>`<div class="card tnr tnw"><button class="tnm" data-${attr}="${id}"><span class="grow"><b>${title}</b>${tag||''}<br><span class="mute sm">${sub}</span><br><span class="sm">${attLine(k)}</span></span>${ic('right',18)}</button>${attOf(k).length?`<button class="ghost atb" data-att="${esc(k)}" data-attn="${esc(title)}" aria-label="${esc(L('atHist'))}">📊</button>`:''}</div>`;
  const rows=ex?TN.papers.slice().sort((a,b)=>b.d.localeCompare(a.d)).map(p=>row('tnp',p.id,esc(tnNm(p)),`${tnD(p.d)} · ${L('qCount',{n:p.n})} · ${p.min} ${L('tnMin')}`,p.key==='final'?'':` <span class="src b">${L('tnTen')}</span>`,'tn:'+p.id))
-  :[];
+  :TN.topics.filter(t=>t.n).map(t=>row('tnt',t.id,esc(t.nm[EN()?1:0]),L('qCount',{n:t.n}),'','tn:t:'+t.id));
  return `${top()}<div class="view"><button class="ghost" id="tnBack" style="min-height:40px;padding:0;margin-bottom:4px">${L('back')}</button>
  <h1 style="margin:2px 0 6px">📜 ${L('tnT')}</h1><p class="mute" style="margin-bottom:14px">${L('tnP')}</p>
- <div class="seg" role="group" style="margin-bottom:10px"><button data-tnv="ex" aria-pressed="${ex}">${L('tnByEx')}</button><button data-tnv="tpb" aria-pressed="${!ex}">${L('tnByTp')}</button></div>
- <p class="mute sm" style="margin:0 4px 12px">${L('tnExH')}</p>
+ <div class="seg" role="group" style="margin-bottom:10px"><button data-tnv="ex" aria-pressed="${ex}">${L('tnByEx')}</button><button data-tnv="tp" aria-pressed="${!ex}">${L('tnByTp')}</button></div>
+ <p class="mute sm" style="margin:0 4px 12px">${ex?L('tnExH'):L('tnTpH')}</p>
+ ${ex?'':`<button class="card" data-tnv="tpb" style="width:100%;text-align:left;margin-bottom:12px;display:block"><b>🎯 ${L('gtT')}</b><br><span class="mute sm">${L('gtD')}</span></button>`}
  <div class="stack">${rows.join('')}</div>
  <p class="mute sm sec" style="padding:0 4px">${L('tnSrc')}</p></div>`}
 async function gtStart(mode){const sel=GTS();await Promise.all([loadTN(),ensureStds(gtStds(sel))]);let p=shuffle(gtQs(sel));if(!sel.length||!p.length)return toast(L('gtNone'));
