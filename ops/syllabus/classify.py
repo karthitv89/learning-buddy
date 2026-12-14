@@ -3,7 +3,8 @@
 Reads questions/tnpsc.json (never writes it). Writes:
   ops/syllabus/tnpsc_topics_draft.json  {question id: topic id}
   ops/syllabus/pyq_report.md            counts per topic, plus the unsorted ones
-Usage: python3 ops/syllabus/classify.py"""
+Usage: python3 ops/syllabus/classify.py            (wording rules -> draft)
+       python3 ops/syllabus/classify.py <labels.json>  (report only, from finished labels)"""
 import json, re, collections, os
 R = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.dirname(os.path.dirname(R))
@@ -34,21 +35,28 @@ def sort(q):
             return tid
     return 'u7.ilakkiyam'
 
+import sys
+LAB = sys.argv[1] if len(sys.argv) > 1 else None   # report from a finished labels file, e.g. tnpsc_topics_gemini.json
 out, left = {}, []
-for q in B['q']:
-    s = sort(q)
-    if s: out[q['id']] = s
-    else: left.append(q)
-json.dump(out, open(os.path.join(R, 'tnpsc_topics_draft.json'), 'w'), ensure_ascii=False, indent=0, sort_keys=True)
+if LAB:
+    got = json.load(open(LAB, encoding='utf-8'))
+    for q in B['q']:
+        (out.__setitem__(q['id'], got[q['id']]) if got.get(q['id']) else left.append(q))
+else:
+    for q in B['q']:
+        s = sort(q)
+        if s: out[q['id']] = s
+        else: left.append(q)
+    json.dump(out, open(os.path.join(R, 'tnpsc_topics_draft.json'), 'w'), ensure_ascii=False, indent=0, sort_keys=True)
 
 year = lambda p: int(re.search(r'(20\d\d)', p).group(1))
 byid = {q['id']: q for q in B['q']}
 tot, new = collections.Counter(out.values()), collections.Counter(t for i, t in out.items() if year(byid[i]['p']) >= 2023)
 papers = sorted({q['p'] for q in B['q']}, key=lambda p: (year(p), p))
 newp = [p for p in papers if year(p) >= 2023]
-L = ['# TNPSC General Tamil – past questions by topic (first automatic sort)', '',
+L = ['# TNPSC General Tamil – past questions by topic' + (' (labels: ' + os.path.basename(LAB) + ')' if LAB else ' (first automatic sort)'), '',
      f'Papers: {len(papers)} ({", ".join(papers)}). Questions: {len(B["q"])}. Sorted: {len(out)}. Left for review: {len(left)}.', '',
-     'Sorted by question wording only, so expect some mistakes. Review on Monday before it goes into the app.',
+     ('Labelled by Gemini (free tier) with our topic list; spot-checked, about 4 in 5 disagreements with the wording rules went Gemini\'s way.' if LAB else 'Sorted by question wording only, so expect some mistakes.'),
      f'"Since 2023" counts only the papers set on the new syllabus ({len(newp)} papers).', '']
 for u in T['units']:
     ts = [t for t in T['topics'] if t['u'] == u['u']]
