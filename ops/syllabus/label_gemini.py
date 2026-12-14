@@ -10,7 +10,7 @@ Setup (once):
 Run from the repo folder:
   python ops/syllabus/label_gemini.py            # labels everything, resumes if stopped
   python ops/syllabus/label_gemini.py --dry-run  # shows the first prompt, sends nothing
-Optional: set GEMINI_MODEL (default gemini-2.5-flash).
+Optional: set GEMINI_MODEL (default gemini-3.5-flash-lite; Google retires old names, its error message names the current one).
 Output:
   ops/syllabus/tnpsc_topics_gemini.json   {question id: topic id}
   ops/syllabus/label_compare.md           where Gemini and the wording rules disagree (for review)
@@ -20,7 +20,7 @@ R = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.dirname(os.path.dirname(R))
 OUT = os.path.join(R, 'tnpsc_topics_gemini.json')
 BATCH, PAUSE = 40, 7          # free tier: a few requests per minute is safe
-MODEL = os.environ.get('GEMINI_MODEL', 'gemini-2.5-flash')
+MODEL = os.environ.get('GEMINI_MODEL', 'gemini-3.5-flash-lite')
 
 T = json.load(open(os.path.join(R, 'gt_topics.json'), encoding='utf-8'))
 B = json.load(open(os.path.join(APP, 'questions', 'tnpsc.json'), encoding='utf-8'))
