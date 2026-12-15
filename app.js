@@ -875,9 +875,12 @@ const tnNm=p=>p.nm[EN()?1:0]+' · '+p.y,tnD=d=>d.split('-').reverse().join('-');
 const tnMeta=q=>{const p=TN.byP[q.p],f=p.key==='final';return `${esc(tnNm(p))} · Q${q.n}<span class="src ${f?'k':'b'}">${L(f?'tnFin':'tnTen')}</span>`};
 /* Build your own test: tick lessons (any class, any iyal), syllabus topics and past papers – all mixed – then start once. */
 const GTS=()=>st.gtSel||(st.gtSel=[]);let gtTab='c',gtStd=0;
-const gtCnt=()=>{const c={};if(TN)for(const q of TN.q)c[q.st]=(c[q.st]||0)+1;return c};
+// a question's topics: main (st) and, when it clearly tests two, a second one (st2) – it counts and appears under both
+const qSt=q=>q.st?(q.st2?[q.st,q.st2]:[q.st]):[];
+const gtCnt=()=>{const c={};if(TN)for(const q of TN.q)for(const t of qSt(q))c[t]=(c[t]||0)+1;return c};
 function gtQs(sel){const out=new Map(),tp=new Set(sel.filter(k=>!/^[pc]:/.test(k))),pp=new Set(sel.filter(k=>k.startsWith('p:')).map(k=>k.slice(2))),cc=new Set(sel.filter(k=>k.startsWith('c:')).map(k=>k.slice(2)));
- if(TN)for(const q of TN.q)if(tp.has(q.st)||pp.has(q.p))out.set(q.id,q);
+ if(TN)for(const q of TN.q)if(qSt(q).some(t=>tp.has(t))||pp.has(q.p))out.set(q.id,q);
+ if(tp.size)for(const q of Q||[])if(!q.h&&qSt(q).some(t=>tp.has(t)))out.set(q.id,q);   // school questions labelled with the topic
  if(cc.size)for(const q of Q||[])if(cc.has(q.s+'.'+q.t+'.'+q.i))out.set(q.id,q);
  return [...out.values()]}
 const gtStds=sel=>[...new Set(sel.filter(k=>k.startsWith('c:')).map(k=>+k.slice(2).split('.')[0]))];
@@ -950,7 +953,7 @@ Object.assign(W,{
 const GM=()=>st.game||(st.game={pts:0,lv:{},d:{},goal:0,snd:1});
 const GMN=5,GMMIN=15,GMGOALS=[30,60,120,200];
 const gmToday=()=>GM().d[dk()]||0;
-function gmPool(){const c={};const add=q=>{if(q.st&&!q.h)(c[q.st]=c[q.st]||[]).push(q)};if(TN)TN.q.forEach(add);(Q||[]).forEach(add);return c}
+function gmPool(){const c={};const add=q=>{if(!q.h)for(const t of qSt(q))(c[t]=c[t]||[]).push(q)};if(TN)TN.q.forEach(add);(Q||[]).forEach(add);return c}
 function gmUnits(){if(!TN||!TN.gt)return [];const c=gmPool(),ord=u=>u===0?99:u;
  return TN.gu.slice().sort((a,b)=>ord(a.u)-ord(b.u)).map(u=>({u:u.u,nm:u.nm,ts:TN.gt.filter(t=>t.u===u.u&&(c[t.id]||[]).length>=GMMIN).map(t=>({...t,qs:c[t.id]}))})).filter(u=>u.ts.length)}
 const gmSeq=()=>gmUnits().flatMap(u=>u.ts);
@@ -2025,7 +2028,7 @@ document.addEventListener('click',async e=>{
  if(d.gttab){gtTab=d.gttab;return render()}if(d.gtstd){gtStd=+d.gtstd;return render()}
  if(d.gts){const a=GTS(),k=a.indexOf(d.gts);k<0?a.push(d.gts):a.splice(k,1);save();return render()}
  if(d.gtu!=null){const ids=TN.gt.filter(t=>t.u===+d.gtu).map(t=>t.id),a=GTS(),all=ids.every(i=>a.includes(i));st.gtSel=all?a.filter(i=>!ids.includes(i)):[...new Set(a.concat(ids))];save();return render()}
- if(d.gtq){const cnt={};for(const q of TN.q)cnt[q.st]=(cnt[q.st]||0)+1;st.gtSel=d.gtq==='top'?[...new Set(GTS().filter(k=>/^[pc]:/.test(k)).concat(TN.gt.filter(t=>t.u>0&&t.u<7).sort((a,b)=>cnt[b.id]-cnt[a.id]).slice(0,6).map(t=>t.id)))]:[];save();return render()}
+ if(d.gtq){const cnt=gtCnt();st.gtSel=d.gtq==='top'?[...new Set(GTS().filter(k=>/^[pc]:/.test(k)).concat(TN.gt.filter(t=>t.u>0&&t.u<7).sort((a,b)=>cnt[b.id]-cnt[a.id]).slice(0,6).map(t=>t.id)))]:[];save();return render()}
  if(id==='gtPr'||id==='gtEx')return gtStart(id==='gtPr'?'pr':'ex');
  if(d.tnp)return tnStart('p',d.tnp);if(d.tnt)return tnStart('t',d.tnt);
  if(id==='rvGo'){location.hash='#test';startQuiz('rv');return scrollTo(0,0)}
