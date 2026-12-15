@@ -125,3 +125,4 @@ If a run stops early (usage limit, crash), the next run, 5 hours later, picks up
 - 2026-12-15 10:34 scheduled run: Supabase ping OK; no light queue items open (g waits for the owner's re-run of 3 old papers; i2 owner choices) – nothing built in the run itself.
 - 2026-12-15: second topic labels + Unit VI translation topic (owner yes to both): scripts, apply_topics.py, app support (qSt), test labels2.js; no version bump yet – released together with the new labels. Group 4 2016/2018/2019: GS is questions 101–200 (paper list fixed; key re-read).
 - 2026-12-15 15:34 scheduled run: Supabase ping OK; no light queue items (g and i2 wait for the owner's laptop runs: 3 old papers + 2 label scripts) – nothing built.
+- 2026-12-15 20:34 scheduled run: Supabase ping OK; no light queue items (g, i2 wait for the owner's laptop runs) – nothing built.
