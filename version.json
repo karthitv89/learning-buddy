@@ -1,8 +1,8 @@
 {
- "v": "2.21.0",
- "sw": "padippu-v2.21.0",
+ "v": "2.22.0",
+ "sw": "padippu-v2.22.0",
  "notes": {
-  "ta": "📊 புதிய முடிவுப் பக்கம்: சரி (பச்சை), தவறு (சிவப்பு), விடுபட்டது (சாம்பல்) என மூன்று நிற வட்டம்; சரி / தவறு / விடுபட்டது / நேரம் உடனே மேலே; ‘மறுபார்வை’, ‘முடிந்தது’ பொத்தான்கள்.",
-  "en": "📊 New result page: a three-colour ring (right green, wrong red, skipped grey); right / wrong / skipped / time right at the top; new ‘Review’ and ‘Done’ buttons."
+  "ta": "🎯 தேர்வு முடிந்ததும் ‘தவறிய பகுதிகளில் 10 புதிய கேள்வி’: நீங்கள் தவறிய பாடங்கள் / தலைப்புகளிலிருந்து உடனே பயிற்சி.",
+  "en": "🎯 After a test: ‘10 new questions on the topics you missed’ – instant practice on the lessons or topics you got wrong."
  }
 }

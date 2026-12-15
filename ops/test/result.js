@@ -18,6 +18,18 @@ const order=await p.evaluate(()=>{const a=document.querySelector('.rsg'),t=docum
 const top=await p.$eval('.rsg',e=>e.getBoundingClientRect().bottom);ok(top<844,'boxes visible without scrolling ('+Math.round(top)+')');
 const ov=await p.$$eval('#rsRev,#rsDone,#again',e=>e.filter(x=>x.scrollWidth>x.clientWidth+1||x.getBoundingClientRect().height>60).length);ok(!ov,'buttons fit on one line');
 await p.click('#rsRev');await p.waitForTimeout(900);const y=await p.$eval('#rvw',e=>Math.round(e.getBoundingClientRect().top));ok(y>=0&&y<200,'Review scrolls to the full review ('+y+')');
+const wk=await p.$('#rsWeak');ok(!!wk,'weak-topic practice offered after mistakes');
+const wt=(await p.textContent('#rsWeak')).replace(/\s+/g,' ').trim();ok(/\d+/.test(wt)&&/வகுப்பு · இயல்/.test(wt),'button counts new questions and names the lessons: '+wt);
+const asked=new Set(await p.$$eval('.rv .rvq',e=>e.map(x=>x.textContent.trim())));
 await p.click('#rsDone');await p.waitForTimeout(300);ok(!(await p.$('.score'))&&!!(await p.$('#ex')),'Done returns to Tests');
+await p.click('#ex');await p.waitForSelector('.qs');for(let i=0;i<10;i++){await p.click('.opt[data-o="'+(i%4)+'"]');await p.click('#nx').catch(()=>{})}
+await p.click('#quit');await p.waitForSelector('#exSub');await p.click('#exSub');await p.waitForSelector('#rsWeak');
+const asked2=new Set(await p.$$eval('.rv .rvq',e=>e.map(x=>x.textContent.trim())));
+const wn=+((await p.textContent('#rsWeak')).match(/\d+/)||[0])[0];
+await p.click('#rsWeak');await p.waitForSelector('.qs');const seen=[];
+for(let i=0;i<wn;i++){seen.push((await p.textContent('.qs')).trim());await p.click('.opt[data-o="0"]');const f=await p.$('.fb #fin');await p.click(f?'.fb #fin':'.fb #nx');await p.waitForTimeout(80)}
+await p.waitForSelector('.score');ok(seen.length===wn&&wn>=3&&wn<=10,'weak practice runs '+wn+' questions to the result page');
+ok((await p.textContent('.view')).includes('தவறிய பகுதிகள்'),'result is titled “topics you missed”');
+ok(seen.every(t=>!asked2.has(t)),'none of them were in the test just taken');
 ok(!errs.length,'no page errors '+JSON.stringify(errs));
 await b.close();console.log(fails?`FAILED ${fails}`:'ALL OK');process.exit(fails?1:0)})();
