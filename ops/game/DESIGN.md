@@ -67,3 +67,11 @@ Must stay kind and must NOT look like Duolingo leagues: no promotion/demotion zo
   name/pulli/streak of the caller's own group. Pulli writes go through a function with a per-week cap (anti-cheat:
   at most ~3000 pulli a week, at most +200 per call).
 - Leave a circle / leave public league any time; leaving deletes the membership row. "Report name" on circle nicknames.
+
+## Part B as built (v2.19.0, owner decisions 2026-12-15)
+- Lives inside the Circles tab as a third card ("🌏 Public league"), not its own tab.
+- Join mid-week → a group right away; this week's pulli from Monday count.
+- Name: the learner picks a flower or bird (40, Tamil land) + an automatic number; kept every week, changeable.
+- Week end: 🌸 for last week's top 3, a shared group kolam, "your best week ever" note, and a quiet "next week you may
+  join a faster group" note. No zones, no demotion.
+- Groups: up to 20 per pulli band of last week (<60 / 60–199 / 200–499 / 500–999 / 1000+), filled in join order.
