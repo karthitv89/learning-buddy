@@ -1070,6 +1070,7 @@ Object.assign(W,{
  lgBest:['🏅 இதுவே உங்கள் சிறந்த வாரம்!','🏅 Your best week ever!'],
  lgUpNext:['🌱 இப்படியே தொடர்ந்தால், அடுத்த வாரம் வேகமாகப் படிப்பவர்களின் குழுவில் இருக்கலாம்.','🌱 Keep this up and next week you may join a faster group.'],
  lgUpNow:['🌱 இந்த வாரம் நீங்கள் வேகமான குழுவில் இருக்கிறீர்கள்!','🌱 This week you are in a faster group!'],
+ resumed:['✔ புதிய பதிப்பு. நீங்கள் விட்ட இடத்திலிருந்து தொடருங்கள்.','✔ Updated. Carry on where you left off.'],
  lgTd:['🌸 வட்டம்','🌸 Circles'],lgLead:['முதலிடம்! {n} புள்ளி முன்னிலை','You lead by {n} pulli'],lgLead0:['முதலிடம்! தொடருங்கள்','You lead! Keep going'],
  lgBehind:['{r}வது இடம் · {nm} – {n} புள்ளி முன்னால்','#{r} · {n} pulli behind {nm}'],lgLevel:['{r}வது இடம் · {nm}-உடன் சமம்','#{r} · level with {nm}'],
  lgFestT:['🎉 இன்று கோலத் திருவிழா','🎉 Kolam festival tonight'],lgFestP:['இந்த வாரம் நீங்கள் எல்லோரும் சேர்ந்து வரைந்த கோலம் இது.','This is the kolam you all drew together this week.'],
@@ -1406,7 +1407,16 @@ function showUpd(w){upW=w;if($('updBar'))return;fetch('version.json',{cache:'no-
  const notes=v.notes?(EN()?v.notes.en:v.notes.ta):'',b=document.createElement('div');b.id='updBar';b.className='upd';b.setAttribute('role','status');
  b.innerHTML=`<div><b>${L('updT')}${v.v?' · v'+esc(v.v):''}</b>${notes?`<small>${esc(notes)}</small>`:''}</div><button class="pri" id="updNow">${L('updBtn')}</button>`;document.body.append(b);
  notify(L('updT'),notes||L('updBody'),'update')})}
-function applyUpd(){reloading=true;if(upW)upW.postMessage('skip');else location.reload();setTimeout(()=>location.reload(),2500)}
+// before an update reloads the page: keep an unfinished test/round and a running study timer, and bring them back after
+const SNAP='padippu.snap';
+function snapSave(){try{const o={at:Date.now(),h:location.hash||''};
+ if(qz&&!qz.done&&!hf&&qz.items&&qz.items.length){o.qz=qz;if(qz.mode==='ex'&&qz.end)o.left=Math.max(0,qz.end-Date.now())}
+ if(tm)o.tm=tm;if(o.qz||o.tm)localStorage.setItem(SNAP,JSON.stringify(o));save()}catch(e){logIt('warn','upd','snapshot: '+(e&&e.message))}}
+function snapLoad(){let o=null;try{o=JSON.parse(localStorage.getItem(SNAP)||'null');localStorage.removeItem(SNAP)}catch(e){}
+ if(!o||!(Date.now()-o.at<30*60e3))return false;
+ if(o.qz&&Array.isArray(o.qz.items)){qz=o.qz;if(o.left!=null)qz.end=Date.now()+o.left;if(/^#(test|play)$/.test(o.h)&&location.hash!==o.h)location.replace(o.h)}
+ if(o.tm&&o.tm.end)tm=o.tm;return !!(o.qz||o.tm)}
+function applyUpd(){snapSave();reloading=true;if(upW)upW.postMessage('skip');else location.reload();setTimeout(()=>location.reload(),2500)}
 function whatsNew(){if(st.seenV===APPV)return;const first=!st.seenV;st.seenV=APPV;save();if(first)return;
  fetch('version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{if(v.notes)setTimeout(()=>toast('✨ '+(EN()?v.notes.en:v.notes.ta)),1200)}).catch(()=>{})}
 
@@ -2029,8 +2039,9 @@ document.addEventListener('click',async e=>{
 });
 
 /* ---------- Start ---------- */
-save();render();
-if(!st.settings.ob)showOb();else setTimeout(()=>missedReport(),900);
+const resumed=snapLoad();
+save();render();if(tm)drawTimer(true);if(resumed)setTimeout(()=>toast(L('resumed')),400);
+if(!st.settings.ob)showOb();else if(!resumed)setTimeout(()=>missedReport(),900);
 whatsNew();setTimeout(()=>syncNow(),2000);setInterval(()=>{if(C().dirty)syncNow()},5*60e3);try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}   // ask the browser not to evict our data
 setTimeout(()=>fetchUps(),3000);setInterval(()=>fetchUps(),3*3600e3);
 mtJoinHash();lgHash();setTimeout(()=>mtLoad(),2500);setInterval(()=>mtLoad(),15*60e3);
