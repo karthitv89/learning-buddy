@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.16.0';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.17.0';
 /* ---------- Health logs: anonymous error reports so problems can be found and fixed (no names, no answers, no study data) ---------- */
 const HL={url:'https://gsszlmvuxmdpunyidgpk.supabase.co',key:'sb_publishable_64vuQTrtyEbzrjPMH5PYnw_NFJtLM8Y',q:[],seen:{},cr:[]};
 const DEV=(()=>{try{let d=localStorage.getItem('padippu.dev');if(!/^[a-z0-9]{10,24}$/.test(d||'')){d=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');localStorage.setItem('padippu.dev',d)}return d}catch(e){return 'nostorage00'}})();
@@ -76,7 +76,7 @@ const W={
  exLeft:['இன்னும் {n} நாள்','{n} days left'],exTom:['நாளை தேர்வு!','Exam tomorrow!'],exToday:['இன்று தேர்வு! வாழ்த்துகள் 🌟','Exam today! All the best 🌟'],exPast:['தேர்வு முடிந்தது. அடுத்த தேர்வு நாளை அமைக்கலாம்.','The exam is over. You can set your next exam date.'],
  exFar:['நிதானமாக, ஆனால் தினமும் கொஞ்சம். ஒவ்வொரு நாளும் சேரும்.','Calm and steady: a little every day adds up.'],exMid:['வாரம் ஒரு மாதிரித் தேர்வு எழுதுங்கள்; தவறியவற்றைத் திருப்புங்கள்.','One mock test a week, and revise what you missed.'],
  exNear:['இப்போ புதியது வேண்டாம்: மாதிரித் தேர்வு + திருப்புதல் மட்டும்.','No new topics now: mock tests and revision only.'],exWk:['இந்த வாரம்: {n} வினாக்கள்','This week: {n} questions'],
- nav:[['இன்று','தேர்வு','அட்டவணை','அமைப்பு'],['Today','Test','Schedule','Settings']],
+ nav:[['இன்று','தேர்வு','ஆட்டம்','திட்டம்','அமைப்பு'],['Today','Test','Play','Schedule','Settings']],
  teacher:['டீச்சர்','Teacher'],strict:['(கண்டிப்பா)','(strict)'],
  sit:['உட்காரு – 2 நிமிஷம் மட்டும்','Sit down – just 2 minutes'],
  mins:['நிமிடம்','minutes'],glasses:['டம்ளர்','glasses'],streak:['நாள் தொடர்ச்சி','day streak'],
@@ -723,6 +723,7 @@ function vToday(){
  <div class="sec stack">
  ${taskCard()}
  ${examCard()}
+ ${gmCard()}
  ${mkCard(1)}
  ${mtToday()}
  </div>
@@ -913,6 +914,124 @@ async function gtStart(mode){const sel=GTS();await Promise.all([loadTN(),ensureS
  p=mode==='ex'?p.slice(0,Math.min(F.n||20,p.length)):p.slice(0,200);
  qz=mkQz(mode,p,F.sp);qz.items.forEach(x=>{if(x.q.p)x.opts=x.q.o.map((t,j)=>({t,c:j===x.q.a}))});   // TNPSC: keep the paper's A–D order
  qz.fk='b:'+sel.slice().sort().join('+');qz.xname=sel.length===1&&TN.gt.find(t=>t.id===sel[0])?TN.gt.find(t=>t.id===sel[0]).nm[EN()?1:0]:L('gtName',{n:sel.length});render();scrollTo(0,0)}
+// ---- கோலம் வரைவோம் / Draw the Kolam (game, v2.17.0) – design: ops/game/DESIGN.md
+Object.assign(W,{
+ gmTab:['விளையாடு','Play'],gmT:['கோலம் வரைவோம்','Draw the Kolam'],
+ gmSub:['ஒவ்வொரு சுற்றும் உங்கள் கோலத்தில் ஒரு கோடு.','Every round draws a line in your kolam.'],
+ gmPts:['புள்ளி','pulli'],gmToday:['இன்று {a} / {g} புள்ளி','Today {a} / {g} pulli'],gmTot:['மொத்தம் {n} புள்ளி','{n} pulli in all'],
+ gmGoalQ:['தினமும் எத்தனை புள்ளி இலக்கு?','How many pulli a day?'],gmGoalH:['பிறகு எப்போது வேண்டுமானாலும் மாற்றலாம்.','You can change it any time.'],
+ gmG30:['எளிது','Easy'],gmG60:['வழக்கம்','Regular'],gmG120:['தீவிரம்','Serious'],gmG200:['முழு வேகம்','Intense'],
+ gmGoalCh:['இலக்கு: {g}','Goal: {g}'],gmSndOn:['🔊 ஒலி','🔊 Sound'],gmSndOff:['🔇 ஒலி இல்லை','🔇 Sound off'],
+ gmUnitDone:['கோலம் நிறைவு!','Kolam complete!'],gmUnitN:['{a}/{n} தலைப்புகள்','{a}/{n} topics'],
+ gmLocked:['இந்தத் தலைப்பு இன்னும் திறக்கவில்லை','This topic is not open yet'],
+ gmJumpH:['முந்தைய தலைப்பில் ஒரு சுற்றை முடித்தால் இது திறக்கும். அல்லது இப்போதே தாண்டும் சுற்று: 5-ல் 4 முதல் முயற்சியில் சரி என்றால் உடனே திறக்கும்.','It opens when you pass a round of the topic before it. Or try a jump round now: 4 of 5 right on the first try opens it straight away.'],
+ gmJump:['⚡ தாண்டும் சுற்று','⚡ Jump round'],gmPlay:['விளையாடு','Play'],gmNow:['இங்கே தொடங்கு','Start here'],
+ gmRedo:['🔁 மீண்டும் ஒரு முறை','🔁 One more try'],gmCombo:['🔥 தொடர் வெற்றி! +5','🔥 Combo! +5'],
+ gmRound:['சுற்று முடிந்தது','Round complete'],gmFirst:['முதல் முயற்சியில் {s}/{n} சரி','{s}/{n} right on the first try'],
+ gmUp:['புதிய கோடு வரைந்தீர்கள்! நிலை {l}/3','You drew a new line! Level {l}/3'],gmMast:['இந்தத் தலைப்பு முழுமை ✓','Topic mastered ✓'],
+ gmPassNo:['கோடு வரைய 5-ல் 3 முதல் முயற்சியில் சரி வேண்டும். இன்னொரு சுற்று?','3 of 5 right on the first try draws a line. One more round?'],
+ gmJumpOk:['⚡ தாண்டிவிட்டீர்கள்! தலைப்பு திறந்தது','⚡ Jumped! Topic opened'],gmJumpNo:['தாண்டுவதற்கு 4 வேண்டும். பரவாயில்லை, பயிற்சி ஆனது!','A jump needs 4. No problem, that was good practice!'],
+ gmNext:['🔓 திறந்தது: {t}','🔓 Opened: {t}'],gmGoalHit:['🎉 இன்றைய இலக்கு நிறைவு!','🎉 Daily goal reached!'],
+ gmAgain:['இன்னொரு சுற்று','Another round'],gmBack:['கோலத்துக்குத் திரும்பு','Back to the kolam'],
+ gmCard:['கோலம் வரைவோம்','Draw the Kolam'],gmCardGo:['தொடருங்கள்','Continue'],
+ gmFew:['மேலும் தலைப்புகள் வினாக்கள் சேர்ந்ததும் தோன்றும்.','More topics appear as questions are added.'],
+ gmHow:['எப்படி விளையாடுவது?','How to play'],
+ gmHowT:['ஒரு சுற்று = 5 வினா. தவறியவை சுற்றின் கடைசியில் மீண்டும் வரும். முதல் முயற்சியில் சரி = 10 புள்ளி, மறுமுயற்சியில் = 5, தொடர்ந்து 3 சரி = +5. 5-ல் 3 முதல் முயற்சியில் சரி என்றால் அந்தப் புள்ளியைச் சுற்றி ஒரு கோடு வரையும் (3 கோடுகள் = முழுமை). ஒரு தலைப்பில் கோடு வந்ததும் அடுத்தது திறக்கும்.','A round is 5 questions; wrong ones come back at the end. First-try right = 10 pulli, on a retry = 5, 3 in a row = +5. 3 of 5 right on the first try draws a line around that dot (3 lines = mastered). A line on one topic opens the next.'],
+ sudar:['சுடர் சொல்கிறது','Sudar says'],
+ sd0:['வாங்க! இன்று முதல் கோடு போடலாமா?','Welcome! Shall we draw today\'s first line?'],
+ sd1:['சுடர் எரியத் தொடங்கியது. இன்னும் கொஞ்சம்!','The flame is lit. A little more!'],
+ sd2:['பாதி வழி வந்துவிட்டீர்கள். அருமை!','Halfway there. Lovely!'],
+ sd3:['இலக்கு நிறைவு! சுடர் ஒளிர்கிறது ✨','Goal done! The flame is glowing ✨'],
+ sdR1:['முதல் முயற்சியிலேயே நிறைய சரி. சூப்பர்!','So many right on the first try. Super!'],
+ sdR2:['தவறியதை மீண்டும் சரி செய்தீர்கள். அதுதான் கற்றல்!','You fixed your mistakes. That is learning!'],
+ sdR3:['ஒவ்வொரு சுற்றும் நினைவை வலுவாக்கும். தொடருங்கள்!','Every round makes memory stronger. Keep going!']});
+const GM=()=>st.game||(st.game={pts:0,lv:{},d:{},goal:0,snd:1});
+const GMN=5,GMMIN=15,GMGOALS=[30,60,120,200];
+const gmToday=()=>GM().d[dk()]||0;
+function gmPool(){const c={};const add=q=>{if(q.st&&!q.h)(c[q.st]=c[q.st]||[]).push(q)};if(TN)TN.q.forEach(add);(Q||[]).forEach(add);return c}
+function gmUnits(){if(!TN||!TN.gt)return [];const c=gmPool(),ord=u=>u===0?99:u;
+ return TN.gu.slice().sort((a,b)=>ord(a.u)-ord(b.u)).map(u=>({u:u.u,nm:u.nm,ts:TN.gt.filter(t=>t.u===u.u&&(c[t.id]||[]).length>=GMMIN).map(t=>({...t,qs:c[t.id]}))})).filter(u=>u.ts.length)}
+const gmSeq=()=>gmUnits().flatMap(u=>u.ts);
+function gmOpen(id,seq=gmSeq()){const i=seq.findIndex(t=>t.id===id),L1=k=>(GM().lv[k]||0)>=1;return i===0||L1(id)||(i>0&&L1(seq[i-1].id))}
+function gmNextId(seq=gmSeq()){return (seq.find(t=>gmOpen(t.id,seq)&&!(GM().lv[t.id]>=1))||seq.find(t=>(GM().lv[t.id]||0)<3)||{}).id}
+let gac=null;
+function gmSnd(k){if(!GM().snd)return;try{gac=gac||ac||new (window.AudioContext||window.webkitAudioContext)();gac.resume&&gac.resume();
+ const notes=k==='ok'?[[660,0],[880,.09]]:k==='bad'?[[220,0]]:k==='combo'?[[660,0],[880,.07],[1100,.14]]:[[523,0],[659,.12],[784,.24],[1046,.36]];
+ for(const [f,t] of notes){const o=gac.createOscillator(),g=gac.createGain(),s=gac.currentTime+t;o.type=k==='bad'?'triangle':'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(k==='bad'?.12:.18,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+(k==='bad'?.35:.25));o.connect(g).connect(gac.destination);o.start(s);o.stop(s+.4)}}catch(e){}}
+// Sudar: a kuthu-vilakku whose flame glows with the day's progress (0..1)
+let sdN=0;function sudar(p,sz=64){p=Math.max(0,Math.min(1,p));const gid='sdg'+(++sdN);const fh=14+p*12,gl=.15+p*.55;
+ return `<svg class="sudar" width="${sz}" height="${sz*1.35}" viewBox="0 0 60 81" aria-hidden="true"><defs><radialGradient id="${gid}"><stop offset="0" stop-color="#ffd76a" stop-opacity="${gl}"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient></defs>
+ <circle cx="30" cy="${30-fh/2}" r="${16+p*10}" fill="url(#${gid})"/>
+ <path class="fl" d="M30 ${34-fh} C${36+p*2} ${30-fh/2} 36 31 30 35 C24 31 ${24-p*2} ${30-fh/2} 30 ${34-fh}Z" fill="#ff9f1c"/><path d="M30 ${36-fh*.6} C33 31 33 32 30 35 C27 32 27 31 30 ${36-fh*.6}Z" fill="#fff3b0"/>
+ <ellipse cx="30" cy="37" rx="15" ry="3.5" fill="#d4a017"/><path d="M15 37 Q30 46 45 37" fill="#b8860b"/>
+ <rect x="27.5" y="42" width="5" height="22" rx="2" fill="#c9971c"/><circle cx="30" cy="52" r="3.5" fill="#d4a017"/>
+ <path d="M17 76 Q30 62 43 76Z" fill="#b8860b"/><rect x="14" y="75" width="32" height="4" rx="2" fill="#c9971c"/></svg>`}
+const sdLine=()=>{const g=GM().goal||60,p=gmToday()/g;return L(p>=1?'sd3':p>=.5?'sd2':p>0?'sd1':'sd0')};
+// one unit's kolam: pulli grid + a loop per level around each topic dot, wave lines between neighbours
+function gmKolam(u,seq,nid){const G=GM(),ts=u.ts,C=3,R=Math.ceil(ts.length/C),H=R*124,cx=i=>50+100*(i%C),cy=i=>48+124*Math.floor(i/C);
+ const lvl=t=>G.lv[t.id]||0,done=ts.every(t=>lvl(t)>=1),full=ts.every(t=>lvl(t)>=3),an=G.anim||{};
+ let s='';for(let y=0;y<=R*2;y++)for(let x=0;x<=6;x++)s+=`<circle cx="${x*50}" cy="${-14+y*62}" r="1.6" class="kp"/>`;
+ ts.forEach((t,i)=>{const x=cx(i),y=cy(i),l=lvl(t),r=30,dr=(k)=>an.id===t.id&&an.lv===k?' draw':'';
+  if(i%C<C-1&&i+1<ts.length&&l>=1&&lvl(ts[i+1])>=1)s+=`<path class="kl kw" d="M${x+r} ${y} q25 -16 ${100-2*r} 0"/>`;
+  if(i+C<ts.length&&l>=1&&lvl(ts[i+C])>=1)s+=`<path class="kl kw" d="M${x} ${y+r} q-16 ${(124-2*r)/2} 0 ${124-2*r}"/>`;
+  if(l>=1)s+=`<path class="kl l1${dr(1)}" pathLength="1" d="M${x} ${y-r} Q${x+r} ${y-r} ${x+r} ${y} Q${x+r} ${y+r} ${x} ${y+r} Q${x-r} ${y+r} ${x-r} ${y} Q${x-r} ${y-r} ${x} ${y-r}Z"/>`;
+  if(l>=2)s+=`<path class="kl l2${dr(2)}" pathLength="1" d="${[[1,1],[1,-1],[-1,-1],[-1,1]].map(([a,b])=>`M${x+a*9} ${y+b*9} q${a*22} ${b*4} ${a*16} ${b*16} q${-a*4} ${b*-22} ${-a*16} ${-b*16}`).join(' ')}"/>`;
+  if(l>=3)s+=`<path class="kl l3${dr(3)}" pathLength="1" d="${Array.from({length:8},(_,k)=>{const a=k*Math.PI/4,b=(k+1)*Math.PI/4,R2=r+7;return `M${(x+R2*Math.cos(a)).toFixed(1)} ${(y+R2*Math.sin(a)).toFixed(1)} A9 9 0 0 1 ${(x+R2*Math.cos(b)).toFixed(1)} ${(y+R2*Math.sin(b)).toFixed(1)}`}).join(' ')}"/>`;
+  if(!l)s+=`<path class="kg" d="M${x} ${y-r} Q${x+r} ${y-r} ${x+r} ${y} Q${x+r} ${y+r} ${x} ${y+r} Q${x-r} ${y+r} ${x-r} ${y} Q${x-r} ${y-r} ${x} ${y-r}Z"/>`;
+  s+=`<circle cx="${x}" cy="${y}" r="${l?7:5.5}" class="kc${l?' on':''}"/>`});
+ const btns=ts.map((t,i)=>{const op=gmOpen(t.id,seq),l=lvl(t),nm=t.nm[EN()?1:0];
+  return `<button class="kd${op?'':' lk'}${t.id===nid?' nx':''}" data-gm="${t.id}" style="left:${(i%C)*33.333}%;top:${Math.floor(i/C)*124/H*100}%;height:${124/H*100}%" aria-label="${esc(nm)} · ${l}/3${op?'':' · '+esc(L('gmLocked'))}">${t.id===nid?`<span class="kn">${L('gmNow')}</span>`:''}<span class="kt">${op?'':'🔒 '}${esc(nm)}</span><span class="kv">${l>=3?'✓':'●'.repeat(l)+'○'.repeat(3-l)}</span></button>`}).join('');
+ return `<div class="kol${done?' done':''}${full?' full':''}" style="aspect-ratio:300/${H}"><svg viewBox="0 0 300 ${H}" aria-hidden="true">${s}</svg>${btns}</div>`}
+function vPlay(){
+ if(qz&&qz.gm)return qz.done?vResult():vQ();
+ if(!TN){loadTN().then(()=>{if((location.hash||'')==='#play')render()});return `${top()}<div class="view"><p class="mute">${L('loadingQ')}</p></div>`}
+ const G=GM(),g=G.goal||60,a=gmToday(),us=gmUnits(),seq=us.flatMap(u=>u.ts),nid=gmNextId(seq);
+ const head=`<section class="hero gmh">${KOLAM}<div class="row" style="flex-wrap:nowrap;gap:12px;align-items:flex-end">${sudar(a/g,58)}<div class="grow"><p class="date">${L('gmTot',{n:G.pts})}</p><h1 style="margin:2px 0">${L('gmT')}</h1><p style="opacity:.9;margin:0">${L('gmSub')}</p></div></div>
+  <div class="gmbar" role="img" aria-label="${esc(L('gmToday',{a,g}))}"><i style="width:${Math.min(100,a/g*100)}%"></i></div><p class="sm" style="margin:6px 0 0;opacity:.95"><b>${L('gmToday',{a,g})}</b></p></section>`;
+ const tip=`<div class="card tch gmsd"><div class="av" aria-hidden="true">🪔</div><div><div class="who">${L('sudar')}</div><div class="bub"><p>${esc(sdLine())}</p></div></div></div>`;
+ const goal=G.goal?'':`<div class="card"><h3 style="margin:0 0 4px">${L('gmGoalQ')}</h3><p class="mute sm" style="margin:0 0 10px">${L('gmGoalH')}</p><div class="gmgl">${GMGOALS.map(v=>`<button data-gmg="${v}"><b>${v}</b><small>${L('gmG'+v)}</small></button>`).join('')}</div></div>`;
+ const kol=us.map(u=>{const n=u.ts.length,d=u.ts.filter(t=>(G.lv[t.id]||0)>=1).length;return `<div class="card kcard${d===n?' done':''}"><div class="row" style="justify-content:space-between;margin-bottom:6px"><h3 style="margin:0">${esc(u.nm[EN()?1:0])}</h3><span class="chip">${d===n?'🌼 '+L('gmUnitDone'):L('gmUnitN',{a:d,n})}</span></div>${gmKolam(u,seq,nid)}</div>`}).join('');
+ G.anim=null;
+ return `${top()}<div class="view">${head}<div class="sec stack">${goal}${tip}${kol}<p class="mute sm" style="text-align:center">${L('gmFew')}</p>
+ <div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap"><button class="ghost" id="gmSnd">${L(G.snd?'gmSndOn':'gmSndOff')}</button>${G.goal?`<button class="ghost" id="gmGoal">🎯 ${L('gmGoalCh',{g:G.goal})}</button>`:''}<button class="ghost" id="gmHow">❔ ${L('gmHow')}</button></div></div></div>`}
+async function gmStart(id,jump){await loadTN();const t=gmSeq().find(x=>x.id===id);if(!t)return;
+ const w=shuffle(t.qs.filter(q=>st.wrong[q.id])),r=shuffle(t.qs.filter(q=>!st.wrong[q.id])),p=w.concat(r).slice(0,GMN);
+ qz=mkQz('pr',p,F.sp);qz.items.forEach(x=>{if(x.q.p)x.opts=x.q.o.map((t,j)=>({t,c:j===x.q.a}))});
+ qz.gm=id;qz.jump=!!jump;qz.g={pts:0,combo:0,first:0};qz.fk='g:'+id;qz.xname=t.nm[EN()?1:0];
+ if(location.hash!=='#play')location.hash='#play';else render();scrollTo(0,0)}
+function gmPick(it){const ok=it.opts[it.pick].c,g=qz.g;
+ if(ok){let p=it.rd?5:10;if(!it.rd)g.first++;g.combo++;if(g.combo%3===0){p+=5;it.cb=1;gmSnd('combo')}else gmSnd('ok');g.pts+=p;it.gp=p}
+ else{g.combo=0;gmSnd('bad');if(qz.items.filter(x=>x.q.id===it.q.id).length<3)qz.items.push({q:it.q,opts:it.q.p?it.opts.map(o=>({...o})):shuffle(it.opts.map(o=>({...o}))),pick:null,rd:1})}}
+function gmQBar(it){return `<div class="gmq"><span>🪔 <b>${qz.g.pts}</b> ${L('gmPts')}</span>${it.rd?`<span class="gmrd">${L('gmRedo')}</span>`:''}${qz.g.combo>=2?`<span>🔥 ${qz.g.combo}</span>`:''}${it.pick!=null&&it.gp?`<span class="gmplus">+${it.gp}${it.cb?' · '+L('gmCombo').replace(' +5',''):''}</span>`:''}</div>`}
+function gmDone(){const G=GM(),g=qz.g,id=qz.gm,seq=gmSeq(),n0=qz.items.filter(x=>!x.rd).length,lv0=G.lv[id]||0,pass=g.first>=Math.ceil(n0*.6);
+ if(qz.jump){if(g.first>=Math.min(4,n0))G.lv[id]=Math.max(lv0,1)}else if(pass&&lv0<3)G.lv[id]=lv0+1;
+ const lv=G.lv[id]||0,up=lv>lv0,k=dk(),b=G.d[k]||0;G.pts+=g.pts;G.d[k]=b+g.pts;const ks=Object.keys(G.d).sort();if(ks.length>60)ks.slice(0,ks.length-60).forEach(x=>delete G.d[x]);
+ let next='',unit=false;if(up&&lv0===0){const i=seq.findIndex(t=>t.id===id),nx=seq[i+1];if(nx&&!(G.lv[nx.id]>=1))next=nx.nm[EN()?1:0];const u=gmUnits().find(u=>u.ts.some(t=>t.id===id));unit=!!u&&u.ts.every(t=>(G.lv[t.id]||0)>=1)}
+ if(up)G.anim={id,lv};qz.gx={pts:g.pts,first:g.first,n0,pass,up,lv,next,unit,jump:qz.jump,goal:!!G.goal&&b<G.goal&&b+g.pts>=G.goal};save();gmSnd('fin')}
+function vGmRes(){const x=qz.gx,G=GM(),g=G.goal||60,a=gmToday(),big=x.up||x.goal||x.unit;
+ const line=x.jump?L(x.up?'gmJumpOk':'gmJumpNo'):x.up?(x.lv>=3?L('gmMast'):L('gmUp',{l:x.lv})):L('gmPassNo');
+ const sd=L(x.first>=x.n0-1?'sdR1':qz.items.some(i=>i.rd&&isOk(i))?'sdR2':'sdR3');
+ return `${top()}<div class="view stack"><div class="card gmres${big?' big':''}" style="text-align:center"><div class="burst" aria-hidden="true">${Array.from({length:14},(_,i)=>`<i style="--a:${i*360/14}deg"></i>`).join('')}</div>
+ ${sudar(a/g,70)}<p class="label" style="margin:6px 0 0">${L('gmRound')} · ${esc(qz.xname||'')}</p><div class="gmbig">+${x.pts} <small>${L('gmPts')}</small></div>
+ <p style="margin:2px 0 8px">${L('gmFirst',{s:x.first,n:x.n0})}</p><p class="gmline"><b>${line}</b></p><p class="kv" style="font-size:20px;letter-spacing:4px">${x.lv>=3?'✓':'●'.repeat(x.lv)+'○'.repeat(3-x.lv)}</p>
+ ${x.next?`<p class="gmline">${L('gmNext',{t:esc(x.next)})}</p>`:''}${x.unit?`<p class="gmline">🌼 ${L('gmUnitDone')}</p>`:''}${x.goal?`<p class="gmline">${L('gmGoalHit')}</p>`:''}
+ <div class="gmbar sm2"><i style="width:${Math.min(100,a/g*100)}%"></i></div><p class="mute sm" style="margin:4px 0 12px">${L('gmToday',{a,g})}</p>
+ <button class="pri" id="gmAgain" style="width:100%">${ic('redo',18)} ${L('gmAgain')}</button><button id="gmBack" style="width:100%;margin-top:8px">${L('gmBack')}</button></div>
+ <div class="card tch"><div class="av" aria-hidden="true">🪔</div><div><div class="who">${L('sudar')}</div><div class="bub"><p>${esc(sd)}</p></div></div></div>
+ ${rvList()}</div>`}
+function gmCard(){const G=GM();if(!G.goal&&!G.pts)return `<div class="card" style="padding:4px 12px"><button class="trow" id="gmOpen"><span>🪔 <b>${L('gmCard')}</b> · ${L('gmSub')}</span>${ic('right',16)}</button></div>`;
+ const g=G.goal||60,a=gmToday();return `<div class="card" style="padding:10px 12px"><button class="trow" id="gmOpen" style="align-items:center"><span class="row" style="gap:10px;flex-wrap:nowrap">${sudar(a/g,30)}<span><b>${L('gmCard')}</b><br><span class="mute sm">${L('gmToday',{a,g})}</span></span></span><span class="chip">${a>=g?'✨':L('gmCardGo')}</span></button></div>`}
+function gmClick(b,id,d){
+ if(d.gm){const seq=gmSeq();if(gmOpen(d.gm,seq)){gmStart(d.gm);return true}
+  const t=seq.find(x=>x.id===d.gm);sheet(`<div class="scrim" data-close="1"></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="gmJ"><div class="in"><div class="grab"></div><h3 id="gmJ">🔒 ${esc(t?t.nm[EN()?1:0]:'')}</h3><p class="mute">${L('gmJumpH')}</p><button class="pri" data-gmj="${d.gm}" style="width:100%;margin-top:10px">${L('gmJump')}</button><button data-close="1" style="width:100%;margin-top:8px">${L('back')}</button></div></div>`);return true}
+ if(d.gmj){unsheet();gmStart(d.gmj,1);return true}
+ if(d.gmg){GM().goal=+d.gmg;save();render();return true}
+ if(id==='gmGoal'){const G=GM(),i=GMGOALS.indexOf(G.goal);G.goal=GMGOALS[(i+1)%GMGOALS.length];save();render();toast('🎯 '+G.goal+' '+L('gmPts'));return true}
+ if(id==='gmSnd'){const G=GM();G.snd=G.snd?0:1;save();render();if(G.snd)gmSnd('ok');return true}
+ if(id==='gmHow'){sheet(`<div class="scrim" data-close="1"></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="gmH"><div class="in"><div class="grab"></div><h3 id="gmH">❔ ${L('gmHow')}</h3><p>${L('gmHowT')}</p><button class="pri" data-close="1" style="width:100%;margin-top:10px">OK</button></div></div>`);return true}
+ if(id==='gmAgain'&&qz&&qz.gm){gmStart(qz.gm);return true}
+ if(id==='gmBack'||id==='gmOpen'){qz=qz&&qz.gm?null:qz;if(location.hash!=='#play')location.hash='#play';else render();scrollTo(0,0);return true}
+ return false}
 async function tnStart(kind,id){await loadTN();if(!TN)return toast(L('noQ'));let p,name,mode;
  if(kind==='p'){p=TN.q.filter(q=>q.p===id).sort((a,b)=>a.n-b.n);mode='ex';name=tnNm(TN.byP[id])}
  else{const t=TN.topics.find(x=>x.id===id);p=shuffle(TN.q.filter(q=>q.tp.includes(id)));mode='pr';name=t?t.nm[EN()?1:0]:''}
@@ -966,6 +1085,7 @@ function vQ(){
  const ok=shown&&it.opts[it.pick].c;
  return `<div class="view"><div class="qtop"><button id="quit" aria-label="${L('quit')}">${ic('x',20)}</button><button id="tsGo" class="tsb" aria-label="${esc(L('tsBtn'))}">அ<sup>${({xs:'−−',ss:'−',s:'',m:'+',l:'++'})[tsK()]}</sup></button><button id="bmGo" class="tsb bmk${BM()[it.q.id]?' on':''}" aria-label="${esc(L('bmBtn'))}" aria-pressed="${!!BM()[it.q.id]}">${ic('star',20)}</button><div class="bar"><i style="width:${(qz.i+(it.pick!=null?1:0))/n*100}%"></i></div>${ex?`<span class="chip" id="clock">${ic('timer',14).replace('class="ic"','class="ic" style="display:inline;vertical-align:-2px"')} ${pad(Math.floor(left/60000))}:${pad(Math.floor(left/1000)%60)}</span>`:`<span class="chip">${qz.i+1}/${n}</span>`}</div>
  <p class="label" style="margin-left:0">${qMeta(it.q)}${ex?' · '+(qz.i+1)+'/'+n:''}</p>
+ ${qz.gm?gmQBar(it):''}
  <p class="qs${it.q.p?' pl':''}">${esc(it.q.q)}</p>
  ${it.opts.map((o,j)=>{const c=shown?(o.c?'ok':(it.pick===j?'bad':'')):(it.pick===j?'sel':'');return `<button class="opt ${c}" data-o="${j}" ${shown?'disabled':''}><span class="k">${ab[j]}</span><span>${esc(o.t)}</span>${c==='ok'?ic('check',20):c==='bad'?ic('x',20):'<span></span>'}</button>`}).join('')}
  ${ex||!shown?`<div class="qnav${ex?' x3':''}">${qz.i?`<button id="prev" aria-label="${L('prev')}">${ic('left',20)}</button>`:'<span></span>'}${ex?`<button id="mapGo" class="mapb" aria-label="${esc(L('mapBtn'))}">${ic('grid',18)} <b>${qz.items.filter(x=>x.pick!=null).length}</b>/${n}</button>`:''}${last?`<button class="pri" id="fin">${L('fin')}</button>`:`<button class="pri" id="nx" ${ex||it.pick!=null?'':'disabled style="opacity:.5"'}>${L('nx')}</button>`}</div>`:''}
@@ -973,15 +1093,15 @@ function vQ(){
 }
 const isOk=x=>x.pick!=null&&x.opts[x.pick].c;
 function finish(){qz.done=true;qz.secs=Math.round((Date.now()-(qz.t0||Date.now()))/1e3);const ans2=qz.items.filter(x=>x.pick!=null),s=qz.items.filter(isOk).length;
- for(const x of ans2){if(isOk(x))delete st.wrong[x.q.id];else st.wrong[x.q.id]=(st.wrong[x.q.id]||0)+1;srsMark(x.q.id,isOk(x));mstMark(x.q,isOk(x))}
+ for(const x of ans2)if(!x.rd){if(isOk(x))delete st.wrong[x.q.id];else st.wrong[x.q.id]=(st.wrong[x.q.id]||0)+1;srsMark(x.q.id,isOk(x));mstMark(x.q,isOk(x))}
  if(qz.mode==='ex')for(const x of qz.items)if(x.pick==null){st.wrong[x.q.id]=(st.wrong[x.q.id]||0)+1;srsMark(x.q.id,false);mstMark(x.q,false)}
  const n=qz.mode==='ex'?qz.items.length:Math.max(1,ans2.length);
- st.hist.push({d:dk(),mode:qz.mk?'mk':qz.mode,s,n});{const k=attKey(qz);if(k&&n){const A=ATT(),a=A[k]||(A[k]=[]),pv=a[a.length-1];qz.att={k,no:a.length+1,pv};a.push({d:dk(),at:hm(),s,n,t:qz.secs||0});if(a.length>40)a.splice(0,a.length-40)}}if(qz.mk&&!MK().r[qz.mk]){const pv=mkPrev(qz.mk),best=Math.max(-1,...Object.values(MK().r).map(r=>r.s/r.n));MK().r[qz.mk]={s,n,secs:Math.round((Date.now()-qz.t0)/1e3),pend:1};qz.mkPB=pv&&s/n>best;setTimeout(()=>mkSync(qz&&qz.mk||mkWk()),0)}if(qz.tn&&n){const b=TB()[qz.tn];if(!b||s/n>b.s/b.n){if(b)qz.pb=true;TB()[qz.tn]={s,n,d:dk()}}}if(qz.xid){const r=day().xr||(day().xr={});r[qz.xid]={s,n,p:Math.round(s/n*100),at:hm()}}if(qz.task){st.tasks=st.tasks||{};st.tasks[qz.task]={s,n,d:dk()}}day().tests++;day().min+=Math.min(30,Math.ceil(ans2.length*0.75));save();qz.score=s;qz.n=n;
+ st.hist.push({d:dk(),mode:qz.mk?'mk':qz.mode,s,n});{const k=attKey(qz);if(k&&n){const A=ATT(),a=A[k]||(A[k]=[]),pv=a[a.length-1];qz.att={k,no:a.length+1,pv};a.push({d:dk(),at:hm(),s,n,t:qz.secs||0});if(a.length>40)a.splice(0,a.length-40)}}if(qz.mk&&!MK().r[qz.mk]){const pv=mkPrev(qz.mk),best=Math.max(-1,...Object.values(MK().r).map(r=>r.s/r.n));MK().r[qz.mk]={s,n,secs:Math.round((Date.now()-qz.t0)/1e3),pend:1};qz.mkPB=pv&&s/n>best;setTimeout(()=>mkSync(qz&&qz.mk||mkWk()),0)}if(qz.tn&&n){const b=TB()[qz.tn];if(!b||s/n>b.s/b.n){if(b)qz.pb=true;TB()[qz.tn]={s,n,d:dk()}}}if(qz.xid){const r=day().xr||(day().xr={});r[qz.xid]={s,n,p:Math.round(s/n*100),at:hm()}}if(qz.task){st.tasks=st.tasks||{};st.tasks[qz.task]={s,n,d:dk()}}day().tests++;day().min+=Math.min(30,Math.ceil(ans2.length*0.75));save();qz.score=s;qz.n=n;if(qz.gm){gmDone();if(typeof mtDirty==='function')mtDirty();return render()}
  const p=Math.round(s/n*100),nm=nmc();
  say(p>=90?`${nm} அருமை! ${n}-க்கு ${s}. சூப்பர்!`:p>=70?`${nm} நல்ல முயற்சி. ${n}-க்கு ${s}. தவறியதை மறுபடி பாருங்க.`:`${nm} ${n}-க்கு ${s} தான். பாடத்தை ஒரு தடவை படிச்சிட்டு மறுபடி எழுதுங்க.`,
      p>=90?`${nm} excellent! ${s} out of ${n}.`:p>=70?`${nm} good effort. ${s} out of ${n}. Review the wrong ones.`:`${nm} only ${s} out of ${n}. Read the lesson once and try again.`);
  if(typeof mtDirty==='function')mtDirty();render()}
-function vResult(){const s=qz.score,n=qz.n,p=Math.round(s/n*100),C=2*Math.PI*70,col=p>=70?'var(--ok)':'var(--acc)';
+function vResult(){if(qz.gm&&qz.gx)return vGmRes();const s=qz.score,n=qz.n,p=Math.round(s/n*100),C=2*Math.PI*70,col=p>=70?'var(--ok)':'var(--acc)';
  const wrong=qz.items.filter(x=>x.pick!=null||qz.mode==='ex').filter(x=>!isOk(x));
  return `${top()}<div class="view stack"><button class="ghost bkb" id="rsBack">${ic('left',18)} ${L('toTests')}</button>
  <div class="card" style="text-align:center"><div class="score"><svg width="170" height="170" viewBox="0 0 170 170"><circle cx="85" cy="85" r="70" fill="none" stroke="var(--line)" stroke-width="13"/><circle class="arc" cx="85" cy="85" r="70" fill="none" stroke="${col}" stroke-width="13" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-s/n)}" transform="rotate(-90 85 85)"/><text x="85" y="88" text-anchor="middle" font-family="Catamaran" font-weight="800" font-size="40" fill="var(--ink)">${s}/${n}</text><text x="85" y="112" text-anchor="middle" font-family="Inter" font-size="13" fill="var(--mute)">${p}%</text></svg></div>
@@ -1279,7 +1399,7 @@ function tplSheet(fromOb){
 function smSeg(){return `<div class="seg3" role="group" aria-label="${esc(L('smT'))}">${[['voice','smVoice','smVoiceD'],['beep','smBeep','smBeepD'],['mute','smMute','smMuteD']].map(([k,a,b])=>`<button data-sm="${k}" aria-pressed="${SM()===k}"><span>${L(a)}</span><small style="font-size:11px;font-weight:500">${L(b)}</small></button>`).join('')}</div>`}
 function notifBtn(){const p=('Notification' in window)?Notification.permission:'denied';return p==='granted'?`<p class="sm" style="margin-top:10px">${L('allowedN')}</p>`:p==='denied'?`<p class="mute sm" style="margin-top:10px">${L('deniedN')}</p>`:`<button id="nPerm" style="width:100%;margin-top:10px">${L('allowN')}</button>`}
 function vSet(){const s=st.settings;
- return `${top()}<div class="view"><h1 style="margin:6px 0 16px">${L('nav')[3]}</h1>
+ return `${top()}<div class="view"><h1 style="margin:6px 0 16px">${L('nav')[4]}</h1>
  <div class="stack">${cloudCard()}${mtSetCard()}${upCard()}${installCard(false)}
  <button class="card" id="shareApp" style="width:100%;text-align:left;display:flex;gap:12px;align-items:center"><span class="mi" style="width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--okSoft);color:var(--ok);flex:none">${ic('send',20)}</span><span style="flex:1"><b>${L('shareAppT')}</b><br><span class="mute sm">${L('shareAppP')}</span></span>${ic('right',18)}</button>
  <div class="card" id="tsCard"><h2 class="h3" style="margin-bottom:4px">${L('tsT')}</h2><p class="mute sm" style="margin-bottom:10px">${L('tsP')}</p><div class="seg3 seg5" role="group" aria-label="${esc(L('tsT'))}">${TSO.map(k=>`<button data-ts="${k}" aria-pressed="${tsK()===k}"><span style="font:800 ${Math.round(17*TS[k])}px var(--fd)">அ</span><small>${L('ts'+k.toUpperCase())}</small></button>`).join('')}</div><p class="qs tsd" style="margin:12px 0 0">${L('tsDemo')}</p></div>
@@ -1408,7 +1528,7 @@ Object.assign(W,{
  mNew:['{n} புதிய செய்தி','{n} new messages'],mNotT:['{n}: புதிய செய்தி','{n}: new message'],tNotT:['கவனிக்க: {t}','Needs attention: {t}']
 });
 IP.users='<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.9.7 3.1 2.4 3.5 5.2"/>';
-IP.mic='<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>';
+IP.kolam='<path d="M12 3.5Q20.5 3.5 20.5 12Q20.5 20.5 12 20.5Q3.5 20.5 3.5 12Q3.5 3.5 12 3.5Z"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="7" cy="7" r=".6" fill="currentColor"/><circle cx="17" cy="7" r=".6" fill="currentColor"/><circle cx="7" cy="17" r=".6" fill="currentColor"/><circle cx="17" cy="17" r=".6" fill="currentColor"/>';IP.mic='<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>';
 const MT=()=>{const c=C();if(!c.mt||c.mt.v!==2)c.mt={v:2,links:[],msgs:[],inv:[],sums:{},al:{},max:0,known:null,newL:{}};return c.mt};
 /* Everything another person can write (links, messages, summaries) is cleaned here: numbers become numbers, text is cut to length,
    dates and voice paths must match a pattern. Templates still escape text with esc(). */
@@ -1646,7 +1766,7 @@ Object.assign(W,{
  mAll:['எல்லாம் பார்','See all'],mNoNew:['புதிய செய்தி இல்லை','No new messages'],
  fltT:['என்ன படிக்கப் போறீங்க','What you\'ll study'],fltCh:['மாற்று','Change'],fltDone:['முடிந்தது','Done'],exOpt:['தேர்வு அமைப்பு','Exam settings']
 });
-const views={today:vToday,test:vTest,plan:vPlan,settings:vSet,mentors:vMentors,teach:vTeach},NI=['home','quiz','cal','set'];
+const views={today:vToday,test:vTest,play:vPlay,plan:vPlan,settings:vSet,mentors:vMentors,teach:vTeach},NI=['home','quiz','kolam','cal','set'];
 function helpSheet(){sheet(`<div class="scrim" data-close="1"></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="hlH"><div class="in"><div class="grab"></div><h3 id="hlH">${L('hlSh')}</h3>
  <textarea id="hlTx" rows="5" maxlength="600" placeholder="${esc(L('hlPh'))}" style="width:100%;margin:12px 0 8px"></textarea>
  <input id="hlCt" maxlength="120" placeholder="${esc(L('hlC'))}" style="width:100%" autocomplete="email">
@@ -1659,7 +1779,7 @@ function helpSend(){const t=($('hlTx').value||'').trim(),c=($('hlCt').value||'')
 function render(){const r=(location.hash||'#today').slice(1),v=views[r]?r:'today',en=EN();if(render.lv!==v){render.lv=v;crumb('view '+v)}
  document.documentElement.lang=en?'en':'ta';tsApply();document.title=L('app');
  document.querySelectorAll('nav a').forEach((a,i)=>{a.innerHTML=ic(NI[i],22)+'<span>'+L('nav')[i]+'</span>';a.toggleAttribute('aria-current',a.hash==='#'+v)});
- $('nav').style.display=qz&&!qz.done&&v==='test'?'none':'';
+ $('nav').style.display=qz&&!qz.done&&(v==='test'||v==='play')?'none':'';
  render.wk=winKey();$('app').innerHTML=winBar()+views[v]();if(hf)hfStatus();navGuard();
  if(!(qz&&!qz.done)&&notify.q&&notify.q.length){const q=notify.q;notify.q=[];q.forEach(a=>notify(...a))}
  if(!(qz&&!qz.done)&&alertSheet.q){const a=alertSheet.q;alertSheet.q=null;setTimeout(()=>alertSheet(a),400)}}
@@ -1670,7 +1790,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sheet').classLis
 document.addEventListener('click',async e=>{
  const lb=e.target.closest('.lb[data-ed]');if(lb)return editSheet(lb.dataset.ed);
  const sc=e.target.closest('[data-close]');if(sc)return unsheet();
- const b=e.target.closest('button');if(!b)return;const id=b.id,t=day(),d=b.dataset;crumb('tap '+(id||Object.keys(d).map(k=>k+'='+String(d[k]).slice(0,12)).join(',')||b.className.slice(0,20)));
+ const b=e.target.closest('button');if(!b)return;const id=b.id,t=day(),d=b.dataset;crumb('tap '+(id||Object.keys(d).map(k=>k+'='+String(d[k]).slice(0,12)).join(',')||b.className.slice(0,20)));if(gmClick(b,id,d))return;
  if(id==='winHere'){WIN.f=true;winClaim();toast(L('winHere')+' ✔');return render()}if(id==='winX'){sessionStorage.setItem('padippu.instX','1');return render()}
  if(id==='rsBack'){qz=null;return render()}if(id==='goBack'){location.hash='#today';return}
  if(id==='hlGo')return helpSheet();if(id==='hlSend')return helpSend();if(id==='hlTog'){st.settings.noLog=!st.settings.noLog;save();return render()}
@@ -1748,7 +1868,7 @@ document.addEventListener('click',async e=>{
  if(d.rvf!=null&&qz){qz.rvf=d.rvf;return render()}
  if(id==='mapGo'&&qz)return mapSheet();if(d.qj!=null&&qz&&!qz.done){unsheet();qz.i=+d.qj;scrollTo(0,0);return render()}
  if(id==='exSub'&&qz&&!qz.done){unsheet();finish();return scrollTo(0,0)}if(id==='exLeave'&&qz&&!qz.done){unsheet();qz=null;return render()}
- if(d.o!=null&&qz){const it=qz.items[qz.i];if(qz.mode!=='ex'&&it.pick!=null)return;it.pick=+d.o;return render()}
+ if(d.o!=null&&qz){const it=qz.items[qz.i];if(qz.mode!=='ex'&&it.pick!=null)return;it.pick=+d.o;if(qz.gm)gmPick(it);return render()}
  if(id==='nx'){if(qz.mode!=='ex'&&qz.items[qz.i].pick==null)return;qz.i++;scrollTo(0,0);return render()}if(id==='prev'){qz.i--;return render()}
  if(id==='fin'){finish();return scrollTo(0,0)}if(id==='quit'&&qz&&!qz.done&&(qz.items.some(x=>x.pick!=null)||qz.mk))return exitSheet();if(id==='quit'||id==='again'){qz=null;return render()}
  // schedule
