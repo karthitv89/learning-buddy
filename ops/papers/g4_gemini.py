@@ -43,6 +43,10 @@ For each question return:
   "fig": true if the question needs a picture, diagram, figure, map or table that cannot be written as text, else false,
   "u": one syllabus unit id from this list:
 {units}
+  Unit guidance: anything on Thirukkural / Thiruvalluvar, Tamil literature, Tamil Nadu history, Tamil social
+  reformers and Tamil Nadu's role in the freedom struggle -> gs.u6 (not gs.u3); Tamil Nadu welfare schemes,
+  economy and administration -> gs.u5; number series, puzzles, dice, blood relations, coding, analogies -> apt.u2;
+  calculations (percentage, HCF/LCM, ratio, interest, area, volume, time and work, simplification) -> apt.u1.
   "ca": true if it is a current-affairs question (an event, award, scheme or appointment of a particular year), else false.
 Do NOT give the answer. Keep Tamil in Tamil script. Write maths with plain characters (x^2, sqrt(3), 3/4).
 Reply JSON only: {{"q": [ ... ]}}"""
