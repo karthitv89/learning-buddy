@@ -1,0 +1,39 @@
+# Study Buddy game – "கோலம் வரைவோம் / Draw the Kolam" (decided with the owner 2026-12-15)
+
+Own identity, built from Tamil culture. It must NOT look like Duolingo or any other app: no winding path of round
+buttons, no owl/green bird, no hearts, no gems, no league look-alike. Generic ideas only (points, daily goal, streak, levels).
+
+## Concept
+- The General Tamil syllabus becomes kolams. Each unit (I–VII, plus "old syllabus") is one kolam: a grid of pulli dots.
+- Each topic is one big dot of that kolam. Passing rounds draws the kolam lines around that dot (3 levels = 3 rings of lines).
+- A unit's kolam completes when every topic has level ≥1; full colour when all are at 3 → the learner's progress is their own artwork.
+- Points are called புள்ளி (pulli) – a natural word in kolam, not "XP".
+
+## Rounds
+- 5 questions from the topic (past TNPSC + school-book questions with that topic label; wrong-before questions first).
+- Answer shown after each; wrong ones come back at the end of the round until right ("redo"). No lives, no penalty.
+- Points: first try right 10, right on redo 5, combo: 3 right in a row +5 with a short "🔥 combo" flash.
+- Pass = 3 of 5 right on the first try → +1 level for the topic (max 3, then ✓ mastered; still playable for points).
+
+## Unlock
+- Step by step: the next topic opens when the current one has level 1.
+- "Jump ahead": a locked topic can be tried; 4/5 first-try opens it directly.
+- Topics show only when they have 15+ questions (more appear after the school-book labels).
+
+## Rewards
+- Daily goal in புள்ளி, the learner picks the first time: Easy 30 / Regular 60 / Serious 120 / Intense 200 (changeable).
+- One streak: reaching the daily goal counts as a study day in the app's existing streak (no second streak).
+- Celebrations: dot-burst animation when a round passes, a level is earned, a kolam completes or the goal is hit.
+- Soft sounds for right / wrong / finish (Web Audio, generated – no sound files), with an on/off switch.
+- Cheer character: சுடர் (Sudar), a small kuthu-vilakku flame that glows brighter with the day's progress and gives short
+  cheers/tips (original drawing; a bird mascot was avoided to stay clear of Duolingo).
+
+## Place
+- New 5th bottom tab "விளையாடு / Play" with the kolams; a small "today's புள்ளி" card on Today.
+
+## Later (version 2)
+- Friends / mentor-group weekly league (new lb_ table in Supabase, RLS).
+- General Studies kolams once the Group 4 GS papers are in.
+
+## Storage
+- `st.game = {pts, lv:{topicId:0..3}, d:{date:pts}, goal, snd}` inside `padippu.v1` (old data untouched).
