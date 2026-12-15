@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.17.0';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.18.0';
 /* ---------- Health logs: anonymous error reports so problems can be found and fixed (no names, no answers, no study data) ---------- */
 const HL={url:'https://gsszlmvuxmdpunyidgpk.supabase.co',key:'sb_publishable_64vuQTrtyEbzrjPMH5PYnw_NFJtLM8Y',q:[],seen:{},cr:[]};
 const DEV=(()=>{try{let d=localStorage.getItem('padippu.dev');if(!/^[a-z0-9]{10,24}$/.test(d||'')){d=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');localStorage.setItem('padippu.dev',d)}return d}catch(e){return 'nostorage00'}})();
@@ -982,6 +982,7 @@ function gmKolam(u,seq,nid){const G=GM(),ts=u.ts,C=3,R=Math.ceil(ts.length/C),H=
  const btns=ts.map((t,i)=>{const op=gmOpen(t.id,seq),l=lvl(t),nm=t.nm[EN()?1:0];
   return `<button class="kd${op?'':' lk'}${t.id===nid?' nx':''}" data-gm="${t.id}" style="left:${(i%C)*33.333}%;top:${Math.floor(i/C)*124/H*100}%;height:${124/H*100}%" aria-label="${esc(nm)} · ${l}/3${op?'':' · '+esc(L('gmLocked'))}">${t.id===nid?`<span class="kn">${L('gmNow')}</span>`:''}<span class="kt">${op?'':'🔒 '}${esc(nm)}</span><span class="kv">${l>=3?'✓':'●'.repeat(l)+'○'.repeat(3-l)}</span></button>`}).join('');
  return `<div class="kol${done?' done':''}${full?' full':''}" style="aspect-ratio:300/${H}"><svg viewBox="0 0 300 ${H}" aria-hidden="true">${s}</svg>${btns}</div>`}
+let plTab='k';
 function vPlay(){
  if(qz&&qz.gm)return qz.done?vResult():vQ();
  if(!TN){loadTN().then(()=>{if((location.hash||'')==='#play')render()});return `${top()}<div class="view"><p class="mute">${L('loadingQ')}</p></div>`}
@@ -992,7 +993,9 @@ function vPlay(){
  const goal=G.goal?'':`<div class="card"><h3 style="margin:0 0 4px">${L('gmGoalQ')}</h3><p class="mute sm" style="margin:0 0 10px">${L('gmGoalH')}</p><div class="gmgl">${GMGOALS.map(v=>`<button data-gmg="${v}"><b>${v}</b><small>${L('gmG'+v)}</small></button>`).join('')}</div></div>`;
  const kol=us.map(u=>{const n=u.ts.length,d=u.ts.filter(t=>(G.lv[t.id]||0)>=1).length;return `<div class="card kcard${d===n?' done':''}"><div class="row" style="justify-content:space-between;margin-bottom:6px"><h3 style="margin:0">${esc(u.nm[EN()?1:0])}</h3><span class="chip">${d===n?'🌼 '+L('gmUnitDone'):L('gmUnitN',{a:d,n})}</span></div>${gmKolam(u,seq,nid)}</div>`}).join('');
  G.anim=null;
- return `${top()}<div class="view">${head}<div class="sec stack">${goal}${tip}${kol}<p class="mute sm" style="text-align:center">${L('gmFew')}</p>
+ const tabs=cloudOn()?`<div class="seg" role="group" style="margin-top:12px"><button data-pltab="k" aria-pressed="${plTab==='k'}">🪔 ${L('gmT')}</button><button data-pltab="l" aria-pressed="${plTab==='l'}">👥 ${L('lgCirc')}</button></div>`:'';
+ if(plTab==='l'&&cloudOn())return `${top()}<div class="view">${head}${tabs}<div class="sec">${vLeague()}</div></div>`;
+ return `${top()}<div class="view">${head}${tabs}<div class="sec stack">${goal}${tip}${kol}<p class="mute sm" style="text-align:center">${L('gmFew')}</p>
  <div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap"><button class="ghost" id="gmSnd">${L(G.snd?'gmSndOn':'gmSndOff')}</button>${G.goal?`<button class="ghost" id="gmGoal">🎯 ${L('gmGoalCh',{g:G.goal})}</button>`:''}<button class="ghost" id="gmHow">❔ ${L('gmHow')}</button></div></div></div>`}
 async function gmStart(id,jump){await loadTN();const t=gmSeq().find(x=>x.id===id);if(!t)return;
  const w=shuffle(t.qs.filter(q=>st.wrong[q.id])),r=shuffle(t.qs.filter(q=>!st.wrong[q.id])),p=w.concat(r).slice(0,GMN);
@@ -1007,7 +1010,7 @@ function gmDone(){const G=GM(),g=qz.g,id=qz.gm,seq=gmSeq(),n0=qz.items.filter(x=
  if(qz.jump){if(g.first>=Math.min(4,n0))G.lv[id]=Math.max(lv0,1)}else if(pass&&lv0<3)G.lv[id]=lv0+1;
  const lv=G.lv[id]||0,up=lv>lv0,k=dk(),b=G.d[k]||0;G.pts+=g.pts;G.d[k]=b+g.pts;const ks=Object.keys(G.d).sort();if(ks.length>60)ks.slice(0,ks.length-60).forEach(x=>delete G.d[x]);
  let next='',unit=false;if(up&&lv0===0){const i=seq.findIndex(t=>t.id===id),nx=seq[i+1];if(nx&&!(G.lv[nx.id]>=1))next=nx.nm[EN()?1:0];const u=gmUnits().find(u=>u.ts.some(t=>t.id===id));unit=!!u&&u.ts.every(t=>(G.lv[t.id]||0)>=1)}
- if(up)G.anim={id,lv};qz.gx={pts:g.pts,first:g.first,n0,pass,up,lv,next,unit,jump:qz.jump,goal:!!G.goal&&b<G.goal&&b+g.pts>=G.goal};save();gmSnd('fin')}
+ if(up)G.anim={id,lv};if(LG().on)setTimeout(()=>lgSync(true),400);qz.gx={pts:g.pts,first:g.first,n0,pass,up,lv,next,unit,jump:qz.jump,goal:!!G.goal&&b<G.goal&&b+g.pts>=G.goal};save();gmSnd('fin')}
 function vGmRes(){const x=qz.gx,G=GM(),g=G.goal||60,a=gmToday(),big=x.up||x.goal||x.unit;
  const line=x.jump?L(x.up?'gmJumpOk':'gmJumpNo'):x.up?(x.lv>=3?L('gmMast'):L('gmUp',{l:x.lv})):L('gmPassNo');
  const sd=L(x.first>=x.n0-1?'sdR1':qz.items.some(i=>i.rd&&isOk(i))?'sdR2':'sdR3');
@@ -1032,6 +1035,83 @@ function gmClick(b,id,d){
  if(id==='gmAgain'&&qz&&qz.gm){gmStart(qz.gm);return true}
  if(id==='gmBack'||id==='gmOpen'){qz=qz&&qz.gm?null:qz;if(location.hash!=='#play')location.hash='#play';else render();scrollTo(0,0);return true}
  return false}
+// ---- வட்டம் league, part A: friend circles + mentor-group boards (v2.18.0) – design: ops/game/DESIGN.md
+Object.assign(W,{
+ lgT:['வட்டம் – நண்பர்களுடன்','Circles – with friends'],
+ lgP:['நண்பர்கள் அல்லது வழிகாட்டி குழுவுடன் வாரப் புள்ளிகள். ஒவ்வொரு திங்களும் புதிய தொடக்கம்.','Weekly pulli with friends or your mentor group. A fresh start every Monday.'],
+ lgSign:['சேர, மின்னஞ்சல் மூலம் ஒருமுறை உள்நுழையுங்கள் (காப்புப் பிரதிக்கும் இதுவே).','To join, sign in once with email (the same as backup).'],
+ lgNew:['＋ புதிய வட்டம்','＋ New circle'],lgJoin:['குறியீட்டால் சேர்','Join with a code'],
+ lgName:['வட்டத்தின் பெயர்','Circle name'],lgNick:['வட்டத்தில் உங்கள் பெயர்','Your name in the circle'],
+ lgNickH:['மற்றவர்கள் இந்தப் பெயர், வாரப் புள்ளி, தொடர் நாள் மட்டுமே பார்ப்பார்கள். மின்னஞ்சல் தெரியாது.','Others see only this name, your weekly pulli and streak. Never your email.'],
+ lgCode:['6 எழுத்துக் குறியீடு','6-letter code'],lgCreate:['உருவாக்கு','Create'],lgJoinB:['சேர்','Join'],
+ lgShare:['📤 அழைப்பு','📤 Invite'],lgShareT:['என் படிப்பு வட்டத்தில் சேருங்கள்: {n}. குறியீடு {c}','Join my study circle: {n}. Code {c}'],
+ lgRen:['✏️ என் பெயர்','✏️ My name'],lgLeave:['வெளியேறு','Leave'],lgLeaveQ:['“{n}” வட்டத்திலிருந்து வெளியேறவா?','Leave “{n}”?'],
+ lgLeaveP:['உங்கள் புள்ளிகள் உங்களிடமே இருக்கும். குறியீடு இருந்தால் மீண்டும் சேரலாம்.','Your pulli stay with you. You can rejoin with the code.'],
+ lgMent:['வழிகாட்டி குழு','Mentor group'],lgCirc:['வட்டம்','Circle'],
+ lgTot:['இந்த வாரம் அனைவரும் சேர்ந்து {n} புள்ளி','Together this week: {n} pulli'],
+ lgFest:['கடந்த வாரக் கோலத் திருவிழா: {n} புள்ளி','Last week\'s kolam festival: {n} pulli'],
+ lgFlower:['🌸 கடந்த வாரத்தின் முதல் மூவர்','🌸 last week\'s top three'],
+ lgYou:['நீங்கள்','you'],lgRep:['பெயரைப் புகார் செய்','Report name'],lgRepQ:['“{n}” என்ற பெயர் பொருத்தமற்றதா? இரண்டு பேர் புகார் செய்தால் பெயர் மாறும்.','Is the name “{n}” not okay? Two reports change it.'],
+ lgRepOk:['நன்றி. புகார் பதிவானது.','Thanks. Report noted.'],
+ lgMentOn:['உங்கள் வழிகாட்டி குழுவுக்கு வாரப் பலகை உள்ளது.','Your mentor group has a weekly board.'],lgMentGo:['பலகையில் சேர்','Join the board'],
+ lgEmpty:['இன்னும் வட்டம் இல்லை. ஒன்றை உருவாக்கி நண்பர்களை அழையுங்கள்!','No circle yet. Create one and invite friends!'],
+ lgMax:['அதிகபட்சம் 3 வட்டங்கள்','At most 3 circles'],lgBad:['குறியீடு சரியில்லை','That code is not valid'],lgFull:['இந்த வட்டம் நிரம்பிவிட்டது (50)','This circle is full (50)'],
+ lgMany:['அதிக முயற்சிகள். சிறிது நேரம் கழித்து முயலுங்கள்.','Too many tries. Try again later.'],lgNeed:['பெயர் வேண்டும்','A name is needed'],
+ lgOff:['இணையம் இல்லை – பிறகு புதுப்பிக்கும்','Offline – will update later'],lgWk:['இந்த வாரம்','This week'],
+ lgLink:['இணைப்பு மூலம் வந்தீர்கள்: வட்டக் குறியீடு {c}','You came from an invite: circle code {c}']});
+const LG=()=>st.lg||(st.lg={on:false,b:null,at:0,sent:{}});
+const lgReady=()=>cloudOn()&&!!meId();
+const wkOfDay=k=>mkWk(new Date(k+'T12:00:00Z'));
+function lgPts(wk){const d=GM().d;let s=0;for(const k in d)if(wkOfDay(k)===wk)s+=d[k];return s}
+const lgPrevWk=()=>mkWk(new Date(istNow().getTime()-7*864e5));
+let lgBusy=false;
+async function lgSync(force){if(!lgReady()||lgBusy)return;const g=LG();if(!force&&Date.now()-(g.at||0)<60e3)return;lgBusy=true;
+ try{if(g.on){const sk=streak();for(const wk of [lgPrevWk(),mkWk()]){const p=Math.min(3000,lgPts(wk));if(wk!==mkWk()&&!p)continue;if(g.sent[wk]===p&&wk!==mkWk())continue;await rpc('lb_league_put',{p_wk:wk,p_pulli:p,p_streak:sk});g.sent[wk]=p}
+   for(const k of Object.keys(g.sent))if(k<lgPrevWk())delete g.sent[k]}
+  const j=await rpc('lb_boards',{});g.b=lgClean(j);g.at=Date.now();g.err='';save()}catch(e){g.err=String(e.message||e).slice(0,80);g.at=Date.now()}
+ lgBusy=false;if((location.hash||'')==='#play'&&!(qz&&qz.gm))render()}
+function lgClean(j){j=j&&typeof j==='object'?j:{};const bs=Array.isArray(j.boards)?j.boards:[];
+ return {wk:str(j.wk,10),boards:bs.slice(0,12).map(b=>({k:str(b.k,40),id:b.id==null?null:num(b.id,0,9e15),name:str(b.name,40),code:/^[A-HJ-NP-Z2-9]{6}$/.test(b.code||'')?b.code:'',own:b.own===true,t:b.t==='m'?'m':'c',
+  mem:(Array.isArray(b.mem)?b.mem:[]).slice(0,60).map(m=>({seat:num(m.seat,0,999),me:m.me===true,nm:str(m.nm,24)||'—',p:num(m.p,0,3000),pp:num(m.pp,0,3000),st:num(m.st,0,3650)}))}))}}
+// the circle's shared festival kolam: 8 petals, drawn as the circle's week total grows (150 pulli per member = full)
+function lgKolam(total,members,sz=86){const full=150*Math.max(1,members),k=Math.max(0,Math.min(8,Math.floor(total/full*8)));let s='';
+ for(let i=0;i<8;i++){const a=i*Math.PI/4,x=50+24*Math.cos(a),y=50+24*Math.sin(a),on=i<k;s+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="13" ry="7" transform="rotate(${i*45} ${x.toFixed(1)} ${y.toFixed(1)})" class="lp${on?' on':''}"/>`}
+ for(let i=0;i<8;i++){const a=i*Math.PI/4+Math.PI/8;s+=`<circle cx="${(50+42*Math.cos(a)).toFixed(1)}" cy="${(50+42*Math.sin(a)).toFixed(1)}" r="2" class="kp"/>`}
+ return `<svg class="lgk" width="${sz}" height="${sz}" viewBox="0 0 100 100" role="img" aria-label="${k}/8">${s}<circle cx="50" cy="50" r="${k>=8?9:6}" class="lc${k>=8?' on':''}"/></svg>`}
+function lgBoard(b){const tot=b.mem.reduce((a,m)=>a+m.p,0),ptot=b.mem.reduce((a,m)=>a+m.pp,0),top3=b.mem.filter(m=>m.pp>0).sort((a,c)=>c.pp-a.pp).slice(0,3).map(m=>m.seat);
+ const rows=b.mem.map((m,i)=>`<li class="lgr${m.me?' me':''}"><span class="lgn">${i+1}</span><span class="grow">${esc(m.nm)}${top3.includes(m.seat)?' 🌸':''}${m.me?` <small class="mute">(${L('lgYou')})</small>`:''}</span><span class="lgs">${m.st?`🔥${m.st}`:''}</span><b class="lgp">${m.p}</b>${b.t==='c'&&!m.me?`<button class="ghost lgx" data-lgrep="${b.id}" data-seat="${m.seat}" data-nm="${esc(m.nm)}" aria-label="${esc(L('lgRep'))}: ${esc(m.nm)}">⋯</button>`:''}</li>`).join('');
+ return `<div class="card lgb"><div class="row" style="flex-wrap:nowrap;gap:12px;align-items:center">${lgKolam(tot,b.mem.length)}<div class="grow"><span class="chip">${b.t==='m'?'🧑‍🏫 '+L('lgMent'):'👥 '+L('lgCirc')}</span><h3 style="margin:4px 0 2px">${esc(b.name)}</h3><p class="sm" style="margin:0"><b>${L('lgTot',{n:tot})}</b></p>${ptot?`<p class="mute sm" style="margin:2px 0 0">${L('lgFest',{n:ptot})}</p>`:''}</div></div>
+ <ol class="lgl">${rows}</ol>${top3.length?`<p class="mute sm" style="margin:6px 0 0">${L('lgFlower')}</p>`:''}
+ ${b.t==='c'?`<div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap"><button class="ghost" data-lgsh="${b.code}" data-nm="${esc(b.name)}">${L('lgShare')} · <b>${b.code}</b></button><button class="ghost" data-lgren="${b.id}">${L('lgRen')}</button><button class="ghost" data-lgout="${b.id}" data-nm="${esc(b.name)}">${L('lgLeave')}</button></div>`:''}</div>`}
+function vLeague(){if(!cloudOn())return '';const g=LG();
+ const head=`<h2 class="gh" style="margin-top:8px">👥 ${L('lgT')}</h2><p class="mute sm" style="margin:-4px 0 10px">${L('lgP')}</p>`;
+ if(!meId())return `${head}${g.code?`<p class="sm">${L('lgLink',{c:esc(g.code)})}</p>`:''}<p class="sm">${L('lgSign')}</p>${cloudCard()}`;
+ lgSync();const bs=(g.b&&g.b.boards)||[],circ=bs.filter(b=>b.t==='c'),ment=bs.filter(b=>b.t==='m'&&(b.own||g.on));
+ const mentOff=!g.on&&asStudent().length?`<div class="card"><p style="margin:0 0 8px">🧑‍🏫 ${L('lgMentOn')}</p><button class="pri" id="lgMent" style="width:100%">${L('lgMentGo')}</button></div>`:'';
+ const inv=g.code&&circ.length<3?`<div class="card" style="border-color:var(--brand)"><p style="margin:0 0 8px"><b>${L('lgLink',{c:esc(g.code)})}</b></p><input id="lgA" type="hidden" value="${esc(g.code)}"><label class="label" for="lgB">${L('lgNick')}</label><input id="lgB" maxlength="24" autocomplete="nickname" value="${esc(st.settings.name||'')}"><p class="mute sm" style="margin:6px 0 10px">${L('lgNickH')}</p><div class="two"><button class="ghost" id="lgNo">${L('back')}</button><button class="pri" id="lgGo" data-kind="join">${L('lgJoinB')}</button></div></div>`:'';
+ return `${head}${g.err&&!g.b?`<p class="mute sm">${L('lgOff')}</p>`:''}<div class="stack">${inv}${mentOff}${ment.concat(circ).map(lgBoard).join('')}${circ.length?'':`<p class="mute sm" style="text-align:center">${L('lgEmpty')}</p>`}
+ <div class="two">${circ.length<3?`<button class="pri" id="lgNew">${L('lgNew')}</button>`:''}<button id="lgJoin"${circ.length>=3?' disabled':''}>${L('lgJoin')}</button></div></div>`}
+function lgForm(kind,id,nm){const g=LG(),nick=st.settings.name||'';const f=kind==='new'?`<label class="label" for="lgA">${L('lgName')}</label><input id="lgA" maxlength="40" autocomplete="off">`:kind==='join'?`<label class="label" for="lgA">${L('lgCode')}</label><input id="lgA" maxlength="6" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:3px" value="${esc(g.code||'')}">`:'';
+ sheet(`<div class="scrim" data-close="1"></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="lgH"><div class="in"><div class="grab"></div><h3 id="lgH">${kind==='new'?L('lgNew'):kind==='join'?L('lgJoin'):L('lgRen')}</h3>${f}
+ <label class="label" for="lgB">${L('lgNick')}</label><input id="lgB" maxlength="24" autocomplete="nickname" value="${esc(nick)}"><p class="mute sm" style="margin:6px 0 12px">${L('lgNickH')}</p>
+ <button class="pri" id="lgGo" data-kind="${kind}" data-id="${id||''}" style="width:100%">${kind==='new'?L('lgCreate'):kind==='join'?L('lgJoinB'):'OK'}</button></div></div>`)}
+const lgErr=e=>{const m=String(e&&e.message||'');return toast(L(/max 3/.test(m)?'lgMax':/no such/.test(m)?'lgBad':/full/.test(m)?'lgFull':/too many/.test(m)?'lgMany':/name/.test(m)?'lgNeed':'lgOff'))};
+async function lgClick(id,d){
+ if(id==='lgNew'||id==='lgJoin'){lgForm(id==='lgNew'?'new':'join');return true}
+ if(d.lgren){lgForm('ren',d.lgren);return true}
+ if(id==='lgGo'){const a=($('lgA')||{}).value||'',bn=($('lgB').value||'').trim(),k=d.kind;if(!bn||(k!=='ren'&&!a.trim()))return toast(L('lgNeed')),true;
+  try{if(k==='new')await rpc('lb_circle_create',{p_name:a.trim(),p_nick:bn});else if(k==='join'){await rpc('lb_circle_join',{p_code:a.trim().toUpperCase(),p_nick:bn});LG().code=''}else await rpc('lb_circle_nick',{p_id:+d.id,p_nick:bn});
+   LG().on=true;save();unsheet();await lgSync(true)}catch(e){lgErr(e)}return true}
+ if(id==='lgNo'){LG().code='';save();render();return true}
+ if(id==='lgMent'){LG().on=true;save();lgSync(true);toast('✔');return true}
+ if(d.lgsh){const u=location.origin+location.pathname+'#lg='+d.lgsh,t=L('lgShareT',{n:d.nm,c:d.lgsh});try{if(navigator.share)await navigator.share({title:L('lgT'),text:t,url:u});else{await navigator.clipboard.writeText(t+' '+u);toast('📋 '+d.lgsh)}}catch(e){}return true}
+ if(d.lgout){sheet(`<div class="scrim" data-close="1"></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="lgL"><div class="in"><div class="grab"></div><h3 id="lgL">${L('lgLeaveQ',{n:esc(d.nm)})}</h3><p class="mute">${L('lgLeaveP')}</p><button class="pri" data-lgbye="${d.lgout}" style="width:100%;margin-top:10px">${L('lgLeave')}</button><button data-close="1" style="width:100%;margin-top:8px">${L('back')}</button></div></div>`);return true}
+ if(d.lgbye){try{await rpc('lb_circle_leave',{p_id:+d.lgbye});unsheet();await lgSync(true)}catch(e){lgErr(e)}return true}
+ if(d.lgrep){sheet(`<div class="scrim" data-close="1"></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="lgR"><div class="in"><div class="grab"></div><h3 id="lgR">${L('lgRep')}</h3><p class="mute">${L('lgRepQ',{n:esc(d.nm)})}</p><button class="pri" data-lgrep2="${d.lgrep}" data-seat="${d.seat}" style="width:100%;margin-top:10px">${L('lgRep')}</button><button data-close="1" style="width:100%;margin-top:8px">${L('back')}</button></div></div>`);return true}
+ if(d.lgrep2){try{await rpc('lb_circle_report',{p_id:+d.lgrep2,p_seat:+d.seat});unsheet();toast(L('lgRepOk'));lgSync(true)}catch(e){lgErr(e)}return true}
+ return false}
+// invite links: …/#lg=CODE opens Play with the join form ready
+function lgHash(){const m=/^#lg=([A-Za-z2-9]{6})$/.exec(location.hash||'');if(!m)return false;LG().code=m[1].toUpperCase();save();plTab='l';location.replace('#play');return true}
 async function tnStart(kind,id){await loadTN();if(!TN)return toast(L('noQ'));let p,name,mode;
  if(kind==='p'){p=TN.q.filter(q=>q.p===id).sort((a,b)=>a.n-b.n);mode='ex';name=tnNm(TN.byP[id])}
  else{const t=TN.topics.find(x=>x.id===id);p=shuffle(TN.q.filter(q=>q.tp.includes(id)));mode='pr';name=t?t.nm[EN()?1:0]:''}
@@ -1576,7 +1656,7 @@ async function mtLoad(force){if(!cloudOn()||!meId()||!navigator.onLine||mtBusy)r
   for(const a of mtAlerts())if(!m.al[a.k]){m.al[a.k]=Date.now();if(old)notify(L('tNotT',{t:''}).trim(),a.t,'al'+a.k)}
   for(const k in m.al)if(Date.now()-m.al[k]>30*864e5)delete m.al[k];
   m.at=Date.now();saveLocal();if(asStudent().length)await mtPublish();
-  const h=(location.hash||'#today').slice(1);if(['today','mentors','teach'].includes(h)&&!$('sheet').classList.contains('on')&&!qz)render()}
+  const h=(location.hash||'#today').slice(1);if(['today','mentors','teach','play'].includes(h)&&!$('sheet').classList.contains('on')&&!qz)render()}
  catch(e){}finally{mtBusy=false}}
 /* The summary my mentors see: no answers, no settings – only study numbers. */
 function mtSummary(){const ks=[];for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);ks.push(dk(d))}
@@ -1785,12 +1865,12 @@ function render(){const r=(location.hash||'#today').slice(1),v=views[r]?r:'today
  if(!(qz&&!qz.done)&&alertSheet.q){const a=alertSheet.q;alertSheet.q=null;setTimeout(()=>alertSheet(a),400)}}
 let qqT=0;document.addEventListener('input',e=>{if(e.target.id!=='qq')return;clearTimeout(qqT);const v=e.target.value;qqT=setTimeout(()=>{F.qq=v.trim();saveLocal();ensureStds(F.std).then(()=>{render();const el=$('qq');if(el){el.focus();const n=el.value.length;try{el.setSelectionRange(n,n)}catch(_){}}})},350)});
 document.addEventListener('change',e=>{const c=e.target;if(c.id==='bkFile'&&c.files[0])return restore(c.files[0]);if(c.dataset&&c.dataset.skip){const a=SK(),k=c.dataset.skip,i=a.indexOf(k);if(c.checked&&i<0)a.push(k);if(!c.checked&&i>=0)a.splice(i,1);save();return}if(c.id==='wOn'){st.settings.wOn=c.checked;save();render();return toast(c.checked?'💧 ✔':'💧 ✕')}if(c.dataset&&c.dataset.mot){MOT()[c.dataset.mot]=c.checked;save();render()}});
-addEventListener('hashchange',()=>{if(mtJoinHash())return;if(hf&&location.hash!=='#test')hfEnd();scrollTo(0,0);render()});
+addEventListener('hashchange',()=>{if(mtJoinHash()||lgHash())return;if(hf&&location.hash!=='#test')hfEnd();scrollTo(0,0);render()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sheet').classList.contains('on')&&$('sheet').querySelector('.scrim[data-close]')){unsheet();return}if((e.key==='Enter'||e.key===' ')&&e.target.matches('.lb[data-ed]')){e.preventDefault();editSheet(e.target.dataset.ed)}if(e.key==='Enter'&&e.target.id==='obN'){e.preventDefault();$('obN2').click()}});
 document.addEventListener('click',async e=>{
  const lb=e.target.closest('.lb[data-ed]');if(lb)return editSheet(lb.dataset.ed);
  const sc=e.target.closest('[data-close]');if(sc)return unsheet();
- const b=e.target.closest('button');if(!b)return;const id=b.id,t=day(),d=b.dataset;crumb('tap '+(id||Object.keys(d).map(k=>k+'='+String(d[k]).slice(0,12)).join(',')||b.className.slice(0,20)));if(gmClick(b,id,d))return;
+ const b=e.target.closest('button');if(!b)return;const id=b.id,t=day(),d=b.dataset;crumb('tap '+(id||Object.keys(d).map(k=>k+'='+String(d[k]).slice(0,12)).join(',')||b.className.slice(0,20)));if(d.pltab){plTab=d.pltab;render();return}if(gmClick(b,id,d))return;if(/^lg/.test(id)||Object.keys(d).some(k=>/^lg/.test(k))){if(await lgClick(id,d))return}
  if(id==='winHere'){WIN.f=true;winClaim();toast(L('winHere')+' ✔');return render()}if(id==='winX'){sessionStorage.setItem('padippu.instX','1');return render()}
  if(id==='rsBack'){qz=null;return render()}if(id==='goBack'){location.hash='#today';return}
  if(id==='hlGo')return helpSheet();if(id==='hlSend')return helpSend();if(id==='hlTog'){st.settings.noLog=!st.settings.noLog;save();return render()}
@@ -1893,7 +1973,7 @@ save();render();
 if(!st.settings.ob)showOb();else setTimeout(()=>missedReport(),900);
 whatsNew();setTimeout(()=>syncNow(),2000);setInterval(()=>{if(C().dirty)syncNow()},5*60e3);try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}   // ask the browser not to evict our data
 setTimeout(()=>fetchUps(),3000);setInterval(()=>fetchUps(),3*3600e3);
-mtJoinHash();setTimeout(()=>mtLoad(),2500);setInterval(()=>mtLoad(),15*60e3);
+mtJoinHash();lgHash();setTimeout(()=>mtLoad(),2500);setInterval(()=>mtLoad(),15*60e3);
 if('serviceWorker' in navigator&&location.protocol!=='file:'){
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)location.reload()});
  navigator.serviceWorker.register('sw.js').then(reg=>{regPeriodic();

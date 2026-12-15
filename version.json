@@ -1,8 +1,8 @@
 {
- "v": "2.17.0",
- "sw": "padippu-v2.17.0",
+ "v": "2.18.0",
+ "sw": "padippu-v2.18.0",
  "notes": {
-  "ta": "🪔 புதிய ‘ஆட்டம்’ பகுதி – கோலம் வரைவோம்! ஒவ்வொரு தலைப்பும் ஒரு புள்ளி; 5 வினாச் சுற்றுகளில் வென்று கோலக் கோடுகள் வரையுங்கள். தினசரி புள்ளி இலக்கு, தொடர் வெற்றிப் போனஸ், சுடர் விளக்கு உற்சாகம்.",
-  "en": "🪔 New ‘Play’ tab – Draw the Kolam! Each topic is a dot; win 5-question rounds to draw kolam lines around it. Daily pulli goal, combo bonus and Sudar the lamp cheering you on."
+  "ta": "👥 ‘ஆட்டம்’ பகுதியில் புதிய ‘வட்டம்’: நண்பர்களுடன் வட்டம் உருவாக்கி, குறியீடு மூலம் அழைத்து, வாரப் புள்ளிகளில் சேர்ந்து கோலம் வரையுங்கள். வழிகாட்டி குழுவுக்கும் வாரப் பலகை. பெயர், புள்ளி, தொடர் நாள் மட்டுமே மற்றவர்களுக்குத் தெரியும்.",
+  "en": "👥 New ‘Circles’ in Play: create a circle with friends, invite with a code, and draw a shared kolam with your weekly pulli. Mentor groups get a weekly board too. Others see only your name, pulli and streak."
  }
 }
