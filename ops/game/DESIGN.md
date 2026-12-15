@@ -37,3 +37,33 @@ buttons, no owl/green bird, no hearts, no gems, no league look-alike. Generic id
 
 ## Storage
 - `st.game = {pts, lv:{topicId:0..3}, d:{date:pts}, goal, snd}` inside `padippu.v1` (old data untouched).
+
+---
+# Version 2: "வட்டம்" league (decided with the owner 2026-12-15)
+
+Must stay kind and must NOT look like Duolingo leagues: no promotion/demotion zones, no trophy/diamond tiers.
+
+## Who plays together (all three)
+1. **Circles (வட்டம்)** – anyone creates one and shares a 6-letter code/link; friends join. Up to 3 circles per person
+   (study group, family, coaching batch). Own nickname allowed inside circles.
+2. **Mentor groups** – each existing mentor group (lb_links group) automatically shows as a circle.
+3. **Public league** – OPT-IN only ("Join the public league"). Groups of ~20 with similar pulli last week, new groups every
+   Monday. Names are never free text there: an automatic name like "மல்லிகை #482" (flower/bird + number).
+
+## What is ranked
+- Game pulli earned Monday–Sunday (Asia/Kolkata week); resets every Monday.
+- Others see only: display name, weekly pulli, study streak. Never email, class, scores of tests.
+
+## Week end – "Kolam festival"
+- Sunday night the circle's combined pulli draws one big shared kolam (bigger total → more of the kolam drawn).
+- Top 3 get a small kolam-flower badge (மலர்) next to their name for the next week. The circle total is shown first,
+  ranks second.
+
+## Accounts and safety
+- Uses the app's existing email sign-in (once, when joining any league). No new login system.
+- Supabase project cambridge-academy: only NEW objects named lb_*, RLS on everything:
+  lb_league (uid, week, pulli, streak, name, pub flag), lb_circles (id, code, name, owner), lb_circle_members.
+  Members can read only rows of circles they belong to; public groups are read only through a function that returns
+  name/pulli/streak of the caller's own group. Pulli writes go through a function with a per-week cap (anti-cheat:
+  at most ~3000 pulli a week, at most +200 per call).
+- Leave a circle / leave public league any time; leaving deletes the membership row. "Report name" on circle nicknames.
