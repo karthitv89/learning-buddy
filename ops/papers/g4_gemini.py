@@ -169,9 +169,16 @@ def run(p):
                 break
             print(f'  questions {miss[0]}–{miss[-1]} ({len(miss)} to read)…')
             r = ask(uri, Q_PROMPT.format(a=miss[0], b=miss[-1], units=UNITS)) or {}
-            for q in r.get('q', []):
-                if good(q, miss[0], miss[-1]):
+            items = r if isinstance(r, list) else (r.get('q') or r.get('questions') or []) if isinstance(r, dict) else []
+            n0 = len(res['q'])
+            for q in items:
+                if isinstance(q, dict) and good(q, miss[0], miss[-1]):
                     res['q'][str(int(q['n']))] = q
+            if len(res['q']) == n0:            # nothing usable: keep Gemini's reply so the reason can be seen
+                bad = os.path.join(OUT, f"{p['id']}_raw_{miss[0]}.json")
+                json.dump(r, open(bad, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+                why = 'empty reply' if not items else 'first item: ' + json.dumps(items[0], ensure_ascii=False)[:300]
+                print(f'  nothing usable for {miss[0]}–{miss[-1]} ({why}); saved {bad}')
             save()
     miss = [n for n in range(a0, b0 + 1) if str(n) not in res['q']]
     nokey = [n for n in range(a0, b0 + 1) if res['key'].get(str(n)) not in ('A', 'B', 'C', 'D', 'X')]
