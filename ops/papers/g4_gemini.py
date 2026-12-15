@@ -155,7 +155,7 @@ def run(p):
     state = res.setdefault('_files', {})
     save = lambda: json.dump(res, open(of, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     f = download(p)
-    if len(res['key']) < b0 - a0 + 1:
+    if any(str(n) not in res['key'] for n in range(a0, b0 + 1)):   # key missing or read for other question numbers
         print('  reading the final answer key…')
         k = ask(upload(f['key'], state, 'key'), KEY_PROMPT.format(a=a0, b=b0)) or {}
         res['key'] = {str(n): str(v).strip().upper()[:1] for n, v in k.items() if str(v).strip()}

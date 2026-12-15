@@ -2,21 +2,117 @@
  "note": "TNPSC Group 4 papers with General Studies (Part A, 75 Q) + Aptitude (Part B, 25 Q). Links from tnpsc.gov.in answer-keys page (checked 2026-12-15). 'from'-'to' = printed question numbers of the GS + aptitude part. Answers only from the FINAL key.",
  "base": "https://www.tnpsc.gov.in/",
  "papers": [
-  {"id": "g4-2025", "date": "2025-07-12", "paper": "Tentative/Document/07_2025_GENEAL_TAMIL_GS.pdf", "key": "Document/Answerkeyfinalresult/07_2025_CCSE_IV_FINAL_ANSWER_KEY.pdf", "from": 101, "to": 200, "syl": "new"},
-  {"id": "g4-2024", "date": "2024-06-09", "paper": "Tentative/Document/01_2024_GR_IV_GENERAL_TAMIL.pdf", "key": "Document/Answerkeyfinalresult/01_2024_Final%20_Answer_Key_GT_GE.pdf", "from": 101, "to": 200, "syl": "new"},
-  {"id": "g4-2022", "date": "2022-07-24", "paper": "Tentative/Document/CCS4T_2022_OPT.pdf", "key": "Document/Answerkeyfinalresult/07_22_GR_IV_FINAL_KEY.pdf", "from": 101, "to": 200, "syl": "new"},
-  {"id": "g4-2019", "date": "2019-09-01", "paper": "Tentative/Document/10_09_2019_GS.pdf", "key": "Document/Answerkeyfinalresult/2019_19_GR_IV_FINANS_KEY.pdf", "from": 1, "to": 100, "syl": "old"},
-  {"id": "g4-2018", "date": "2018-02-11", "paper": "Tentative/Document/14_02_2018_CCSE_IV_GS.pdf", "key": "Document/Answerkeyfinalresult/GROUP_IV_FIN_ANS_KEY_23_2017.pdf", "from": 1, "to": 100, "syl": "old"},
-  {"id": "g4-2016", "date": "2016-11-06", "paper": "Tentative/Document/06_11_2016_g4_gs.pdf", "key": "Document/Answerkeyfinalresult/06_11_2016_GROUP_IV_FIN_ANS_KEYS.pdf", "from": 1, "to": 100, "syl": "old"}
+  {
+   "id": "g4-2025",
+   "date": "2025-07-12",
+   "paper": "Tentative/Document/07_2025_GENEAL_TAMIL_GS.pdf",
+   "key": "Document/Answerkeyfinalresult/07_2025_CCSE_IV_FINAL_ANSWER_KEY.pdf",
+   "from": 101,
+   "to": 200,
+   "syl": "new"
+  },
+  {
+   "id": "g4-2024",
+   "date": "2024-06-09",
+   "paper": "Tentative/Document/01_2024_GR_IV_GENERAL_TAMIL.pdf",
+   "key": "Document/Answerkeyfinalresult/01_2024_Final%20_Answer_Key_GT_GE.pdf",
+   "from": 101,
+   "to": 200,
+   "syl": "new"
+  },
+  {
+   "id": "g4-2022",
+   "date": "2022-07-24",
+   "paper": "Tentative/Document/CCS4T_2022_OPT.pdf",
+   "key": "Document/Answerkeyfinalresult/07_22_GR_IV_FINAL_KEY.pdf",
+   "from": 101,
+   "to": 200,
+   "syl": "new"
+  },
+  {
+   "id": "g4-2019",
+   "date": "2019-09-01",
+   "paper": "Tentative/Document/10_09_2019_GS.pdf",
+   "key": "Document/Answerkeyfinalresult/2019_19_GR_IV_FINANS_KEY.pdf",
+   "from": 101,
+   "to": 200,
+   "syl": "old"
+  },
+  {
+   "id": "g4-2018",
+   "date": "2018-02-11",
+   "paper": "Tentative/Document/14_02_2018_CCSE_IV_GS.pdf",
+   "key": "Document/Answerkeyfinalresult/GROUP_IV_FIN_ANS_KEY_23_2017.pdf",
+   "from": 101,
+   "to": 200,
+   "syl": "old"
+  },
+  {
+   "id": "g4-2016",
+   "date": "2016-11-06",
+   "paper": "Tentative/Document/06_11_2016_g4_gs.pdf",
+   "key": "Document/Answerkeyfinalresult/06_11_2016_GROUP_IV_FIN_ANS_KEYS.pdf",
+   "from": 101,
+   "to": 200,
+   "syl": "old"
+  }
  ],
  "units": [
-  {"id": "gs.u1", "nm": ["பொது அறிவியல்", "General Science"]},
-  {"id": "gs.u2", "nm": ["புவியியல்", "Geography"]},
-  {"id": "gs.u3", "nm": ["இந்திய வரலாறு, பண்பாடு, தேசிய இயக்கம்", "History, Culture of India & National Movement"]},
-  {"id": "gs.u4", "nm": ["இந்திய அரசியலமைப்பு", "Indian Polity"]},
-  {"id": "gs.u5", "nm": ["இந்தியப் பொருளாதாரம், தமிழ்நாட்டில் வளர்ச்சி நிர்வாகம்", "Indian Economy & Development Administration in TN"]},
-  {"id": "gs.u6", "nm": ["தமிழ்நாட்டின் வரலாறு, பண்பாடு, மரபு, சமூக-அரசியல் இயக்கங்கள்", "History, Culture, Heritage & Movements of Tamil Nadu"]},
-  {"id": "apt.u1", "nm": ["திறனறிவு (கணக்கு)", "Aptitude"]},
-  {"id": "apt.u2", "nm": ["காரணவியல்", "Reasoning"]}
+  {
+   "id": "gs.u1",
+   "nm": [
+    "பொது அறிவியல்",
+    "General Science"
+   ]
+  },
+  {
+   "id": "gs.u2",
+   "nm": [
+    "புவியியல்",
+    "Geography"
+   ]
+  },
+  {
+   "id": "gs.u3",
+   "nm": [
+    "இந்திய வரலாறு, பண்பாடு, தேசிய இயக்கம்",
+    "History, Culture of India & National Movement"
+   ]
+  },
+  {
+   "id": "gs.u4",
+   "nm": [
+    "இந்திய அரசியலமைப்பு",
+    "Indian Polity"
+   ]
+  },
+  {
+   "id": "gs.u5",
+   "nm": [
+    "இந்தியப் பொருளாதாரம், தமிழ்நாட்டில் வளர்ச்சி நிர்வாகம்",
+    "Indian Economy & Development Administration in TN"
+   ]
+  },
+  {
+   "id": "gs.u6",
+   "nm": [
+    "தமிழ்நாட்டின் வரலாறு, பண்பாடு, மரபு, சமூக-அரசியல் இயக்கங்கள்",
+    "History, Culture, Heritage & Movements of Tamil Nadu"
+   ]
+  },
+  {
+   "id": "apt.u1",
+   "nm": [
+    "திறனறிவு (கணக்கு)",
+    "Aptitude"
+   ]
+  },
+  {
+   "id": "apt.u2",
+   "nm": [
+    "காரணவியல்",
+    "Reasoning"
+   ]
+  }
  ]
 }
