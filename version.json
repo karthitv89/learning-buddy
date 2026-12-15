@@ -1,8 +1,8 @@
 {
- "v": "2.18.0",
- "sw": "padippu-v2.18.0",
+ "v": "2.19.0",
+ "sw": "padippu-v2.19.0",
  "notes": {
-  "ta": "👥 ‘ஆட்டம்’ பகுதியில் புதிய ‘வட்டம்’: நண்பர்களுடன் வட்டம் உருவாக்கி, குறியீடு மூலம் அழைத்து, வாரப் புள்ளிகளில் சேர்ந்து கோலம் வரையுங்கள். வழிகாட்டி குழுவுக்கும் வாரப் பலகை. பெயர், புள்ளி, தொடர் நாள் மட்டுமே மற்றவர்களுக்குத் தெரியும்.",
-  "en": "👥 New ‘Circles’ in Play: create a circle with friends, invite with a code, and draw a shared kolam with your weekly pulli. Mentor groups get a weekly board too. Others see only your name, pulli and streak."
+  "ta": "🌏 புதிய ‘பொது லீக்’ (விருப்பத்தின் பேரில்): உங்களைப் போல் படிக்கும் 20 பேருடன் வாரக் குழு. மலர் அல்லது பறவைப் பெயர் மட்டுமே தெரியும். குழுக் கோலம், 🌸 முதல் மூவர், உங்கள் சிறந்த வாரம்.",
+  "en": "🌏 New opt-in ‘Public league’: a weekly group of 20 learners at your pace. Only a flower or bird name shows. Group kolam, 🌸 top three, your best week."
  }
 }
