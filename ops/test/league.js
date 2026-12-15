@@ -5,7 +5,7 @@ const {chromium}=require('playwright');const fs=require('fs'),path=require('path
 const MT={'.html':'text/html; charset=utf-8','.js':'text/javascript','.json':'application/json','.css':'text/css','.woff2':'font/woff2','.png':'image/png'};const U='https://padippu.test',SB='https://gsszlmvuxmdpunyidgpk.supabase.co';
 const ID={A:'0000000a-0000-4000-8000-00000000000a',B:'0000000b-0000-4000-8000-00000000000b',M:'0000000c-0000-4000-8000-00000000000c'},USERS={AT_A:ID.A,AT_B:ID.B,AT_M:ID.M};
 const TNQ=JSON.parse(fs.readFileSync(path.join(process.env.APP_DIR||process.cwd(),'questions/tnpsc.json'),'utf8')).q;const byQ={};for(const q of TNQ)byQ[q.q.trim()]=q;
-const DB={circles:[],mem:[],lg:{},reports:[],puts:[],links:[{id:1,student_id:ID.A,mentor_id:ID.M,perm:'msg',student_name:'Karthi',mentor_name:'Sir',grp:'Batch 1',created_at:'2026-12-01'}]};let seq=1;
+const DB={pub:{},circles:[],mem:[],lg:{},reports:[],puts:[],links:[{id:1,student_id:ID.A,mentor_id:ID.M,perm:'msg',student_name:'Karthi',mentor_name:'Sir',grp:'Batch 1',created_at:'2026-12-01'}]};let seq=1;
 let fails=0;const ok=(c,m)=>{console.log((c?'  ok  ':'  FAIL ')+m);if(!c)fails++};
 const WK=()=>{const d=new Date(Date.now()+5.5*36e5),t=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())),n=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-n);const y=t.getUTCFullYear();return y+'-W'+String(Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7)).padStart(2,'0')};
 function boards(me){const w=WK(),row=(u,nm,seat)=>({seat,me:u===me,nm,p:(DB.lg[u+w]||{}).pulli||0,pp:0,st:(DB.lg[u+w]||{}).streak||0}),bs=[];
@@ -19,7 +19,10 @@ async function phone(who,hash){const ctx=await b.newContext({viewport:{width:390
   const J=(o,s=200)=>r.fulfill({status:s,contentType:'application/json',headers:{'access-control-allow-origin':'*','access-control-allow-headers':'*'},body:o===undefined?'':JSON.stringify(o)});
   if(m==='OPTIONS')return J({});if(!me)return J([]);
   if(P==='/rest/v1/lb_links')return J(DB.links.filter(l=>[l.student_id,l.mentor_id].includes(me)));
-  if(P==='/rest/v1/rpc/lb_league_put'){DB.puts.push([me,a.p_wk,a.p_pulli]);DB.lg[me+a.p_wk]={pulli:Math.min(3000,a.p_pulli),streak:a.p_streak};return J(null)}
+  if(P==='/rest/v1/rpc/lb_league_put'){DB.puts.push([me,a.p_wk,a.p_pulli]);DB.lg[me+a.p_wk]={pulli:Math.max((DB.lg[me+a.p_wk]||{}).pulli||0,Math.min(3000,a.p_pulli)),streak:a.p_streak};return J(null)}
+  if(P==='/rest/v1/rpc/lb_pub_join'){if(!(a.p_nm>=0&&a.p_nm<=39))return J({message:'name needed'},400);const o=DB.pub[me];DB.pub[me]={nm:a.p_nm,num:o?o.num:482};return J({nm:a.p_nm,num:DB.pub[me].num})}
+  if(P==='/rest/v1/rpc/lb_pub_leave'){delete DB.pub[me];return J(null)}
+  if(P==='/rest/v1/rpc/lb_pub_board'){if(!DB.pub[me])return J(null);const w=WK();return J({wk:w,band:0,pband:null,mem:[{me:false,nm:21,num:333,p:120,st:4,fl:true},{me:true,nm:DB.pub[me].nm,num:DB.pub[me].num,p:(DB.lg[me+w]||{}).pulli||0,st:1,fl:false}]})}
   if(P==='/rest/v1/rpc/lb_boards')return J(boards(me));
   if(P==='/rest/v1/rpc/lb_circle_create'){if(DB.mem.filter(x=>x.u===me).length>=3)return J({message:'max 3 circles'},400);const c={id:seq++,code:'K7M2Q'+String.fromCharCode(64+seq),name:a.p_name,owner:me};DB.circles.push(c);DB.mem.push({c:c.id,u:me,nick:a.p_nick});return J({id:c.id,code:c.code})}
   if(P==='/rest/v1/rpc/lb_circle_join'){const c=DB.circles.find(x=>x.code===a.p_code);if(!c)return J({message:'no such circle'},400);if(!DB.mem.some(x=>x.c===c.id&&x.u===me))DB.mem.push({c:c.id,u:me,nick:a.p_nick});return J({id:c.id,name:c.name})}
@@ -51,6 +54,19 @@ ok(!(await B.textContent('.lgb')).includes('@'),'no emails on the board');
 await B.click('[data-lgrep]');await B.waitForSelector('[data-lgrep2]');await B.click('[data-lgrep2]');await B.waitForTimeout(400);ok(DB.reports.length===1&&DB.reports[0][0]===ID.B,'B: report name reaches the server');
 await B.click('[data-lgout]');await B.waitForSelector('[data-lgbye]');await B.click('[data-lgbye]');await B.waitForTimeout(600);ok(!(await B.$('.lgb')),'B: left the circle, board gone');
 ok(DB.mem.filter(m=>m.c===1).length===1,'server: only A left in the circle');
+// public league (part B)
+await A.waitForSelector('#lgPub');await A.click('#lgPub');await A.waitForSelector('[data-lgpn]');ok((await A.$$('[data-lgpn]')).length===40,'A: 40 flower/bird names to pick from');
+await A.click('[data-lgpn="0"]');await A.waitForSelector('.lgpub .lgl');let pt=await A.textContent('.lgpub');
+ok(DB.pub[ID.A]&&DB.pub[ID.A].nm===0&&pt.includes('மல்லிகை #482'),'A: joined the public league as மல்லிகை #482');
+const pr=await A.$$eval('.lgpub .lgr',e=>e.map(x=>x.textContent.replace(/\s+/g,' ').trim()));ok(pr.length===2&&/குயில் #333 🌸/.test(pr[0])&&/மல்லிகை #482/.test(pr[1]),'A: group board with names + 🌸 for last week top 3: '+JSON.stringify(pr));
+ok(!/Karthi/.test(pt)&&!pt.includes('@'),'public board shows no real name or email');
+ok(!/🏅|🌱/.test(pt),'no best-week / move-up note yet');
+await A.evaluate(()=>{const s=JSON.parse(localStorage['padippu.v1']);s.game.d['2026-11-02']=20;s.lg.at=0;localStorage['padippu.v1']=JSON.stringify(s)});DB.lg[ID.A+WK()].pulli=70;
+await A.reload();await A.waitForTimeout(1200);await A.click('[data-pltab="l"]');await A.waitForSelector('.lgpub .lgl');await A.waitForTimeout(1500);pt=await A.textContent('.lgpub');
+ok(pt.includes('🏅')&&pt.includes('🌱'),'best-week note (55 > 20) and quiet move-up note (70 ≥ 60) shown');
+await A.click('#lgPub');await A.waitForSelector('[data-lgpn="21"]');await A.screenshot({path:'/tmp/claude-0/s/643846759898/scratchpad/pub3.png'});const ow=await A.evaluate(()=>[...document.querySelectorAll('.lgpick button')].filter(b=>b.scrollWidth>b.clientWidth+1).map(b=>b.textContent+b.scrollWidth+'/'+b.clientWidth).join());ok(!ow,'name picker: no name cut off ('+ow+')');await A.click('[data-lgpn="27"]');await A.waitForTimeout(500);ok(DB.pub[ID.A].nm===27&&(await A.textContent('.lgpub')).includes('மீன்கொத்தி #482'),'A: name changed, number kept');
+await A.click('#lgPubOut');await A.waitForSelector('[data-lgpubbye]');await A.click('[data-lgpubbye]');await A.waitForTimeout(500);
+ok(!DB.pub[ID.A]&&!(await A.$('.lgpub .lgl'))&&!!(await A.$('#lgPub')),'A: left the public league; join card is back, circles stay: '+(await A.$$('.lgb')).length);
 const w=await A.evaluate(()=>document.documentElement.scrollWidth);ok(w<=390,'no sideways scroll ('+w+')');
 await A.screenshot({path:'/tmp/claude-0/s/643846759898/scratchpad/lg.png',fullPage:true});
 ok(!A.errs.length&&!B.errs.length,'no page errors '+JSON.stringify(A.errs.concat(B.errs)));

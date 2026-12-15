@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.18.0';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.19.0';
 /* ---------- Health logs: anonymous error reports so problems can be found and fixed (no names, no answers, no study data) ---------- */
 const HL={url:'https://gsszlmvuxmdpunyidgpk.supabase.co',key:'sb_publishable_64vuQTrtyEbzrjPMH5PYnw_NFJtLM8Y',q:[],seen:{},cr:[]};
 const DEV=(()=>{try{let d=localStorage.getItem('padippu.dev');if(!/^[a-z0-9]{10,24}$/.test(d||'')){d=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');localStorage.setItem('padippu.dev',d)}return d}catch(e){return 'nostorage00'}})();
@@ -1058,7 +1058,24 @@ Object.assign(W,{
  lgMax:['அதிகபட்சம் 3 வட்டங்கள்','At most 3 circles'],lgBad:['குறியீடு சரியில்லை','That code is not valid'],lgFull:['இந்த வட்டம் நிரம்பிவிட்டது (50)','This circle is full (50)'],
  lgMany:['அதிக முயற்சிகள். சிறிது நேரம் கழித்து முயலுங்கள்.','Too many tries. Try again later.'],lgNeed:['பெயர் வேண்டும்','A name is needed'],
  lgOff:['இணையம் இல்லை – பிறகு புதுப்பிக்கும்','Offline – will update later'],lgWk:['இந்த வாரம்','This week'],
- lgLink:['இணைப்பு மூலம் வந்தீர்கள்: வட்டக் குறியீடு {c}','You came from an invite: circle code {c}']});
+ lgLink:['இணைப்பு மூலம் வந்தீர்கள்: வட்டக் குறியீடு {c}','You came from an invite: circle code {c}'],
+ lgPubT:['🌏 பொது லீக்','🌏 Public league'],
+ lgPubP:['உங்களைப் போல் படிக்கும் 20 பேருடன் ஒரு வாரக் குழு. மலர் அல்லது பறவைப் பெயர் மட்டுமே தெரியும்; உங்கள் பெயர், மின்னஞ்சல் தெரியாது.','A weekly group of 20 learners at your pace. Only a flower or bird name shows – never your name or email.'],
+ lgPubGo:['பொது லீக்கில் சேர்','Join the public league'],lgPubPick:['உங்கள் லீக் பெயரைத் தேர்ந்தெடுங்கள்','Pick your league name'],
+ lgPubPickP:['எண் தானாக வரும் (எ.கா. மல்லிகை #482). பிறகு மாற்றலாம்.','A number is added for you (e.g. Jasmine #482). You can change it later.'],
+ lgPubMe:['நீங்கள்: {n}','You are {n}'],lgPubGrp:['இந்த வாரக் குழு','This week\'s group'],
+ lgPubRen:['✏️ பெயர் மாற்று','✏️ Change name'],lgPubLeaveQ:['பொது லீக்கிலிருந்து வெளியேறவா?','Leave the public league?'],
+ lgPubLeaveP:['உங்கள் வட்டங்களும் புள்ளிகளும் அப்படியே இருக்கும். எப்போது வேண்டுமானாலும் மீண்டும் சேரலாம்.','Your circles and pulli stay. You can join again any time.'],
+ lgBest:['🏅 இதுவே உங்கள் சிறந்த வாரம்!','🏅 Your best week ever!'],
+ lgUpNext:['🌱 இப்படியே தொடர்ந்தால், அடுத்த வாரம் வேகமாகப் படிப்பவர்களின் குழுவில் இருக்கலாம்.','🌱 Keep this up and next week you may join a faster group.'],
+ lgUpNow:['🌱 இந்த வாரம் நீங்கள் வேகமான குழுவில் இருக்கிறீர்கள்!','🌱 This week you are in a faster group!'],
+ lgPubNew:['ஒவ்வொரு திங்களும் புதிய குழு, கடந்த வாரப் புள்ளிகளைப் பொறுத்து.','New groups every Monday, by last week\'s pulli.']});
+// public-league names: flowers and birds of Tamil land (index = server nm 0..39; never free text)
+const LGN=[['மல்லிகை','Jasmine'],['தாமரை','Lotus'],['ரோஜா','Rose'],['முல்லை','Mullai'],['குறிஞ்சி','Kurinji'],['செம்பருத்தி','Hibiscus'],['சாமந்தி','Chrysanthemum'],['அல்லி','Water lily'],['கனகாம்பரம்','Kanakambaram'],['பவளமல்லி','Night jasmine'],
+ ['சூரியகாந்தி','Sunflower'],['நெய்தல்','Neythal'],['வேங்கை','Vengai'],['காந்தள்','Glory lily'],['கொன்றை','Konrai'],['மருதம்','Marutham'],['செண்பகம்','Champak'],['தும்பை','Thumbai'],['வாகை','Vaagai'],['பிச்சி','Pichi'],
+ ['மயில்','Peacock'],['குயில்','Koel'],['கிளி','Parrot'],['மைனா','Myna'],['புறா','Dove'],['அன்னம்','Swan'],['கழுகு','Eagle'],['மீன்கொத்தி','Kingfisher'],['கொக்கு','Heron'],['சிட்டுக்குருவி','Sparrow'],
+ ['மரங்கொத்தி','Woodpecker'],['வானம்பாடி','Skylark'],['கரிச்சான்','Drongo'],['வல்லூறு','Shikra'],['நாரை','Stork'],['பருந்து','Kite'],['பனங்காடை','Indian roller'],['உழவாரன்','Swift'],['செம்போத்து','Coucal'],['காடை','Quail']];
+const lgNm=(i,n)=>(LGN[i]||LGN[0])[EN()?1:0]+' #'+n,LGB=[60,200,500,1000];
 const LG=()=>st.lg||(st.lg={on:false,b:null,at:0,sent:{}});
 const lgReady=()=>cloudOn()&&!!meId();
 const wkOfDay=k=>mkWk(new Date(k+'T12:00:00Z'));
@@ -1068,11 +1085,27 @@ let lgBusy=false;
 async function lgSync(force){if(!lgReady()||lgBusy)return;const g=LG();if(!force&&Date.now()-(g.at||0)<60e3)return;lgBusy=true;
  try{if(g.on){const sk=streak();for(const wk of [lgPrevWk(),mkWk()]){const p=Math.min(3000,lgPts(wk));if(wk!==mkWk()&&!p)continue;if(g.sent[wk]===p&&wk!==mkWk())continue;await rpc('lb_league_put',{p_wk:wk,p_pulli:p,p_streak:sk});g.sent[wk]=p}
    for(const k of Object.keys(g.sent))if(k<lgPrevWk())delete g.sent[k]}
+  if(g.pub){const pj=await rpc('lb_pub_board',{});if(pj&&typeof pj==='object')g.pb=lgPubClean(pj);else{g.pub=null;g.pb=null}}
   const j=await rpc('lb_boards',{});g.b=lgClean(j);g.at=Date.now();g.err='';save()}catch(e){g.err=String(e.message||e).slice(0,80);g.at=Date.now()}
  lgBusy=false;if((location.hash||'')==='#play'&&!(qz&&qz.gm))render()}
 function lgClean(j){j=j&&typeof j==='object'?j:{};const bs=Array.isArray(j.boards)?j.boards:[];
  return {wk:str(j.wk,10),boards:bs.slice(0,12).map(b=>({k:str(b.k,40),id:b.id==null?null:num(b.id,0,9e15),name:str(b.name,40),code:/^[A-HJ-NP-Z2-9]{6}$/.test(b.code||'')?b.code:'',own:b.own===true,t:b.t==='m'?'m':'c',
   mem:(Array.isArray(b.mem)?b.mem:[]).slice(0,60).map(m=>({seat:num(m.seat,0,999),me:m.me===true,nm:str(m.nm,24)||'—',p:num(m.p,0,3000),pp:num(m.pp,0,3000),st:num(m.st,0,3650)}))}))}}
+function lgPubClean(j){return {wk:str(j.wk,10),band:num(j.band,0,4),pband:j.pband==null?null:num(j.pband,0,4),mem:(Array.isArray(j.mem)?j.mem:[]).slice(0,20).map(m=>({me:m.me===true,nm:num(m.nm,0,39),n:num(m.num,100,999),p:num(m.p,0,3000),st:num(m.st,0,3650),fl:m.fl===true}))}}
+// best earlier week from this phone's own game days (for "your best week ever")
+function lgBestPrev(){const d=GM().d,w0=mkWk(),t={};for(const k in d){const w=wkOfDay(k);if(w<w0)t[w]=(t[w]||0)+d[k]}return Math.max(0,...Object.values(t))}
+function lgPubCard(){const g=LG();
+ if(!g.pub)return `<div class="card lgpub"><h3 style="margin:0 0 4px">${L('lgPubT')}</h3><p class="mute sm" style="margin:0 0 10px">${L('lgPubP')}</p><button class="pri" id="lgPub" style="width:100%">${L('lgPubGo')}</button></div>`;
+ const b=g.pb,me=lgNm(g.pub.nm,g.pub.num);if(!b)return `<div class="card lgpub"><h3 style="margin:0">${L('lgPubT')}</h3><p class="sm">${L('lgPubMe',{n:esc(me)})}</p></div>`;
+ const tot=b.mem.reduce((a,m)=>a+m.p,0),mine=b.mem.find(m=>m.me),cur=lgPts(mkWk()),best=lgBestPrev(),nx=LGB[b.band];
+ const notes=[best>0&&cur>best?L('lgBest'):'',b.pband!=null&&b.band>b.pband?L('lgUpNow'):nx&&mine&&mine.p>=nx?L('lgUpNext'):''].filter(Boolean);
+ const rows=b.mem.map((m,i)=>`<li class="lgr${m.me?' me':''}"><span class="lgn">${i+1}</span><span class="grow">${esc(lgNm(m.nm,m.n))}${m.fl?' 🌸':''}${m.me?` <small class="mute">(${L('lgYou')})</small>`:''}</span><span class="lgs">${m.st?`🔥${m.st}`:''}</span><b class="lgp">${m.p}</b></li>`).join('');
+ return `<div class="card lgpub"><div class="row" style="flex-wrap:nowrap;gap:12px;align-items:center">${lgKolam(tot,b.mem.length)}<div class="grow"><span class="chip">${L('lgPubT')}</span><h3 style="margin:4px 0 2px">${L('lgPubGrp')}</h3><p class="sm" style="margin:0"><b>${L('lgTot',{n:tot})}</b></p><p class="mute sm" style="margin:2px 0 0">${L('lgPubMe',{n:esc(me)})}</p></div></div>
+ ${notes.map(n=>`<p class="lgnote">${n}</p>`).join('')}<ol class="lgl">${rows}</ol>${b.mem.some(m=>m.fl)?`<p class="mute sm" style="margin:6px 0 0">${L('lgFlower')}</p>`:''}<p class="mute sm" style="margin:6px 0 0">${L('lgPubNew')}</p>
+ <div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap"><button class="ghost" id="lgPub">${L('lgPubRen')}</button><button class="ghost" id="lgPubOut">${L('lgLeave')}</button></div></div>`}
+function lgPubPick(){const g=LG(),cur=g.pub?g.pub.nm:-1;
+ sheet(`<div class="scrim" data-close="1"></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="lgPH"><div class="in"><div class="grab"></div><h3 id="lgPH">${L('lgPubPick')}</h3><p class="mute sm" style="margin:0 0 10px">${L('lgPubPickP')}</p>
+ <div class="lgpick">${LGN.map((x,i)=>`<button class="${i===cur?'pri':'ghost'}" data-lgpn="${i}">${i<20?'🌼':'🪶'} ${x[EN()?1:0]}</button>`).join('')}</div></div></div>`)}
 // the circle's shared festival kolam: 8 petals, drawn as the circle's week total grows (150 pulli per member = full)
 function lgKolam(total,members,sz=86){const full=150*Math.max(1,members),k=Math.max(0,Math.min(8,Math.floor(total/full*8)));let s='';
  for(let i=0;i<8;i++){const a=i*Math.PI/4,x=50+24*Math.cos(a),y=50+24*Math.sin(a),on=i<k;s+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="13" ry="7" transform="rotate(${i*45} ${x.toFixed(1)} ${y.toFixed(1)})" class="lp${on?' on':''}"/>`}
@@ -1090,7 +1123,7 @@ function vLeague(){if(!cloudOn())return '';const g=LG();
  const mentOff=!g.on&&asStudent().length?`<div class="card"><p style="margin:0 0 8px">🧑‍🏫 ${L('lgMentOn')}</p><button class="pri" id="lgMent" style="width:100%">${L('lgMentGo')}</button></div>`:'';
  const inv=g.code&&circ.length<3?`<div class="card" style="border-color:var(--brand)"><p style="margin:0 0 8px"><b>${L('lgLink',{c:esc(g.code)})}</b></p><input id="lgA" type="hidden" value="${esc(g.code)}"><label class="label" for="lgB">${L('lgNick')}</label><input id="lgB" maxlength="24" autocomplete="nickname" value="${esc(st.settings.name||'')}"><p class="mute sm" style="margin:6px 0 10px">${L('lgNickH')}</p><div class="two"><button class="ghost" id="lgNo">${L('back')}</button><button class="pri" id="lgGo" data-kind="join">${L('lgJoinB')}</button></div></div>`:'';
  return `${head}${g.err&&!g.b?`<p class="mute sm">${L('lgOff')}</p>`:''}<div class="stack">${inv}${mentOff}${ment.concat(circ).map(lgBoard).join('')}${circ.length?'':`<p class="mute sm" style="text-align:center">${L('lgEmpty')}</p>`}
- <div class="two">${circ.length<3?`<button class="pri" id="lgNew">${L('lgNew')}</button>`:''}<button id="lgJoin"${circ.length>=3?' disabled':''}>${L('lgJoin')}</button></div></div>`}
+ <div class="two">${circ.length<3?`<button class="pri" id="lgNew">${L('lgNew')}</button>`:''}<button id="lgJoin"${circ.length>=3?' disabled':''}>${L('lgJoin')}</button></div>${lgPubCard()}</div>`}
 function lgForm(kind,id,nm){const g=LG(),nick=st.settings.name||'';const f=kind==='new'?`<label class="label" for="lgA">${L('lgName')}</label><input id="lgA" maxlength="40" autocomplete="off">`:kind==='join'?`<label class="label" for="lgA">${L('lgCode')}</label><input id="lgA" maxlength="6" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:3px" value="${esc(g.code||'')}">`:'';
  sheet(`<div class="scrim" data-close="1"></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="lgH"><div class="in"><div class="grab"></div><h3 id="lgH">${kind==='new'?L('lgNew'):kind==='join'?L('lgJoin'):L('lgRen')}</h3>${f}
  <label class="label" for="lgB">${L('lgNick')}</label><input id="lgB" maxlength="24" autocomplete="nickname" value="${esc(nick)}"><p class="mute sm" style="margin:6px 0 12px">${L('lgNickH')}</p>
@@ -1102,6 +1135,10 @@ async function lgClick(id,d){
  if(id==='lgGo'){const a=($('lgA')||{}).value||'',bn=($('lgB').value||'').trim(),k=d.kind;if(!bn||(k!=='ren'&&!a.trim()))return toast(L('lgNeed')),true;
   try{if(k==='new')await rpc('lb_circle_create',{p_name:a.trim(),p_nick:bn});else if(k==='join'){await rpc('lb_circle_join',{p_code:a.trim().toUpperCase(),p_nick:bn});LG().code=''}else await rpc('lb_circle_nick',{p_id:+d.id,p_nick:bn});
    LG().on=true;save();unsheet();await lgSync(true)}catch(e){lgErr(e)}return true}
+ if(id==='lgPub'){lgPubPick();return true}
+ if(d.lgpn!=null){try{const j=await rpc('lb_pub_join',{p_nm:+d.lgpn});const g=LG();g.pub={nm:num(j&&j.nm,0,39),num:num(j&&j.num,100,999)};g.on=true;save();unsheet();await lgSync(true)}catch(e){lgErr(e)}return true}
+ if(id==='lgPubOut'){sheet(`<div class="scrim" data-close="1"></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="lgL"><div class="in"><div class="grab"></div><h3 id="lgL">${L('lgPubLeaveQ')}</h3><p class="mute">${L('lgPubLeaveP')}</p><button class="pri" data-lgpubbye="1" style="width:100%;margin-top:10px">${L('lgLeave')}</button><button data-close="1" style="width:100%;margin-top:8px">${L('back')}</button></div></div>`);return true}
+ if(d.lgpubbye){try{await rpc('lb_pub_leave',{});const g=LG();g.pub=null;g.pb=null;save();unsheet();await lgSync(true)}catch(e){lgErr(e)}return true}
  if(id==='lgNo'){LG().code='';save();render();return true}
  if(id==='lgMent'){LG().on=true;save();lgSync(true);toast('✔');return true}
  if(d.lgsh){const u=location.origin+location.pathname+'#lg='+d.lgsh,t=L('lgShareT',{n:d.nm,c:d.lgsh});try{if(navigator.share)await navigator.share({title:L('lgT'),text:t,url:u});else{await navigator.clipboard.writeText(t+' '+u);toast('📋 '+d.lgsh)}}catch(e){}return true}
