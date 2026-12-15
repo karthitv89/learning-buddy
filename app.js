@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.19.0';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.20.0';
 /* ---------- Health logs: anonymous error reports so problems can be found and fixed (no names, no answers, no study data) ---------- */
 const HL={url:'https://gsszlmvuxmdpunyidgpk.supabase.co',key:'sb_publishable_64vuQTrtyEbzrjPMH5PYnw_NFJtLM8Y',q:[],seen:{},cr:[]};
 const DEV=(()=>{try{let d=localStorage.getItem('padippu.dev');if(!/^[a-z0-9]{10,24}$/.test(d||'')){d=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');localStorage.setItem('padippu.dev',d)}return d}catch(e){return 'nostorage00'}})();
@@ -724,6 +724,7 @@ function vToday(){
  ${taskCard()}
  ${examCard()}
  ${gmCard()}
+ ${lgToday()}
  ${mkCard(1)}
  ${mtToday()}
  </div>
@@ -1023,7 +1024,7 @@ function vGmRes(){const x=qz.gx,G=GM(),g=G.goal||60,a=gmToday(),big=x.up||x.goal
  <div class="card tch"><div class="av" aria-hidden="true">🪔</div><div><div class="who">${L('sudar')}</div><div class="bub"><p>${esc(sd)}</p></div></div></div>
  ${rvList()}</div>`}
 function gmCard(){const G=GM();if(!G.goal&&!G.pts)return `<div class="card" style="padding:4px 12px"><button class="trow" id="gmOpen"><span>🪔 <b>${L('gmCard')}</b> · ${L('gmSub')}</span>${ic('right',16)}</button></div>`;
- const g=G.goal||60,a=gmToday();return `<div class="card" style="padding:10px 12px"><button class="trow" id="gmOpen" style="align-items:center"><span class="row" style="gap:10px;flex-wrap:nowrap">${sudar(a/g,30)}<span><b>${L('gmCard')}</b><br><span class="mute sm">${L('gmToday',{a,g})}</span></span></span><span class="chip">${a>=g?'✨':L('gmCardGo')}</span></button></div>`}
+ const g=G.goal||60,a=gmToday();return `<div class="card" style="padding:10px 12px"><button class="trow" id="gmOpen" style="align-items:center"><span class="row" style="gap:10px;flex-wrap:nowrap;min-width:0;flex:1">${sudar(a/g,30)}<span style="min-width:0"><b>${L('gmCard')}</b><br><span class="mute sm">${L('gmToday',{a,g})}</span></span></span><span class="chip" style="flex:none">${a>=g?'✨':L('gmCardGo')}</span></button></div>`}
 function gmClick(b,id,d){
  if(d.gm){const seq=gmSeq();if(gmOpen(d.gm,seq)){gmStart(d.gm);return true}
   const t=seq.find(x=>x.id===d.gm);sheet(`<div class="scrim" data-close="1"></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="gmJ"><div class="in"><div class="grab"></div><h3 id="gmJ">🔒 ${esc(t?t.nm[EN()?1:0]:'')}</h3><p class="mute">${L('gmJumpH')}</p><button class="pri" data-gmj="${d.gm}" style="width:100%;margin-top:10px">${L('gmJump')}</button><button data-close="1" style="width:100%;margin-top:8px">${L('back')}</button></div></div>`);return true}
@@ -1069,6 +1070,13 @@ Object.assign(W,{
  lgBest:['🏅 இதுவே உங்கள் சிறந்த வாரம்!','🏅 Your best week ever!'],
  lgUpNext:['🌱 இப்படியே தொடர்ந்தால், அடுத்த வாரம் வேகமாகப் படிப்பவர்களின் குழுவில் இருக்கலாம்.','🌱 Keep this up and next week you may join a faster group.'],
  lgUpNow:['🌱 இந்த வாரம் நீங்கள் வேகமான குழுவில் இருக்கிறீர்கள்!','🌱 This week you are in a faster group!'],
+ resumed:['✔ புதிய பதிப்பு. நீங்கள் விட்ட இடத்திலிருந்து தொடருங்கள்.','✔ Updated. Carry on where you left off.'],
+ lgTd:['🌸 வட்டம்','🌸 Circles'],lgLead:['முதலிடம்! {n} புள்ளி முன்னிலை','You lead by {n} pulli'],lgLead0:['முதலிடம்! தொடருங்கள்','You lead! Keep going'],
+ lgBehind:['{r}வது இடம் · {nm} – {n} புள்ளி முன்னால்','#{r} · {n} pulli behind {nm}'],lgLevel:['{r}வது இடம் · {nm}-உடன் சமம்','#{r} · level with {nm}'],
+ lgFestT:['🎉 இன்று கோலத் திருவிழா','🎉 Kolam festival tonight'],lgFestP:['இந்த வாரம் நீங்கள் எல்லோரும் சேர்ந்து வரைந்த கோலம் இது.','This is the kolam you all drew together this week.'],
+ lgFestMe:['நீங்கள்: {r}வது இடம் / {n} பேர் · {p} புள்ளி','You: #{r} of {n} · {p} pulli'],lgFestFl:['🌸 முதல் மூவரில்! அடுத்த வாரம் உங்கள் பெயருடன் 🌸 இருக்கும்.','🌸 Top three! Next week your name wears a 🌸.'],
+ lgFestTry:['அடுத்த வாரம் திங்கள் புதிய தொடக்கம். ஒவ்வொரு புள்ளியும் கோலத்தில் ஒரு கோடு.','A fresh start on Monday. Every pulli is a line in the kolam.'],
+ lgSee:['பலகையைப் பார்','See the board'],
  lgPubNew:['ஒவ்வொரு திங்களும் புதிய குழு, கடந்த வாரப் புள்ளிகளைப் பொறுத்து.','New groups every Monday, by last week\'s pulli.']});
 // public-league names: flowers and birds of Tamil land (index = server nm 0..39; never free text)
 const LGN=[['மல்லிகை','Jasmine'],['தாமரை','Lotus'],['ரோஜா','Rose'],['முல்லை','Mullai'],['குறிஞ்சி','Kurinji'],['செம்பருத்தி','Hibiscus'],['சாமந்தி','Chrysanthemum'],['அல்லி','Water lily'],['கனகாம்பரம்','Kanakambaram'],['பவளமல்லி','Night jasmine'],
@@ -1087,7 +1095,7 @@ async function lgSync(force){if(!lgReady()||lgBusy)return;const g=LG();if(!force
    for(const k of Object.keys(g.sent))if(k<lgPrevWk())delete g.sent[k]}
   if(g.pub){const pj=await rpc('lb_pub_board',{});if(pj&&typeof pj==='object')g.pb=lgPubClean(pj);else{g.pub=null;g.pb=null}}
   const j=await rpc('lb_boards',{});g.b=lgClean(j);g.at=Date.now();g.err='';save()}catch(e){g.err=String(e.message||e).slice(0,80);g.at=Date.now()}
- lgBusy=false;if((location.hash||'')==='#play'&&!(qz&&qz.gm))render()}
+ lgBusy=false;if(['play','today'].includes(render.lv)&&!(qz&&qz.gm))render()}
 function lgClean(j){j=j&&typeof j==='object'?j:{};const bs=Array.isArray(j.boards)?j.boards:[];
  return {wk:str(j.wk,10),boards:bs.slice(0,12).map(b=>({k:str(b.k,40),id:b.id==null?null:num(b.id,0,9e15),name:str(b.name,40),code:/^[A-HJ-NP-Z2-9]{6}$/.test(b.code||'')?b.code:'',own:b.own===true,t:b.t==='m'?'m':'c',
   mem:(Array.isArray(b.mem)?b.mem:[]).slice(0,60).map(m=>({seat:num(m.seat,0,999),me:m.me===true,nm:str(m.nm,24)||'—',p:num(m.p,0,3000),pp:num(m.pp,0,3000),st:num(m.st,0,3650)}))}))}}
@@ -1135,6 +1143,8 @@ async function lgClick(id,d){
  if(id==='lgGo'){const a=($('lgA')||{}).value||'',bn=($('lgB').value||'').trim(),k=d.kind;if(!bn||(k!=='ren'&&!a.trim()))return toast(L('lgNeed')),true;
   try{if(k==='new')await rpc('lb_circle_create',{p_name:a.trim(),p_nick:bn});else if(k==='join'){await rpc('lb_circle_join',{p_code:a.trim().toUpperCase(),p_nick:bn});LG().code=''}else await rpc('lb_circle_nick',{p_id:+d.id,p_nick:bn});
    LG().on=true;save();unsheet();await lgSync(true)}catch(e){lgErr(e)}return true}
+ if(id==='lgSee'){plTab='l';if(location.hash!=='#play')location.hash='#play';else render();scrollTo(0,0);return true}
+ if(id==='lgFestX'){LG().fest=mkWk();save();render();return true}
  if(id==='lgPub'){lgPubPick();return true}
  if(d.lgpn!=null){try{const j=await rpc('lb_pub_join',{p_nm:+d.lgpn});const g=LG();g.pub={nm:num(j&&j.nm,0,39),num:num(j&&j.num,100,999)};g.on=true;save();unsheet();await lgSync(true)}catch(e){lgErr(e)}return true}
  if(id==='lgPubOut'){sheet(`<div class="scrim" data-close="1"></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="lgL"><div class="in"><div class="grab"></div><h3 id="lgL">${L('lgPubLeaveQ')}</h3><p class="mute">${L('lgPubLeaveP')}</p><button class="pri" data-lgpubbye="1" style="width:100%;margin-top:10px">${L('lgLeave')}</button><button data-close="1" style="width:100%;margin-top:8px">${L('back')}</button></div></div>`);return true}
@@ -1147,6 +1157,20 @@ async function lgClick(id,d){
  if(d.lgrep){sheet(`<div class="scrim" data-close="1"></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="lgR"><div class="in"><div class="grab"></div><h3 id="lgR">${L('lgRep')}</h3><p class="mute">${L('lgRepQ',{n:esc(d.nm)})}</p><button class="pri" data-lgrep2="${d.lgrep}" data-seat="${d.seat}" style="width:100%;margin-top:10px">${L('lgRep')}</button><button data-close="1" style="width:100%;margin-top:8px">${L('back')}</button></div></div>`);return true}
  if(d.lgrep2){try{await rpc('lb_circle_report',{p_id:+d.lgrep2,p_seat:+d.seat});unsheet();toast(L('lgRepOk'));lgSync(true)}catch(e){lgErr(e)}return true}
  return false}
+// Today: one line per board (rank + gap to the next person), and on Sunday evening the kolam festival card
+function lgMine(){const g=LG(),out=[];if(g.pub&&g.pb&&g.pb.mem.length)out.push({name:L('lgPubT'),mem:g.pb.mem.map(m=>({me:m.me,nm:lgNm(m.nm,m.n),p:m.p}))});
+ for(const b of ((g.b&&g.b.boards)||[]))if(b.t==='c'||g.on)if(b.mem.some(m=>m.me))out.push({name:b.name,mem:b.mem.map(m=>({me:m.me,nm:m.nm,p:m.p}))});
+ return out.map(b=>{const m=b.mem.slice().sort((x,y)=>y.p-x.p),i=m.findIndex(x=>x.me);return {...b,mem:m,r:i+1,me:m[i]}})}
+function lgLine(b){const me=b.me,m=b.mem;if(b.r===1){const gap=m.length>1?me.p-m[1].p:0;return gap>0?L('lgLead',{n:gap}):L('lgLead0')}
+ const up=m[b.r-2],gap=up.p-me.p;return gap>0?L('lgBehind',{r:b.r,n:gap,nm:esc(up.nm)}):L('lgLevel',{r:b.r,nm:esc(up.nm)})}
+const lgFestOn=()=>{const t=istNow();return t.getUTCDay()===0&&t.getUTCHours()>=18&&LG().fest!==mkWk()};
+function lgToday(){if(!lgReady())return '';const g=LG();if(!g.on&&!g.pub)return '';lgSync();const bs=lgMine();if(!bs.length)return '';
+ if(lgFestOn()){setTimeout(()=>lgToday.an=1,2000);const b=bs.slice().sort((x,y)=>y.mem.length-x.mem.length)[0],tot=b.mem.reduce((a,m)=>a+m.p,0);
+  return `<div class="card lgfest" role="region" aria-label="${esc(L('lgFestT'))}"><button class="ghost lgx" id="lgFestX" aria-label="${esc(L('back'))}" style="float:right">✕</button><h3 style="margin:0 0 4px">${L('lgFestT')}</h3><p class="mute sm" style="margin:0">${L('lgFestP')}</p>
+  <div class="lgfk${lgToday.an?'':' an'}">${lgKolam(tot,b.mem.length,150)}</div><p style="text-align:center;margin:0"><b>${esc(b.name)}</b> · ${L('lgTot',{n:tot})}</p>
+  <p style="text-align:center;margin:6px 0 0">${L('lgFestMe',{r:b.r,n:b.mem.length,p:b.me.p})}</p><p class="lgnote" style="text-align:center">${b.r<=3&&b.me.p>0?L('lgFestFl'):L('lgFestTry')}</p>
+  <button class="pri" id="lgSee" style="width:100%;margin-top:10px">${L('lgSee')}</button></div>`}
+ return `<div class="card" style="padding:4px 12px"><button class="trow" id="lgSee"><span class="lgtd">${bs.slice(0,2).map(b=>`<span><b>${esc(b.name)}</b> · ${lgLine(b)}</span>`).join('')}</span>${ic('right',16)}</button></div>`}
 // invite links: …/#lg=CODE opens Play with the join form ready
 function lgHash(){const m=/^#lg=([A-Za-z2-9]{6})$/.exec(location.hash||'');if(!m)return false;LG().code=m[1].toUpperCase();save();plTab='l';location.replace('#play');return true}
 async function tnStart(kind,id){await loadTN();if(!TN)return toast(L('noQ'));let p,name,mode;
@@ -1383,7 +1407,16 @@ function showUpd(w){upW=w;if($('updBar'))return;fetch('version.json',{cache:'no-
  const notes=v.notes?(EN()?v.notes.en:v.notes.ta):'',b=document.createElement('div');b.id='updBar';b.className='upd';b.setAttribute('role','status');
  b.innerHTML=`<div><b>${L('updT')}${v.v?' · v'+esc(v.v):''}</b>${notes?`<small>${esc(notes)}</small>`:''}</div><button class="pri" id="updNow">${L('updBtn')}</button>`;document.body.append(b);
  notify(L('updT'),notes||L('updBody'),'update')})}
-function applyUpd(){reloading=true;if(upW)upW.postMessage('skip');else location.reload();setTimeout(()=>location.reload(),2500)}
+// before an update reloads the page: keep an unfinished test/round and a running study timer, and bring them back after
+const SNAP='padippu.snap';
+function snapSave(){try{const o={at:Date.now(),h:location.hash||''};
+ if(qz&&!qz.done&&!hf&&qz.items&&qz.items.length){o.qz=qz;if(qz.mode==='ex'&&qz.end)o.left=Math.max(0,qz.end-Date.now())}
+ if(tm)o.tm=tm;if(o.qz||o.tm)localStorage.setItem(SNAP,JSON.stringify(o));save()}catch(e){logIt('warn','upd','snapshot: '+(e&&e.message))}}
+function snapLoad(){let o=null;try{o=JSON.parse(localStorage.getItem(SNAP)||'null');localStorage.removeItem(SNAP)}catch(e){}
+ if(!o||!(Date.now()-o.at<30*60e3))return false;
+ if(o.qz&&Array.isArray(o.qz.items)){qz=o.qz;if(o.left!=null)qz.end=Date.now()+o.left;if(/^#(test|play)$/.test(o.h)&&location.hash!==o.h)location.replace(o.h)}
+ if(o.tm&&o.tm.end)tm=o.tm;return !!(o.qz||o.tm)}
+function applyUpd(){snapSave();reloading=true;if(upW)upW.postMessage('skip');else location.reload();setTimeout(()=>location.reload(),2500)}
 function whatsNew(){if(st.seenV===APPV)return;const first=!st.seenV;st.seenV=APPV;save();if(first)return;
  fetch('version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{if(v.notes)setTimeout(()=>toast('✨ '+(EN()?v.notes.en:v.notes.ta)),1200)}).catch(()=>{})}
 
@@ -2006,8 +2039,9 @@ document.addEventListener('click',async e=>{
 });
 
 /* ---------- Start ---------- */
-save();render();
-if(!st.settings.ob)showOb();else setTimeout(()=>missedReport(),900);
+const resumed=snapLoad();
+save();render();if(tm)drawTimer(true);if(resumed)setTimeout(()=>toast(L('resumed')),400);
+if(!st.settings.ob)showOb();else if(!resumed)setTimeout(()=>missedReport(),900);
 whatsNew();setTimeout(()=>syncNow(),2000);setInterval(()=>{if(C().dirty)syncNow()},5*60e3);try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}   // ask the browser not to evict our data
 setTimeout(()=>fetchUps(),3000);setInterval(()=>fetchUps(),3*3600e3);
 mtJoinHash();lgHash();setTimeout(()=>mtLoad(),2500);setInterval(()=>mtLoad(),15*60e3);
