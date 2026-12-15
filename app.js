@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.20.0';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.21.0';
 /* ---------- Health logs: anonymous error reports so problems can be found and fixed (no names, no answers, no study data) ---------- */
 const HL={url:'https://gsszlmvuxmdpunyidgpk.supabase.co',key:'sb_publishable_64vuQTrtyEbzrjPMH5PYnw_NFJtLM8Y',q:[],seen:{},cr:[]};
 const DEV=(()=>{try{let d=localStorage.getItem('padippu.dev');if(!/^[a-z0-9]{10,24}$/.test(d||'')){d=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');localStorage.setItem('padippu.dev',d)}return d}catch(e){return 'nostorage00'}})();
@@ -148,6 +148,7 @@ Object.assign(W,{
  exT:['பாதியில் நிற்கலாமா?','Stop halfway?'],exP:['{a}/{n} முடிந்தது · {l} மீதம்','{a}/{n} done · {l} left'],exGo:['▶ தொடர்ந்து எழுதுகிறேன்','▶ Keep going'],exSub:['✅ இப்போதே சமர்ப்பி','✅ Submit now'],
  exSubD:['விடுபட்டவை தவறாகக் கணக்கிடப்படும்','Unanswered ones count as wrong'],exLeave:['🚪 சேமிக்காமல் வெளியேறு','🚪 Leave without saving'],exLeaveD:['இந்த முயற்சி எங்கும் பதிவாகாது','This attempt won’t be recorded'],
  exTeach:['இன்னும் கொஞ்சம் தான்! முடித்தால் எங்கே தவறுகிறீர்கள் என்று தெரியும் 💪','Almost there! Finishing shows you exactly where to improve 💪'],exMk:['ஞாயிறு சவாலில் முதல் முயற்சி மட்டுமே கணக்கு – பாதியில் விட்டால் இப்போதைய பதில்களுடன் சமர்ப்பிக்கப்படும்.','In the Sunday Challenge only the first try counts – leaving submits your answers so far.'],
+ rsRev:['மறுபார்வை','Review'],rsDone:['முடிந்தது','Done'],
  rsOk:['சரி','Right'],rsBad:['தவறு','Wrong'],rsSkip:['விடுபட்டது','Skipped'],rsTime:['நேரம்','Time'],
  rvAll:['எல்லாம்','All'],rvwT:['🔍 முழு மறுபார்வை','🔍 Full review'],rvEmpty:['இந்தப் பிரிவில் எதுவும் இல்லை 🎉','Nothing here 🎉'],rvYou:['உங்கள் பதில்','Your answer'],mkOpenT:['🔔 இப்போது திறந்துள்ளது!','🔔 Open now!'],mkOpenD:['எல்லோருக்கும் அதே 50 வினாக்கள் · 45 நிமி · இரவு 10 மணி வரை','Same 50 questions for everyone · 45 min · until 10 pm'],
  mkGo:['சவாலை ஏற்கிறேன் ⚔️','I accept the challenge ⚔️'],mkNextT:['அடுத்த சவால்: ஞாயிறு காலை 6 மணி','Next challenge: Sunday 6 am'],mkIn:['இன்னும் {t}','in {t}'],mkDH:['{d} நாள் {h} மணி','{d}d {h}h'],mkHM:['{h} மணி {m} நிமி','{h}h {m}m'],
@@ -1245,11 +1246,17 @@ function finish(){qz.done=true;qz.secs=Math.round((Date.now()-(qz.t0||Date.now()
 function vResult(){if(qz.gm&&qz.gx)return vGmRes();const s=qz.score,n=qz.n,p=Math.round(s/n*100),C=2*Math.PI*70,col=p>=70?'var(--ok)':'var(--acc)';
  const wrong=qz.items.filter(x=>x.pick!=null||qz.mode==='ex').filter(x=>!isOk(x));
  return `${top()}<div class="view stack"><button class="ghost bkb" id="rsBack">${ic('left',18)} ${L('toTests')}</button>
- <div class="card" style="text-align:center"><div class="score"><svg width="170" height="170" viewBox="0 0 170 170"><circle cx="85" cy="85" r="70" fill="none" stroke="var(--line)" stroke-width="13"/><circle class="arc" cx="85" cy="85" r="70" fill="none" stroke="${col}" stroke-width="13" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-s/n)}" transform="rotate(-90 85 85)"/><text x="85" y="88" text-anchor="middle" font-family="Catamaran" font-weight="800" font-size="40" fill="var(--ink)">${s}/${n}</text><text x="85" y="112" text-anchor="middle" font-family="Inter" font-size="13" fill="var(--mute)">${p}%</text></svg></div>
- ${qz.xname?`<p class="mute">${esc(qz.xname)}</p>`:''}${qz.mk?`${qz.mkPB?`<p class="mkpb">${L('mkPB')}</p>`:''}${mkLines(qz.mk).map(x=>`<p class="mkl">${esc(x)}</p>`).join('')}`:''}${qz.pb?`<p style="font-weight:700;color:var(--ok);margin-top:4px">${L('tnPB')}</p>`:''}${qz.att?(()=>{const A=qz.att,pv=A.pv,dl=pv?Math.round((s/n-pv.s/pv.n)*n):0;return `<p class="atr"><button class="ghost" data-att="${esc(A.k)}" data-attn="${esc(qz.xname||'')}">🔁 ${L('atNo',{n:A.no})}${pv?` · ${pv.s}/${pv.n} → <b>${s}/${n}</b>`:''}</button><br><span>${pv?(dl>0?L('atUp',{d:dl}):dl===0?L('atSame'):L('atDown',{d:-dl})):L('atFirst')}</span></p>`})():''}<button class="pri" id="again" style="width:100%;margin-top:8px">${ic('redo',18)} ${L('again')}</button>${MOT().share?`<button id="share" style="width:100%;margin-top:8px">${ic('send',18)} ${L('shareBtn')}</button>`:''}</div>
- <div class="card tch${p<70?' strict':''}"><div class="av">${EN()?'T':'ஆ'}</div><div><div class="who">${L('teacher')}</div><div class="bub"><p>${esc((st.settings.name?st.settings.name+', ':'')+L(p>=90?'r90':p>=70?'r70':'rLow'))}</p></div></div></div>
+ <div class="card" style="text-align:center">${rsRing(s,n,p)}
+ ${qz.xname?`<p class="mute">${esc(qz.xname)}</p>`:''}${qz.mk?`${qz.mkPB?`<p class="mkpb">${L('mkPB')}</p>`:''}${mkLines(qz.mk).map(x=>`<p class="mkl">${esc(x)}</p>`).join('')}`:''}${qz.pb?`<p style="font-weight:700;color:var(--ok);margin-top:4px">${L('tnPB')}</p>`:''}${qz.att?(()=>{const A=qz.att,pv=A.pv,dl=pv?Math.round((s/n-pv.s/pv.n)*n):0;return `<p class="atr"><button class="ghost" data-att="${esc(A.k)}" data-attn="${esc(qz.xname||'')}">🔁 ${L('atNo',{n:A.no})}${pv?` · ${pv.s}/${pv.n} → <b>${s}/${n}</b>`:''}</button><br><span>${pv?(dl>0?L('atUp',{d:dl}):dl===0?L('atSame'):L('atDown',{d:-dl})):L('atFirst')}</span></p>`})():''}<button class="pri" id="again" style="width:100%;margin-top:8px">${ic('redo',18)} ${L('again')}</button><div class="two" style="margin-top:8px"><button id="rsRev" style="white-space:nowrap">🔍 ${L('rsRev')}</button><button class="ghost" id="rsDone">${ic('check',18)} ${L('rsDone')}</button></div>${MOT().share?`<button id="share" style="width:100%;margin-top:8px">${ic('send',18)} ${L('shareBtn')}</button>`:''}</div>
  ${rsStats()}
+ <div class="card tch${p<70?' strict':''}"><div class="av">${EN()?'T':'ஆ'}</div><div><div class="who">${L('teacher')}</div><div class="bub"><p>${esc((st.settings.name?st.settings.name+', ':'')+L(p>=90?'r90':p>=70?'r70':'rLow'))}</p></div></div></div>
  ${rvList()}</div>`}
+// score ring in three parts: right (green), wrong (orange-red), skipped (grey), with a legend
+function rsCounts(){const ex=qz.mode==='ex',its=qz.items.filter(x=>ex||x.pick!=null),ok=its.filter(isOk).length,sk=its.filter(x=>x.pick==null).length;return {ok,bad:its.length-ok-sk,sk,n:its.length}}
+function rsRing(s,n,p){const c=rsCounts(),C=2*Math.PI*70,T=Math.max(1,c.n),parts=[['ok','var(--ok)'],['bad','var(--acc)'],['sk','var(--mute)']].filter(([k])=>c[k]>0),gap=parts.length>1?4:0;let at=0;
+ const arcs=parts.map(([k,col])=>{const len=C*c[k]/T,d=`<circle class="arc" cx="85" cy="85" r="70" fill="none" stroke="${col}" stroke-width="13" stroke-dasharray="${Math.max(0.1,len-gap).toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-at).toFixed(1)}" transform="rotate(-90 85 85)"${k==='sk'?' opacity=".45"':''}/>`;at+=len;return d}).join('');
+ return `<div class="score"><svg width="170" height="170" viewBox="0 0 170 170" role="img" aria-label="${esc(`${L('rsOk')} ${c.ok}, ${L('rsBad')} ${c.bad}, ${L('rsSkip')} ${c.sk}`)}"><circle cx="85" cy="85" r="70" fill="none" stroke="var(--line)" stroke-width="13"/>${arcs}<text x="85" y="88" text-anchor="middle" font-family="Catamaran" font-weight="800" font-size="40" fill="var(--ink)">${s}/${n}</text><text x="85" y="112" text-anchor="middle" font-family="Inter" font-size="13" fill="var(--mute)">${p}%</text></svg></div>
+ <p class="rsleg"><span><i style="background:var(--ok)"></i>${L('rsOk')}</span><span><i style="background:var(--acc)"></i>${L('rsBad')}</span>${c.sk?`<span><i style="background:var(--mute);opacity:.45"></i>${L('rsSkip')}</span>`:''}</p>`}
 function rsStats(){const ex=qz.mode==='ex',its=qz.items.filter(x=>ex||x.pick!=null),ok=its.filter(isOk).length,sk=its.filter(x=>x.pick==null).length,bad=its.length-ok-sk,t=qz.secs||0;
  const b=(c,v,l)=>`<div class="rs ${c}"><b>${v}</b><span>${l}</span></div>`;
  return `<div class="rsg">${b('ok',ok,L('rsOk'))}${b('bad',bad,L('rsBad'))}${b('sk',sk,L('rsSkip'))}${b('tm',(t>=3600?Math.floor(t/3600)+':':'')+pad(Math.floor(t%3600/60))+':'+pad(t%60),L('rsTime'))}</div>`}
@@ -1258,7 +1265,7 @@ function rvList(){const ex=qz.mode==='ex',its=qz.items.map((x,k)=>({x,k})).filte
  if(!qz.rvf)qz.rvf=its.some(o=>!isOk(o.x))?'bad':'all';
  const cnt=k=>its.filter(F2[k]).length,list=its.filter(F2[qz.rvf]);
  const ch=(k,l)=>(k==='sk'&&!ex)?'':`<button class="${qz.rvf===k?' on':''}" data-rvf="${k}" aria-pressed="${qz.rvf===k}">${l} · ${cnt(k)}</button>`;
- return `<div class="sec"><h2 class="gh">${L('rvwT')}</h2><div class="chips rvc">${ch('all',L('rvAll'))}${ch('bad','❌ '+L('rsBad'))}${ch('sk','⏭ '+L('rsSkip'))}${ch('bm','⭐ '+L('bmT').replace('⭐ ',''))}</div>
+ return `<div class="sec" id="rvw" style="scroll-margin-top:70px"><h2 class="gh">${L('rvwT')}</h2><div class="chips rvc">${ch('all',L('rvAll'))}${ch('bad','❌ '+L('rsBad'))}${ch('sk','⏭ '+L('rsSkip'))}${ch('bm','⭐ '+L('bmT').replace('⭐ ',''))}</div>
  <div class="stack" style="margin-top:10px">${list.map(({x,k})=>{const st2=x.pick==null?'sk':isOk(x)?'ok':'bad';return `<div class="card rv ${st2}"><div class="rvh"><span class="rvn">${k+1}</span><span class="mute sm grow">${qMeta(x.q)}</span><button class="ib bmk${BM()[x.q.id]?' on':''}" data-bm="${x.q.id}" aria-label="${esc(L('bmBtn'))}" aria-pressed="${!!BM()[x.q.id]}">${ic('star',18)}</button></div>
  <p class="rvq${x.q.p?' pl':''}">${esc(x.q.q)}</p>${x.opts.map((o,j)=>`<div class="rvo${o.c?' ok':x.pick===j?' bad':''}"><span class="k">${ab[j]}</span><span class="grow">${esc(o.t)}</span>${o.c?ic('check',18):x.pick===j?ic('x',18):''}</div>`).join('')}
  ${x.pick==null?`<p class="mute sm" style="margin-top:6px">⏭ ${L('noAns')}</p>`:''}${x.q.e?`<p class="rve">💡 ${esc(x.q.e)}</p>`:''}<button class="ghost" data-rep="${x.q.id}" style="min-height:32px;padding:0;font-size:13px">${L('rep')}</button></div>`}).join('')||`<div class="card"><p>${L('rvEmpty')}</p></div>`}</div></div>`}
@@ -1942,7 +1949,7 @@ document.addEventListener('click',async e=>{
  const sc=e.target.closest('[data-close]');if(sc)return unsheet();
  const b=e.target.closest('button');if(!b)return;const id=b.id,t=day(),d=b.dataset;crumb('tap '+(id||Object.keys(d).map(k=>k+'='+String(d[k]).slice(0,12)).join(',')||b.className.slice(0,20)));if(d.pltab){plTab=d.pltab;render();return}if(gmClick(b,id,d))return;if(/^lg/.test(id)||Object.keys(d).some(k=>/^lg/.test(k))){if(await lgClick(id,d))return}
  if(id==='winHere'){WIN.f=true;winClaim();toast(L('winHere')+' ✔');return render()}if(id==='winX'){sessionStorage.setItem('padippu.instX','1');return render()}
- if(id==='rsBack'){qz=null;return render()}if(id==='goBack'){location.hash='#today';return}
+ if(id==='rsBack'||id==='rsDone'){qz=null;return render()}if(id==='rsRev'){const r=$('rvw');if(r)r.scrollIntoView({behavior:'smooth',block:'start'});return}if(id==='goBack'){location.hash='#today';return}
  if(id==='hlGo')return helpSheet();if(id==='hlSend')return helpSend();if(id==='hlTog'){st.settings.noLog=!st.settings.noLog;save();return render()}
  if(hfClick(id,d))return;
  if(await mtClick(b,id,d))return;
