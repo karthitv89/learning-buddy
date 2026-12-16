@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""Build questions/gs.json (TNPSC Group 4 General Studies + Aptitude) from the Gemini readings in ops/papers/out/.
+Answers come only from the FINAL key in each reading. Dropped: key X (cancelled), picture questions (fig),
+questions without 4 options. Current-affairs questions keep ca=1 (shown as "of that year").
+Re-runnable: ids are gs-<paper>-<printed number>, so a re-run never renumbers.
+  python3 ops/papers/import_gs.py [--check]"""
+import json, os, re, sys
+R = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(R))
+CFG = json.load(open(os.path.join(R, 'g4_papers.json'), encoding='utf-8'))
+UNITS = {u['id'] for u in CFG['units']}
+REASON = re.compile(r'\b(series|next (term|number)|missing (number|term)|coded?|coding|blood|relation|dice|analog|odd (one|man) out|'
+                    r'direction|facing|arrange|puzzle|rank(ing)?|sequence|pattern|mirror|cube|clock|calendar|day of the week|statement)\b', re.I)
+KURAL = re.compile(r'kural|thiruvalluvar|திருக்குறள்|திருவள்ளுவர்|குறள்', re.I)
+clean = lambda s: re.sub(r'[ \t]+', ' ', (s or '').strip())
+opt = lambda s: re.sub(r'^\(?[A-Da-d]\)\s*', '', clean(s))   # the paper's own '(C) ' prefix
+MATCH = re.compile(r'match|பொருத்து', re.I)
+def strip_opts(t):
+    # the paper repeats the A–D choices inside a match question; the app shows them as buttons
+    ls = t.split('\n'); i = len(ls)
+    while i and re.match(r'^\(?[A-D]\)\s*\S', ls[i-1].strip()): i -= 1
+    return '\n'.join(ls[:i]).strip() if len(ls) - i == 4 else t
+has_list = lambda t: bool(re.search(r'(^|\s)1[\.\)]\s*\S', t) and re.search(r'(^|\s)2[\.\)]\s*\S', t))
+
+
+def main():
+    papers, qs, drop = [], [], {'X': 0, 'fig': 0, 'bad': 0}
+    for p in sorted(CFG['papers'], key=lambda p: p['date'], reverse=True):
+        f = os.path.join(R, 'out', p['id'] + '.json')
+        if not os.path.exists(f):
+            print('missing', f); continue
+        d = json.load(open(f, encoding='utf-8'))
+        key, items = d['key'], d['q']
+        items = items.values() if isinstance(items, dict) else items
+        n0 = len(qs)
+        for x in sorted(items, key=lambda x: int(x['n'])):
+            k = key.get(str(x['n']), 'X')
+            if k not in 'ABCD' or len(k) != 1:
+                drop['X'] += 1; continue
+            if x.get('fig'):
+                drop['fig'] += 1; continue
+            o = x.get('o') or []
+            ta = [opt(e.get('ta') or e.get('en')) for e in o]
+            en = [opt(e.get('en') or e.get('ta')) for e in o]
+            qt, qe = clean(x.get('ta') or x.get('en')), clean(x.get('en') or x.get('ta'))
+            if len(o) != 4 or not qt or not all(ta) or len(set(en)) < 4 and len(set(ta)) < 4:
+                drop['bad'] += 1; continue
+            if MATCH.search(qe + qt):   # match-the-list: the second list must have been read
+                ht, he = has_list(qt), has_list(qe)
+                if not (ht or he):
+                    drop['bad'] += 1; continue
+                if not he: qe = qt      # English reading lost list II: show the complete Tamil one
+                if not ht: qt = qe
+            qt, qe = strip_opts(qt), strip_opts(qe)
+            u = x.get('u') if x.get('u') in UNITS else 'gs.u1'
+            if u == 'apt.u1' and REASON.search(qe):
+                u = 'apt.u2'
+            if KURAL.search(qt + ' ' + qe) and u.startswith('gs.'):
+                u = 'gs.u6'
+            q = {'id': f"gs-{p['id']}-{x['n']}", 'p': p['id'], 'n': int(x['n']), 'u': u,
+                 'q': qt, 'o': ta, 'a': 'ABCD'.index(k)}
+            if qe != qt: q['qe'] = qe
+            if en != ta: q['oe'] = en
+            if x.get('ca'): q['ca'] = 1
+            qs.append(q)
+        y = int(p['date'][:4])
+        papers.append({'id': p['id'], 'y': y, 'd': p['date'], 'nm': ['குரூப் 4', 'Group 4'], 'n': len(qs) - n0})
+    units = [dict(u, n=sum(1 for q in qs if q['u'] == u['id'])) for u in CFG['units']]
+    out = {'v': 1, 'papers': papers, 'units': units, 'q': qs}
+    print(f"{len(qs)} questions from {len(papers)} papers; dropped {drop}")
+    print(' '.join(f"{u['id']}={u['n']}" for u in units))
+    if '--check' not in sys.argv:
+        with open(os.path.join(ROOT, 'questions', 'gs.json'), 'w', encoding='utf-8') as fh:
+            fh.write(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
+        print('wrote questions/gs.json')
+
+
+main()
