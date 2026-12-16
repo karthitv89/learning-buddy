@@ -930,7 +930,7 @@ async function gtStart(mode){const sel=GTS();await Promise.all([loadTN(),ensureS
  qz.fk='b:'+sel.slice().sort().join('+');qz.xname=sel.length===1&&TN.gt.find(t=>t.id===sel[0])?TN.gt.find(t=>t.id===sel[0]).nm[EN()?1:0]:L('gtName',{n:sel.length});render();scrollTo(0,0)}
 // ---- கோலம் வரைவோம் / Draw the Kolam (game, v2.17.0) – design: ops/game/DESIGN.md
 Object.assign(W,{
- gmTab:['விளையாடு','Play'],gmT:['கோலம் வரைவோம்','Draw the Kolam'],
+ gmTab:['விளையாடு','Play'],gmSbT:['🪷 தமிழ்','🪷 Tamil'],gmSbG:['🏛️ பொது அறிவு','🏛️ General Studies'],gmSbL:['எந்தக் கோலம்','Which kolams'],gmT:['கோலம் வரைவோம்','Draw the Kolam'],
  gmSub:['ஒவ்வொரு சுற்றும் உங்கள் கோலத்தில் ஒரு கோடு.','Every round draws a line in your kolam.'],
  gmPts:['புள்ளி','pulli'],gmToday:['இன்று {a} / {g} புள்ளி','Today {a} / {g} pulli'],gmTot:['மொத்தம் {n} புள்ளி','{n} pulli in all'],
  gmGoalQ:['தினமும் எத்தனை புள்ளி இலக்கு?','How many pulli a day?'],gmGoalH:['பிறகு எப்போது வேண்டுமானாலும் மாற்றலாம்.','You can change it any time.'],
@@ -963,9 +963,12 @@ const GM=()=>st.game||(st.game={pts:0,lv:{},d:{},goal:0,snd:1});
 const GMN=5,GMMIN=15,GMGOALS=[30,60,120,200];
 const gmToday=()=>GM().d[dk()]||0;
 function gmPool(){const c={};const add=q=>{if(!q.h)for(const t of qSt(q))(c[t]=c[t]||[]).push(q)};if(TN)TN.q.forEach(add);(Q||[]).forEach(add);return c}
-function gmUnits(){if(!TN||!TN.gt)return [];const c=gmPool(),ord=u=>u===0?99:u;
+const gmSb=id=>/^u\d/.test(String(id))?'t':'g',gmB=()=>GM().sb==='g'?'g':'t';
+function gmUnitsG(){if(!GS||!GS.gt)return [];const c={};for(const q of GS.q)if(q.st)(c[q.st]=c[q.st]||[]).push(q);
+ return GS.units.map(u=>({u:u.id,nm:u.nm,ts:GS.gt.filter(t=>t.u===u.id&&(c[t.id]||[]).length>=GMMIN).map(t=>({...t,qs:c[t.id]}))})).filter(u=>u.ts.length)}
+function gmUnits(sb=gmB()){if(sb==='g')return gmUnitsG();if(!TN||!TN.gt)return [];const c=gmPool(),ord=u=>u===0?99:u;
  return TN.gu.slice().sort((a,b)=>ord(a.u)-ord(b.u)).map(u=>({u:u.u,nm:u.nm,ts:TN.gt.filter(t=>t.u===u.u&&(c[t.id]||[]).length>=GMMIN).map(t=>({...t,qs:c[t.id]}))})).filter(u=>u.ts.length)}
-const gmSeq=()=>gmUnits().flatMap(u=>u.ts);
+const gmSeq=(sb=gmB())=>gmUnits(sb).flatMap(u=>u.ts);
 function gmOpen(id,seq=gmSeq()){const i=seq.findIndex(t=>t.id===id),L1=k=>(GM().lv[k]||0)>=1;return i===0||L1(id)||(i>0&&L1(seq[i-1].id))}
 function gmNextId(seq=gmSeq()){return (seq.find(t=>gmOpen(t.id,seq)&&!(GM().lv[t.id]>=1))||seq.find(t=>(GM().lv[t.id]||0)<3)||{}).id}
 let gac=null;
@@ -999,7 +1002,7 @@ function gmKolam(u,seq,nid){const G=GM(),ts=u.ts,C=3,R=Math.ceil(ts.length/C),H=
 let plTab='k';
 function vPlay(){
  if(qz&&qz.gm)return qz.done?vResult():vQ();
- if(!TN){loadTN().then(()=>{if((location.hash||'')==='#play')render()});return `${top()}<div class="view"><p class="mute">${L('loadingQ')}</p></div>`}
+ if(!TN||(gmB()==='g'&&!GS)){Promise.all([loadTN(),gmB()==='g'?loadGS():null]).then(()=>{if((location.hash||'')==='#play')render()});return `${top()}<div class="view"><p class="mute">${L('loadingQ')}</p></div>`}
  const G=GM(),g=G.goal||60,a=gmToday(),us=gmUnits(),seq=us.flatMap(u=>u.ts),nid=gmNextId(seq);
  const head=`<section class="hero gmh">${KOLAM}<div class="row" style="flex-wrap:nowrap;gap:12px;align-items:flex-end">${sudar(a/g,58)}<div class="grow"><p class="date">${L('gmTot',{n:G.pts})}</p><h1 style="margin:2px 0">${L('gmT')}</h1><p style="opacity:.9;margin:0">${L('gmSub')}</p></div></div>
   <div class="gmbar" role="img" aria-label="${esc(L('gmToday',{a,g}))}"><i style="width:${Math.min(100,a/g*100)}%"></i></div><p class="sm" style="margin:6px 0 0;opacity:.95"><b>${L('gmToday',{a,g})}</b></p></section>`;
@@ -1007,11 +1010,12 @@ function vPlay(){
  const goal=G.goal?'':`<div class="card"><h3 style="margin:0 0 4px">${L('gmGoalQ')}</h3><p class="mute sm" style="margin:0 0 10px">${L('gmGoalH')}</p><div class="gmgl">${GMGOALS.map(v=>`<button data-gmg="${v}"><b>${v}</b><small>${L('gmG'+v)}</small></button>`).join('')}</div></div>`;
  const kol=us.map(u=>{const n=u.ts.length,d=u.ts.filter(t=>(G.lv[t.id]||0)>=1).length;return `<div class="card kcard${d===n?' done':''}"><div class="row" style="justify-content:space-between;margin-bottom:6px"><h3 style="margin:0">${esc(u.nm[EN()?1:0])}</h3><span class="chip">${d===n?'🌼 '+L('gmUnitDone'):L('gmUnitN',{a:d,n})}</span></div>${gmKolam(u,seq,nid)}</div>`}).join('');
  G.anim=null;
+ const sbs=`<div class="seg" role="group" aria-label="${esc(L('gmSbL'))}"><button data-gmsb="t" aria-pressed="${gmB()==='t'}">${L('gmSbT')}</button><button data-gmsb="g" aria-pressed="${gmB()==='g'}">${L('gmSbG')}</button></div>`;
  const tabs=cloudOn()?`<div class="seg" role="group" style="margin-top:12px"><button data-pltab="k" aria-pressed="${plTab==='k'}">🪔 ${L('gmT')}</button><button data-pltab="l" aria-pressed="${plTab==='l'}">👥 ${L('lgCirc')}</button></div>`:'';
  if(plTab==='l'&&cloudOn())return `${top()}<div class="view">${head}${tabs}<div class="sec">${vLeague()}</div></div>`;
- return `${top()}<div class="view">${head}${tabs}<div class="sec stack">${goal}${tip}${kol}<p class="mute sm" style="text-align:center">${L('gmFew')}</p>
+ return `${top()}<div class="view">${head}${tabs}<div class="sec stack">${goal}${tip}${sbs}${kol}<p class="mute sm" style="text-align:center">${L('gmFew')}</p>
  <div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap"><button class="ghost" id="gmSnd">${L(G.snd?'gmSndOn':'gmSndOff')}</button>${G.goal?`<button class="ghost" id="gmGoal">🎯 ${L('gmGoalCh',{g:G.goal})}</button>`:''}<button class="ghost" id="gmHow">❔ ${L('gmHow')}</button></div></div></div>`}
-async function gmStart(id,jump){await loadTN();const t=gmSeq().find(x=>x.id===id);if(!t)return;
+async function gmStart(id,jump){const sb=gmSb(id);await (sb==='g'?loadGS():loadTN());const t=gmSeq(sb).find(x=>x.id===id);if(!t)return;
  const w=shuffle(t.qs.filter(q=>st.wrong[q.id])),r=shuffle(t.qs.filter(q=>!st.wrong[q.id])),p=w.concat(r).slice(0,GMN);
  qz=mkQz('pr',p,F.sp);qz.items.forEach(x=>{if(x.q.p)x.opts=x.q.o.map((t,j)=>({t,c:j===x.q.a}))});
  qz.gm=id;qz.jump=!!jump;qz.g={pts:0,combo:0,first:0};qz.fk='g:'+id;qz.xname=t.nm[EN()?1:0];
@@ -1020,10 +1024,10 @@ function gmPick(it){const ok=it.opts[it.pick].c,g=qz.g;
  if(ok){let p=it.rd?5:10;if(!it.rd)g.first++;g.combo++;if(g.combo%3===0){p+=5;it.cb=1;gmSnd('combo')}else gmSnd('ok');g.pts+=p;it.gp=p}
  else{g.combo=0;gmSnd('bad');if(qz.items.filter(x=>x.q.id===it.q.id).length<3)qz.items.push({q:it.q,opts:it.q.p?it.opts.map(o=>({...o})):shuffle(it.opts.map(o=>({...o}))),pick:null,rd:1})}}
 function gmQBar(it){return `<div class="gmq"><span>🪔 <b>${qz.g.pts}</b> ${L('gmPts')}</span>${it.rd?`<span class="gmrd">${L('gmRedo')}</span>`:''}${qz.g.combo>=2?`<span>🔥 ${qz.g.combo}</span>`:''}${it.pick!=null&&it.gp?`<span class="gmplus">+${it.gp}${it.cb?' · '+L('gmCombo').replace(' +5',''):''}</span>`:''}</div>`}
-function gmDone(){const G=GM(),g=qz.g,id=qz.gm,seq=gmSeq(),n0=qz.items.filter(x=>!x.rd).length,lv0=G.lv[id]||0,pass=g.first>=Math.ceil(n0*.6);
+function gmDone(){const G=GM(),g=qz.g,id=qz.gm,seq=gmSeq(gmSb(qz.gm)),n0=qz.items.filter(x=>!x.rd).length,lv0=G.lv[id]||0,pass=g.first>=Math.ceil(n0*.6);
  if(qz.jump){if(g.first>=Math.min(4,n0))G.lv[id]=Math.max(lv0,1)}else if(pass&&lv0<3)G.lv[id]=lv0+1;
  const lv=G.lv[id]||0,up=lv>lv0,k=dk(),b=G.d[k]||0;G.pts+=g.pts;G.d[k]=b+g.pts;const ks=Object.keys(G.d).sort();if(ks.length>60)ks.slice(0,ks.length-60).forEach(x=>delete G.d[x]);
- let next='',unit=false;if(up&&lv0===0){const i=seq.findIndex(t=>t.id===id),nx=seq[i+1];if(nx&&!(G.lv[nx.id]>=1))next=nx.nm[EN()?1:0];const u=gmUnits().find(u=>u.ts.some(t=>t.id===id));unit=!!u&&u.ts.every(t=>(G.lv[t.id]||0)>=1)}
+ let next='',unit=false;if(up&&lv0===0){const i=seq.findIndex(t=>t.id===id),nx=seq[i+1];if(nx&&!(G.lv[nx.id]>=1))next=nx.nm[EN()?1:0];const u=gmUnits(gmSb(id)).find(u=>u.ts.some(t=>t.id===id));unit=!!u&&u.ts.every(t=>(G.lv[t.id]||0)>=1)}
  if(up)G.anim={id,lv};if(LG().on)setTimeout(()=>lgSync(true),400);qz.gx={pts:g.pts,first:g.first,n0,pass,up,lv,next,unit,jump:qz.jump,goal:!!G.goal&&b<G.goal&&b+g.pts>=G.goal};save();gmSnd('fin')}
 function vGmRes(){const x=qz.gx,G=GM(),g=G.goal||60,a=gmToday(),big=x.up||x.goal||x.unit;
  const line=x.jump?L(x.up?'gmJumpOk':'gmJumpNo'):x.up?(x.lv>=3?L('gmMast'):L('gmUp',{l:x.lv})):L('gmPassNo');
@@ -1039,10 +1043,11 @@ function vGmRes(){const x=qz.gx,G=GM(),g=G.goal||60,a=gmToday(),big=x.up||x.goal
 function gmCard(){const G=GM();if(!G.goal&&!G.pts)return `<div class="card" style="padding:4px 12px"><button class="trow" id="gmOpen"><span>🪔 <b>${L('gmCard')}</b> · ${L('gmSub')}</span>${ic('right',16)}</button></div>`;
  const g=G.goal||60,a=gmToday();return `<div class="card" style="padding:10px 12px"><button class="trow" id="gmOpen" style="align-items:center"><span class="row" style="gap:10px;flex-wrap:nowrap;min-width:0;flex:1">${sudar(a/g,30)}<span style="min-width:0"><b>${L('gmCard')}</b><br><span class="mute sm">${L('gmToday',{a,g})}</span></span></span><span class="chip" style="flex:none">${a>=g?'✨':L('gmCardGo')}</span></button></div>`}
 function gmClick(b,id,d){
- if(d.gm){const seq=gmSeq();if(gmOpen(d.gm,seq)){gmStart(d.gm);return true}
+ if(d.gm){const seq=gmSeq(gmSb(d.gm));if(gmOpen(d.gm,seq)){gmStart(d.gm);return true}
   const t=seq.find(x=>x.id===d.gm);sheet(`<div class="scrim" data-close="1"></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="gmJ"><div class="in"><div class="grab"></div><h3 id="gmJ">🔒 ${esc(t?t.nm[EN()?1:0]:'')}</h3><p class="mute">${L('gmJumpH')}</p><button class="pri" data-gmj="${d.gm}" style="width:100%;margin-top:10px">${L('gmJump')}</button><button data-close="1" style="width:100%;margin-top:8px">${L('back')}</button></div></div>`);return true}
  if(d.gmj){unsheet();gmStart(d.gmj,1);return true}
  if(d.gmg){GM().goal=+d.gmg;save();render();return true}
+ if(d.gmsb){GM().sb=d.gmsb==='g'?'g':'t';save();render();return true}
  if(id==='gmGoal'){const G=GM(),i=GMGOALS.indexOf(G.goal);G.goal=GMGOALS[(i+1)%GMGOALS.length];save();render();toast('🎯 '+G.goal+' '+L('gmPts'));return true}
  if(id==='gmSnd'){const G=GM();G.snd=G.snd?0:1;save();render();if(G.snd)gmSnd('ok');return true}
  if(id==='gmHow'){sheet(`<div class="scrim" data-close="1"></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="gmH"><div class="in"><div class="grab"></div><h3 id="gmH">❔ ${L('gmHow')}</h3><p>${L('gmHowT')}</p><button class="pri" data-close="1" style="width:100%;margin-top:10px">OK</button></div></div>`);return true}

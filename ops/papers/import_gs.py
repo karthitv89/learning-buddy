@@ -65,8 +65,24 @@ def main():
             qs.append(q)
         y = int(p['date'][:4])
         papers.append({'id': p['id'], 'y': y, 'd': p['date'], 'nm': ['குரூப் 4', 'Group 4'], 'n': len(qs) - n0})
+    # topics (kolam dots in the game): Gemini labels from ops/syllabus/label_gs.py; a topic with fewer than 15
+    # questions joins a neighbour in its unit so every question stays playable
+    TP = json.load(open(os.path.join(ROOT, 'ops', 'syllabus', 'gs_topics.json'), encoding='utf-8'))['topics']
+    LB = os.path.join(ROOT, 'ops', 'syllabus', 'gs_topics_gemini.json')
+    lab = json.load(open(LB, encoding='utf-8')) if os.path.exists(LB) else {}
+    MERGE = {'g2.ear': 'g2.ind', 'g5.ca': 'g5.eco', 'g6.kur': 'g6.cul'}
+    RENAME = {'g2.ind': ['புவியியல்', 'Geography'], 'g5.eco': ['பொருளாதாரம், நடப்பு நிகழ்வுகள்', 'Economy & current affairs'],
+              'g6.cul': ['திருக்குறள், தமிழ்ப் பண்பாடு', 'Thirukkural & Tamil culture']}
+    tu = {t['id']: t['u'] for t in TP}
+    for q in qs:
+        t = lab.get(q['id'])
+        t = MERGE.get(t, t)
+        if t and tu.get(t) == q['u']: q['st'] = t
+    gt = [{'id': t['id'], 'u': t['u'], 'nm': RENAME.get(t['id'], t['nm']), 'n': sum(1 for q in qs if q.get('st') == t['id'])}
+          for t in TP if t['id'] not in MERGE]
+    print('topics:', ' '.join(f"{t['id']}={t['n']}" for t in gt), '| no topic:', sum(1 for q in qs if 'st' not in q))
     units = [dict(u, n=sum(1 for q in qs if q['u'] == u['id'])) for u in CFG['units']]
-    out = {'v': 1, 'papers': papers, 'units': units, 'q': qs}
+    out = {'v': 1, 'papers': papers, 'units': units, 'gt': gt, 'q': qs}
     print(f"{len(qs)} questions from {len(papers)} papers; dropped {drop}")
     print(' '.join(f"{u['id']}={u['n']}" for u in units))
     if '--check' not in sys.argv:
