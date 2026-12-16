@@ -1,8 +1,8 @@
 {
- "v": "2.22.1",
- "sw": "padippu-v2.22.1",
+ "v": "2.23.0",
+ "sw": "padippu-v2.23.0",
  "notes": {
-  "ta": "கேள்வி திருத்தங்கள்",
-  "en": "Question fixes"
+  "ta": "பாடநூல் கேள்விகளும் இப்போது TNPSC தலைப்புகளில் – 'உங்க தேர்வை அமையுங்க'-ல் தலைப்பு தேர்வில் சேரும்",
+  "en": "School-book questions now join TNPSC topic tests in 'Build your test'"
  }
 }
