@@ -1,0 +1,25 @@
+{
+ "note": "Our own GS topic list for Group 4 General Studies + Aptitude (kolam dots in the game). Written for this app from the unit names of the official Group IV syllabus; not copied from any guide.",
+ "topics": [
+  {"id": "g1.phy", "u": "gs.u1", "nm": ["இயற்பியல்", "Physics"], "hint": "motion, force, light, sound, heat, electricity, magnetism, units, scientific instruments, inventions"},
+  {"id": "g1.che", "u": "gs.u1", "nm": ["வேதியியல்", "Chemistry"], "hint": "elements, compounds, acids, metals, chemical formulae, everyday chemistry, fuels, polymers"},
+  {"id": "g1.bio", "u": "gs.u1", "nm": ["உயிரியல், உடல்நலம்", "Biology & health"], "hint": "human body, diseases, nutrition, vitamins, plants, animals, genetics, environment, ecology"},
+  {"id": "g2.ind", "u": "gs.u2", "nm": ["இந்திய, தமிழ்நாடு புவியியல்", "India & Tamil Nadu geography"], "hint": "rivers, mountains, states, ports, soils, crops, minerals, transport, population of India / TN"},
+  {"id": "g2.ear", "u": "gs.u2", "nm": ["புவி, காலநிலை, பேரிடர்", "Earth, climate & disasters"], "hint": "earth, atmosphere, solar system, climate, monsoon, natural disasters, map basics"},
+  {"id": "g3.anc", "u": "gs.u3", "nm": ["பண்டைய, இடைக்கால இந்தியா", "Ancient & medieval India"], "hint": "Indus valley, Vedic age, Mauryas, Guptas, Delhi Sultanate, Mughals, religions"},
+  {"id": "g3.mod", "u": "gs.u3", "nm": ["நவீன இந்தியா, விடுதலைப் போராட்டம்", "Modern India & freedom struggle"], "hint": "Europeans, British rule, 1857, Congress, Gandhi, national leaders, independence"},
+  {"id": "g3.cul", "u": "gs.u3", "nm": ["இந்தியப் பண்பாடு", "Indian culture"], "hint": "art, architecture, dance, music, festivals, books and authors, unity in diversity"},
+  {"id": "g4.con", "u": "gs.u4", "nm": ["அரசியலமைப்பு, உரிமைகள்", "Constitution & rights"], "hint": "preamble, schedules, fundamental rights and duties, directive principles, amendments, citizenship"},
+  {"id": "g4.gov", "u": "gs.u4", "nm": ["அரசு அமைப்புகள்", "Government & institutions"], "hint": "President, Parliament, Governor, state government, judiciary, elections, local bodies, commissions"},
+  {"id": "g5.eco", "u": "gs.u5", "nm": ["இந்தியப் பொருளாதாரம்", "Indian economy"], "hint": "planning, budget, banking, RBI, taxes, agriculture, industry, poverty, money"},
+  {"id": "g5.tn", "u": "gs.u5", "nm": ["தமிழ்நாடு திட்டங்கள், நிர்வாகம்", "TN schemes & administration"], "hint": "Tamil Nadu welfare schemes, social justice, development administration, e-governance"},
+  {"id": "g5.ca", "u": "gs.u5", "nm": ["நடப்பு நிகழ்வுகள்", "Current affairs"], "hint": "awards, appointments, events, sports, reports of a particular year"},
+  {"id": "g6.kur", "u": "gs.u6", "nm": ["திருக்குறள்", "Thirukkural"], "hint": "Thirukkural, Thiruvalluvar, kural meaning and values"},
+  {"id": "g6.his", "u": "gs.u6", "nm": ["தமிழக வரலாறு, சீர்திருத்தவாதிகள்", "TN history & reformers"], "hint": "Sangam age, Cholas, Pallavas, Pandyas, Tamil Nadu in freedom struggle, Periyar, Justice Party, social reform"},
+  {"id": "g6.cul", "u": "gs.u6", "nm": ["தமிழ்ப் பண்பாடு, இலக்கியம்", "Tamil culture & literature"], "hint": "Tamil literature, poets, arts, temples, heritage, festivals of Tamil Nadu"},
+  {"id": "a1.pct", "u": "apt.u1", "nm": ["சதவீதம், விகிதம், வட்டி", "Percent, ratio & interest"], "hint": "percentage, profit and loss, ratio and proportion, simple and compound interest, average"},
+  {"id": "a1.num", "u": "apt.u1", "nm": ["எண்கள், சுருக்குதல்", "Numbers & simplification"], "hint": "HCF, LCM, fractions, decimals, square roots, simplification, number system"},
+  {"id": "a1.mes", "u": "apt.u1", "nm": ["அளவியல், நேரம்-வேலை", "Measures, time & work"], "hint": "area, perimeter, volume, time and work, time and distance, speed"},
+  {"id": "a2.rea", "u": "apt.u2", "nm": ["காரணவியல்", "Reasoning"], "hint": "series, coding, blood relations, puzzles, analogies, directions, dice"}
+ ]
+}
