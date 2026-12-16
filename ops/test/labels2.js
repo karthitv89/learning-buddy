@@ -4,8 +4,9 @@ const {chromium}=require('playwright');const fs=require('fs'),path=require('path
 const MT={'.html':'text/html; charset=utf-8','.js':'text/javascript','.json':'application/json','.css':'text/css','.woff2':'font/woff2','.png':'image/png'};const U='https://padippu.test';const DIR=process.env.APP_DIR||process.cwd();
 const TN=JSON.parse(fs.readFileSync(path.join(DIR,'questions/tnpsc.json'),'utf8'));
 // fixture: 3 kural questions also get the second topic u6.mozhi; 2 more get u6.mozhi as main; one Std 6 question gets u6.mozhi
-const kq=TN.q.filter(q=>q.st==='u7.kural').slice(0,3),oq=TN.q.filter(q=>q.st==='u4.kalai').slice(0,2);kq.forEach(q=>q.st2='u6.mozhi');oq.forEach(q=>q.st='u6.mozhi');
-const S6=JSON.parse(fs.readFileSync(path.join(DIR,'questions/6.json'),'utf8'));const sq=S6.q.find(q=>!q.h);sq.st='u6.mozhi';
+const clr=q=>{if(q.st==='u6.mozhi')q.st='u4.kalai';if(q.st2==='u6.mozhi')delete q.st2};TN.q.forEach(clr);   // real labels exist now: start from none
+const kq=TN.q.filter(q=>q.st==='u7.kural'&&!q.st2).slice(0,3),oq=TN.q.filter(q=>q.st==='u4.kalai').slice(0,2);kq.forEach(q=>q.st2='u6.mozhi');oq.forEach(q=>q.st='u6.mozhi');
+const S6=JSON.parse(fs.readFileSync(path.join(DIR,'questions/6.json'),'utf8'));S6.q.forEach(clr);const sq=S6.q.find(q=>!q.h);sq.st='u6.mozhi';
 (async()=>{const b=await chromium.launch();let fails=0;const ok=(c,m)=>{console.log((c?'  ok  ':'  FAIL ')+m);if(!c)fails++};
 const ctx=await b.newContext({viewport:{width:390,height:844},ignoreHTTPSErrors:true,serviceWorkers:'block'});
 await ctx.route(U+'/**',r=>{let f=new URL(r.request().url()).pathname;if(f.endsWith('/'))f+='index.html';
@@ -17,7 +18,7 @@ await p.addInitScript(()=>{if(localStorage['padippu.v1'])return;localStorage['pa
 await p.goto(U+'/#test');await p.waitForTimeout(1500);await p.evaluate(()=>{const s=document.getElementById('sheet');if(s){s.classList.remove('on');s.innerHTML=''}});
 await p.click('#gtGo');await p.waitForSelector('[data-gttab]');await p.click('[data-gttab="t"]');await p.waitForSelector('[data-gts="u6.mozhi"]');
 const t6=(await p.textContent('[data-gts="u6.mozhi"]')).replace(/\s+/g,' ');ok(/மொழிபெயர்ப்பு/.test(t6)&&/\b5\b/.test(t6),'translation topic listed with 5 past questions (2 main + 3 second): '+t6.trim());
-const nK=TN.q.filter(q=>q.st==='u7.kural').length;const tk=(await p.textContent('[data-gts="u7.kural"]')).replace(/\s+/g,' ');ok(tk.includes(String(nK)),'Thirukkural still counts its '+nK+' (second label does not take them away)');
+const nK=TN.q.filter(q=>q.st==='u7.kural'||q.st2==='u7.kural').length;const tk=(await p.textContent('[data-gts="u7.kural"]')).replace(/\s+/g,' ');ok(tk.includes(String(nK)),'Thirukkural still counts its '+nK+' (second label does not take them away)');
 await p.click('[data-gts="u6.mozhi"]');await p.waitForTimeout(200);const bar=(await p.textContent('.gtbar')).replace(/\s+/g,' ');
 ok(/\b6\b/.test(bar),'picking translation gives 6 questions (5 past + 1 school): '+bar.trim().slice(0,60));
 ok(!errs.length,'no page errors '+JSON.stringify(errs));
