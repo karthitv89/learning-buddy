@@ -52,11 +52,11 @@ Do NOT give the answer. Keep Tamil in Tamil script. Write maths with plain chara
 Reply JSON only: {{"q": [ ... ]}}"""
 
 
-def key():
+def kh():
+    # Laptop: GEMINI_API_KEY env var. Claude cloud: no env var; the key is a
+    # network secret that the proxy adds as x-goog-api-key, so send none.
     k = os.environ.get('GEMINI_API_KEY')
-    if not k:
-        sys.exit('Set GEMINI_API_KEY first (see the top of this file).')
-    return k
+    return {'x-goog-api-key': k} if k else {}
 
 
 def call(req, tries=6):
@@ -101,7 +101,7 @@ def upload(path, state, tag):
     print(f'  uploading {os.path.basename(path)} ({size // 1048576} MB)…')
     req = urllib.request.Request(API + '/upload/v1beta/files', method='POST',
         data=json.dumps({'file': {'display_name': os.path.basename(path)}}).encode(),
-        headers={'x-goog-api-key': key(), 'Content-Type': 'application/json',
+        headers={**kh(), 'Content-Type': 'application/json',
                  'X-Goog-Upload-Protocol': 'resumable', 'X-Goog-Upload-Command': 'start',
                  'X-Goog-Upload-Header-Content-Length': str(size),
                  'X-Goog-Upload-Header-Content-Type': 'application/pdf'})
@@ -115,7 +115,7 @@ def upload(path, state, tag):
         if f.get('state') == 'FAILED':
             sys.exit(f'  Gemini could not read {path}')
         time.sleep(5)
-        f = json.load(call(urllib.request.Request(API + '/v1beta/' + f['name'], headers={'x-goog-api-key': key()})))
+        f = json.load(call(urllib.request.Request(API + '/v1beta/' + f['name'], headers=kh())))
     state[tag] = {'uri': f['uri'], 't': time.time()}
     return f['uri']
 
@@ -124,7 +124,7 @@ def ask(uri, prompt):
     body = {'contents': [{'parts': [{'file_data': {'mime_type': 'application/pdf', 'file_uri': uri}}, {'text': prompt}]}],
             'generationConfig': {'responseMimeType': 'application/json', 'temperature': 0, 'maxOutputTokens': 32768}}
     req = urllib.request.Request(f'{API}/v1beta/models/{MODEL}:generateContent', data=json.dumps(body).encode(),
-                                 headers={'Content-Type': 'application/json', 'x-goog-api-key': key()})
+                                 headers={'Content-Type': 'application/json', **kh()})
     d = json.load(call(req))
     try:
         txt = ''.join(x.get('text', '') for x in d['candidates'][0]['content']['parts'])

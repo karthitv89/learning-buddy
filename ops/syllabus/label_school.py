@@ -57,14 +57,12 @@ def ask(qs):
         json.dumps({'id': q['id'], 'std': q['std'], 'lesson': q.get('l', ''), 'q': q['q'], 'options': q['o']}, ensure_ascii=False) for q in qs)
     if '--dry-run' in sys.argv:
         print(body); sys.exit(0)
-    key = os.environ.get('GEMINI_API_KEY')
-    if not key:
-        sys.exit('Set GEMINI_API_KEY first (see the top of this file).')
+    key = os.environ.get('GEMINI_API_KEY')   # none in Claude cloud: proxy adds the key
     req = urllib.request.Request(
         f'https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent',
         data=json.dumps({'contents': [{'parts': [{'text': body}]}],
                          'generationConfig': {'responseMimeType': 'application/json', 'temperature': 0}}).encode(),
-        headers={'Content-Type': 'application/json', 'x-goog-api-key': key})
+        headers={'Content-Type': 'application/json', **({'x-goog-api-key': key} if key else {})})
     for attempt in range(6):
         try:
             with urllib.request.urlopen(req, timeout=120) as r:
