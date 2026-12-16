@@ -1,0 +1,2718 @@
+{
+ "paper": "g4-2016",
+ "model": "gemini-3.5-flash-lite",
+ "key": {
+  "101": "B",
+  "102": "A",
+  "103": "A",
+  "104": "B",
+  "105": "A",
+  "106": "X",
+  "107": "B",
+  "108": "X",
+  "109": "A",
+  "110": "B",
+  "111": "C",
+  "112": "A",
+  "113": "A",
+  "114": "D",
+  "115": "D",
+  "116": "B",
+  "117": "C",
+  "118": "C",
+  "119": "A",
+  "120": "A",
+  "121": "B",
+  "122": "A",
+  "123": "A",
+  "124": "B",
+  "125": "B",
+  "126": "A",
+  "127": "A",
+  "128": "A",
+  "129": "A",
+  "130": "D",
+  "131": "A",
+  "132": "C",
+  "133": "B",
+  "134": "B",
+  "135": "A",
+  "136": "C",
+  "137": "B",
+  "138": "B",
+  "139": "C",
+  "140": "D",
+  "141": "C",
+  "142": "B",
+  "143": "B",
+  "144": "A",
+  "145": "D",
+  "146": "A",
+  "147": "D",
+  "148": "C",
+  "149": "C",
+  "150": "C",
+  "151": "C",
+  "152": "A",
+  "153": "C",
+  "154": "A",
+  "155": "A",
+  "156": "B",
+  "157": "C",
+  "158": "X",
+  "159": "C",
+  "160": "C",
+  "161": "B",
+  "162": "C",
+  "163": "A",
+  "164": "A",
+  "165": "D",
+  "166": "C",
+  "167": "D",
+  "168": "C",
+  "169": "A",
+  "170": "D",
+  "171": "B",
+  "172": "B",
+  "173": "B",
+  "174": "B",
+  "175": "A",
+  "176": "A",
+  "177": "C",
+  "178": "D",
+  "179": "X",
+  "180": "D",
+  "181": "A",
+  "182": "C",
+  "183": "D",
+  "184": "B",
+  "185": "B",
+  "186": "B",
+  "187": "D",
+  "188": "A",
+  "189": "C",
+  "190": "B",
+  "191": "D",
+  "192": "B",
+  "193": "C",
+  "194": "B",
+  "195": "X",
+  "196": "C",
+  "197": "B",
+  "198": "D",
+  "199": "A",
+  "200": "B"
+ },
+ "q": {
+  "101": {
+   "n": 101,
+   "en": "How many electrons are there in one coulomb charge?",
+   "ta": "1 கூலும் மின்னூட்டத்தில் உள்ள எலக்ட்ரான்களின் எண்ணிக்கை எத்தனை?",
+   "o": [
+    {
+     "en": "1.6 x 10^-19 electrons",
+     "ta": "1.6 x 10^-19 எலக்ட்ரான்கள்"
+    },
+    {
+     "en": "6.25 x 10^18 electrons",
+     "ta": "6.25 x 10^18 எலக்ட்ரான்கள்"
+    },
+    {
+     "en": "6.25 x 10^-18 electrons",
+     "ta": "6.25 x 10^-18 எலக்ட்ரான்கள்"
+    },
+    {
+     "en": "1.6 x 10^19 electrons",
+     "ta": "1.6 x 10^19 எலக்ட்ரான்கள்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "102": {
+   "n": 102,
+   "en": "A bullet of mass 15 g is horizontally fired with velocity 100 ms^-1 from a pistol of mass 2 kg. Total momentum of the pistol and bullet before firing is equal to",
+   "ta": "15 கிராம் நிறையுள்ள துப்பாக்கி குண்டு 100 மீவி^-1 வேகத்தில் கிளைமட்டமாக சுடப்படுகிறது. துப்பாக்கியின் நிறை 2 கிகி எனில் சுடுவதற்கு முன் துப்பாக்கி மற்றும் குண்டு ஆகியவற்றின் மொத்த உந்தம் என்ன?",
+   "o": [
+    {
+     "en": "zero",
+     "ta": "சுழி"
+    },
+    {
+     "en": "201.5 kg ms^-1",
+     "ta": "201.5 கிகி மீவி^-1"
+    },
+    {
+     "en": "215 kg ms^-1",
+     "ta": "215 கிகி மீவி^-1"
+    },
+    {
+     "en": "200 kg ms^-1",
+     "ta": "200 கிகி மீவி^-1"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "103": {
+   "n": 103,
+   "en": "What is the chemical name of DDT?",
+   "ta": "DDT-யின் வேதிப்பெயர் என்ன?",
+   "o": [
+    {
+     "en": "Dichloro diphenyl trichloro ethane",
+     "ta": "டைகுளோரோ டைபீனைல் டிரைகுளோரோ ஈத்தேன்"
+    },
+    {
+     "en": "Dichloro diphenyl tribromo ethane",
+     "ta": "டைகுளோரோ டைபீனைல் டைபுரோமோ ஈத்தேன்"
+    },
+    {
+     "en": "Diphenyl dichloro trichloro ethane",
+     "ta": "டைபீனைல் டைகுளோரோ டிரைகுளோரோ ஈத்தேன்"
+    },
+    {
+     "en": "Diphenyl dibromo trichloro ethane",
+     "ta": "டைபீனைல் டைபுரோமோ டிரைகுளோரோ ஈத்தேன்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "104": {
+   "n": 104,
+   "en": "What are Microsporum, Epidermophyton?",
+   "ta": "மைக்ரோஸ்போரம், எபிடérmóபுப்பட்டான் யாவை?",
+   "o": [
+    {
+     "en": "Disease causing bacteria in man",
+     "ta": "மனிதனில் நோய் ஏற்படுத்தும் பாக்டீரியாக்கள்"
+    },
+    {
+     "en": "Disease causing fungi in man",
+     "ta": "மனிதனில் நோய் ஏற்படுத்தும் பூஞ்சைகள்"
+    },
+    {
+     "en": "Disease causing virus in man",
+     "ta": "மனிதனில் நோய் ஏற்படுத்தும் வைரஸ்கள்"
+    },
+    {
+     "en": "Disease causing protozoans in man",
+     "ta": "மனிதனில் நோய் ஏற்படுத்தும் புரோட்டோசோவாக்கள்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "105": {
+   "n": 105,
+   "en": "Ovulation is stimulated by",
+   "ta": "அண்டம் விடுபடுதலைத் தூண்டும் ஹார்மோன்",
+   "o": [
+    {
+     "en": "LH",
+     "ta": "LH"
+    },
+    {
+     "en": "LTH",
+     "ta": "LTH"
+    },
+    {
+     "en": "Renin",
+     "ta": "ரெனின்"
+    },
+    {
+     "en": "Adrenalin",
+     "ta": "அட்ரீனலின்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "106": {
+   "n": 106,
+   "en": "Which gymnospermic plant cures rheumatism?",
+   "ta": "மூடக்கு வாதத்தை சரி செய்யப் பயன்படும் ஜிம்னோஸ்பெர்ம் தாவரம் எது?",
+   "o": [
+    {
+     "en": "Araucaria",
+     "ta": "அரக்கேரியா"
+    },
+    {
+     "en": "Ephedra",
+     "ta": "எபிட்ரா"
+    },
+    {
+     "en": "Gnetum",
+     "ta": "நீட்டம்"
+    },
+    {
+     "en": "Pinus",
+     "ta": "பைனஸ்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "107": {
+   "n": 107,
+   "en": "A special root-like structure in cuscuta and viscum is called",
+   "ta": "கஸ்குயூட்டா, விஸ்கம் போன்ற தாவரங்களில் காணப்படும் சிறப்பான வேர்கள் இவ்வாறு அழைக்கப்படுகின்றன.",
+   "o": [
+    {
+     "en": "Rhizoids",
+     "ta": "வேரிிகள்"
+    },
+    {
+     "en": "Haustoria",
+     "ta": "ஹாவஸ்டோரியாக்கள்"
+    },
+    {
+     "en": "Hyphae",
+     "ta": "ஹைப்பாக்கள்"
+    },
+    {
+     "en": "Stolens",
+     "ta": "ஸ்டோலன்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "108": {
+   "n": 108,
+   "en": "Which of the following is observed as \"National Girl Child Day\"?",
+   "ta": "தேசிய பெண் குழந்தைகள் தினம் எப்போது அனுசரிக்கப்படுகிறது?",
+   "o": [
+    {
+     "en": "8th January",
+     "ta": "ஜனவரி 8"
+    },
+    {
+     "en": "21st January",
+     "ta": "ஜனவரி 21"
+    },
+    {
+     "en": "22nd January",
+     "ta": "ஜனவரி 22"
+    },
+    {
+     "en": "24th January",
+     "ta": "ஜனவரி 24"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "109": {
+   "n": 109,
+   "en": "Which of the following was discovered by ONGC in the Indian Ocean on 26th July 2016?",
+   "ta": "எண்ணெய் மற்றும் இயற்கை வாயு நிறுவனம் கீழ்கண்டவற்றுள் எதைக் கனிமத்தை இந்தியப் பெருங்கடலில் ஜூலை 26/2016-ல் கண்டுபிடித்தது?",
+   "o": [
+    {
+     "en": "Hydrated Methane",
+     "ta": "நீரேற்றம் பெற்ற மீத்தேன்"
+    },
+    {
+     "en": "Hydrated Benzene",
+     "ta": "நீரேற்றம் பெற்ற பென்சீன்"
+    },
+    {
+     "en": "Hydrated Ether",
+     "ta": "நீரேற்றம் பெற்ற ஈதர்கள்"
+    },
+    {
+     "en": "Hydrated Octane",
+     "ta": "நீரேற்றம் பெற்ற ஆக்டேன்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u2",
+   "ca": true
+  },
+  "110": {
+   "n": 110,
+   "en": "Which Bill was passed in the Parliament of India in 2016 to adopt Uniform Tax of States?",
+   "ta": "எந்த மசோதா இந்திய பாராளுமன்றத்தில் 2016ல் நாடு முழுவதும் ஒரே வரி விதிப்புக்காக நிறைவேற்றப்பட்டது?",
+   "o": [
+    {
+     "en": "Goods and Sales Tax",
+     "ta": "பொருட்கள் மற்றும் விற்பனை வரி"
+    },
+    {
+     "en": "Goods and Service Tax",
+     "ta": "சரக்கு மற்றும் சேவை வரி"
+    },
+    {
+     "en": "Direct Tax",
+     "ta": "நேர்முக வரி"
+    },
+    {
+     "en": "Indirect Tax",
+     "ta": "மறைமுக வரி"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": true
+  },
+  "111": {
+   "n": 111,
+   "en": "Which State Governor was appointed as Tamilnadu Governor additional-charge in September, 2016?",
+   "ta": "எந்த மாநிலத்தின் ஆளுநர் தமிழ்நாடு மாநிலத்தின் கூடுதல் பொறுப்பு ஆளுநராக செப்டம்பர் 2016-ல் பதவி ஏற்றார்?",
+   "o": [
+    {
+     "en": "Kerala",
+     "ta": "கேரளா"
+    },
+    {
+     "en": "Karnataka",
+     "ta": "கர்நாடகா"
+    },
+    {
+     "en": "Maharashtra",
+     "ta": "மகாராஷ்டிரா"
+    },
+    {
+     "en": "Madhya Pradesh",
+     "ta": "மத்திய பிரதேசம்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": true
+  },
+  "112": {
+   "n": 112,
+   "en": "Which Musician was honoured in August 2016, by United Nations Organization for her contribution to music?",
+   "ta": "ஆகஸ்ட் மாதம், 2016-ல், ஐக்கிய நாடுகள் சபையில் எந்த இசைக் கலைஞர் கெௌரவிக்கப்பட்டார்?",
+   "o": [
+    {
+     "en": "M.S. Subbulakshmi",
+     "ta": "M.S. சுப்புலட்சுமி"
+    },
+    {
+     "en": "Asha Bhosle",
+     "ta": "ஆஷா போஸ்லே"
+    },
+    {
+     "en": "Lata Mangeshkar",
+     "ta": "லதா மங்கேஷ்கர்"
+    },
+    {
+     "en": "M.S. Rajalakshmi",
+     "ta": "M.S. இராஜலட்சுமி"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": true
+  },
+  "113": {
+   "n": 113,
+   "en": "Identify the 2016 Dhronacharya Awardee",
+   "ta": "2016-ஆம் ஆண்டின் 'துரோணாச்சார்யா' விருது பெற்றவர் இவர்களில் யார்?",
+   "o": [
+    {
+     "en": "Bishweshwar Nandi",
+     "ta": "பிஸ்வேஷ்வர் நந்தி"
+    },
+    {
+     "en": "Lalitha Babar",
+     "ta": "லலிதா பாபர்"
+    },
+    {
+     "en": "Rani Rampal",
+     "ta": "இராணி ராம்பால்"
+    },
+    {
+     "en": "P.V. Sindhu",
+     "ta": "பி.வி. சிந்து"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": true
+  },
+  "114": {
+   "n": 114,
+   "en": "The Asian Junior Chess Championships, May 2016 was held at",
+   "ta": "ஆசிய ஜூனியர் செஸ் சாம்பியன்ஷிப் போட்டி, மே, 2016-ல் எங்கு நடைபெற்றது?",
+   "o": [
+    {
+     "en": "Chennai",
+     "ta": "சென்னை"
+    },
+    {
+     "en": "Mumbai",
+     "ta": "மும்பை"
+    },
+    {
+     "en": "Kolkatta",
+     "ta": "கொல்கத்தா"
+    },
+    {
+     "en": "New Delhi",
+     "ta": "புது டெல்லி"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": true
+  },
+  "115": {
+   "n": 115,
+   "en": "Which country's Badminton player was defeated by P.V. Sindhu in the semi-finals at the Rio 2016 Olympic games?",
+   "ta": "2016 ரியோ ஒலிம்பிக் போட்டியில், அரைஇறுதி போட்டியின் போது P.V. சிந்து எந்த நாட்டு பாட்மிண்டன் வீராங்கனையைத் தோற்கடித்தார்?",
+   "o": [
+    {
+     "en": "Spain",
+     "ta": "ஸ்பெயின்"
+    },
+    {
+     "en": "America",
+     "ta": "அமெரிக்கா"
+    },
+    {
+     "en": "Africa",
+     "ta": "ஆப்பிரிக்கா"
+    },
+    {
+     "en": "Japan",
+     "ta": "ஜப்பான்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": true
+  },
+  "116": {
+   "n": 116,
+   "en": "In July 2016, Theresa May was appointed as the ------------ Woman Prime Minister of UK (Britain).",
+   "ta": "ஜூலை 2016-ல் தெரசா மே என்பவர் பிரிட்டனுடைய ------------ பெண் பிரதமராக நியமிக்கப்பட்டார்.",
+   "o": [
+    {
+     "en": "first",
+     "ta": "முதல்"
+    },
+    {
+     "en": "second",
+     "ta": "இரண்டாம்"
+    },
+    {
+     "en": "tenth",
+     "ta": "பத்தாவது"
+    },
+    {
+     "en": "sixth",
+     "ta": "ஆறாவது"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": true
+  },
+  "117": {
+   "n": 117,
+   "en": "The Third Asian Ministerial Conference on Tiger Conservation 2016 was held",
+   "ta": "2016-ல் புலி பாதுகாப்பு திட்டம் குறித்து மூன்றாவது ஆசிய அமைச்சரவை கூட்டம் எங்கே எப்போது நடைபெற்றது?",
+   "o": [
+    {
+     "en": "From April 9th to 12th 2016 at Orissa",
+     "ta": "2016 ஒரிசாவில், ஏப்ரல் 9 முதல் 12 முடிய"
+    },
+    {
+     "en": "From April 14th to 17th 2016 at Calcutta",
+     "ta": "2016 கொல்கத்தாவில், ஏப்ரல் 14 முதல் 17 முடிய"
+    },
+    {
+     "en": "From April 11th to 14th 2016 at New-Delhi",
+     "ta": "2016 புதுதில்லியில், ஏப்ரல் 11 முதல் 14 முடிய"
+    },
+    {
+     "en": "From April 6th to 9th 2016 at Mumbai",
+     "ta": "2016 மும்பையில், ஏப்ரல் 6 முதல் 9 முடிய"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": true
+  },
+  "118": {
+   "n": 118,
+   "en": "Indian Constitution Drafting Committee's Chairman",
+   "ta": "இந்திய அரசியலமைப்பு வரைவுக் குழுவின் தலைவர்",
+   "o": [
+    {
+     "en": "Dr. Rajendra Prasad",
+     "ta": "டாக்டர். இராஜேந்திர பிரசாத்"
+    },
+    {
+     "en": "Jawaharlal Nehru",
+     "ta": "ஜவஹர்லால் நேரு"
+    },
+    {
+     "en": "Dr. B.R. Ambedkar",
+     "ta": "டாக்டர் பி.ஆர். அம்பேத்கார்"
+    },
+    {
+     "en": "Gandhi",
+     "ta": "காந்தி"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "119": {
+   "n": 119,
+   "en": "Which year the Constitution of India (61st Amendment Act) lowered the voting age from 21 years to 18 years?",
+   "ta": "எந்த வருடம் இந்திய அரசியலமைப்பு சட்டம் (61வது திருத்தச் சட்டம்) படி வாக்குரிமை வயது 21 வயதிலிருந்து 18 ஆக குறைக்கப்பட்டது?",
+   "o": [
+    {
+     "en": "1988",
+     "ta": "1988"
+    },
+    {
+     "en": "1987",
+     "ta": "1987"
+    },
+    {
+     "en": "1986",
+     "ta": "1986"
+    },
+    {
+     "en": "1985",
+     "ta": "1985"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "120": {
+   "n": 120,
+   "en": "Article 63 of the Indian Constitution refers to",
+   "ta": "இந்திய அரசியலமைப்பின் சரத்து 63 குறிப்பிடுவது",
+   "o": [
+    {
+     "en": "Vice-President",
+     "ta": "துணை குடியரசுத் தலைவர்"
+    },
+    {
+     "en": "President",
+     "ta": "குடியரசுத் தலைவர்"
+    },
+    {
+     "en": "Prime Minister",
+     "ta": "பிரதம மந்திரி"
+    },
+    {
+     "en": "Governor",
+     "ta": "ஆளுநர்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "121": {
+   "n": 121,
+   "en": "Who is the chairperson of Niti Aayog?",
+   "ta": "நீதி அயோக்-இன் தலைவர் யார்?",
+   "o": [
+    {
+     "en": "President",
+     "ta": "குடியரசு தலைவர்"
+    },
+    {
+     "en": "Prime Minister",
+     "ta": "பிரதம மந்திரி"
+    },
+    {
+     "en": "Vice-President",
+     "ta": "துணை குடியரசு தலைவர்"
+    },
+    {
+     "en": "Supreme Court Judge",
+     "ta": "உச்ச நீதிமன்ற நீதிபதி"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "122": {
+   "n": 122,
+   "en": "The writ of Habeas Corpus is",
+   "ta": "ஆட்கொணர் நீதி பேராணை என்பது",
+   "o": [
+    {
+     "en": "To safeguard people from illegal arrest",
+     "ta": "சட்டத்திற்கு புறம்பாக கைது செய்வதிலிருந்து மக்களை பாதுகாத்தல்"
+    },
+    {
+     "en": "The Petitioner who requires legal help to get his work done by respective Public Authorities",
+     "ta": "விண்ணப்பதாரர்களுக்கு சட்ட உதவி அளித்து பொது சொத்தை பாதுகாத்தல்"
+    },
+    {
+     "en": "It probability a subordinate court from acting beyond its jurisdiction",
+     "ta": "துணை நீதி மன்றங்கள் வரம்பு மீறி செயல்படுவதை தடை செய்தல்"
+    },
+    {
+     "en": "It prevents usurpation of a public office",
+     "ta": "பொது அலுவலகங்களை ஆக்கிரமிப்பு செய்வதை தடை செய்தல்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "123": {
+   "n": 123,
+   "en": "Match the following :\n(a) To eradicate the inequality in the society 1. Beliefs passed through the generation\n(b) Women depend on male companions 2. It proclaims the fame of Dr. Muthu Lakshmi\n(c) To stop the customs of child marriage 3. Social justice\n(d) Cancer institute at Adyar 4. Prohibition",
+   "ta": "சரியாக பொருத்துக:\n(a) சமூக ஏற்ற தாழ்வுகளை நீக்குவதே - 1. காலங்காலமாக பதிந்த எண்ணம்\n(b) பெண் ஆடவரை சார்ந்தே வாழ்பவர் - 2. Dr. முத்துலட்சுமியின் புகழை பரப்புகிறது\n(c) குழந்தை திருமணத்தை தடுத்து நிறுத்துவது - 3. சமூக நீதி\n(d) அடையாறு புற்றுநோய் மருத்துவமனை கொண்டு வந்தார் - 4. தடைச்சட்டம்",
+   "o": [
+    {
+     "en": "(a) 3, (b) 1, (c) 4, (d) 2",
+     "ta": "(a) 3, (b) 1, (c) 4, (d) 2"
+    },
+    {
+     "en": "(a) 2, (b) 3, (c) 1, (d) 4",
+     "ta": "(a) 2, (b) 3, (c) 1, (d) 4"
+    },
+    {
+     "en": "(a) 1, (b) 4, (c) 2, (d) 3",
+     "ta": "(a) 1, (b) 4, (c) 2, (d) 3"
+    },
+    {
+     "en": "(a) 4, (b) 2, (c) 3, (d) 1",
+     "ta": "(a) 4, (b) 2, (c) 3, (d) 1"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "124": {
+   "n": 124,
+   "en": "Which is known as the \"Murmering Auditorium\"?",
+   "ta": "\"முணுமுணுக்கும் அரங்கம்\" - என்று அழைக்கப்படுவது எது?",
+   "o": [
+    {
+     "en": "Golkonda",
+     "ta": "கோல்கொண்டா"
+    },
+    {
+     "en": "Golkumbas",
+     "ta": "கோல்கும்பாஸ்"
+    },
+    {
+     "en": "Gulberga",
+     "ta": "குல்பர்கா"
+    },
+    {
+     "en": "Jumma Masjid",
+     "ta": "ஜும்மா மசூதி"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "125": {
+   "n": 125,
+   "en": "Which Mughal King killed the Sikh Guru Tegh Bahadur?",
+   "ta": "சீக்கிய குரு தேஜ் பகதூரை கொலை செய்த முகலாய மன்னன் யார்?",
+   "o": [
+    {
+     "en": "Akbar",
+     "ta": "அக்பர்"
+    },
+    {
+     "en": "Aurangazeb",
+     "ta": "ஔரங்கசீப்"
+    },
+    {
+     "en": "Shahjahan",
+     "ta": "ஷாஜகான்"
+    },
+    {
+     "en": "Jahangir",
+     "ta": "ஜஹாங்கீர்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "126": {
+   "n": 126,
+   "en": "The Pallava inscription at ____________ refers to a great musician Rudracharya.",
+   "ta": "புகழ்பெற்ற இசைக் கலைஞர் உருத்திராசாரி யார் பற்றி பல்லவர்களது ____________ கல்வெட்டு குறிப்பிடுகின்றது.",
+   "o": [
+    {
+     "en": "Kudumiyan Malai",
+     "ta": "குடுமியான் மலை"
+    },
+    {
+     "en": "Mamandur",
+     "ta": "மாமண்டூர்"
+    },
+    {
+     "en": "Uthiramerur",
+     "ta": "உத்திரமேரூர்"
+    },
+    {
+     "en": "Mahendravadi",
+     "ta": "மகேந்திரவாடி"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "127": {
+   "n": 127,
+   "en": "During the age of Kalabhras, a Jain monk who established Dravida Sangha at Madurai was",
+   "ta": "களப்பிரர் காலத்தில் மதுரையில் திராவிட சங்கத்தை ஏற்படுத்திய சமணத் துறவி",
+   "o": [
+    {
+     "en": "Vajranandhi",
+     "ta": "வஜ்ஜிரநந்தி"
+    },
+    {
+     "en": "Parsava Munivar",
+     "ta": "பார்சுவ முனிவர்"
+    },
+    {
+     "en": "Mahavir",
+     "ta": "மகாவீரர்"
+    },
+    {
+     "en": "Maha Kasabar",
+     "ta": "மகா கசபர்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "128": {
+   "n": 128,
+   "en": "The leading producers of jute in the world is",
+   "ta": "உலகில் சணல் உற்பத்தியில் முன்னணியில் உள்ள நாடுகள்",
+   "o": [
+    {
+     "en": "India and Bangladesh",
+     "ta": "இந்தியா மற்றும் வங்காளதேசம்"
+    },
+    {
+     "en": "Srilanka and Pakistan",
+     "ta": "இலங்கை மற்றும் பாகிஸ்தான்"
+    },
+    {
+     "en": "China and Japan",
+     "ta": "சீனா மற்றும் ஜப்பான்"
+    },
+    {
+     "en": "Singapore and Malaysia",
+     "ta": "சிங்கப்பூர் மற்றும் மலேசியா"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u2",
+   "ca": false
+  },
+  "129": {
+   "n": 129,
+   "en": "Asteroids are found between",
+   "ta": "குறுங்கோள்கள் இவைகளுக்கு இடையே அமைந்துளது",
+   "o": [
+    {
+     "en": "Mars and Jupiter",
+     "ta": "செவ்வாய்க்கும் வியாழனுக்கும்"
+    },
+    {
+     "en": "Earth and Mars",
+     "ta": "பூமிக்கும் செவ்வாய்க்கும்"
+    },
+    {
+     "en": "Jupiter and Saturn",
+     "ta": "வியாழனுக்கும் சனிக்கும்"
+    },
+    {
+     "en": "Mercury and Venus",
+     "ta": "புதனுக்கும் வெள்ளிக்கும்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u2",
+   "ca": false
+  },
+  "130": {
+   "n": 130,
+   "en": "Match the following :\n(a) Kandla 1. Maharashtra\n(b) Jawaharlal Nehru 2. Gujarat\n(c) Paradip 3. West Bengal\n(d) Haldia 4. Orissa",
+   "ta": "பொருத்துக:\n(a) கண்டலா - 1. மகாராஷ்டிரம்\n(b) ஜவஹர்லால் நேரு - 2. குஜராத்\n(c) பாரதீப் - 3. மேற்கு வங்களாம்\n(d) ஹால்தியா - 4. ஒரிசா",
+   "o": [
+    {
+     "en": "(a) 3, (b) 2, (c) 4, (d) 1",
+     "ta": "(a) 3, (b) 2, (c) 4, (d) 1"
+    },
+    {
+     "en": "(a) 4, (b) 1, (c) 3, (d) 2",
+     "ta": "(a) 4, (b) 1, (c) 3, (d) 2"
+    },
+    {
+     "en": "(a) 2, (b) 3, (c) 1, (d) 4",
+     "ta": "(a) 2, (b) 3, (c) 1, (d) 4"
+    },
+    {
+     "en": "(a) 2, (b) 1, (c) 4, (d) 3",
+     "ta": "(a) 2, (b) 1, (c) 4, (d) 3"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u2",
+   "ca": false
+  },
+  "131": {
+   "n": 131,
+   "en": "Match :\n(a) Sathya Sodhak Samaj 1. Ramalinga Adigal\n(b) Jeeva Karunyam 2. Jyotiba Phule\n(c) Dharma Paribalanam 3. Swami Vivekanandha\n(d) Jeeva is Siva 4. Sri Narayana Guru",
+   "ta": "பொருத்துக:\n(a) சத்ய சோதக் சமாஜம் - 1. இராமலிங்க அடிகள்\n(b) ஜீவ காருண்யம் - 2. ஜோதிபா பூலே\n(c) தர்ம பரிபாலனம் - 3. சுவாமி விவேகானந்தா\n(d) ஜீவாவே சிவா - 4. ஸ்ரீ நாராயண குரு",
+   "o": [
+    {
+     "en": "(a) 2, (b) 1, (c) 4, (d) 3",
+     "ta": "(a) 2, (b) 1, (c) 4, (d) 3"
+    },
+    {
+     "en": "(a) 2, (b) 4, (c) 3, (d) 1",
+     "ta": "(a) 2, (b) 4, (c) 3, (d) 1"
+    },
+    {
+     "en": "(a) 4, (b) 1, (c) 2, (d) 3",
+     "ta": "(a) 4, (b) 1, (c) 2, (d) 3"
+    },
+    {
+     "en": "(a) 1, (b) 3, (c) 2, (d) 4",
+     "ta": "(a) 1, (b) 3, (c) 2, (d) 4"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "132": {
+   "n": 132,
+   "en": "Which year has a special significance in Indian Economy as far as Economic Reforms are concerned?",
+   "ta": "இந்திய பொருளாதாரத்தை பொறுத்தவரையில் எந்த ஆண்டு பொருளாதார சீர்திருத்தத்திற்கு முக்கியத்துவம் வாய்ந்த ஒன்றாகும்?",
+   "o": [
+    {
+     "en": "1952",
+     "ta": "1952"
+    },
+    {
+     "en": "1981",
+     "ta": "1981"
+    },
+    {
+     "en": "1991",
+     "ta": "1991"
+    },
+    {
+     "en": "2001",
+     "ta": "2001"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "133": {
+   "n": 133,
+   "en": "Where is the diamond cutting industry located in India?",
+   "ta": "இந்தியாவில் வைரம் அறுக்கும் தொழிற்சாலை எங்கே அமைந்துள்ளது?",
+   "o": [
+    {
+     "en": "Lucknow",
+     "ta": "லக்னோ"
+    },
+    {
+     "en": "Surat",
+     "ta": "சூரத்"
+    },
+    {
+     "en": "Ludiyana",
+     "ta": "லூதியானா"
+    },
+    {
+     "en": "Chandigar",
+     "ta": "சண்டிகூர்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u2",
+   "ca": false
+  },
+  "134": {
+   "n": 134,
+   "en": "Net National Product is",
+   "ta": "நிகர நாட்டு உற்பத்தி என்பது",
+   "o": [
+    {
+     "en": "Gross Domestic Product - Depreciation",
+     "ta": "மொத்த உள்நாட்டு உற்பத்தி - தேய்மானம்"
+    },
+    {
+     "en": "Gross National Product - Depreciation",
+     "ta": "மொத்த நாட்டு உற்பத்தி - தேய்மானம்"
+    },
+    {
+     "en": "Net National Product - Depreciation",
+     "ta": "நிகர நாட்டு உற்பத்தி - தேய்மானம்"
+    },
+    {
+     "en": "Net Domestic Product - Depreciation",
+     "ta": "நிகர உள்நாட்டு உற்பத்தி - தேய்மானம்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "135": {
+   "n": 135,
+   "en": "When a person lives below the minimum subsistence level he is said to live in",
+   "ta": "வாழ்வதற்கு வேண்டிய குறைந்தபட்ச வசதிகளுக்குக் கீழே ஒருவர் வாழும் வறுமை நிலையை இவ்வாறு கூறலாம்",
+   "o": [
+    {
+     "en": "Absolute poverty",
+     "ta": "முழுமையான வறுமை"
+    },
+    {
+     "en": "Relative poverty",
+     "ta": "ஒப்பீட்டு வறுமை"
+    },
+    {
+     "en": "Abstract poverty",
+     "ta": "சுருக்க வறுமை"
+    },
+    {
+     "en": "True poverty",
+     "ta": "உண்மை வறுமை"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "136": {
+   "n": 136,
+   "en": "(-1 2/7) + (-3 5/7) + (6 4/7) is ____________",
+   "ta": "(-1 2/7) + (-3 5/7) + (6 4/7) ன் மதிப்பு ____________",
+   "o": [
+    {
+     "en": "3/7",
+     "ta": "3/7"
+    },
+    {
+     "en": "5/7",
+     "ta": "5/7"
+    },
+    {
+     "en": "11/7",
+     "ta": "11/7"
+    },
+    {
+     "en": "19/7",
+     "ta": "19/7"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "137": {
+   "n": 137,
+   "en": "The population of a city in the year 2014 is 1,80,000 and increases at a rate of 20% per year. Find the population of the city in the year 2016?",
+   "ta": "ஒரு நகரத்தின் மக்கள் தொகை 2014-ல் 1,80,000. அது ஒவ்வொரு ஆண்டும் 20% பெருகுமானால் 2016-ஆம் ஆண்டு மக்கள் தொகை என்ன?",
+   "o": [
+    {
+     "en": "2,40,000",
+     "ta": "2,40,000"
+    },
+    {
+     "en": "2,59,200",
+     "ta": "2,59,200"
+    },
+    {
+     "en": "2,55,000",
+     "ta": "2,55,000"
+    },
+    {
+     "en": "2,54,300",
+     "ta": "2,54,300"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "138": {
+   "n": 138,
+   "en": "3 - 25 here, which of the following number is suitable in -, so that the number will be a perfect square?",
+   "ta": "3 - 25 என்ற எண்ணில் - குறிப்பிட்ட இடத்தில் எந்த எண் போடப்பட்டால் அது முழு வர்க்கம் ஆகும்?",
+   "o": [
+    {
+     "en": "1",
+     "ta": "1"
+    },
+    {
+     "en": "0",
+     "ta": "0"
+    },
+    {
+     "en": "4",
+     "ta": "4"
+    },
+    {
+     "en": "6",
+     "ta": "6"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "139": {
+   "n": 139,
+   "en": "The average mark of 10 children is 80 then their total mark is",
+   "ta": "10 குழந்தைகளின் சராசரி மதிப்பெண் 80 எனில் அவர்களின் மொத்த மதிப்பெண்",
+   "o": [
+    {
+     "en": "200",
+     "ta": "200"
+    },
+    {
+     "en": "300",
+     "ta": "300"
+    },
+    {
+     "en": "800",
+     "ta": "800"
+    },
+    {
+     "en": "400",
+     "ta": "400"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "140": {
+   "n": 140,
+   "en": "A man and woman are engaged in a work. A man can do a piece of work in 4 days and the woman can do in 12 days. Find how many days will they take to finish it together?",
+   "ta": "ஒரு ஆண் மற்றும் ஒரு பெண் இருவரும் சேர்ந்து ஒரு வேலையை செய்கிறார்கள். ஆண் ஒரு வேலையை 4 நாட்களில் செய்து முடிப்பார். ஒரு பெண் அதே வேலையை 12 நாட்களில் செய்து முடிப்பார். அவ்வேலையை இருவரும் சேர்ந்து எத்தனை நாட்களில் முடிப்பார்கள்?",
+   "o": [
+    {
+     "en": "6 days",
+     "ta": "6 நாட்கள்"
+    },
+    {
+     "en": "5 days",
+     "ta": "5 நாட்கள்"
+    },
+    {
+     "en": "4 days",
+     "ta": "4 நாட்கள்"
+    },
+    {
+     "en": "3 days",
+     "ta": "3 நாட்கள்"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "141": {
+   "n": 141,
+   "en": "Which of the following set of measurements will form a right angle triangle?",
+   "ta": "கீழே கொடுக்கப்பட்ட அளவுகளில் எவை செங்கோண முக்கோணத்தை அமைக்கும்?",
+   "o": [
+    {
+     "en": "6, 9, 12",
+     "ta": "6, 9, 12"
+    },
+    {
+     "en": "5, 8, 10",
+     "ta": "5, 8, 10"
+    },
+    {
+     "en": "5, 5, 5\\sqrt{2}",
+     "ta": "5, 5, 5\\sqrt{2}"
+    },
+    {
+     "en": "3, 4, 4\\sqrt{2}",
+     "ta": "3, 4, 4\\sqrt{2}"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "142": {
+   "n": 142,
+   "en": "The value of \\sqrt{609 + \\sqrt{248 + \\sqrt{60 + \\sqrt{7 + \\sqrt{81}}}}}",
+   "ta": "\\sqrt{609 + \\sqrt{248 + \\sqrt{60 + \\sqrt{7 + \\sqrt{81}}}}} ன் மதிப்பு",
+   "o": [
+    {
+     "en": "20",
+     "ta": "20"
+    },
+    {
+     "en": "25",
+     "ta": "25"
+    },
+    {
+     "en": "16",
+     "ta": "16"
+    },
+    {
+     "en": "9",
+     "ta": "9"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "143": {
+   "n": 143,
+   "en": "The price of a house is decreased from rupees fifteen lakhs to rupees twelve lakhs. The percentage of decrease is",
+   "ta": "ஒரு வீட்டின் விலை 15 இலட்சம் ரூபாயிலிருந்து 12 இலட்சம் ரூபாயாக குறைந்தது எனில் குறைந்த சதவீதம்",
+   "o": [
+    {
+     "en": "10%",
+     "ta": "10%"
+    },
+    {
+     "en": "20%",
+     "ta": "20%"
+    },
+    {
+     "en": "30%",
+     "ta": "30%"
+    },
+    {
+     "en": "40%",
+     "ta": "40%"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "144": {
+   "n": 144,
+   "en": "If 3(t - 3) = 5(2t + 1) then t = ?",
+   "ta": "3(t - 3) = 5(2t + 1) எனில் t = ?",
+   "o": [
+    {
+     "en": "-2",
+     "ta": "-2"
+    },
+    {
+     "en": "2",
+     "ta": "2"
+    },
+    {
+     "en": "-3",
+     "ta": "-3"
+    },
+    {
+     "en": "3",
+     "ta": "3"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "145": {
+   "n": 145,
+   "en": "The value of \\frac{1.75 \\times 1.75 + 2 \\times 1.75 \\times 0.75 + 0.75 \\times 0.75}{1.75 \\times 1.75 - 0.75 \\times 0.75}",
+   "ta": "\\frac{1.75 \\times 1.75 + 2 \\times 1.75 \\times 0.75 + 0.75 \\times 0.75}{1.75 \\times 1.75 - 0.75 \\times 0.75} ன் மதிப்பு",
+   "o": [
+    {
+     "en": "3.5",
+     "ta": "3.5"
+    },
+    {
+     "en": "6.25",
+     "ta": "6.25"
+    },
+    {
+     "en": "1",
+     "ta": "1"
+    },
+    {
+     "en": "2.5",
+     "ta": "2.5"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "146": {
+   "n": 146,
+   "en": "The value of 16^3 + 7^3 - 23^3 is",
+   "ta": "16^3 + 7^3 - 23^3 ன் மதிப்பு",
+   "o": [
+    {
+     "en": "-7728",
+     "ta": "-7728"
+    },
+    {
+     "en": "7028",
+     "ta": "7028"
+    },
+    {
+     "en": "7728",
+     "ta": "7728"
+    },
+    {
+     "en": "-7718",
+     "ta": "-7718"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "147": {
+   "n": 147,
+   "en": "Find the next term of 4 in the series is 1, 1, 2, 8, 3, 27, 4, ...",
+   "ta": "1, 1, 2, 8, 3, 27, 4, ... என்ற தொடரின் 4-க்கு அடுத்த உறுப்பு?",
+   "o": [
+    {
+     "en": "31",
+     "ta": "31"
+    },
+    {
+     "en": "29",
+     "ta": "29"
+    },
+    {
+     "en": "16",
+     "ta": "16"
+    },
+    {
+     "en": "64",
+     "ta": "64"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u2",
+   "ca": false
+  },
+  "148": {
+   "n": 148,
+   "en": "Three angles of a triangle are x - 30°, x - 45°, x + 15°, find the value of x.",
+   "ta": "ஒரு முக்கோணத்தின் மூன்று கோணங்கள் x - 30°, x - 45°, x + 15° எனில் x-ன் மதிப்பு",
+   "o": [
+    {
+     "en": "60°",
+     "ta": "60°"
+    },
+    {
+     "en": "40°",
+     "ta": "40°"
+    },
+    {
+     "en": "80°",
+     "ta": "80°"
+    },
+    {
+     "en": "100°",
+     "ta": "100°"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "149": {
+   "n": 149,
+   "en": "The difference between simple interest and compound interest for a sum of Rs. 12,000 lent at 10% per annum in 2 years, is",
+   "ta": "ரூ. 12,000-க்கு 10% வட்டி வீதம் எனில் இரண்டு ஆண்டுகளில் கிடைக்கும் கூட்டு வட்டிக்கும் தனிவட்டிக்கும் உள்ள வித்தியாசம்",
+   "o": [
+    {
+     "en": "Rs. 80",
+     "ta": "ரூ. 80"
+    },
+    {
+     "en": "Rs. 90",
+     "ta": "ரூ. 90"
+    },
+    {
+     "en": "Rs. 120",
+     "ta": "ரூ. 120"
+    },
+    {
+     "en": "Rs. 100",
+     "ta": "ரூ. 100"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "150": {
+   "n": 150,
+   "en": "If you stand in a rectangular room, where two adjacent walls are covered with plane mirrors, the total number of your images will be",
+   "ta": "ஒரு செவ்வக அறையில் சமதள ஆடிகள் பொருத்தப்பட்ட இரண்டு அடுத்தடுத்த சுவர்களுக்கு இடையே நீ நிற்கிறாய் எனில், உனது மொத்த பிம்பங்களின் எண்ணிக்கை எத்தனை?",
+   "o": [
+    {
+     "en": "infinity",
+     "ta": "முடிவிலி"
+    },
+    {
+     "en": "1",
+     "ta": "1"
+    },
+    {
+     "en": "3",
+     "ta": "3"
+    },
+    {
+     "en": "0",
+     "ta": "0"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "151": {
+   "n": 151,
+   "en": "Audible range of rabbit is",
+   "ta": "முயலின் செவியுணர் நெடுக்கம்",
+   "o": [
+    {
+     "en": "100 - 32,000 Hz",
+     "ta": "100 - 32,000 Hz"
+    },
+    {
+     "en": "1,000 - 1,50,000 Hz",
+     "ta": "1,000 - 1,50,000 Hz"
+    },
+    {
+     "en": "1,000 - 1,00,000 Hz",
+     "ta": "1,000 - 1,00,000 Hz"
+    },
+    {
+     "en": "900 - 2,00,000 Hz",
+     "ta": "900 - 2,00,000 Hz"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "152": {
+   "n": 152,
+   "en": "Why vegetables and fruits turn brown on cutting?",
+   "ta": "காய்கறிகள் மற்றும் பழங்களை வெட்டி வைக்கும் போது பழுப்பு நிறமாக மாறுவதன்?",
+   "o": [
+    {
+     "en": "Due to the reaction between phenolic compound and oxygen in air",
+     "ta": "காற்றிலுள்ள ஆக்ஸிஜன் மற்றும் பீனாலிக் சேர்மம் வினைபுரிவதால்"
+    },
+    {
+     "en": "Due to the formation of inorganic compound",
+     "ta": "கனிம வேதிப்பொருள்ட்கள் உருவாவதால்"
+    },
+    {
+     "en": "Due to the formation of salts",
+     "ta": "உப்புகள் உருவாவதால்"
+    },
+    {
+     "en": "Due to the formation of bases",
+     "ta": "காரங்கள் உருவாவதால்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "153": {
+   "n": 153,
+   "en": "Among the following which one is not a biofertilizer?",
+   "ta": "பின்வருவனவற்றில் எது உயிரி-உரம் அல்ல?",
+   "o": [
+    {
+     "en": "Anabaena",
+     "ta": "அனபீனா"
+    },
+    {
+     "en": "Nostoc",
+     "ta": "நாஸ்டாக்"
+    },
+    {
+     "en": "Lindane",
+     "ta": "லின்டேன்"
+    },
+    {
+     "en": "Rhizobium",
+     "ta": "ரைசோபியம்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "154": {
+   "n": 154,
+   "en": "Consider the statements :\n(a) Sterility is caused by the deficiency of Vitamin K.\n(b) Night blindness is caused by the deficiency of Vitamin D.",
+   "ta": "கீழ்கண்ட கூற்றுகளை கவனி:\n(a) இனப்பெருக்கச் செயல் குறைபாடு (மலட்டுத் தன்மை) வைட்டமின் K குறைவினால் ஏற்படுகிறது.\n(b) மாலைக்கண் நோய் வைட்டமின் D குறைவினால் ஏற்படுகிறது.",
+   "o": [
+    {
+     "en": "Both (a) and (b) are false",
+     "ta": "(a) மற்றும் (b) தவறானவை"
+    },
+    {
+     "en": "(a) is false and (b) is true",
+     "ta": "(a) தவறு மற்றும் (b) சரி"
+    },
+    {
+     "en": "(a) is true and (b) is false",
+     "ta": "(a) சரி மற்றும் (b) தவறு"
+    },
+    {
+     "en": "Both (a) and (b) are true",
+     "ta": "(a) மற்றும் (b) சரியானவை"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "155": {
+   "n": 155,
+   "en": "The valve which regulates the blood flow from right ventricle to the pulmonary artery",
+   "ta": "வலது வெண்ட்ரிக்கிலிலிருந்து (இதயக் கீறை) நுரையீரால் தமனிக்கு இரத்தம் செல்வதை ஒழுங்குபடுத்தும் வால்வின் (அடைப்பான்) பெயர்",
+   "o": [
+    {
+     "en": "Semi-lunar valve",
+     "ta": "பிறைசந்திர வால்வு"
+    },
+    {
+     "en": "Auriculo-ventricular valve",
+     "ta": "ஆரிக்குலோ வெண்ட்ரிகுலார் வால்வு"
+    },
+    {
+     "en": "Bi Cuspid valve",
+     "ta": "ஈரிதழ் வால்வு"
+    },
+    {
+     "en": "Tri Cuspid valve",
+     "ta": "மூவிதழ் வால்வு"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "156": {
+   "n": 156,
+   "en": "Match List I and List II :\nList I\n(a) Glycolysis\n(b) Kreb's cycle\n(c) Electron transport chain\n(d) Fermentation\nList II\n1. O2 is not utilised\n2. ATP are produced\n3. Oxidation of pyruvic acid\n4. Occurs in cytoplasm",
+   "ta": "வரிசை I உடன் வரிசை II-ஐ பொருத்துக:\nவரிசை I\n(a) கிளைக்காலிசிஸ்\n(b) கிரெப் சுழற்சி\n(c) எலக்ட்ரான் கடத்தல் சங்கிலி\n(d) நொதித்தல்\nவரிசை II\n1. ஆக்ஸிஜன் பயன்படுத்தப்படுவதில்லை\n2. ATP-க்கள் உருவாகிறது\n3. பைருவிக் அமில ஆக்ஸிஜனேற்றம்\n4. சைட்டோபிளாசத்தில் நடைபெறுகிறது",
+   "o": [
+    {
+     "en": "(a) 3, (b) 4, (c) 2, (d) 1",
+     "ta": "(a) 3, (b) 4, (c) 2, (d) 1"
+    },
+    {
+     "en": "(a) 4, (b) 3, (c) 2, (d) 1",
+     "ta": "(a) 4, (b) 3, (c) 2, (d) 1"
+    },
+    {
+     "en": "(a) 1, (b) 3, (c) 4, (d) 2",
+     "ta": "(a) 1, (b) 3, (c) 4, (d) 2"
+    },
+    {
+     "en": "(a) 2, (b) 4, (c) 1, (d) 3",
+     "ta": "(a) 2, (b) 4, (c) 1, (d) 3"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "157": {
+   "n": 157,
+   "en": "Who among the Indian-born American scientist bagged the prestigious award Lemelson-MIT prize worth 5,00,000 dollars?",
+   "ta": "அமெரிக்காவின் கௌரவமிக்க விருதான லெமெல்சன்-எம்ஜி (Lemelson-MIT) 5,00,000 டாலர் பரிசு பெற்ற இந்திய வம்சவழி அமெரிக்க விஞ்ஞானி யார்?",
+   "o": [
+    {
+     "en": "Ajit Doval",
+     "ta": "அஜித் தோவால்"
+    },
+    {
+     "en": "Mohamed Nasheed",
+     "ta": "முகமது நஷீத்"
+    },
+    {
+     "en": "Ramesh Raskar",
+     "ta": "ரமேஷ் ராஸ்கர்"
+    },
+    {
+     "en": "Jagdish Tytler",
+     "ta": "ஜகதீஷ் டைட்லர்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": true
+  },
+  "158": {
+   "n": 158,
+   "en": "Who won the GD Birla Award for Scientific Research for the year 2016?",
+   "ta": "2016 ஆம் ஆண்டிற்கான அறிவியல் ஆராய்ச்சிக்கான GD பிர்லா விருதினை பெற்றவர் யார்?",
+   "o": [
+    {
+     "en": "Sanjeev Galande",
+     "ta": "சஞ்சீவ் கிளாண்டி"
+    },
+    {
+     "en": "Raghavan Varadarajan",
+     "ta": "ராகவன் வரதராஜன்"
+    },
+    {
+     "en": "Sriram Ramasamy",
+     "ta": "ஸ்ரீராம் ராமசாமி"
+    },
+    {
+     "en": "Sanjay Mittal",
+     "ta": "சஞ்சய் மிட்டல்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": true
+  },
+  "159": {
+   "n": 159,
+   "en": "Who is the Chief Information Commissioner of India in September 2016?",
+   "ta": "இந்திய தலைமை தகவல் ஆணையர் ஆக செப்டம்பர், 2016ல் இருந்தவர் யார்?",
+   "o": [
+    {
+     "en": "P.K. Sinha",
+     "ta": "பி.கே. சின்ஹா"
+    },
+    {
+     "en": "R.K. Narayanan",
+     "ta": "ஆர்.கே. நாராயணன்"
+    },
+    {
+     "en": "R.K. Mathoor",
+     "ta": "ஆர்.கே. மாத்தூர்"
+    },
+    {
+     "en": "R.K. Koul",
+     "ta": "ஆர்.கே. கௌல்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": true
+  },
+  "160": {
+   "n": 160,
+   "en": "\"Operation calm down\" is associated with which state?",
+   "ta": "\"ஆபரேஷன் காம் டவுன்\" என்பது எந்த மாநிலத்துடன் தொடர்பு உடையது?",
+   "o": [
+    {
+     "en": "Tamilnadu",
+     "ta": "தமிழ் நாடு"
+    },
+    {
+     "en": "Andhra Pradesh",
+     "ta": "ஆந்திர பிரதேசம்"
+    },
+    {
+     "en": "Jammu Kashmir",
+     "ta": "ஜம்மு காஷ்மீர்"
+    },
+    {
+     "en": "Bihar",
+     "ta": "பீகார்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": true
+  },
+  "161": {
+   "n": 161,
+   "en": "Name the Battery that shuts down on over heating and restarts when the temperature becomes cool",
+   "ta": "எந்த மின்கலம் வெப்பம் உயரும் போது இணைப்பு துண்டிக்கப்பட்டு, குளிர்ந்த நிலையில் மீண்டும் இயங்கத் தொடங்கும்?",
+   "o": [
+    {
+     "en": "Sodium ion",
+     "ta": "சோடியம் அயனி"
+    },
+    {
+     "en": "Lithium ion",
+     "ta": "லித்தியம் அயனி"
+    },
+    {
+     "en": "Carbon ion",
+     "ta": "கார்பன் அயனி"
+    },
+    {
+     "en": "Potassium ion",
+     "ta": "பொட்டாசியம் அயனி"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "162": {
+   "n": 162,
+   "en": "Name the person who was appointed as the ambassador on behalf of India to work for the cause of gender equality and progress of women in UNO for the year 2016",
+   "ta": "2016 ஆம் ஆண்டில் ஐக்கிய நாடுகளின் அமைப்பில், பெண்களின் சம உரிமை மற்றும் அவர்களின் முன்னேற்றத்திற்காக, இந்தியாவின் சார்பாக நியமிக்கப்பட்ட தூதர் யார்?",
+   "o": [
+    {
+     "en": "Aishwarya Rai",
+     "ta": "ஐஸ்வர்யா இராய்"
+    },
+    {
+     "en": "Priyanka Chopra",
+     "ta": "பிரியங்கா சோப்ரா"
+    },
+    {
+     "en": "Aishwarya Dhanush",
+     "ta": "ஐஸ்வர்யா தனுஷ்"
+    },
+    {
+     "en": "Sania Mirza",
+     "ta": "சானியா மிர்சா"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": true
+  },
+  "163": {
+   "n": 163,
+   "en": "What is the name of Ganga river cleaning scheme?",
+   "ta": "கங்கை நதியை தூய்மைப்படுத்தும் திட்டத்தின் பெயர் என்ன?",
+   "o": [
+    {
+     "en": "Namami Ganga scheme",
+     "ta": "நமாமி கங்கா திட்டம்"
+    },
+    {
+     "en": "Poorya Ganga scheme",
+     "ta": "பூர்வா கங்கா திட்டம்"
+    },
+    {
+     "en": "Apoorva Ganga scheme",
+     "ta": "அபூர்வா கங்கா திட்டம்"
+    },
+    {
+     "en": "Ganga Yamuna scheme",
+     "ta": "கங்கா யமுனா திட்டம்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": true
+  },
+  "164": {
+   "n": 164,
+   "en": "The INSAT-3DR was launched through rocket for Metereological Research on 8th September, 2016 by which rocket?",
+   "ta": "எந்த ராக்கெட் மூலம், விண்வெளி ஆராய்ச்சிಗಾಗಿ INSAT-3DR-யை, கடந்த 8, செப்டம்பர், 2016 அன்று விண்வெளிக்கு அனுப்பப்பட்டது?",
+   "o": [
+    {
+     "en": "GSLV-F05",
+     "ta": "GSLV-F05"
+    },
+    {
+     "en": "PSLV-4",
+     "ta": "PSLV-4"
+    },
+    {
+     "en": "Arianne",
+     "ta": "அரியான்"
+    },
+    {
+     "en": "GSLV-3",
+     "ta": "GSLV-3"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": true
+  },
+  "165": {
+   "n": 165,
+   "en": "Who won the Rajiv Gandhi Khel Rathna Award for Badminton in the year 2016?",
+   "ta": "பாட்மிட்டன் விளையாட்டுக்காக 2016 ஆம் ஆண்டின் ராஜீவ் காந்தி கேள் ரத்னா விருதை பெற்றவர்?",
+   "o": [
+    {
+     "en": "Sakshi Malik",
+     "ta": "சாக்சி மாலிக்"
+    },
+    {
+     "en": "Mary Kom",
+     "ta": "மேரி கோம்"
+    },
+    {
+     "en": "Pradeep Kumar",
+     "ta": "பிரதீப் குமார்"
+    },
+    {
+     "en": "P.V. Sindhu",
+     "ta": "பி.வி. சிந்து"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": true
+  },
+  "166": {
+   "n": 166,
+   "en": "Which year has been declared by UNO as the \"International Year of Pulses\"?",
+   "ta": "எந்த வருடத்தை சர்வதேச பருப்பு வருடமாக ஐ.நா. அமைப்பு அறிவித்தது?",
+   "o": [
+    {
+     "en": "2012",
+     "ta": "2012"
+    },
+    {
+     "en": "2013",
+     "ta": "2013"
+    },
+    {
+     "en": "2016",
+     "ta": "2016"
+    },
+    {
+     "en": "2015",
+     "ta": "2015"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": true
+  },
+  "167": {
+   "n": 167,
+   "en": "Match the following :\nPart-I\n(a) Raj Bhavan\n(b) Rastrapathy Bhavan\n(c) Impeachment\n(d) Lt. Governor\nPart-II\n1. President\n2. Governor\n3. Union Territories\n4. Violation of the Constitution",
+   "ta": "பொருத்துக:\nபகுதி-I\n(a) ராஜ்பவன்\n(b) ராஷ்டிரபதி பவன்\n(c) இராத்துரோக விசாரணை\n(d) துணைநிலை ஆளுநர்\nபகுதி-II\n1. ஜனாதிபதி\n2. ஆளுநர்\n3. யூனியன் பிரதேசங்கள்\n4. அரசியலமைப்பு மீறல்",
+   "o": [
+    {
+     "en": "2 1 4 3",
+     "ta": "2 1 4 3"
+    },
+    {
+     "en": "2 3 4 1",
+     "ta": "2 3 4 1"
+    },
+    {
+     "en": "4 2 3 1",
+     "ta": "4 2 3 1"
+    },
+    {
+     "en": "1 4 3 2",
+     "ta": "1 4 3 2"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "168": {
+   "n": 168,
+   "en": "The election process at the state level is supervised by",
+   "ta": "மாநில அளவில் தேர்தல் நடைமுறையை மேற்பார்வையிடுபவர்",
+   "o": [
+    {
+     "en": "Chief Election Commissioner",
+     "ta": "தலைமை தேர்தல் ஆணையர்"
+    },
+    {
+     "en": "Supreme Court Judge",
+     "ta": "உச்சநீதிமன்ற நீதிபதி"
+    },
+    {
+     "en": "Chief Electoral Officer",
+     "ta": "தலைமை தேர்தல் அதிகாரி"
+    },
+    {
+     "en": "High Court Judge",
+     "ta": "உயர்நீதிமன்ற நீதிபதி"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "169": {
+   "n": 169,
+   "en": "Find out the correct statement.\nThe Indian Constitution contains",
+   "ta": "சரியான வாக்கியத்தை கண்டுபிடி.\nஇந்திய அரசியலமைப்பு ---------------- கொண்டுளது.",
+   "o": [
+    {
+     "en": "XXII parts, 449 Articles and 12 Schedules",
+     "ta": "XXII பாகங்கள், 449 சரத்துகள் மற்றும் 12 அட்டவணைகள்"
+    },
+    {
+     "en": "XXI parts, 438 Articles and 8 Schedules",
+     "ta": "XXI பாகங்கள், 438 சரத்துகள் மற்றும் 8 அட்டவணைகள்"
+    },
+    {
+     "en": "XXIII parts, 469 Articles and 21 Schedules",
+     "ta": "XXIII பாகங்கள், 469 சரத்துகள் மற்றும் 21 அட்டவணைகள்"
+    },
+    {
+     "en": "XX parts, 428 Articles and 18 Schedules",
+     "ta": "XX பாகங்கள், 428 சரத்துகள் மற்றும் 18 அட்டவணைகள்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "170": {
+   "n": 170,
+   "en": "Which of the following is incorrectly matched?\n(A) Assassination of Gandhiji - January 30, 1948\n(B) Republic Day - January 26, 1950\n(C) Independence day - August 15, 1947\n(D) Constituent Assembly adopted National Anthem - January 23, 1950",
+   "ta": "பின்வருவனவற்றுள் பொருந்தாதது எது?\n(A) காந்தியடிகள் படுகொலை - ஜனவரி 30, 1948\n(B) குடியரசு தினம் - ஜனவரி 26, 1950\n(C) சுதந்திர தினம் - ஆகஸ்டு 15, 1947\n(D) தேசிய கீதத்தை அரசியல் நிர்ணய சபை ஏற்றுக்கொண்டதல் - ஜனவரி 23, 1950",
+   "o": [
+    {
+     "en": "Constituent Assembly adopted National Anthem - January 23, 1950",
+     "ta": "தேசிய கீதத்தை அரசியல் நிர்ணய சபை ஏற்றுக்கொண்டதல் - ஜனவரி 23, 1950"
+    },
+    {
+     "en": "Assassination of Gandhiji - January 30, 1948",
+     "ta": "காந்தியடிகள் படுகொலை - ஜனவரி 30, 1948"
+    },
+    {
+     "en": "Republic Day - January 26, 1950",
+     "ta": "குடியரசு தினம் - ஜனவரி 26, 1950"
+    },
+    {
+     "en": "Independence day - August 15, 1947",
+     "ta": "சுதந்திர தினம் - ஆகஸ்டு 15, 1947"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "171": {
+   "n": 171,
+   "en": "Which of the following is correctly matched?\n(A) The President - Guardian of our Constitution\n(B) The Chief Minister - Appointed by the Governor\n(C) Supreme Court - Unique Identification\n(D) National Anthem - Bankim Chandra Chatterjee",
+   "ta": "பின்வருவனவற்றுள் எது சரியாக பொருந்தியுள்ளது?\n(A) குடியரசுத் தலைவர் - அரசியலமைப்பின் பாதுகாவலர்\n(B) முதலமைச்சர் - ஆளுநரால் நியமிக்கப்படுகிறார்\n(C) உச்சநீதிமன்றம் - சிறப்பான அடையாளங்கள்\n(D) தேசிய கீதம் - பக்கிம் சந்திர சட்டர்ஜி",
+   "o": [
+    {
+     "en": "The Chief Minister - Appointed by the Governor",
+     "ta": "முதலமைச்சர் - ஆளுநரால் நியமிக்கப்படுகிறார்"
+    },
+    {
+     "en": "The President - Guardian of our Constitution",
+     "ta": "குடியரசுத் தலைவர் - அரசியலமைப்பின் பாதுகாவலர்"
+    },
+    {
+     "en": "Supreme Court - Unique Identification",
+     "ta": "உச்சநீதிமன்றம் - சிறப்பான அடையாளங்கள்"
+    },
+    {
+     "en": "National Anthem - Bankim Chandra Chatterjee",
+     "ta": "தேசிய கீதம் - பக்கிம் சந்திர சட்டர்ஜி"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "172": {
+   "n": 172,
+   "en": "Consumer Courts are set up in ---------- tier system.",
+   "ta": "நுகர்வோர் நீதிமன்றங்கள் ---------------- அடுக்குகளாக அமைக்கப்பட்டுள்ளன.",
+   "o": [
+    {
+     "en": "Two",
+     "ta": "2"
+    },
+    {
+     "en": "Three",
+     "ta": "3"
+    },
+    {
+     "en": "Four",
+     "ta": "4"
+    },
+    {
+     "en": "Five",
+     "ta": "5"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "173": {
+   "n": 173,
+   "en": "The Tanjore king who-helped Vijayanagar king in the battle of Thalaikottai was",
+   "ta": "தலைக்கோட்டைப் போரில் விஜயநகர மன்னனுக்கு உதவி செய்த தஞ்சை மன்னன்",
+   "o": [
+    {
+     "en": "Sevappa Nayak",
+     "ta": "சேவப்ப நாயக்கர்"
+    },
+    {
+     "en": "Achutappa Nayak",
+     "ta": "அச்சுதப்ப நாயக்கர்"
+    },
+    {
+     "en": "Ragunatha Nayak",
+     "ta": "இராகுநாத நாயக்கர்"
+    },
+    {
+     "en": "King Sarfoji",
+     "ta": "சரபோஜி மன்னர்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "174": {
+   "n": 174,
+   "en": "Which of these describes the conquest and victories of Samudra Gupta?",
+   "ta": "சமுத்திரகுப்தர் படையெடுப்பு, வெற்றிகளைப் பற்றி எந்த கல்வெட்டு விரிவாகக் குறிப்பிடுகிறது?",
+   "o": [
+    {
+     "en": "Allahabad Pillar inscription",
+     "ta": "அலகாபாத் தூண் கல்வெட்டு"
+    },
+    {
+     "en": "Uthiramerur inscription",
+     "ta": "உத்திரமேரூர் கல்வெட்டு"
+    },
+    {
+     "en": "Ihola inscription",
+     "ta": "ஐகோலே கல்வெட்டு"
+    },
+    {
+     "en": "Ashokas inscription",
+     "ta": "அசோகரின் கல்வெட்டு"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "175": {
+   "n": 175,
+   "en": "Who was the last Sultan of Delhi Sulthanate?",
+   "ta": "டெல்லி சுல்தானியத்தின் கடைசி அரசர் யார்?",
+   "o": [
+    {
+     "en": "Ibrahim Lodi",
+     "ta": "இப்ராஹிம் லோடி"
+    },
+    {
+     "en": "Sikkandar Lodi",
+     "ta": "சிக்கந்தர் லோடி"
+    },
+    {
+     "en": "Ibrahim Ali",
+     "ta": "இப்ராஹிம் அலி"
+    },
+    {
+     "en": "Dowlath Khan Lodi",
+     "ta": "தெலவத் கான் லோடி"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "176": {
+   "n": 176,
+   "en": "Who built the Nalanda university?",
+   "ta": "நாளந்தாப் பல்கலைக் கழகத்தை நிறுவியவர் யார்?",
+   "o": [
+    {
+     "en": "Kumara Gupta",
+     "ta": "குமார குப்தர்"
+    },
+    {
+     "en": "Shri Gupta",
+     "ta": "ஸ்ரீ குப்தர்"
+    },
+    {
+     "en": "Chandra Gupta",
+     "ta": "சந்திர குப்தர்"
+    },
+    {
+     "en": "Samudra Gupta",
+     "ta": "சமுத்திர குப்தர்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "177": {
+   "n": 177,
+   "en": "Ox-bow lakes are formed in the",
+   "ta": "குதிரை குளம்பு ஏரி உருவாகும் பகுதி",
+   "o": [
+    {
+     "en": "Plain region",
+     "ta": "சமவெளிப் பகுதி"
+    },
+    {
+     "en": "Valley region",
+     "ta": "பள்ளத்தாக்கு பகுதி"
+    },
+    {
+     "en": "Mountain region",
+     "ta": "மலைப் பகுதி"
+    },
+    {
+     "en": "Delta region",
+     "ta": "டெல்டா பகுதி"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u2",
+   "ca": false
+  },
+  "178": {
+   "n": 178,
+   "en": "The shortest National Highway is",
+   "ta": "மிகக்குறைந்த நீளமுடைய தேசிய நெடுஞ்சாலை",
+   "o": [
+    {
+     "en": "NH 47 A",
+     "ta": "NH 47 A"
+    },
+    {
+     "en": "NH 48",
+     "ta": "NH 48"
+    },
+    {
+     "en": "NH 9",
+     "ta": "NH 9"
+    },
+    {
+     "en": "NH 45 A",
+     "ta": "NH 45 A"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u2",
+   "ca": false
+  },
+  "179": {
+   "n": 179,
+   "en": "Match the following :\n(a) Grey revolution\n(b) Golden revolution\n(c) Yellow revolution\n(d) Blue revolution\n1. Oil seeds\n2. Eggs and poultry\n3. Marine products\n4. Horticulture",
+   "ta": "கீழ்க்கண்டவற்றை பொருத்துக:\n(a) சாம்பல் புரட்சி\n(b) பொன் புரட்சி\n(c) மஞ்சள் புரட்சி\n(d) நீலப்புரட்சி\n1. எண்ணெய் வித்துக்கள்\n2. முட்டை மற்றும் கோழிப்பண்ணை\n3. கடல் பொருட்கள்\n4. பழங்கள் உற்பத்தி",
+   "o": [
+    {
+     "en": "2 4 1 3",
+     "ta": "2 4 1 3"
+    },
+    {
+     "en": "4 2 3 1",
+     "ta": "4 2 3 1"
+    },
+    {
+     "en": "3 1 4 2",
+     "ta": "3 1 4 2"
+    },
+    {
+     "en": "2 1 4 3",
+     "ta": "2 1 4 3"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u2",
+   "ca": false
+  },
+  "180": {
+   "n": 180,
+   "en": "National motto \"Satyameva Jayate\" hence forth appears as \"Vaimaye Vellum\" in Tamil was announced by",
+   "ta": "'சத்யமேவ ஜெயதே' என்ற அரசுக் குறிக்கோளை தமிழில் வாய்மையே வெல்லும் என்று மாற்றியவர்",
+   "o": [
+    {
+     "en": "Annadurai",
+     "ta": "அண்ணாதுரை"
+    },
+    {
+     "en": "Arabind Ghosh",
+     "ta": "அரவிந்த் கோஷ்"
+    },
+    {
+     "en": "Periyar",
+     "ta": "பெ பெரியார்"
+    },
+    {
+     "en": "Kamaraj",
+     "ta": "காமராசர்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "181": {
+   "n": 181,
+   "en": "Where was Dr. B.R. Ambedkar born?",
+   "ta": "Dr. B.R. அம்பேத்கர் எந்த ஊரில் பிறந்தார்?",
+   "o": [
+    {
+     "en": "Mhow",
+     "ta": "ம்கவு"
+    },
+    {
+     "en": "Makkavu",
+     "ta": "மக்காவு"
+    },
+    {
+     "en": "Sarayu",
+     "ta": "சரযু"
+    },
+    {
+     "en": "Lucknow",
+     "ta": "லக்னோ"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "182": {
+   "n": 182,
+   "en": "How many years V.O.C. was sentenced to imprisonment?",
+   "ta": "வ.உ.சி. சிறைத் தண்டனை எத்தனை ஆண்டுகள் பெற்றார்?",
+   "o": [
+    {
+     "en": "30",
+     "ta": "30"
+    },
+    {
+     "en": "35",
+     "ta": "35"
+    },
+    {
+     "en": "40",
+     "ta": "40"
+    },
+    {
+     "en": "34",
+     "ta": "34"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "183": {
+   "n": 183,
+   "en": "Who remarked \"The light has gone out of our lives and there is darkness everywhere\"?",
+   "ta": "\"நம் வாழ்வில் ஒளி மறைந்து எங்கும் இருள் சூழ்ந்து விட்டது\" எனக் கூறியவர் யார்?",
+   "o": [
+    {
+     "en": "Vallabai Patel",
+     "ta": "வல்லபாய் படேல்"
+    },
+    {
+     "en": "Dr. Rajendra Prasad",
+     "ta": "Dr. ராஜேந்திர பிரசாத்"
+    },
+    {
+     "en": "Mount Batten",
+     "ta": "மவுண்ட் பேட்டன்"
+    },
+    {
+     "en": "Jawaharlal Nehru",
+     "ta": "ஜவகர்லால் நேரு"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "184": {
+   "n": 184,
+   "en": "Who chaired the first session of the Indian National Congress held at Bombay?",
+   "ta": "மும்பையில் நடைபெற்ற இந்திய தேசிய காங்கிரசின் முதல் கூட்டத்திற்கு தலைமை வகித்தவர் யார்?",
+   "o": [
+    {
+     "en": "Madan Mohan Malavya",
+     "ta": "மதன் மோகன் மாலவியா"
+    },
+    {
+     "en": "W.C. Banerjee",
+     "ta": "W.C. பானர்ஜி"
+    },
+    {
+     "en": "Pherozeshah Mehta",
+     "ta": "பெரோஷா மேத்தா"
+    },
+    {
+     "en": "Surendranath Banerjee",
+     "ta": "சுரேந்திரநாத் பானர்ஜி"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "185": {
+   "n": 185,
+   "en": "In India the organisation which was responsible for self-sufficiency in food production was",
+   "ta": "இந்தியா உணவு உற்பத்தியில் தன்னிறைவு அடைவதற்கு காரணமான நிறுவனம்",
+   "o": [
+    {
+     "en": "CSIR",
+     "ta": "இந்திய அறிவியல் மற்றும் தொழில்நுட்ப ஆராய்ச்சி நிறுவனம் (CSIR)"
+    },
+    {
+     "en": "ICAR",
+     "ta": "இந்திய வேளாண் ஆராய்ச்சி நிறுவனம் (ICAR)"
+    },
+    {
+     "en": "ISRO",
+     "ta": "இந்திய விண்வெளி ஆராய்ச்சி நிறுவனம் (ISRO)"
+    },
+    {
+     "en": "ICMR",
+     "ta": "இந்திய மருத்துவ ஆராய்ச்சி நிறுவனம் (ICMR)"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "186": {
+   "n": 186,
+   "en": "As explained by Robert Malthus, Population increases in the",
+   "ta": "மக்கள் தொகை இவ்விகிதத்தில் அதிகரிக்கிறது என்று ராபர்ட் மால்டஸ் கூறியது",
+   "o": [
+    {
+     "en": "Proportionate ratio",
+     "ta": "விகிதாச்சார விகிதத்தில்"
+    },
+    {
+     "en": "Geometric ratio",
+     "ta": "பெருக்கல் விகிதத்தில்"
+    },
+    {
+     "en": "Arithmetic ratio",
+     "ta": "கூட்டு விகிதத்தில்"
+    },
+    {
+     "en": "Smaller ratio",
+     "ta": "சிறு விகிதத்தில்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "187": {
+   "n": 187,
+   "en": "Which plan was implemented after the Annual Plans of 1966 - 69?",
+   "ta": "1966 - 69 ஆண்டுகளுக்கு (ஆண்டு திட்டங்கள்) பின் நடைமுறைப்படுத்தப்பட்ட ஐந்தாண்டு திட்டம் எது?",
+   "o": [
+    {
+     "en": "Second Five Year Plan",
+     "ta": "இரண்டாம் ஐந்தாண்டு திட்டம்"
+    },
+    {
+     "en": "Fifth Five Year Plan",
+     "ta": "ஐந்தாம் ஐந்தாண்டு திட்டம்"
+    },
+    {
+     "en": "Third Five Year Plan",
+     "ta": "மூன்றாம் ஐந்தாண்டு திட்டம்"
+    },
+    {
+     "en": "Fourth Five Year Plan",
+     "ta": "நான்காம் ஐந்தாண்டு திட்டம்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "188": {
+   "n": 188,
+   "en": "\"Bachpan Bachao Andolan\" is an organisation that fights against",
+   "ta": "\"பாச்பான் பச்சோவ் அந்தோலன்\" என்ற அமைப்பு கீழ்கண்டவற்றுள் எதற்காக செயல்படுகிறது?",
+   "o": [
+    {
+     "en": "Child labour",
+     "ta": "குழந்தை தொழிலாளி"
+    },
+    {
+     "en": "Bonded labour",
+     "ta": "கொத்தடிமை"
+    },
+    {
+     "en": "Child marriage",
+     "ta": "பாலிய விவாகம்"
+    },
+    {
+     "en": "Poverty",
+     "ta": "வறுமை ஒழிப்பு"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "189": {
+   "n": 189,
+   "en": "The base of a triangle is four times its height and its area is 50 m^2. The length of the base is",
+   "ta": "ஒரு முக்கோணத்தின் அடிப்பக்கம், உயரத்தின் 4 மடங்குக்கு சமம் மற்றும் அதன் பரப்பளவு 50 m^2 எனில் அதன் அடிப்பக்க அளவு",
+   "o": [
+    {
+     "en": "10 m",
+     "ta": "10 மீ"
+    },
+    {
+     "en": "15 m",
+     "ta": "15 மீ"
+    },
+    {
+     "en": "20 m",
+     "ta": "20 மீ"
+    },
+    {
+     "en": "25 m",
+     "ta": "25 மீ"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "190": {
+   "n": 190,
+   "en": "A can do a piece of work in 20 days and B can do it in 25 days. Both of them finished the work and earned Rs. 3,600. Then A's share is",
+   "ta": "A ஒரு வேலையை 20 நாட்களிலும், B அதை 25 நாட்களிலும் செய்து முடிப்பர். இருவரும் சேர்ந்து அவ்வேலையை செய்து ரூ. 3,600-ஐ ஈட்டினால் அத்தொகையில் A-ன் பங்கு",
+   "o": [
+    {
+     "en": "Rs. 1,600",
+     "ta": "ரூ. 1,600"
+    },
+    {
+     "en": "Rs. 2,000",
+     "ta": "ரூ. 2,000"
+    },
+    {
+     "en": "Rs. 3,000",
+     "ta": "ரூ. 3,000"
+    },
+    {
+     "en": "Rs. 3,100",
+     "ta": "ரூ. 3,100"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "191": {
+   "n": 191,
+   "en": "If (7/12)^(-4) x (7/12)^(3x) = (7/12)^5; then the value of x is",
+   "ta": "(7/12)^(-4) x (7/12)^(3x) = (7/12)^5 எனിൽ x-ன் மதிப்பு",
+   "o": [
+    {
+     "en": "-1",
+     "ta": "-1"
+    },
+    {
+     "en": "1",
+     "ta": "1"
+    },
+    {
+     "en": "2",
+     "ta": "2"
+    },
+    {
+     "en": "3",
+     "ta": "3"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "192": {
+   "n": 192,
+   "en": "If 22 men can build a wall of 110 meters in 10 days. The length of a similar wall built by 30 men in 6 days is",
+   "ta": "22 ஆட்கள் 10 நாட்களில் 110 மீ நீளமுள்ள சுவரை கட்டி முடித்தால், 30 ஆட்கள் 6 நாட்களில் கட்டி முடிக்கும் சுவரின் நீளம்",
+   "o": [
+    {
+     "en": "100 mts",
+     "ta": "100 மீ"
+    },
+    {
+     "en": "90 mts",
+     "ta": "90 மீ"
+    },
+    {
+     "en": "80 mts",
+     "ta": "80 மீ"
+    },
+    {
+     "en": "70 mts",
+     "ta": "70 மீ"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "193": {
+   "n": 193,
+   "en": "If the ratio of length and breadth of a rectangle is 4 : 7. Find the length while its breadth is 77 cm.",
+   "ta": "ஒரு செவ்வகத்தின் நீள அகலங்களின் விகிதம் 4 : 7 ஆகும். அகலம் 77 செ.மீ எனில் அதன் நீளத்தைக் காண்க",
+   "o": [
+    {
+     "en": "22 cm",
+     "ta": "22 செ.மீ"
+    },
+    {
+     "en": "33 cm",
+     "ta": "33 செ.மீ"
+    },
+    {
+     "en": "44 cm",
+     "ta": "44 செ.மீ"
+    },
+    {
+     "en": "55 cm",
+     "ta": "55 செ.மீ"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "194": {
+   "n": 194,
+   "en": "A room is 5 m 40 cm long and 4 m 50 cm broad. Its Area is",
+   "ta": "ஒரு அறையானது 5 மீ 40 செ.மீ நீளமும் மற்றும் 4 மீ 50 செ.மீ அகலமும் கொண்டுள்ளனவே எனில் அதன் பரப்பளவு",
+   "o": [
+    {
+     "en": "23.4 m^2",
+     "ta": "23.4 மீ^2"
+    },
+    {
+     "en": "24.3 m^2",
+     "ta": "24.3 மீ^2"
+    },
+    {
+     "en": "25 m^2",
+     "ta": "25 மீ^2"
+    },
+    {
+     "en": "98.01 m^2",
+     "ta": "98.01 மீ^2"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "195": {
+   "n": 195,
+   "en": "Simplify 5(1/4) + 4(3/4) + 7(5/8) + 6(7/8) - 11(3/4)",
+   "ta": "சுருக்குக 5(1/4) + 4(3/4) + 7(5/8) + 6(7/8) - 11(3/4)",
+   "o": [
+    {
+     "en": "98/47",
+     "ta": "98/47"
+    },
+    {
+     "en": "108/49",
+     "ta": "108/49"
+    },
+    {
+     "en": "98/45",
+     "ta": "98/45"
+    },
+    {
+     "en": "96/47",
+     "ta": "96/47"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "196": {
+   "n": 196,
+   "en": "Find the rate of interest at which, a sum of money becomes 9/4 times in 2 years.",
+   "ta": "ஓர் அசலானது 2 வருடத்தில் 9/4 மடங்காகாகுமெனில், அதன் வட்டி விகிதம் எவ்வளவு?",
+   "o": [
+    {
+     "en": "69(1/2)%",
+     "ta": "69(1/2)%"
+    },
+    {
+     "en": "67(1/2)%",
+     "ta": "67(1/2)%"
+    },
+    {
+     "en": "62(1/2)%",
+     "ta": "62(1/2)%"
+    },
+    {
+     "en": "61(1/2)%",
+     "ta": "61(1/2)%"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "197": {
+   "n": 197,
+   "en": "The breadth, height and volume of a cuboid are 10 cm, 11 cm and 3080 cm^3 respectively. Find the length of the cuboid.",
+   "ta": "ஒரு கன செவ்வகத்தின் அகலம், உயரம், கனஅளவு முறையே 10 செ.மீ., 11 செ.மீ மற்றும் 3080 செ.மீ^3 எனில் அதன் நீளத்தை கண்டறிக.",
+   "o": [
+    {
+     "en": "21 cm",
+     "ta": "21 செ.மீ."
+    },
+    {
+     "en": "28 cm",
+     "ta": "28 செ.மீ."
+    },
+    {
+     "en": "24 cm",
+     "ta": "24 செ.மீ."
+    },
+    {
+     "en": "30 cm",
+     "ta": "30 செ.மீ."
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "198": {
+   "n": 198,
+   "en": "Which medicine is known as \"THE QUEEN OF DRUGS\"?",
+   "ta": "\"மருந்துகளின் இராணி\" என அழைக்கப்படும் மருந்து பொருள் எது?",
+   "o": [
+    {
+     "en": "ATROPIN",
+     "ta": "அட்ரோபின்"
+    },
+    {
+     "en": "POLYMIXIN",
+     "ta": "பாலிமிக்ஸின்"
+    },
+    {
+     "en": "STREPTOMYCIN",
+     "ta": "ஸ்ட்ரெப்டோமைசின்"
+    },
+    {
+     "en": "PENICILLIN",
+     "ta": "பெனிசிலின்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "199": {
+   "n": 199,
+   "en": "A man bought an old bicycle for Rs. 1,500. He spends Rs. 500 on its repair and sells it for Rs. 1,800. Find the percentage of his loss.",
+   "ta": "ஒருவர் ரூ. 1,500-க்கு ஒரு பழைய மிதிவண்டியை வாங்கி அதில் ரூ. 500-க்கு பழுதுகளை நீக்குகிறார். முடிவில் அவர் அந்த மிதிவண்டியை ரூ. 1,800-க்கு விற்கிறார் எனில் அவர் அடையும் நஷ்ட சதவீதத்தைக் காண்.",
+   "o": [
+    {
+     "en": "10%",
+     "ta": "10%"
+    },
+    {
+     "en": "15%",
+     "ta": "15%"
+    },
+    {
+     "en": "20%",
+     "ta": "20%"
+    },
+    {
+     "en": "5%",
+     "ta": "5%"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "200": {
+   "n": 200,
+   "en": "Find the LCM of a^3 b^4, ab^5 and a^2 b^7",
+   "ta": "a^3 b^4, ab^5, a^2 b^7 ன் மீ.பொ.ம. காண்க.",
+   "o": [
+    {
+     "en": "a^7 b^3",
+     "ta": "a^7 b^3"
+    },
+    {
+     "en": "a^3 b^7",
+     "ta": "a^3 b^7"
+    },
+    {
+     "en": "a^2 b^5",
+     "ta": "a^2 b^5"
+    },
+    {
+     "en": "ab^5",
+     "ta": "ab^5"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  }
+ },
+ "_files": {
+  "key": {
+   "uri": "https://generativelanguage.googleapis.com/v1beta/files/be41m14rbhoh",
+   "t": 1797394917.4838471
+  },
+  "paper": {
+   "uri": "https://generativelanguage.googleapis.com/v1beta/files/iep2oem6ewkf",
+   "t": 1797395001.34941
+  }
+ }
+}

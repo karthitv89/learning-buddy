@@ -1,0 +1,2718 @@
+{
+ "paper": "g4-2018",
+ "model": "gemini-3.5-flash-lite",
+ "key": {
+  "101": "D",
+  "102": "A",
+  "103": "A",
+  "104": "X",
+  "105": "D",
+  "106": "C",
+  "107": "D",
+  "108": "B",
+  "109": "C",
+  "110": "C",
+  "111": "D",
+  "112": "B",
+  "113": "X",
+  "114": "B",
+  "115": "C",
+  "116": "B",
+  "117": "B",
+  "118": "A",
+  "119": "D",
+  "120": "C",
+  "121": "B",
+  "122": "D",
+  "123": "A",
+  "124": "C",
+  "125": "C",
+  "126": "D",
+  "127": "B",
+  "128": "D",
+  "129": "A",
+  "130": "A",
+  "131": "B",
+  "132": "B",
+  "133": "A",
+  "134": "B",
+  "135": "B",
+  "136": "C",
+  "137": "A",
+  "138": "X",
+  "139": "B",
+  "140": "X",
+  "141": "B",
+  "142": "C",
+  "143": "A",
+  "144": "A",
+  "145": "A",
+  "146": "B",
+  "147": "B",
+  "148": "B",
+  "149": "X",
+  "150": "B",
+  "151": "B",
+  "152": "B",
+  "153": "C",
+  "154": "D",
+  "155": "X",
+  "156": "B",
+  "157": "D",
+  "158": "D",
+  "159": "B",
+  "160": "A",
+  "161": "B",
+  "162": "D",
+  "163": "B",
+  "164": "A",
+  "165": "C",
+  "166": "A",
+  "167": "C",
+  "168": "B",
+  "169": "B",
+  "170": "C",
+  "171": "D",
+  "172": "C",
+  "173": "B",
+  "174": "C",
+  "175": "D",
+  "176": "B",
+  "177": "D",
+  "178": "B",
+  "179": "C",
+  "180": "C",
+  "181": "B",
+  "182": "C",
+  "183": "A",
+  "184": "D",
+  "185": "A",
+  "186": "B",
+  "187": "X",
+  "188": "A",
+  "189": "C",
+  "190": "C",
+  "191": "B",
+  "192": "A",
+  "193": "C",
+  "194": "B",
+  "195": "C",
+  "196": "D",
+  "197": "C",
+  "198": "A",
+  "199": "B",
+  "200": "B"
+ },
+ "q": {
+  "101": {
+   "n": 101,
+   "en": "Pick out the correct reasons :\nOil mixed with petrol for two wheelers due to the following reason(s) :\n(1) It lubricates the engine parts.\n(2) It remove heat inside two engines.\n(3) It allows for the deposit of carbon on the spark plug.",
+   "ta": "சரியான காரணங்களை தெரிவு செய்க :\nபின்வரும் காரணங்களினால் இரு சக்கர வாகனங்களுக்கு, பெட்ரோலுடன் எண்ணெய் கலக்கப்படுகிறது.\n(1) இயந்திர பாகங்களை உராய்விலிருந்து பாதுகாக்கும்.\n(2) இரு இயந்திரங்களுக்குடையிலான வெப்பத்தை இது வெளியேற்றும்.\n(3) தீப்பொறி செருகில் (plug), இது கரியைப் படிய வைக்கும்.",
+   "o": [
+    {
+     "en": "(1), (2) and (3)",
+     "ta": "(1), (2) மற்றும் (3)"
+    },
+    {
+     "en": "(1) and (2) only",
+     "ta": "(1) மற்றும் (2) மட்டும்"
+    },
+    {
+     "en": "(2) and (3) only",
+     "ta": "(2) மற்றும் (3) மட்டும்"
+    },
+    {
+     "en": "(1) and (3) only",
+     "ta": "(1) மற்றும் (3) மட்டும்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "104": {
+   "n": 104,
+   "en": "The theme of the World Special Week, celebrated from 4th October 2017 to 10th October 2017 is\n(A) Exploring new world in space\n(B) Yoga for wellness\n(C) Water and energy for inclusive growth\n(D) Peace, progress and prosperity",
+   "ta": "2017 அக்டோபர் 4 முதல், அக்டோபர் 10 வரையில் கொண்டாடப்பட்ட உலகச் சிறப்பு வாரத்தின் கருப்பொருள்\n(A) விண்வெளியில் புது உலகத்தினைத் தேடல்\n(B) நலமுமைக்கான யோகா\n(C) உள்ளடங்கிய வளர்ச்சிக்கான நீர் மற்றும் ஆற்றல்\n(D) அமைதி, முன்னேற்றம் மற்றும் செழுமை",
+   "o": [
+    {
+     "en": "(A) Exploring new world in space",
+     "ta": "(A) விண்வெளியில் புது உலகத்தினைத் தேடல்"
+    },
+    {
+     "en": "(B) Yoga for wellness",
+     "ta": "(B) நலமுமைக்கான யோகா"
+    },
+    {
+     "en": "(C) Water and energy for inclusive growth",
+     "ta": "(C) உள்ளடங்கிய வளர்ச்சிக்கான நீர் மற்றும் ஆற்றல்"
+    },
+    {
+     "en": "(D) Peace, progress and prosperity",
+     "ta": "(D) அமைதி, முன்னேற்றம் மற்றும் செழுமை"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": true
+  },
+  "105": {
+   "n": 105,
+   "en": "Who among the following women boxers was declared best boxer of the meet during the World Youth Boxing Championship held in Guwahati in 2017?\n(A) Nabin Chandra\n(B) Sarjubala Devi\n(C) Minu Basumalary\n(D) Ankushita Boro",
+   "ta": "2017-ம் ஆண்டு, குவஹாத்தியில் நடைபெற்ற உலக இளையோர்-பெண்கள் குத்துச்சண்டை போட்டியில் கலந்து கொண்டவர்களுள் மிகச் சிறந்த வீரர் என பாராட்டப்பட்டவர்\n(A) நபின் சந்திரா\n(B) சர்ஜுபாலா தேவி\n(C) மினு பாசுமlari\n(D) அங்குச்சிட்டா போரோ",
+   "o": [
+    {
+     "en": "(A) Nabin Chandra",
+     "ta": "(A) நபின் சந்திரா"
+    },
+    {
+     "en": "(B) Sarjubala Devi",
+     "ta": "(B) சர்ஜுபாலா தேவி"
+    },
+    {
+     "en": "(C) Minu Basumalary",
+     "ta": "(C) மினு பாசுமlari"
+    },
+    {
+     "en": "(D) Ankushita Boro",
+     "ta": "(D) அங்குச்சிட்டா போரோ"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": true
+  },
+  "106": {
+   "n": 106,
+   "en": "\"Operation Ice Bridge\" is associated with\n(A) ISS\n(B) ISRO\n(C) NASA\n(D) ESA",
+   "ta": "'பனி பாலம் நடவடிக்கை' எந்த அமைப்போடு தொடர்புடையது\n(A) ISS\n(B) ISRO\n(C) NASA\n(D) ESA",
+   "o": [
+    {
+     "en": "(A) ISS",
+     "ta": "(A) ISS"
+    },
+    {
+     "en": "(B) ISRO",
+     "ta": "(B) ISRO"
+    },
+    {
+     "en": "(C) NASA",
+     "ta": "(C) NASA"
+    },
+    {
+     "en": "(D) ESA",
+     "ta": "(D) ESA"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": true
+  },
+  "107": {
+   "n": 107,
+   "en": "Identify the organisation inaugurated on October 2017 at New Delhi by Prime Minister of India.\n(A) All India Institute of Unani\n(B) All India Institute of Siddha\n(C) All India Institute of Ayurveda\n(D) All India Institute of Naturopathy",
+   "ta": "புது டெல்லியில், 2017-ம் ஆண்டு அக்டோபர் மாதம் இந்திய பிரதமர் அவர்களால் தொடங்கி வைக்கப்பட்ட அமைப்பு\n(A) அனைத்துந்திய யுனாணி மருத்துவ நிறுவனம்\n(B) அனைத்துந்திய சித்த மருத்துவ கழகம்\n(C) அனைத்துந்திய ஆயுர்வேத மருத்துவ கழகம்\n(D) அனைத்துந்திய இயற்கை மருத்துவ கழகம்",
+   "o": [
+    {
+     "en": "(A) All India Institute of Unani",
+     "ta": "(A) அனைத்துந்திய யுனாணி மருத்துவ நிறுவனம்"
+    },
+    {
+     "en": "(B) All India Institute of Siddha",
+     "ta": "(B) அனைத்துந்திய சித்த மருத்துவ கழகம்"
+    },
+    {
+     "en": "(C) All India Institute of Ayurveda",
+     "ta": "(C) அனைத்துந்திய ஆயுர்வேத மருத்துவ கழகம்"
+    },
+    {
+     "en": "(D) All India Institute of Naturopathy",
+     "ta": "(D) அனைத்துந்திய இயற்கை மருத்துவ கழகம்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": true
+  },
+  "109": {
+   "n": 109,
+   "en": "The writer of the Novel \"Dukkam Sukkham\" who has been chosen for the Vyas Samman 2017 is Mr/Mrs\n(A) Surindar Verma\n(B) Sunita Jain\n(C) Mamta Kalia\n(D) Kamal Kishore Goyenka",
+   "ta": "2017-ஆம் ஆண்டிற்கான வியாஸ் சம்மான் விருதிற்காக தேர்ந்தெடுக்கப்பட்டுள்ள 'துக்கம் சக்கம்' என்ற நாவலின் ஆசிரியரான இவர், திரு/திருமதி\n(A) சுரேந்தர் வர்மா\n(B) சுனிதா ஜெயின்\n(C) மம்தா காலியா\n(D) கமல் கிஷோர் கோயன்கா",
+   "o": [
+    {
+     "en": "(A) Surindar Verma",
+     "ta": "(A) சுரேந்தர் வர்மா"
+    },
+    {
+     "en": "(B) Sunita Jain",
+     "ta": "(B) சுனிதா ஜெயின்"
+    },
+    {
+     "en": "(C) Mamta Kalia",
+     "ta": "(C) மம்தா காலியா"
+    },
+    {
+     "en": "(D) Kamal Kishore Goyenka",
+     "ta": "(D) கமல் கிஷோர் கோயன்கா"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": true
+  },
+  "110": {
+   "n": 110,
+   "en": "The recommendations of 15th Finance Commission will be effect from which date?\n(A) January 1, 2018\n(B) April 1, 2018\n(C) April 1, 2020\n(D) January 1, 2020",
+   "ta": "15-வது நிதிக்குழுவின் பரிந்துரைகள் எப்பொழுது நடைமுறைக்கு வரும்?\n(A) ஜனவரி 1, 2018\n(B) ஏப்ரல் 1, 2018\n(C) ஏப்ரல் 1, 2020\n(D) ஜனவரி 1, 2020",
+   "o": [
+    {
+     "en": "(A) January 1, 2018",
+     "ta": "(A) ஜனவரி 1, 2018"
+    },
+    {
+     "en": "(B) April 1, 2018",
+     "ta": "(B) ஏப்ரல் 1, 2018"
+    },
+    {
+     "en": "(C) April 1, 2020",
+     "ta": "(C) ஏப்ரல் 1, 2020"
+    },
+    {
+     "en": "(D) January 1, 2020",
+     "ta": "(D) ஜனவரி 1, 2020"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": true
+  },
+  "111": {
+   "n": 111,
+   "en": "Which city received India's first UNESCO Heritage City Certificate in September 2017?\n(A) Puri\n(B) Kanchipuram\n(C) Aurangabad\n(D) Ahmadabad",
+   "ta": "செப்டம்பர் 2017-ல் இந்தியாவின் முதல் UNESCO பாரம்பரிய சான்றிதழ் பெற்ற நகரம் எது?\n(A) பூரி\n(B) காஞ்சிபுரம்\n(C) அவுரங்காபாத்\n(D) அகமதாபாத்",
+   "o": [
+    {
+     "en": "(A) Puri",
+     "ta": "(A) பூரி"
+    },
+    {
+     "en": "(B) Kanchipuram",
+     "ta": "(B) காஞ்சிபுரம்"
+    },
+    {
+     "en": "(C) Aurangabad",
+     "ta": "(C) அவுரங்காபாத்"
+    },
+    {
+     "en": "(D) Ahmadabad",
+     "ta": "(D) அகமதாபாத்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": true
+  },
+  "112": {
+   "n": 112,
+   "en": "Who has won the India's 46th Grandmaster Chess Champion Tournament-2017?\n(A) Srinath Naren\n(B) Srinath Narayanan\n(C) Srinath Venu\n(D) Srinath Srinivasan",
+   "ta": "இந்தியாவின் 46-வது கிராண்ட் மாஸ்டர் செஸ் விளையாட்டு சாம்பியன் 2017 யார்?\n(A) ஸ்ரீநாத் நரேண்\n(B) ஸ்ரீநாத் நாராயணன்\n(C) ஸ்ரீநாத் வேணு\n(D) ஸ்ரீநாத் ஸ்ரீனிவாசன்",
+   "o": [
+    {
+     "en": "(A) Srinath Naren",
+     "ta": "(A) ஸ்ரீநாத் நரேண்"
+    },
+    {
+     "en": "(B) Srinath Narayanan",
+     "ta": "(B) ஸ்ரீநாத் நாராயணன்"
+    },
+    {
+     "en": "(C) Srinath Venu",
+     "ta": "(C) ஸ்ரீநாத் வேணு"
+    },
+    {
+     "en": "(D) Srinath Srinivasan",
+     "ta": "(D) ஸ்ரீநாத் ஸ்ரீனிவாசன்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": true
+  },
+  "114": {
+   "n": 114,
+   "en": "Which of the following pairs are incorrect?\nI. Chlorofurocarbons - Refrigerators\nII. Methane - Ploughing of fields\nIII. Nitrous oxide - Enteric fermentation in cows\nIV. Carbon dioxide - Burning of fossil fuels",
+   "ta": "கீழ்க்கண்டவற்றுள் தவறான இணைகள் யாது?\nI. குளோரோபுளோரோ கார்பன் - குளிர்பாதனப் பெட்டி\nII. மீத்தேன் - பண்ணை மண்ணை உழுதல்\nIII. நைட்ரஸ் ஆக்ஸைடு - கால்நடைகளில் செரித்தல்\nIV. கார்பன் டை-ஆக்ஸைடு - புதை படிவ எரிபொருட்களை எரித்தல்",
+   "o": [
+    {
+     "en": "I and II",
+     "ta": "I மற்றும் II"
+    },
+    {
+     "en": "II and III",
+     "ta": "II மற்றும் III"
+    },
+    {
+     "en": "III and IV",
+     "ta": "III மற்றும் IV"
+    },
+    {
+     "en": "I and IV",
+     "ta": "I மற்றும் IV"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "115": {
+   "n": 115,
+   "en": "The respiratory quotient of glucose in anaerobic respiration is",
+   "ta": "காற்றில்லா சுவாசத்தில் குளுக்கோஸின் சுவாச ஈவு ------------- ஆகும்.",
+   "o": [
+    {
+     "en": "One",
+     "ta": "ஒன்று"
+    },
+    {
+     "en": "Four",
+     "ta": "நான்கு"
+    },
+    {
+     "en": "Infinity",
+     "ta": "முடிவற்றது"
+    },
+    {
+     "en": "Less than one",
+     "ta": "ஒன்றுக்கு குறைவானது"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "116": {
+   "n": 116,
+   "en": "The value of e^0 is",
+   "ta": "e^0 -வின் மதிப்பு",
+   "o": [
+    {
+     "en": "e",
+     "ta": "e"
+    },
+    {
+     "en": "1",
+     "ta": "1"
+    },
+    {
+     "en": "0",
+     "ta": "0"
+    },
+    {
+     "en": "infinity",
+     "ta": "infinity"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "117": {
+   "n": 117,
+   "en": "How many solutions have a linear equation in one variable?",
+   "ta": "ஒரு மாறியில் அமைந்த ஓர் ஒருபடிச் சமன்பாட்டிற்கு எத்தனை தீர்வுகள்?",
+   "o": [
+    {
+     "en": "Three solutions",
+     "ta": "மூன்று தீர்வுகள்"
+    },
+    {
+     "en": "Unique solution",
+     "ta": "ஒரு தீர்வு"
+    },
+    {
+     "en": "Two solutions",
+     "ta": "இரண்டு தீர்வுகள்"
+    },
+    {
+     "en": "No solution",
+     "ta": "தீர்வுகள் இல்லை"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "118": {
+   "n": 118,
+   "en": "The 7th term of the sequence 0.12, 0.012, 0.0012 ...... is",
+   "ta": "0.12, 0.012, 0.0012 ...... என்ற தொடர் வரிசையில் 7-ஆவது உறுப்பு",
+   "o": [
+    {
+     "en": "1.2 x 10^6",
+     "ta": "1.2 x 10^6"
+    },
+    {
+     "en": "1.2 x 10^-6",
+     "ta": "1.2 x 10^-6"
+    },
+    {
+     "en": "1.2 x 10^7",
+     "ta": "1.2 x 10^7"
+    },
+    {
+     "en": "1.2 x 10^-7",
+     "ta": "1.2 x 10^-7"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "119": {
+   "n": 119,
+   "en": "Simplify :\n(9/8) / (3/5) of (3/4 + 3/5)",
+   "ta": "சுருக்குக:\n(9/8) / (3/5) of (3/4 + 3/5)",
+   "o": [
+    {
+     "en": "1 11/18",
+     "ta": "1 11/18"
+    },
+    {
+     "en": "1 5/18",
+     "ta": "1 5/18"
+    },
+    {
+     "en": "1 13/18",
+     "ta": "1 13/18"
+    },
+    {
+     "en": "1 7/18",
+     "ta": "1 7/18"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "120": {
+   "n": 120,
+   "en": "A sum of money triples itself at 8% per annum over a certain time. The time taken is",
+   "ta": "ஒரு குறிப்பிட்ட அசல்னது ஆண்டுக்கு 8% வட்டி வீதத்தில் மூன்று மடங்காவதற்கு பிடிக்கும் காலம்",
+   "o": [
+    {
+     "en": "20 years",
+     "ta": "20 ஆண்டுகள்"
+    },
+    {
+     "en": "22 years",
+     "ta": "22 ஆண்டுகள்"
+    },
+    {
+     "en": "25 years",
+     "ta": "25 ஆண்டுகள்"
+    },
+    {
+     "en": "30 years",
+     "ta": "30 ஆண்டுகள்"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "102": {
+   "n": 102,
+   "en": "Match the following :\n(a) Osmium\n(b) Lithium\n(c) Tungsten\n(d) Silver\n(A) 1, 2, 3, 4\n(B) 2, 1, 4, 3\n(C) 2, 3, 4, 1\n(D) 3, 4, 1, 2",
+   "ta": "சரியாப் பொருத்துக:\n(a) ஓஸ்மியம்\n(b) லித்தியம்\n(c) டங்ஸ்டன்\n(d) சில்வர்\n(A) 1, 2, 3, 4\n(B) 2, 1, 4, 3\n(C) 2, 3, 4, 1\n(D) 3, 4, 1, 2",
+   "o": [
+    {
+     "en": "(A) 1, 2, 3, 4",
+     "ta": "(A) 1, 2, 3, 4"
+    },
+    {
+     "en": "(B) 2, 1, 4, 3",
+     "ta": "(B) 2, 1, 4, 3"
+    },
+    {
+     "en": "(C) 2, 3, 4, 1",
+     "ta": "(C) 2, 3, 4, 1"
+    },
+    {
+     "en": "(D) 3, 4, 1, 2",
+     "ta": "(D) 3, 4, 1, 2"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "103": {
+   "n": 103,
+   "en": "Match List I with List II correctly :\nList-I (Solution) | List-II (pH value)\n(a) Blood | 1. 6.5\n(b) Urine | 2. 7.3 - 7.5\n(c) Vinegar | 3. 5.5 - 7.5\n(d) Milk | 4. 2.4 - 3.4\n(A) 2, 3, 4, 1\n(B) 2, 4, 1, 3\n(C) 4, 2, 3, 1\n(D) 3, 1, 4, 2",
+   "ta": "பட்டியல் I-லிருந்து பட்டியல் II-ஐ சரியாகப் பொருத்துக:\nபட்டியல்-I (கரைசல்) | பட்டியல்-II (pH-மதிப்பு)\n(a) குருதி | 1. 6.5\n(b) சிறுநீர் | 2. 7.3 - 7.5\n(c) வினிகர் | 3. 5.5 - 7.5\n(d) பால் | 4. 2.4 - 3.4\n(A) 2, 3, 4, 1\n(B) 2, 4, 1, 3\n(C) 4, 2, 3, 1\n(D) 3, 1, 4, 2",
+   "o": [
+    {
+     "en": "(A) 2, 3, 4, 1",
+     "ta": "(A) 2, 3, 4, 1"
+    },
+    {
+     "en": "(B) 2, 4, 1, 3",
+     "ta": "(B) 2, 4, 1, 3"
+    },
+    {
+     "en": "(C) 4, 2, 3, 1",
+     "ta": "(C) 4, 2, 3, 1"
+    },
+    {
+     "en": "(D) 3, 1, 4, 2",
+     "ta": "(D) 3, 1, 4, 2"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "108": {
+   "n": 108,
+   "en": "Match the title winners with their championship of 2017:\n(a) Ms. Saikhom Mirabai Chanu\n(b) Ms. Mary Kom\n(c) Mr. Gopi Thonakal\n(d) Master Aravindh Chithambaram\n1. World Junior (V 20) Chess Championship\n2. World Weightlifting Championship\n3. Asian Women's Boxing Championship\n4. Asian Marathon Championship\n(A) 3, 4, 2, 1\n(B) 2, 3, 4, 1\n(C) 2, 3, 1, 4\n(D) 3, 2, 1, 4",
+   "ta": "2017 இதற்கான பட்டம் வென்றவரையும், சாம்பியன் ஷிப் பட்டத்தையும் பொருத்துக:\n(a) செல்வி. சைகோம் மீராபாய் சாணு\n(b) செல்வி. மேரி காம்\n(c) திரு. கோபி தொனக்கல்\n(d) செல்வன் அரவிந்த் சிதம்பரம்\n1. உலக இளநிலை (V 20) சதுரங்க சாம்பியன்ஷிப்\n2. உலக தூக்கும் சாம்பியன்ஷிப்\n3. ஆசிய மகளிர் குத்துச்சண்டை சாம்பியன்ஷிப்\n4. ஆசிய மாரத்தான் சாம்பியன்ஷிப்\n(A) 3, 4, 2, 1\n(B) 2, 3, 4, 1\n(C) 2, 3, 1, 4\n(D) 3, 2, 1, 4",
+   "o": [
+    {
+     "en": "(A) 3, 4, 2, 1",
+     "ta": "(A) 3, 4, 2, 1"
+    },
+    {
+     "en": "(B) 2, 3, 4, 1",
+     "ta": "(B) 2, 3, 4, 1"
+    },
+    {
+     "en": "(C) 2, 3, 1, 4",
+     "ta": "(C) 2, 3, 1, 4"
+    },
+    {
+     "en": "(D) 3, 2, 1, 4",
+     "ta": "(D) 3, 2, 1, 4"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": true
+  },
+  "113": {
+   "n": 113,
+   "en": "Match the following :\n(a) A\n(b) B1\n(c) B6\n(d) B12\n1. Pellagra\n2. Nictalopia\n3. Pernecious Anaemia\n4. Beri Beri\n(A) 2, 3, 1, 4\n(B) 1, 4, 2, 3\n(C) 4, 1, 3, 2\n(D) 2, 4, 1, 3",
+   "ta": "பொருத்துக:\n(a) A\n(b) B1\n(c) B6\n(d) B12\n1. பெல்லாக்ரா\n2. நிக்டலோபியா\n3. பெர்னீசியஸ் அனீமியா\n4. பெரி-பெரி\n(A) 2, 3, 1, 4\n(B) 1, 4, 2, 3\n(C) 4, 1, 3, 2\n(D) 2, 4, 1, 3",
+   "o": [
+    {
+     "en": "(A) 2, 3, 1, 4",
+     "ta": "(A) 2, 3, 1, 4"
+    },
+    {
+     "en": "(B) 1, 4, 2, 3",
+     "ta": "(B) 1, 4, 2, 3"
+    },
+    {
+     "en": "(C) 4, 1, 3, 2",
+     "ta": "(C) 4, 1, 3, 2"
+    },
+    {
+     "en": "(D) 2, 4, 1, 3",
+     "ta": "(D) 2, 4, 1, 3"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "121": {
+   "n": 121,
+   "en": "Find the correct relationship between G.C.D. and L.C.M.\nI.  G.C.D. = L.C.M.\nII. G.C.D. <= L.C.M.\nIII. L.C.M. <= G.C.D.\nIV. L.C.M. > G.C.D.",
+   "ta": "இரு வெவ்வேறு எண்களின் (G.C.D. மற்றும் L.C.M.) சரியான தொடர்பு\nI. மீப்பெரு.பொ.வ. = மீச்சிறு.பொ.ம\nII. மீப்பெரு.பொ.வ. <= மீச்சிறு.பொ.ம\nIII. மீச்சிறு.பொ.ம <= மீப்பெரு.பொ.வ.\nIV. மீச்சிறு.பொ.ம > மீப்பெரு.பொ.வ.",
+   "o": [
+    {
+     "en": "I",
+     "ta": "I"
+    },
+    {
+     "en": "II",
+     "ta": "II"
+    },
+    {
+     "en": "III",
+     "ta": "III"
+    },
+    {
+     "en": "IV",
+     "ta": "IV"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "122": {
+   "n": 122,
+   "en": "If p, q, r, s, t are in A.P, then the value of p - 4q + 6r - 4s + t is",
+   "ta": "p, q, r, s, t என்பவை கூட்டுத் தொடர் வரிசையில் (A.P) இருப்பின், p - 4q + 6r - 4s + t = ?",
+   "o": [
+    {
+     "en": "1",
+     "ta": "1"
+    },
+    {
+     "en": "2",
+     "ta": "2"
+    },
+    {
+     "en": "3",
+     "ta": "3"
+    },
+    {
+     "en": "0",
+     "ta": "0"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "123": {
+   "n": 123,
+   "en": "The G.C.D. and L.C.M. of 90, 150, 225 is",
+   "ta": "90, 150, 225 ஆகிய எண்களின் மீ.பொ.வ மற்றும் மீ.பொ.ம.",
+   "o": [
+    {
+     "en": "15, 450",
+     "ta": "15, 450"
+    },
+    {
+     "en": "450, 15",
+     "ta": "450, 15"
+    },
+    {
+     "en": "90, 225",
+     "ta": "90, 225"
+    },
+    {
+     "en": "225, 150",
+     "ta": "225, 150"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "124": {
+   "n": 124,
+   "en": "If y - (1/y) = 6 find the value of y^3 - (1/y^3)",
+   "ta": "y - (1/y) = 6 எனில் y^3 - (1/y^3) இன் மதிப்பைக் காண்க.",
+   "o": [
+    {
+     "en": "216",
+     "ta": "216"
+    },
+    {
+     "en": "222",
+     "ta": "222"
+    },
+    {
+     "en": "234",
+     "ta": "234"
+    },
+    {
+     "en": "228",
+     "ta": "228"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "125": {
+   "n": 125,
+   "en": "Which of the following statement is false in a Parallelogram?",
+   "ta": "ஓர் இணைகரத்தில் எது தவறான கூற்று?",
+   "o": [
+    {
+     "en": "The opposite sides are parallel",
+     "ta": "எதிர்ப் பக்கங்கள் இணையாகும்"
+    },
+    {
+     "en": "The opposite angles and sides are equal",
+     "ta": "எதிரெதிர் கோணங்கள் மற்றும் பக்கங்கள் சமமாகும்"
+    },
+    {
+     "en": "The diagonals are equal",
+     "ta": "மூலை விட்டங்களின் நீளங்களும் சமமாகும்"
+    },
+    {
+     "en": "The diagonals bisect each other",
+     "ta": "மூலை விட்டங்கள் ஒன்றைையொன்று இரு சமக் கூறிடும்"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "126": {
+   "n": 126,
+   "en": "Reciprocal of 0 is",
+   "ta": "0-இன் தலைகீழி =",
+   "o": [
+    {
+     "en": "0",
+     "ta": "0"
+    },
+    {
+     "en": "1",
+     "ta": "1"
+    },
+    {
+     "en": "infinity",
+     "ta": "infinity"
+    },
+    {
+     "en": "no reciprocal",
+     "ta": "தலைகீழி கிடையாது"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "127": {
+   "n": 127,
+   "en": "Which one of the following statements is false?",
+   "ta": "கீழ்க்காணும் கூற்றுகளில் எது தவறான கூற்றாகும்?",
+   "o": [
+    {
+     "en": "Among the common divisors of given numbers, the greatest divisor is the G.C.D.",
+     "ta": "வெவ்வேறு எண்களின் பொது வகுதிகளில் மிகப்பெரிய வகுதி அவ்வண்களின் மீப்பெரு பொது வகுத்தி ஆகும்"
+    },
+    {
+     "en": "If the G.C.D. of any two numbers is 1, they are said to be prime numbers",
+     "ta": "இரு எண்களின் மீப்பெரு பொ.வ. 1 எனில் அவ்விரு எண்களும் பகா எண்கள் எனப்படும்"
+    },
+    {
+     "en": "Among the common multiples of given numbers, the least is the L.C.M.",
+     "ta": "வெவ்வேறு எண்களின் பொது மடங்குகளில் மிகச்சிறிய மடங்கு அவ்வண்களின் மீச்சிறு பொது மடங்கு ஆகும்"
+    },
+    {
+     "en": "The product of any two numbers is equal to the product of their G.C.D. and L.C.M.",
+     "ta": "இரு எண்களின் பெருக்கற்பலன் அவற்றின் மீப்பெரு பொ.வ. மற்றும் மீச்சிறு பொ.ம. ஆகியவற்றின் பெருக்கற்பலனுக்குச் சமமாகும்"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "128": {
+   "n": 128,
+   "en": "Which State Government has launched Gyankunj e-class project?",
+   "ta": "எந்த மாநில அரசு க்யான்குஜ் மின்-வார்க்க திட்டத்தினை செயல்படுத்தியது?",
+   "o": [
+    {
+     "en": "Andhra Pradesh",
+     "ta": "ஆந்திர பிரதேசம்"
+    },
+    {
+     "en": "Delhi",
+     "ta": "டெல்லி"
+    },
+    {
+     "en": "Kerala",
+     "ta": "கேரளா"
+    },
+    {
+     "en": "Gujarat",
+     "ta": "குஜராத்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": true
+  },
+  "129": {
+   "n": 129,
+   "en": "The Union Ministry of health and family welfare and ICMR launched IHMI on November-28-2017. What does IHMI stands for?",
+   "ta": "தலைவாழ்வு மற்றும் குடும்ப நலத்துறை ஒன்றிய அமைச்சகம் 2017-நவம்பர்-28 அன்று ICMR உடன் இணைந்து IHMI-வினை துவக்கியுள்ளது. IHMI என்பது எதைக் குறிக்கும்?",
+   "o": [
+    {
+     "en": "India Hypertension Management Initiative",
+     "ta": "இந்திய அதிக இரத்த அழுத்த மேலாண்மை தொடக்கம்"
+    },
+    {
+     "en": "India Health Management Initiative",
+     "ta": "இந்திய தேகநிலை மற்றும் நல மேலாண்மை தொடக்கம்"
+    },
+    {
+     "en": "Indian Heart and Mind Care Intellect",
+     "ta": "இந்தியாவின் இதய மற்றும் மூளை நல அறிவு"
+    },
+    {
+     "en": "India Health Maintenance Initiative",
+     "ta": "இந்திய தேகநிலை ஆரோக்கியம் மற்றும் பராமரித்தல் தொடக்கம்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": true
+  },
+  "130": {
+   "n": 130,
+   "en": "Which commission sets up international food standard?",
+   "ta": "உணவு பொருட்கள் சம்பந்தப்பட்ட உலக தரத்தை அறிந்து கொள்ளும் பொருட்டு அமைக்கப்பட்ட கமிஷன் யாது?",
+   "o": [
+    {
+     "en": "Codex Alimentations Commission",
+     "ta": "கோடக்ஸ் அலிமென்டேஷன் கமிஷன்"
+    },
+    {
+     "en": "Food and Agricultural Commission",
+     "ta": "உணவு மற்றும் வேளாண்மைத் துறை கமிஷன்"
+    },
+    {
+     "en": "World Health Commission",
+     "ta": "உலக சுகாதார கமிஷன்"
+    },
+    {
+     "en": "I.S.I.",
+     "ta": "இந்திய தர குழுமம்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "131": {
+   "n": 131,
+   "en": "Supply is constant in",
+   "ta": "அளிப்பு நிலையாக இருக்கும் காலம்",
+   "o": [
+    {
+     "en": "Short period",
+     "ta": "குறுகிய காலம்"
+    },
+    {
+     "en": "Very short period",
+     "ta": "மிகக் குறுகிய காலம்"
+    },
+    {
+     "en": "Long period",
+     "ta": "நீண்டகாலம்"
+    },
+    {
+     "en": "Very long period",
+     "ta": "மிக நீண்டகாலம்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "132": {
+   "n": 132,
+   "en": "Match the following:\n(a) Governor\n(b) Chief Minister\n(c) Legislative Council\n(d) Legislative Assembly\n1. Article 171\n2. Article 170\n3. Article 153\n4. Article 163",
+   "ta": "பொருத்துக:\n(a) ஆளுநர்\n(b) முதலமைச்சர்\n(c) மேலவை\n(d) சட்டசபை\n1. விதி 171\n2. விதி 170\n3. விதி 153\n4. விதி 163",
+   "o": [
+    {
+     "en": "(a) 3, (b) 2, (c) 4, (d) 1",
+     "ta": "(a) 3, (b) 2, (c) 4, (d) 1"
+    },
+    {
+     "en": "(a) 3, (b) 4, (c) 1, (d) 2",
+     "ta": "(a) 3, (b) 4, (c) 1, (d) 2"
+    },
+    {
+     "en": "(a) 1, (b) 4, (c) 3, (d) 2",
+     "ta": "(a) 1, (b) 4, (c) 3, (d) 2"
+    },
+    {
+     "en": "(a) 2, (b) 3, (c) 1, (d) 4",
+     "ta": "(a) 2, (b) 3, (c) 1, (d) 4"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "133": {
+   "n": 133,
+   "en": "Match the following and choose the correct answer:\nLocal winds\n(a) Chinook\n(b) Fohn\n(c) Mistral\n(d) Norte\nLocation\n1. Gulf of Mexico\n2. USA\n3. Northern Italy\n4. Alps region",
+   "ta": "கீழ்க்கண்டவற்றை பொருத்தி சரியான விடையை தேர்ந்தெடு:\nதலக் காற்றுக்கள்\n(a) சின்லுக்\n(b) ஃபோன்\n(c) மிஸ்ட்ரல்\n(d) நார்ட்\nஇடங்கள்\n1. மெக்சிகோ வளைகுடா\n2. அமெரிக்க ஐக்கிய நாடுகள்\n3. வடக்கு இத்தாலி\n4. ஆல்ப்ஸ் மலை",
+   "o": [
+    {
+     "en": "(a) 2, (b) 3, (c) 4, (d) 1",
+     "ta": "(a) 2, (b) 3, (c) 4, (d) 1"
+    },
+    {
+     "en": "(a) 4, (b) 3, (c) 2, (d) 1",
+     "ta": "(a) 4, (b) 3, (c) 2, (d) 1"
+    },
+    {
+     "en": "(a) 1, (b) 4, (c) 2, (d) 3",
+     "ta": "(a) 1, (b) 4, (c) 2, (d) 3"
+    },
+    {
+     "en": "(a) 4, (b) 2, (c) 1, (d) 3",
+     "ta": "(a) 4, (b) 2, (c) 1, (d) 3"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u2",
+   "ca": false
+  },
+  "134": {
+   "n": 134,
+   "en": "Match List I with List II:\nMajor Flood Disasters\nList I\n(a) China\n(b) Pennsylvania\n(c) Los Angeles\n(d) India\nList II\n1. St. Francis\n2. Assam\n3. Hwang Ho\n4. Johnstown",
+   "ta": "வரிசை I உடன் வரிசை II-னை பொருத்துக:\nமுக்கிய வெள்ளச் சீரழிவு\nவரிசை I\n(a) சீனா\n(b) பென்சில்வேனியா\n(c) லாஸ் ஏஞ்சல்ஸ்\n(d) இந்தியா\nவரிசை II\n1. செயின்ட் பிரான்ஸிஸ்\n2. அஸ்ஸாம்\n3. ஹவாங் ஹோ\n4. ஜான்ஸ்டான்",
+   "o": [
+    {
+     "en": "(a) 4, (b) 1, (c) 2, (d) 3",
+     "ta": "(a) 4, (b) 1, (c) 2, (d) 3"
+    },
+    {
+     "en": "(a) 3, (b) 4, (c) 1, (d) 2",
+     "ta": "(a) 3, (b) 4, (c) 1, (d) 2"
+    },
+    {
+     "en": "(a) 2, (b) 1, (c) 3, (d) 4",
+     "ta": "(a) 2, (b) 1, (c) 3, (d) 4"
+    },
+    {
+     "en": "(a) 3, (b) 1, (c) 2, (d) 4",
+     "ta": "(a) 3, (b) 1, (c) 2, (d) 4"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u2",
+   "ca": false
+  },
+  "135": {
+   "n": 135,
+   "en": "Vak Pathar wrote",
+   "ta": "வாக்பதர் எழுதிய நூல்",
+   "o": [
+    {
+     "en": "Pancha Sidhanthiga",
+     "ta": "பஞ்ச சித்தாந்திகா"
+    },
+    {
+     "en": "Astangasamgraham",
+     "ta": "அஷ்டாங்க சம்கிரகம்"
+    },
+    {
+     "en": "Girudharshuniam",
+     "ta": "கிருதார்ச்சுனியம்"
+    },
+    {
+     "en": "Amarakosam",
+     "ta": "அமரகோஷம்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "136": {
+   "n": 136,
+   "en": "Guerilla warfare means",
+   "ta": "கொரில்லா போர் முறை என்றால்",
+   "o": [
+    {
+     "en": "Regular warfare",
+     "ta": "முறையான போர் முறை"
+    },
+    {
+     "en": "Practised warfare",
+     "ta": "பயிற்சி பெற்ற போர் முறை"
+    },
+    {
+     "en": "Irregular warfare",
+     "ta": "முறைசாரா போர் முறை"
+    },
+    {
+     "en": "Mixed warfare",
+     "ta": "கலப்பு போர் முறை"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "137": {
+   "n": 137,
+   "en": "In Tamil Nadu which year TNEB was established on the basis of EB Act of 1948?",
+   "ta": "1948-ம் ஆண்டு மின்பகிர்மான சட்டத்தின்படி தமிழகத்தில் எந்த ஆண்டு மின்சார வாரியம் (TNEB) அமைக்கப்பட்டது?",
+   "o": [
+    {
+     "en": "1957 July 1",
+     "ta": "1957 ஜூலை 1"
+    },
+    {
+     "en": "1957 August 1",
+     "ta": "1957 ஆகஸ்ட் 1"
+    },
+    {
+     "en": "1957 September 1",
+     "ta": "1957 செப்டம்பர் 1"
+    },
+    {
+     "en": "1957 October 1",
+     "ta": "1957 அக்டோபர் 1"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "138": {
+   "n": 138,
+   "en": "Which monument depicted the similarity between Prakoy Literature and Dravida Literature?",
+   "ta": "பிராகூய் மொழிகளுக்கும், திராவிட மொழிகளுக்கும் இடையே உள்ள ஒற்றுமையை கூறும் கல்வெட்டு",
+   "o": [
+    {
+     "en": "Bengali",
+     "ta": "வங்காளி"
+    },
+    {
+     "en": "Lisiar",
+     "ta": "லிசியர்"
+    },
+    {
+     "en": "Caspiar",
+     "ta": "காஸ்பியர்"
+    },
+    {
+     "en": "Telugu",
+     "ta": "தெலுங்கு"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "139": {
+   "n": 139,
+   "en": "In Rigvedic Period warrior art taught to the Princes of olden days are known as",
+   "ta": "ரிக்வேத காலத்தில் அரச குமாரர்களுக்கு கற்பிக்கப்பட்ட போர்க்கலை எவ்வாறு அழைக்கப்பட்டது",
+   "o": [
+    {
+     "en": "Sama Vedam",
+     "ta": "சாம வேதம்"
+    },
+    {
+     "en": "Danur Vedam",
+     "ta": "தனுர் வேதம்"
+    },
+    {
+     "en": "Adharva Vedam",
+     "ta": "அதர்வ வேதம்"
+    },
+    {
+     "en": "Varuna Vedam",
+     "ta": "வருண வேதம்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "140": {
+   "n": 140,
+   "en": "Match:\nList I\n(a) Public Service Commission\n(b) Hindu Religious Endowment Act\n(c) Andhra University\n(d) Staff Selection Board\nList II\n1. 1924\n2. 1929\n3. 1926\n4. 1925",
+   "ta": "பொருத்துக:\nவரிசை I\n(a) பொதுப்பணி தேர்வாணையம்\n(b) இந்து அறநிலைய சட்டம்\n(c) ஆந்திர பல்கலைக்கழகம்\n(d) பணியாளர் தேர்வு வாரியம்\nவரிசை II\n1. 1924\n2. 1929\n3. 1926\n4. 1925",
+   "o": [
+    {
+     "en": "(a) 4, (b) 3, (c) 2, (d) 1",
+     "ta": "(a) 4, (b) 3, (c) 2, (d) 1"
+    },
+    {
+     "en": "(a) 2, (b) 4, (c) 1, (d) 3",
+     "ta": "(a) 2, (b) 4, (c) 1, (d) 3"
+    },
+    {
+     "en": "(a) 4, (b) 2, (c) 3, (d) 1",
+     "ta": "(a) 4, (b) 2, (c) 3, (d) 1"
+    },
+    {
+     "en": "(a) 2, (b) 3, (c) 4, (d) 1",
+     "ta": "(a) 2, (b) 3, (c) 4, (d) 1"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "141": {
+   "n": 141,
+   "en": "Match the following and choose the correct one :\n(a) Panipat\t1. A.D. 1527\n(b) Gaghra\t2. A.D. 1528\n(c) Khanwa\t3. A.D. 1529\n(d) Chandari\t4. A.D. 1526",
+   "ta": "கீழ்வருவனவற்றை பொருத்தி சரியான விடையை தேர்வு செய்க :\n(a) பாணிபட்\t1. கி.பி. 1527\n(b) காக்ரா\t2. கி.பி. 1528\n(c) கான்வா\t3. கி.பி. 1529\n(d) சந்தேரி\t4. கி.பி. 1526",
+   "o": [
+    {
+     "en": "(A) 1 2 4 3",
+     "ta": "(A) 1 2 4 3"
+    },
+    {
+     "en": "(B) 4 3 1 2",
+     "ta": "(B) 4 3 1 2"
+    },
+    {
+     "en": "(C) 3 4 2 1",
+     "ta": "(C) 3 4 2 1"
+    },
+    {
+     "en": "(D) 2 1 3 4",
+     "ta": "(D) 2 1 3 4"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "142": {
+   "n": 142,
+   "en": "Agricultural productivity can be measured in terms of",
+   "ta": "வேளாண்மை உற்பத்தியை அளவிடும் முறை",
+   "o": [
+    {
+     "en": "(A) Consumption of fertilizers and labour productivity",
+     "ta": "(A) உரத்தின் நுகர்வு மற்றும் உழைப்பு உற்பத்தி திறன்"
+    },
+    {
+     "en": "(B) Irrigational facilities",
+     "ta": "(B) நீர்ப்பாசன வசதி"
+    },
+    {
+     "en": "(C) Land and labour productivity",
+     "ta": "(C) நிலம் மற்றும் உழைப்பின் உற்பத்தித்திறன்"
+    },
+    {
+     "en": "(D) Mechanization",
+     "ta": "(D) எந்திரமயமாதல்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "143": {
+   "n": 143,
+   "en": "The classical economists believed in ___________ policy.",
+   "ta": "பழமைப் பொருளியல் அறிஞர்கள் ____________ கொள்கையில் நம்பிக்கை கொண்டிருந்தனர்.",
+   "o": [
+    {
+     "en": "(A) Free trade",
+     "ta": "(A) தடையில்லா வாணிபம்"
+    },
+    {
+     "en": "(B) Industrial",
+     "ta": "(B) தொழில்துறை"
+    },
+    {
+     "en": "(C) Export and Import",
+     "ta": "(C) ஏற்றுமதி மற்றும் இறக்குமதி"
+    },
+    {
+     "en": "(D) Commerce",
+     "ta": "(D) வாணிகம்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "144": {
+   "n": 144,
+   "en": "Match the correct answer :\n(a) Saradha Act\t1. 1992\n(b) Equal Pay Act\t2. 1976\n(c) Block Board Act\t3. Tmt. Indira Gandhi\n(d) 20 Point Programme\t4. 1929",
+   "ta": "பொருத்துக :\n(a) சாரதா திட்டம்\t1. 1992\n(b) சம ஊதிய திட்டம்\t2. 1976\n(c) கரும்பலகை திட்டம்\t3. திருமதி. இந்திராகாந்தி\n(d) 20 அம்ச திட்டம்\t4. 1929",
+   "o": [
+    {
+     "en": "(A) 4 2 1 3",
+     "ta": "(A) 4 2 1 3"
+    },
+    {
+     "en": "(B) 3 1 2 4",
+     "ta": "(B) 3 1 2 4"
+    },
+    {
+     "en": "(C) 2 1 3 4",
+     "ta": "(C) 2 1 3 4"
+    },
+    {
+     "en": "(D) 3 4 2 1",
+     "ta": "(D) 3 4 2 1"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "145": {
+   "n": 145,
+   "en": "Which of the following devices converts light signals into electrical (or) electronic signals?\n(1) Digital camera\n(2) Fax machine\n(3) Optical transmitter",
+   "ta": "பின்வரும் உபகரணங்களில், ஒளி சைகைகளை மின்னியல் (அ) மின்னுனு சைகைகளாக மாற்றுபவை\n(1) இலக்க ஒளிப்படக் கருவி\n(2) தொலை நகலி\n(3) ஒளியியல் பரப்பி",
+   "o": [
+    {
+     "en": "(A) (1) and (2) only",
+     "ta": "(A) (1) மற்றும் (2) மட்டும்"
+    },
+    {
+     "en": "(B) (2) and (3) only",
+     "ta": "(B) (2) மற்றும் (3) மட்டும்"
+    },
+    {
+     "en": "(C) (1) and (3) only",
+     "ta": "(C) (1) மற்றும் (3) மட்டும்"
+    },
+    {
+     "en": "(D) (1), (2) and (3)",
+     "ta": "(D) (1), (2) மற்றும் (3)"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "146": {
+   "n": 146,
+   "en": "A man sitting in the revolving chair with stretched hands, suddenly bend his hands, the angular velocity",
+   "ta": "கைகள் நீட்டப்பட்ட நிலையில் சுழலும் நாற்காலியின் மீது அமர்ந்திருக்கும் ஒருவர், திடீரென கைகளை மடிக்கும் போது, கோணத் திசைவேகம்",
+   "o": [
+    {
+     "en": "(A) decreases",
+     "ta": "(A) குறையும்"
+    },
+    {
+     "en": "(B) increases",
+     "ta": "(B) அதிகமாகும்"
+    },
+    {
+     "en": "(C) zero",
+     "ta": "(C) சுழியாகும்"
+    },
+    {
+     "en": "(D) constant",
+     "ta": "(D) மாறாமலிருக்கும்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "147": {
+   "n": 147,
+   "en": "Which of the following statements is/are wrong?\n(1) Light year is a unit of time.\n(2) Astronomical unit (AU) is a unit of distance.\n(3) Parsec is a unit of mass.",
+   "ta": "கீழ்க்கண்டை கூற்றுகளில் எது/எவை தவறானது ஆகும்?\n(1) ஒளி ஆண்டு என்பது காலத்தின் ஓர் அலகாகும்.\n(2) வானியல் அலகு (AU) என்பது தொலைவின் ஓர் அலகாகும்.\n(3) பார்செக் என்பது நிறையின் ஓர் அலகாகும்.",
+   "o": [
+    {
+     "en": "(A) (2) and (3)",
+     "ta": "(A) (2) மற்றும் (3)"
+    },
+    {
+     "en": "(B) (1) and (3)",
+     "ta": "(B) (1) மற்றும் (3)"
+    },
+    {
+     "en": "(C) (3) only",
+     "ta": "(C) (3) மட்டும்"
+    },
+    {
+     "en": "(D) (1) only",
+     "ta": "(D) (1) மட்டும்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "148": {
+   "n": 148,
+   "en": "Identify the incorrect pair :\nI. Washing soda - Na2CO3\nII. Bleaching powder - CaO\nIII. Plaster of paris - CaSO4. 1/2 H2O\nIV. Baking soda - NaHCO3",
+   "ta": "தவறான ஜோடியை கண்டறிக :\nI. சலவை சோடா - Na2CO3\nII. சலவைத் தூள் - CaO\nIII. பாரீஸ் சாந்து - CaSO4. 1/2 H2O\nIV. சமையல் சோடா - NaHCO3",
+   "o": [
+    {
+     "en": "(A) I",
+     "ta": "(A) I"
+    },
+    {
+     "en": "(B) II",
+     "ta": "(B) II"
+    },
+    {
+     "en": "(C) III",
+     "ta": "(C) III"
+    },
+    {
+     "en": "(D) IV",
+     "ta": "(D) IV"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "149": {
+   "n": 149,
+   "en": "What are the chemicals present in match stick?",
+   "ta": "தீக்குச்சியில் உள்ள வேதிப்பொருட்கள் யாவை?",
+   "o": [
+    {
+     "en": "(A) Red phosphorous, glue, sulphur",
+     "ta": "(A) சிவப்பு பாஸ்பரஸ், லச்சிரம், கந்தகம்"
+    },
+    {
+     "en": "(B) Antimony sulphide, sulphur, potassium chlorate",
+     "ta": "(B) ஆண்டிமனி சல்பைடு, கந்தகம், பொட்டாசியம் குளோரேட்"
+    },
+    {
+     "en": "(C) Antimony sulphide, red phosphorous, glue",
+     "ta": "(C) ஆண்டிமனி சல்பைடு, சிவப்பு பாஸ்பரஸ், லச்சிரம்"
+    },
+    {
+     "en": "(D) Antimony sulphide, phosphorous, sulphur",
+     "ta": "(D) ஆண்டிமனி சல்பைடு, பாஸ்பரஸ், கந்தகம்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "150": {
+   "n": 150,
+   "en": "Identify the odd person out of the following.",
+   "ta": "கீழே கொடுக்கப்பட்டுள்ளவர்களில் பொருத்தாத நபரை தேர்ந்தெடு.",
+   "o": [
+    {
+     "en": "(A) Trisha Deb",
+     "ta": "(A) திரிஷா தேப்"
+    },
+    {
+     "en": "(B) Nital Paul",
+     "ta": "(B) நிட்டால் பால்"
+    },
+    {
+     "en": "(C) Lily Chanu Poonam",
+     "ta": "(C) லில்லி சானு பூனம்"
+    },
+    {
+     "en": "(D) Jyothi Surekha Vennam",
+     "ta": "(D) ஜோதி சுரேகா வென்னம்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": true
+  },
+  "151": {
+   "n": 151,
+   "en": "Mention the floriculture centre started recently under the Indo Israel joint agreement on agricultural project.",
+   "ta": "சமீபத்தில் இந்திய-இஸ்ரேல் கூட்டு வேளாண்மை திட்டத்தின் கீழ் மலர் வளர்ப்பு மையம் எங்கு தொடங்கப்பட்டது?",
+   "o": [
+    {
+     "en": "(A) Thovalai, Kanyakumari District",
+     "ta": "(A) தோவாலை, கன்னியாகுமரி மாவட்டம்"
+    },
+    {
+     "en": "(B) Thally, Krishnagiri District",
+     "ta": "(B) தளி, கிருஷ்ணகிரி மாவட்டம்"
+    },
+    {
+     "en": "(C) Anna Nagar, Chennai",
+     "ta": "(C) அண்ணாநகர், சென்னை"
+    },
+    {
+     "en": "(D) Connoor, Nilagiri District",
+     "ta": "(D) குன்னூர், நீலகிரி மாவட்டம்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": true
+  },
+  "152": {
+   "n": 152,
+   "en": "The Planning Commission in India is now known as",
+   "ta": "இந்தியாவின் திட்டக் கமிஷன் தற்போது எவ்வாறு அழைக்கப்படுகிறது?",
+   "o": [
+    {
+     "en": "(A) Planning Council",
+     "ta": "(A) திட்டக்குழு"
+    },
+    {
+     "en": "(B) NITI Aayog",
+     "ta": "(B) நிதி ஆயோக் (NITI Aayog)"
+    },
+    {
+     "en": "(C) NITI Sanjog",
+     "ta": "(C) நிதி சஞ்ஜோக் (NITI Sanjog)"
+    },
+    {
+     "en": "(D) Bharatiya Aayog Mandal",
+     "ta": "(D) பாரதிய ஆயோக் மண்டல்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "153": {
+   "n": 153,
+   "en": "Who among the following has been appointed as the Deputy Director General for programmes of the World Health Organisation?",
+   "ta": "உலக சுகாதார நிறுவனத்தின் புதிய துணைப் பொது இயக்குநராக (திட்டம்) (Deputy Director General) நியமிக்கப்பட்டவர்",
+   "o": [
+    {
+     "en": "(A) Nisha Desai Biswal",
+     "ta": "(A) நிஷா தேசாய் பிஸ்வால்"
+    },
+    {
+     "en": "(B) Dineshwar Sharma",
+     "ta": "(B) தினேஷ்வர் சர்மா"
+    },
+    {
+     "en": "(C) Soumya Swaminathan",
+     "ta": "(C) சௌமியா சுவாமிநாதன்"
+    },
+    {
+     "en": "(D) Gautam Bewbawala",
+     "ta": "(D) கௌதம் பியூவாலா"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": true
+  },
+  "154": {
+   "n": 154,
+   "en": "In order to encourage the powerloom sector and help small industrious, and joint venture launched by the ministry of powerloom and textiles in 2017 is called",
+   "ta": "2017-ஆம் ஆண்டு இந்திய விசைத்தறி மற்றும் ஜவுளித் துறை, விசைத்தறி மற்றும் சிறுதொழில் நிறுவனங்கள் ஆகியவை மேன்மேலும் வளர ஊக்கப்படுத்தப்பட்ட திட்டம்",
+   "o": [
+    {
+     "en": "(A) SAMPRADA",
+     "ta": "(A) SAMPRADA"
+    },
+    {
+     "en": "(B) DOST",
+     "ta": "(B) DOST"
+    },
+    {
+     "en": "(C) AARAKSHAN",
+     "ta": "(C) AARAKSHAN"
+    },
+    {
+     "en": "(D) SAATHI",
+     "ta": "(D) SAATHI"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": true
+  },
+  "155": {
+   "n": 155,
+   "en": "The recently conducted Indo-Maldives Joint Military exercises was called as",
+   "ta": "சமீபத்தில் நடைபெற்ற இந்திய மலாத்வீப் பரஸ்பர கூட்டு இராணுவ பயிற்சி எவ்வாறு அழைக்கப்படுகிறது?",
+   "o": [
+    {
+     "en": "(A) IMBAX 2017",
+     "ta": "(A) இம்பாக்ஸ் 2017"
+    },
+    {
+     "en": "(B) EKUVERIN 2017",
+     "ta": "(B) எக்குவரின் 2017"
+    },
+    {
+     "en": "(C) INDRA 2017",
+     "ta": "(C) இந்திரா 2017"
+    },
+    {
+     "en": "(D) SAMPRITI 2017",
+     "ta": "(D) சம்பிரித் 2017"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": true
+  },
+  "156": {
+   "n": 156,
+   "en": "India lacks a strong backhaul to get a transition to 5G with in September 2017. Backhaul is a network",
+   "ta": "செப்டம்பர் 2017-க்குள் இந்தியா, 5G-க்கு, நிலைமாற்றம் ஏற்படுத்திக் கொள்ளும் அளவிலான வலுவான 'பாக்ஹவுலை' (Backhaul) பெற்றிருக்கவில்லை. பாக்ஹவுல் என்பது இதற்கானதொரு இணைய வலை வகை",
+   "o": [
+    {
+     "en": "(A) Portal for data discrimination",
+     "ta": "(A) தரவு பகுப்பாய்விற்குண்டான வாயில்"
+    },
+    {
+     "en": "(B) Connecting cell sites to central exchange",
+     "ta": "(B) மைய மாற்று நிலையத்தோடு கைப்பேசியின் தங்கு நிலையினை இணைக்கும் வலை"
+    },
+    {
+     "en": "(C) Coupler for wireless data transmission",
+     "ta": "(C) கம்பியில்லா தரவு செலுத்துக்கான இணைப்பி"
+    },
+    {
+     "en": "(D) Range finder for cellular consumers",
+     "ta": "(D) கைப்பேசி நுகர்வோருக்கான நெடுங்காட்டி"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": true
+  },
+  "157": {
+   "n": 157,
+   "en": "Which Tamil Nadu State Highway among these was not upgraded as National Highway in November 2017?",
+   "ta": "ப்பட்டியலில் இருக்கும் தமிழ்நாட்டின் எந்த மாநில நெடுஞ்சாலை நவம்பர் 2017-ல் தேசிய நெடுஞ்சாலையாக மேம்படுத்தப்படவில்லை?",
+   "o": [
+    {
+     "en": "(A) Tirupur - Odanchatram State Highway",
+     "ta": "(A) திருப்பூர் - ஓடஞ்சத்திரம் மாநில நெடுஞ்சாலை"
+    },
+    {
+     "en": "(B) Salem - Tirupathur - Vaniyambadi State Highway",
+     "ta": "(B) சேலம் - திருப்பத்தூர் - வாணியம்பாடி மாநில நெடுஞ்சாலை"
+    },
+    {
+     "en": "(C) Kodaighat - Kodaikanal State Highway",
+     "ta": "(C) கொடைகாட் - கொடைக்கானல் மாநில நெடுஞ்சாலை"
+    },
+    {
+     "en": "(D) Chennai - Ennore State Highway",
+     "ta": "(D) சென்னை - எண்ணூர் மாநில நெடுஞ்சாலை"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": true
+  },
+  "158": {
+   "n": 158,
+   "en": "Where was the Fourth World Tamil's Economic Conference held?",
+   "ta": "நான்காவது \"உலகத் தமிழர் பொருளாதார மாநாடு\" எங்கு நடைபெற்றது?",
+   "o": [
+    {
+     "en": "(A) Coimbatore",
+     "ta": "(A) கோவை"
+    },
+    {
+     "en": "(B) Kualalumpur",
+     "ta": "(B) கோலாலம்பூர்"
+    },
+    {
+     "en": "(C) Singapure",
+     "ta": "(C) சிங்கப்பூர்"
+    },
+    {
+     "en": "(D) Durban",
+     "ta": "(D) டர்பன்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "159": {
+   "n": 159,
+   "en": "Identify the defence equipment which was officially decommissioned on December 17, 2017. by the Indian Air Force",
+   "ta": "இந்திய விமானப் படையால் 2017-ம் ஆண்டு டிசம்பர் 17-ம் நாள் அலுவல் ரீதியாக கைவிடப்பட்ட பாதுகாப்பு ஊர்தி",
+   "o": [
+    {
+     "en": "(A) P-8 ILR Maritime Reconnaissance Anti Submarine Warfare Aircraft",
+     "ta": "(A) P-8 ILR Maritime Reconnaissance Anti Submarine Warfare Aircraft"
+    },
+    {
+     "en": "(B) Mi-8 Attack and Utility Helicopter",
+     "ta": "(B) Mi-8 Attack and Utility Helicopter"
+    },
+    {
+     "en": "(C) P-3 Orion Anti Submarine Warfare Aircraft",
+     "ta": "(C) P-3 Orion Anti Submarine Warfare Aircraft"
+    },
+    {
+     "en": "(D) Mi-V5 Medium Lift Reconnaissance Aircraft",
+     "ta": "(D) Mi-V5 Medium Lift Reconnaissance Aircraft"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": true
+  },
+  "160": {
+   "n": 160,
+   "en": "Identify the Playwright who published the work \"Dark horse and other plays\" in October 2017?",
+   "ta": "2017-ம் ஆண்டு அக்டோபரில் வெளியிடப்பட்ட \"Dark horse and other plays\" என்ற நாடகத்தை வெளியிட்டவர்",
+   "o": [
+    {
+     "en": "(A) Gowri Ramnarayan",
+     "ta": "(A) கௌரி ராம்நாராயண்"
+    },
+    {
+     "en": "(B) Gowri Lankesh",
+     "ta": "(B) கௌரி லங்கேஷ்"
+    },
+    {
+     "en": "(C) Arun Kolatkar",
+     "ta": "(C) அருண் கோலாத்கர்"
+    },
+    {
+     "en": "(D) Mahesh Dattani",
+     "ta": "(D) மகேஷ் தத்தானி"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": true
+  },
+  "161": {
+   "n": 161,
+   "en": "1. Amnion provides a fluid medium for the embryo\n\n2. The Chorion and Allantois fuse to form placenta\n\n3. Yolk sac provides a fluid medium for embryo\n\nChoose the correct :",
+   "ta": "1. ஆம்லியான் நீர் ஊடகத்தைக் கருவிற்கு கொடுக்கிறது.\n\n2. கோரியான் அண்டாய்ல் இணைந்து தாய் சேய் இணைப்பாக மாறுகிறது.\n\n3. யோக்சாக் நீர் ஊடகத்தைக் கருவிற்கு கொடுக்கிறது.\n\nஎது சரி?",
+   "o": [
+    {
+     "en": "1 and 2 are wrong",
+     "ta": "1, 2 தவறு"
+    },
+    {
+     "en": "1 and 2 are right",
+     "ta": "1, 2 சரி"
+    },
+    {
+     "en": "2 and 3 are right",
+     "ta": "2, 3 சரி"
+    },
+    {
+     "en": "1 and 3 are right",
+     "ta": "1, 3 சரி"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "162": {
+   "n": 162,
+   "en": "Which group of plants species are lower in number in the plant kingdom?",
+   "ta": "தாவர உலகில் மிகக் குறைந்த எண்ணிக்கையில் சிற்றினங்கள் கொண்ட தாவர தொகுதி எது?",
+   "o": [
+    {
+     "en": "Fungi",
+     "ta": "பூஞ்சைகள்"
+    },
+    {
+     "en": "Pteridophyta",
+     "ta": "டெரிடோபைட்டா"
+    },
+    {
+     "en": "Bryophytes",
+     "ta": "பிரையோஃபைட்டுகள்"
+    },
+    {
+     "en": "Gymnosperms",
+     "ta": "ஜிம்னோஸ்பெர்ம்கள்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "163": {
+   "n": 163,
+   "en": "Which class of algae is used in the manufacture of dynamite?",
+   "ta": "எந்த வகுப்பு ஆல்காக்கள் டைனமைட்டு உற்பத்தி செய்வதில் பயன்படுகின்றன?",
+   "o": [
+    {
+     "en": "Chlorophyceae",
+     "ta": "குளோரோபைசி"
+    },
+    {
+     "en": "Chrysophyceae",
+     "ta": "கிரைசோபைசி"
+    },
+    {
+     "en": "Cryptophyceae",
+     "ta": "கிரிப்டோபைசி"
+    },
+    {
+     "en": "Pheophyceae",
+     "ta": "ஃபையோபைசி"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "164": {
+   "n": 164,
+   "en": "Which is an example for chemosynthetic heterotroph?",
+   "ta": "வேதி பிற சார்பு உயிருக்கு எடுத்துக்காட்டு எது?",
+   "o": [
+    {
+     "en": "Man",
+     "ta": "மனிதன்"
+    },
+    {
+     "en": "Viscum",
+     "ta": "விஸ்கம்"
+    },
+    {
+     "en": "Nitrosomonas",
+     "ta": "நைட்ரோசோமோனாஸ்"
+    },
+    {
+     "en": "Beggiatoa",
+     "ta": "பெக்கியோவா"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "165": {
+   "n": 165,
+   "en": "If the product of four consecutive terms in G.P is 625. Find the first term.",
+   "ta": "ஒரு பெருக்குத் தொடர் வரிசையின் அடுத்தடுத்த நான்கு உறுப்புகளின் பெருக்குத் தொகை 625 எனில் முதல் உறுப்பைக் காண்க.",
+   "o": [
+    {
+     "en": "15",
+     "ta": "15"
+    },
+    {
+     "en": "25",
+     "ta": "25"
+    },
+    {
+     "en": "5",
+     "ta": "5"
+    },
+    {
+     "en": "35",
+     "ta": "35"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "166": {
+   "n": 166,
+   "en": "Gain or loss percent is always calculated on",
+   "ta": "இலாப அல்லது நட்ட சதவீதம் எப்பொழுதும் எதன் மேல் கணக்கிடப்படுகிறது?",
+   "o": [
+    {
+     "en": "cost price",
+     "ta": "அடக்க விலை"
+    },
+    {
+     "en": "selling price",
+     "ta": "விற்பனை விலை"
+    },
+    {
+     "en": "gain",
+     "ta": "இலாபம்"
+    },
+    {
+     "en": "loss",
+     "ta": "நட்டம்"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "167": {
+   "n": 167,
+   "en": "A student goes to his school from his house at a speed 3 km/hr and returns at a speed of 2 km/hr. If he takes 5 hours in going and coming the distance between his house and school is",
+   "ta": "ஒரு மாணவன் அவனுடைய பள்ளிக்கு செல்லும் போது மணிக்கு 3 கி.மீ வேகத்திலும் பள்ளியிலிருந்து வீடு திரும்பும் போது மணிக்கு 2 கி.மீ வேகத்திலும் செல்கிறார். மேலும் அவர் பள்ளிக்கு சென்று வர 5 மணிநேரம் எடுத்துக் கொண்டால் பள்ளிக்கும் வீட்டிற்கும் உள்ள தூரம்",
+   "o": [
+    {
+     "en": "5 km",
+     "ta": "5 கி.மீ"
+    },
+    {
+     "en": "5.5 km",
+     "ta": "5.5 கி.மீ"
+    },
+    {
+     "en": "6 km",
+     "ta": "6 கி.மீ"
+    },
+    {
+     "en": "6.5 km",
+     "ta": "6.5 கி.மீ"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "168": {
+   "n": 168,
+   "en": "If x, 2x + 2, 3x + 3 are in G.P. then 11x, 22x + 22, 33x + 33 form",
+   "ta": "x, 2x + 2, 3x + 3 என்பன ஒரு பெருக்குத் தொடர் வரிசையிலிருந்தால் 11x, 22x + 22, 33x + 33 என்ற தொடர் வரிசையானது",
+   "o": [
+    {
+     "en": "an A.P.",
+     "ta": "ஒரு கூட்டுத் தொடர் வரிசை"
+    },
+    {
+     "en": "a G.P.",
+     "ta": "ஒரு பெருக்குத் தொடர் வரிசை"
+    },
+    {
+     "en": "a constant sequence",
+     "ta": "ஒரு மாறியித் தொடர் வரிசை"
+    },
+    {
+     "en": "Neither A.P. nor a G.P.",
+     "ta": "ஒரு கூட்டுத் தொடர் வரிசையும் அல்ல பெருக்குத் தொடர் வரிசையும் அல்ல"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "169": {
+   "n": 169,
+   "en": "The sum of three numbers is 264 if the first number be twice the second and third number be one-third of the first, then the second number is",
+   "ta": "மூன்று எண்களின் கூடுதல் 264 முதல் எண் இரண்டாவது எண் போல் இரு மடங்கு, மூன்றாவது எண் முதல் எண்ணில் மூன்றில் ஒரு பங்கு எனில் இரண்டாவது எண் யாது?",
+   "o": [
+    {
+     "en": "48",
+     "ta": "48"
+    },
+    {
+     "en": "72",
+     "ta": "72"
+    },
+    {
+     "en": "54",
+     "ta": "54"
+    },
+    {
+     "en": "64",
+     "ta": "64"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "170": {
+   "n": 170,
+   "en": "If 1^2 + 2^2 + 3^2 + .... + 10^2 = 385 then 2^2 + 4^2 + 6^2 + .... + 20^2 is",
+   "ta": "1^2 + 2^2 + 3^2 + .... + 10^2 = 385 எனில் 2^2 + 4^2 + 6^2 + .... + 20^2 -ன் மதிப்பு",
+   "o": [
+    {
+     "en": "770",
+     "ta": "770"
+    },
+    {
+     "en": "1150",
+     "ta": "1150"
+    },
+    {
+     "en": "1540",
+     "ta": "1540"
+    },
+    {
+     "en": "385 x 385",
+     "ta": "385 x 385"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "171": {
+   "n": 171,
+   "en": "In the ratio x % of y to y % of x, its fraction value is equals to",
+   "ta": "y-ன் x %-க்கும் x-ன் y % இடையே, விகித பின்னத்தின் மதிப்பு",
+   "o": [
+    {
+     "en": "1 / (xy)",
+     "ta": "1 / (xy)"
+    },
+    {
+     "en": "xy",
+     "ta": "xy"
+    },
+    {
+     "en": "x / y",
+     "ta": "x / y"
+    },
+    {
+     "en": "1",
+     "ta": "1"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "172": {
+   "n": 172,
+   "en": "Arun is now half as old as his father. Twelve years ago the father's age was three times as old as Arun. Now the present age of his father's age is",
+   "ta": "அருணின் தற்போதைய வயது அவருடைய தந்தையின் வயதில் பாதியாகும். பன்னிரண்டு ஆண்டுகளுக்கு முன்பு தந்தையின் வயதானது அருணின் வயதை போல மும்மடங்காக இருந்தது. தற்போது தந்தையின் வயது",
+   "o": [
+    {
+     "en": "24 years",
+     "ta": "24 ஆண்டுகள்"
+    },
+    {
+     "en": "36 years",
+     "ta": "36 ஆண்டுகள்"
+    },
+    {
+     "en": "48 years",
+     "ta": "48 ஆண்டுகள்"
+    },
+    {
+     "en": "50 years",
+     "ta": "50 ஆண்டுகள்"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "173": {
+   "n": 173,
+   "en": "If a, b, c are in A.P., then 3^a, 3^b, 3^c are in",
+   "ta": "a, b, c என்பன ஒரு கூட்டுத் தொடர்வரிசையில் உள்ளன எனில் 3^a, 3^b, 3^c ஆகியவை என்ற தொடர்வரிசையில் உள்ளது.",
+   "o": [
+    {
+     "en": "A.P.",
+     "ta": "A.P."
+    },
+    {
+     "en": "G.P.",
+     "ta": "G.P."
+    },
+    {
+     "en": "A.P. and G.P.",
+     "ta": "A.P. மற்றும் G.P."
+    },
+    {
+     "en": "None of these",
+     "ta": "ஏதும் இல்லை"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "174": {
+   "n": 174,
+   "en": "If -1 < r < 1, then the sum of infinite number of a geometric series is",
+   "ta": "-1 < r < 1 எனில் முடிவிலி வரை பெருக்குத் தொடரின் கூடுதல்",
+   "o": [
+    {
+     "en": "a(r^n - 1) / (r - 1)",
+     "ta": "a(r^n - 1) / (r - 1)"
+    },
+    {
+     "en": "a(1 - r^n) / (1 - r)",
+     "ta": "a(1 - r^n) / (1 - r)"
+    },
+    {
+     "en": "a / (1 - r)",
+     "ta": "a / (1 - r)"
+    },
+    {
+     "en": "na",
+     "ta": "na"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "175": {
+   "n": 175,
+   "en": "The angle in a semi circle is",
+   "ta": "அரைவட்டத்தில் அமையும் கோணம்",
+   "o": [
+    {
+     "en": "acute angle",
+     "ta": "குறுங்கோணம்"
+    },
+    {
+     "en": "obtuse angle",
+     "ta": "விரிகோணம்"
+    },
+    {
+     "en": "straight angle",
+     "ta": "நேர் கோணம்"
+    },
+    {
+     "en": "right angle",
+     "ta": "செங்கோணம்"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "176": {
+   "n": 176,
+   "en": "If a/3 = b/4 = c/7 then (a + b + c) / c is",
+   "ta": "a/3 = b/4 = c/7 எனில் (a + b + c) / c என்பது",
+   "o": [
+    {
+     "en": "7",
+     "ta": "7"
+    },
+    {
+     "en": "2",
+     "ta": "2"
+    },
+    {
+     "en": "1/2",
+     "ta": "1/2"
+    },
+    {
+     "en": "1/7",
+     "ta": "1/7"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "177": {
+   "n": 177,
+   "en": "Which is biggest ratio?\n2:3, 3:5, 4:7, 5:8",
+   "ta": "2:3, 3:5, 4:7, 5:8 இவற்றில் பெரியது எது?",
+   "o": [
+    {
+     "en": "3:5",
+     "ta": "3:5"
+    },
+    {
+     "en": "4:7",
+     "ta": "4:7"
+    },
+    {
+     "en": "5:8",
+     "ta": "5:8"
+    },
+    {
+     "en": "2:3",
+     "ta": "2:3"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "178": {
+   "n": 178,
+   "en": "________________ is the first Indian city to get its own logo.",
+   "ta": "இந்தியாவில் தனக்கென்று சின்னத்தை பெற்ற முதல் நகரம் எது?",
+   "o": [
+    {
+     "en": "Pune",
+     "ta": "புனே"
+    },
+    {
+     "en": "Bengaluru",
+     "ta": "பெங்களூரு"
+    },
+    {
+     "en": "Chennai",
+     "ta": "சென்னை"
+    },
+    {
+     "en": "Delhi",
+     "ta": "டெல்லி"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": true
+  },
+  "179": {
+   "n": 179,
+   "en": "In which Article make provision for the appointment of a law officer, the Attorney General by President of India?",
+   "ta": "சட்ட அலுவலர்கள் மற்றும் மத்திய அரசு தலைமை வழக்குநர்களை எந்த விதியின் கீழ் இந்திய குடியரசுத் தலைவர் நியமிக்கிறார்?",
+   "o": [
+    {
+     "en": "Article 66",
+     "ta": "விதி 66"
+    },
+    {
+     "en": "Article 67",
+     "ta": "விதி 67"
+    },
+    {
+     "en": "Article 76",
+     "ta": "விதி 76"
+    },
+    {
+     "en": "Article 96",
+     "ta": "விதி 96"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "180": {
+   "n": 180,
+   "en": "The Government of India introduced the Rights to Education on",
+   "ta": "இந்திய அரசு கல்வி உரிமைச் சட்டத்தை நடைமுறைப்படுத்திய நாள்",
+   "o": [
+    {
+     "en": "15th August 1947",
+     "ta": "15 ஆகஸ்ட் 1947"
+    },
+    {
+     "en": "26th January 1950",
+     "ta": "26 ஜனவரி 1950"
+    },
+    {
+     "en": "1st April 2010",
+     "ta": "1 ஏப்ரல் 2010"
+    },
+    {
+     "en": "2nd October 2012",
+     "ta": "2 அக்டோபர் 2012"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "181": {
+   "n": 181,
+   "en": "When was the Legal Services Authority Act (Lok Adalat) passed?",
+   "ta": "உரிமை பணிச் சட்டம் (லோக அதாலத்) எந்த ஆண்டு நிறைவேற்றப்பட்டது?",
+   "o": [
+    {
+     "en": "1985",
+     "ta": "1985"
+    },
+    {
+     "en": "1987",
+     "ta": "1987"
+    },
+    {
+     "en": "1986",
+     "ta": "1986"
+    },
+    {
+     "en": "1988",
+     "ta": "1988"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "182": {
+   "n": 182,
+   "en": "Find out the wrong rules of the national flag.",
+   "ta": "தேசிய கொடி பற்றிய தவறana விதியை கண்டுபிடிக்க",
+   "o": [
+    {
+     "en": "The national flag should be raised and lowered carefully",
+     "ta": "தேசிய கொடியை ஏற்றும் போதும் இறங்கும் போதும் கவனமாக செயல்பட வேண்டும்"
+    },
+    {
+     "en": "We must lower it before sun set",
+     "ta": "சூரியன் மறையும் முன் தேசியக் கொடியை இறக்கி விட வேண்டும்"
+    },
+    {
+     "en": "No other flag should be placed higher than it nor should any flag be placed to its left",
+     "ta": "வேறு எந்த ஒரு கொடியையும் நமது தேசியக் கொடியின் இடது புறமோ அல்லது கொடியை விட உயரமானவோ பறக்கவிடக் கூடாது"
+    },
+    {
+     "en": "We must stand in attention when the flag is hoisted",
+     "ta": "கொடியை கம்பத்தில் ஏற்றும் போது நாம் நேராக நிற்க வேண்டும்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "183": {
+   "n": 183,
+   "en": "Article 41 of the Constitution of India guarantees",
+   "ta": "இந்திய அரசியல சட்ட விதி 41 கூறுவது",
+   "o": [
+    {
+     "en": "Right to work",
+     "ta": "வேலைக்கு உரிமை"
+    },
+    {
+     "en": "Right to property",
+     "ta": "சொத்துக்க உரிமை"
+    },
+    {
+     "en": "Right to live",
+     "ta": "வாழ்வுக்கு உரிமை"
+    },
+    {
+     "en": "Right Against Exploitation",
+     "ta": "சுரண்டலுக்கு எதிரான உரிமை"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "184": {
+   "n": 184,
+   "en": "The article of the Constitution provides for a Vice President",
+   "ta": "குடியரசுத் துணைத் தலைவர் பதவி பற்றி எந்த அரசியலமைப்பு சட்டப்பிரிவு கூறுகிறது?",
+   "o": [
+    {
+     "en": "Article 53",
+     "ta": "53"
+    },
+    {
+     "en": "Article 356",
+     "ta": "356"
+    },
+    {
+     "en": "Article 360",
+     "ta": "360"
+    },
+    {
+     "en": "Article 63",
+     "ta": "63"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "185": {
+   "n": 185,
+   "en": "Consider the following statement, choose the correct answer from the codes given below. Assertion (A) : The motion of the Earth rotate on its axis called rotation. Reasons (R) : Rotation movement causes seasons",
+   "ta": "கீழ்க்காணும் வாக்கியங்களை அடிப்படையாக கொண்டு சரியான விடையை கொடுக்கப்பட்டுள்ள குறிப்புகளில் இருந்து தேர்வு செய்க. கூற்று (A) : பூமி தன்னைத்தானே சுழிக்கொள்வதை தற்சுழற்சி என்கிறோம். காரணம் (R) : தற்சுழற்சி இயக்கம் காரணமாகத்தான் பருவக்காலம் உருவாகிறது.",
+   "o": [
+    {
+     "en": "(A) alone is correct (R) is incorrect",
+     "ta": "(A) மட்டும் சரி (R) தவறு"
+    },
+    {
+     "en": "(A) and (R) are correct and (R) is the correct explanation of (A)",
+     "ta": "(A) மற்றும் (R) இரண்டும் சரி மேலும் (R), (A) உடைய சரியான விளக்கமாகும்"
+    },
+    {
+     "en": "(A) and (R) are incorrect",
+     "ta": "(A) மற்றும் (R) இரண்டும் தவறு"
+    },
+    {
+     "en": "(A) and (R) are correct but (R) is not the correct explanation of (A)",
+     "ta": "(A) மற்றும் (R) இரண்டும் சரி ஆனால் (R), (A) உடைய சரியான விளக்கமல்ல"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u2",
+   "ca": false
+  },
+  "186": {
+   "n": 186,
+   "en": "World Forest Day is celebrated on",
+   "ta": "உலக காடுகள் தினம் கொண்டாடப்படும் நாள் எது?",
+   "o": [
+    {
+     "en": "March 8",
+     "ta": "மார்ச் 8"
+    },
+    {
+     "en": "March 21",
+     "ta": "மார்ச் 21"
+    },
+    {
+     "en": "March 22",
+     "ta": "மார்ச் 22"
+    },
+    {
+     "en": "March 23",
+     "ta": "மார்ச் 23"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u2",
+   "ca": false
+  },
+  "187": {
+   "n": 187,
+   "en": "Entrepreneurship Development Programme (EDP) is associated with",
+   "ta": "தொழில் முனைவு முன்னேற்றத்துக்கான திட்டம் (EDP) தொடர்புடையது",
+   "o": [
+    {
+     "en": "Eradication of illiteracy",
+     "ta": "எழுத்தறிவின்மையை ஒழிப்பதற்கான திட்டம்"
+    },
+    {
+     "en": "To make and prove womens potential",
+     "ta": "பெண்களின் ஆற்றலை நிரூபணம் செய்ய உதவும் திட்டம்"
+    },
+    {
+     "en": "To bring out the talents of women",
+     "ta": "பெண்களின் தனித்திறமைகளை வெளிக்கொணர்தல்"
+    },
+    {
+     "en": "Eradication of poverty",
+     "ta": "வறுமையை ஒழிப்பதற்கான திட்டம்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "188": {
+   "n": 188,
+   "en": "Match the following: (a) Assam 1. Podu (b) Andhra Pradesh 2. Mashan (c) Madhya Pradesh 3. Ponam (d) Kerala 4. Jhum",
+   "ta": "பொருத்துக: (a) அஸ்ஸாம் 1. பொடு (b) ஆந்திர பிரதேசம் 2. மாசன் (c) மத்திய பிரதேசம் 3. பொன்னம் (d) கேரளா 4. ஜூம்",
+   "o": [
+    {
+     "en": "3 1 2 4",
+     "ta": "3 1 2 4"
+    },
+    {
+     "en": "2 3 4 1",
+     "ta": "2 3 4 1"
+    },
+    {
+     "en": "1 2 3 4",
+     "ta": "1 2 3 4"
+    },
+    {
+     "en": "4 3 2 1",
+     "ta": "4 3 2 1"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u2",
+   "ca": false
+  },
+  "189": {
+   "n": 189,
+   "en": "In which one describes the social conditions of the Sangam Tamils?",
+   "ta": "எந்த ஒன்று சங்கத் தமிழின் சமுதாய நிலையை விளக்குகிறது?",
+   "o": [
+    {
+     "en": "Ettuthogai",
+     "ta": "எட்டுத்தொகை"
+    },
+    {
+     "en": "Pathupattu",
+     "ta": "பத்துப்பாட்டு"
+    },
+    {
+     "en": "Porulathikaram in Tolkappiam",
+     "ta": "தொல்காப்பியத்தில் உள்ள பொருளதிகாரம்"
+    },
+    {
+     "en": "Silapathikaram",
+     "ta": "சிலப்பதிகாரம்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "190": {
+   "n": 190,
+   "en": "Match List I with List II and select the correct answer using the code given below the list: List I (a) Amuktamalyada (b) Juma masjid (c) Golgumbaz (d) Jambavathi kalyanam List II 1. Gulbarga 2. Bijapur 3. Sanskrit 4. Telugu",
+   "ta": "வரிசை I உடன் வரிசை II-யினைப் பொருத்தி வரிசைகளுக்கு கீழ் கொடுக்கப்பட்டுள்ள தொகுப்பிலிருந்து சரியான விடையை தேர்வு செய்க: வரிசை I (a) ஆமுக்தமால்யதா (b) ஜும்மா மசூதி (c) கோல்கும்பா (d) ஜாம்பவதி கல்யாணம் வரிசை II 1. குல்பர்கா 2. பிஜாப்பூர் 3. சமஸ்கிருதம் 4. தெலுங்கு",
+   "o": [
+    {
+     "en": "1 3 2 4",
+     "ta": "1 3 2 4"
+    },
+    {
+     "en": "3 2 4 1",
+     "ta": "3 2 4 1"
+    },
+    {
+     "en": "4 1 2 3",
+     "ta": "4 1 2 3"
+    },
+    {
+     "en": "2 4 3 1",
+     "ta": "2 4 3 1"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "191": {
+   "n": 191,
+   "en": "The rulers of Bhopal Shajehan Begum and Sultana Jehan Begum provided monetary support for the preservation of the ancient site",
+   "ta": "போபால் அரசாளர்களான ஷாஜஹான் பேகமும், சுல்தானா ஜெஹான் பேகமும் இந்த வரலாற்று சின்னத்தை செப்பனிட ஏராளமான பணத்தை வாரி வழங்கினர்",
+   "o": [
+    {
+     "en": "Saranath pillar",
+     "ta": "சாரநாத் தூண்"
+    },
+    {
+     "en": "Sanchi stupi",
+     "ta": "சாஞ்சி ஸ்தூபி"
+    },
+    {
+     "en": "Humayun tomb",
+     "ta": "உமாயுன் கல்லறை"
+    },
+    {
+     "en": "Shersha's tomb",
+     "ta": "ஷெர்ஷாவின் நினைவிடம்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "192": {
+   "n": 192,
+   "en": "Farid was the original name of",
+   "ta": "ஃபரீதின் உண்மையான பெயர்",
+   "o": [
+    {
+     "en": "Shershah",
+     "ta": "ஷெர்ஷா"
+    },
+    {
+     "en": "Ibrahim Lodi",
+     "ta": "இப்ராஹிம் லோடி"
+    },
+    {
+     "en": "Sikandar Lodi",
+     "ta": "சிக்கந்தர் லோடி"
+    },
+    {
+     "en": "Ala-ud-din",
+     "ta": "அலாவுதீன்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "193": {
+   "n": 193,
+   "en": "Find the name of the ruler who gave Pondicherry to French",
+   "ta": "புதுச்சேரியை பிரெஞ்சுக்காரர்களுக்கு வழங்கியவர் யார்?",
+   "o": [
+    {
+     "en": "Fahluj Khan Lodi",
+     "ta": "பஹலுல் கான் லோடி"
+    },
+    {
+     "en": "Ibrahim Lodi",
+     "ta": "இப்ராஹிம் லோடி"
+    },
+    {
+     "en": "Sherkhan Lodi",
+     "ta": "ஷெர்கான் லோடி"
+    },
+    {
+     "en": "Iltutmish",
+     "ta": "இல்டுமிஷ்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "194": {
+   "n": 194,
+   "en": "Shivaji got himself coronated at",
+   "ta": "சிவாஜியின் முடிசூட்டு விழா நடைபெற்ற கோட்டை",
+   "o": [
+    {
+     "en": "Torna",
+     "ta": "தோர்னா"
+    },
+    {
+     "en": "Raigarh",
+     "ta": "ரெய்கார்"
+    },
+    {
+     "en": "Kalyan",
+     "ta": "கல்யாண்"
+    },
+    {
+     "en": "Purandhar",
+     "ta": "புரந்தர்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "195": {
+   "n": 195,
+   "en": "The construction of Qutb Minar was started by",
+   "ta": "குதுப்பினார் என்னும் கோபுர கட்டுமானப் பணிகளைத் தொடங்கி வைத்தவர்",
+   "o": [
+    {
+     "en": "Iltutmish",
+     "ta": "இல்டுமிஷ்"
+    },
+    {
+     "en": "Aram Shah",
+     "ta": "ஆரம் ஷா"
+    },
+    {
+     "en": "Qutb-ud-din-Aibak",
+     "ta": "குதுப்புதீன் ஐபெக்"
+    },
+    {
+     "en": "Firoz Shah",
+     "ta": "பிரோஸ் ஷா"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "196": {
+   "n": 196,
+   "en": "New Agricultural Price Policy was announced in the year",
+   "ta": "புதிய வேளாண் விலைக் கொள்கை வெளியிடப்பட்ட ஆண்டு",
+   "o": [
+    {
+     "en": "1984",
+     "ta": "1984"
+    },
+    {
+     "en": "1976",
+     "ta": "1976"
+    },
+    {
+     "en": "1996",
+     "ta": "1996"
+    },
+    {
+     "en": "1986",
+     "ta": "1986"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "197": {
+   "n": 197,
+   "en": "The birth of economics of education was announced by",
+   "ta": "கல்வி பற்றிய பொருளியலை உருவாக்கியவர்",
+   "o": [
+    {
+     "en": "Marshall",
+     "ta": "மார்ஷல்"
+    },
+    {
+     "en": "Karl Marx",
+     "ta": "கார்ல் மார்க்ஸ்"
+    },
+    {
+     "en": "Schultz",
+     "ta": "ஸ்கல்ட்ஸ்"
+    },
+    {
+     "en": "Keynes",
+     "ta": "கீன்ஸ்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "198": {
+   "n": 198,
+   "en": "National Integration Day celebrated in",
+   "ta": "தேசிய ஒருமைப்பாடு தினம் கொண்டாடும் நாள் எது?",
+   "o": [
+    {
+     "en": "November-19",
+     "ta": "நவம்பர்-19"
+    },
+    {
+     "en": "October-20",
+     "ta": "அக்டோபர்-20"
+    },
+    {
+     "en": "June-10",
+     "ta": "ஜூன்-10"
+    },
+    {
+     "en": "August-12",
+     "ta": "ஆகஸ்டு-12"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "199": {
+   "n": 199,
+   "en": "Match the following: (a) Jawahar Gram Samridhi Yojana 1. 1993 (b) National Social Assistance Programme 2. 1977 (c) Employment Assurance Scheme 3. 1995 (d) Integrated Rural Development Programme 4. 1999",
+   "ta": "பொருத்துக: (a) ஜவஹர் கிராம் வேலைவாய்ப்புத் திட்டம் 1. 1993 (b) நாட்டு சமூக உதவித் திட்டம் 2. 1977 (c) வேலைவாய்ப்பு உறுதித் திட்டம் 3. 1995 (d) கிராம ஒருங்கிணைந்த வளர்ச்சித் திட்டம் 4. 1999",
+   "o": [
+    {
+     "en": "3 2 1 4",
+     "ta": "3 2 1 4"
+    },
+    {
+     "en": "1 3 1 2",
+     "ta": "4 3 1 2"
+    },
+    {
+     "en": "4 2 1 3",
+     "ta": "4 2 1 3"
+    },
+    {
+     "en": "3 1 2 4",
+     "ta": "3 1 2 4"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "200": {
+   "n": 200,
+   "en": "The founder of scientific socialism",
+   "ta": "அறிவியல் சமதர்மத்தை தோற்றுவித்தவர்",
+   "o": [
+    {
+     "en": "Alfred Marshall",
+     "ta": "ஆல்பிரட் மார்ஷல்"
+    },
+    {
+     "en": "Karl Marx",
+     "ta": "கார்ல் மார்க்ஸ்"
+    },
+    {
+     "en": "J.A. Schumpeter",
+     "ta": "J.A. சும்பீட்டர்"
+    },
+    {
+     "en": "J.M. Keynes",
+     "ta": "J.M. கீன்ஸ்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  }
+ },
+ "_files": {
+  "key": {
+   "uri": "https://generativelanguage.googleapis.com/v1beta/files/2qm77jturg2l",
+   "t": 1797394379.4464962
+  },
+  "paper": {
+   "uri": "https://generativelanguage.googleapis.com/v1beta/files/42ldg9yxrjq2",
+   "t": 1797394462.8101094
+  }
+ }
+}
