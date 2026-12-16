@@ -1,8 +1,8 @@
 {
- "v": "2.25.0",
- "sw": "padippu-v2.25.0",
+ "v": "2.26.0",
+ "sw": "padippu-v2.26.0",
  "notes": {
-  "ta": "தேர்வு நடுவில் page refresh ஆனாலும், தவறி back அழுத்தினாலும் உங்கள் பதில்கள் இனி போகாது – “தொடர்ந்து எழுது” அழுத்துங்க.",
-  "en": "A refresh or a back press in the middle of a test no longer loses your answers – tap “Continue”."
+  "ta": "விளையாட்டு tab-இல் புதிய “பொது அறிவு” கோலங்கள் – தமிழ் | பொது அறிவு என்று மாற்றி, GS தலைப்புகளிலும் புள்ளிகள் சேருங்க.",
+  "en": "New General Studies kolams in Play – switch Tamil | General Studies and earn pulli from GS topics too."
  }
 }
