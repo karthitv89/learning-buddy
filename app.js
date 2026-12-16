@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.24.0';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.25.0';
 /* ---------- Health logs: anonymous error reports so problems can be found and fixed (no names, no answers, no study data) ---------- */
 const HL={url:'https://gsszlmvuxmdpunyidgpk.supabase.co',key:'sb_publishable_64vuQTrtyEbzrjPMH5PYnw_NFJtLM8Y',q:[],seen:{},cr:[]};
 const DEV=(()=>{try{let d=localStorage.getItem('padippu.dev');if(!/^[a-z0-9]{10,24}$/.test(d||'')){d=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');localStorage.setItem('padippu.dev',d)}return d}catch(e){return 'nostorage00'}})();
@@ -1083,6 +1083,8 @@ Object.assign(W,{
  lgBest:['🏅 இதுவே உங்கள் சிறந்த வாரம்!','🏅 Your best week ever!'],
  lgUpNext:['🌱 இப்படியே தொடர்ந்தால், அடுத்த வாரம் வேகமாகப் படிப்பவர்களின் குழுவில் இருக்கலாம்.','🌱 Keep this up and next week you may join a faster group.'],
  lgUpNow:['🌱 இந்த வாரம் நீங்கள் வேகமான குழுவில் இருக்கிறீர்கள்!','🌱 This week you are in a faster group!'],
+ lvT:['உங்கள் தேர்வு பாதியில் நிற்கிறது','You have an unfinished test'],lvP:['{a}/{n} பதில் அளித்தீர்கள்','{a}/{n} answered'],lvLeft:[' · {m} நிமிடம் மீதம்',' · {m} min left'],
+ lvGo:['தொடர்ந்து எழுது','Continue'],lvDrop:['வேண்டாம், நீக்கு','No, discard it'],
  resumed:['✔ புதிய பதிப்பு. நீங்கள் விட்ட இடத்திலிருந்து தொடருங்கள்.','✔ Updated. Carry on where you left off.'],
  lgTd:['🌸 வட்டம்','🌸 Circles'],lgLead:['முதலிடம்! {n} புள்ளி முன்னிலை','You lead by {n} pulli'],lgLead0:['முதலிடம்! தொடருங்கள்','You lead! Keep going'],
  lgBehind:['{r}வது இடம் · {nm} – {n} புள்ளி முன்னால்','#{r} · {n} pulli behind {nm}'],lgLevel:['{r}வது இடம் · {nm}-உடன் சமம்','#{r} · level with {nm}'],
@@ -1474,6 +1476,31 @@ function snapLoad(){let o=null;try{o=JSON.parse(localStorage.getItem(SNAP)||'nul
  if(!o||!(Date.now()-o.at<30*60e3))return false;
  if(o.qz&&Array.isArray(o.qz.items)){qz=o.qz;if(o.left!=null)qz.end=Date.now()+o.left;if(/^#(test|play)$/.test(o.h)&&location.hash!==o.h)location.replace(o.h)}
  if(o.tm&&o.tm.end)tm=o.tm;return !!(o.qz||o.tm)}
+
+/* ---------- Unfinished test saved on every tap (v2.25.0): a refresh, a back press or a closed tab never loses a test.
+   Kept in st.live on the phone; signed-in users also send it to the cloud backup every 10 answers. On return the app
+   asks "Continue?" (24 h). The exam clock pauses while the app is closed: only the time left is saved. */
+const LIVEH=24*3600e3;let liveOwn=false,livePush=0;
+function liveTick(){try{
+ if(qz&&!qz.done&&!hf&&qz.items&&qz.items.length){liveOwn=true;
+  const a=qz.items.filter(x=>x.pick!=null).length;
+  st.live={at:Date.now(),h:location.hash||'#test',left:qz.mode==='ex'&&qz.end?Math.max(0,qz.end-Date.now()):null,qz};saveLocal();
+  if(C().uid&&a&&a%10===0&&a!==livePush){livePush=a;syncNow()}}
+ else if(liveOwn&&st.live){liveOwn=false;livePush=0;delete st.live;st.liveEnd=Date.now();saveLocal()}}catch(e){logIt('warn','live','save: '+(e&&e.message))}}
+addEventListener('pagehide',liveTick);document.addEventListener('visibilitychange',()=>{if(document.hidden)liveTick()});
+function liveOffer(){const v=st.live;if(!v||!v.qz||!Array.isArray(v.qz.items))return false;
+ if(!(Date.now()-v.at<LIVEH)){delete st.live;st.liveEnd=Date.now();saveLocal();return false}
+ const z=v.qz,a=z.items.filter(x=>x.pick!=null).length,m=v.left!=null?Math.ceil(v.left/60e3):null;
+ sheet(`<div class="scrim"></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="lvH"><div class="in"><div class="grab"></div>
+ <h3 id="lvH">📝 ${L('lvT')}</h3><p style="margin:6px 0 2px"><b>${esc(z.xname||(z.mode==='ex'?L('exN',{n:z.items.length,m:m||0}):L('practice')))}</b></p>
+ <p class="mute">${L('lvP',{a,n:z.items.length})}${m!=null?L('lvLeft',{m}):''}</p>
+ <button class="pri" id="lvGo" style="width:100%;margin-top:12px">${L('lvGo')}</button><button class="ghost" id="lvDrop" style="width:100%;margin-top:8px">${L('lvDrop')}</button></div></div>`);return true}
+function liveClick(id){
+ if(id==='lvGo'){const v=st.live;unsheet();if(!v)return true;qz=v.qz;if(v.left!=null)qz.end=Date.now()+v.left;liveOwn=true;
+  if(qz.items.some(x=>x.q&&isGS(x.q.id)))loadGS().then(()=>{gsApply();render()});
+  const h=/^#(test|play)$/.test(v.h)?v.h:'#test';if(location.hash!==h)location.hash=h;else render();scrollTo(0,0);return true}
+ if(id==='lvDrop'){unsheet();delete st.live;st.liveEnd=Date.now();saveLocal();render();return true}
+ return false}
 function applyUpd(){snapSave();reloading=true;if(upW)upW.postMessage('skip');else location.reload();setTimeout(()=>location.reload(),2500)}
 function whatsNew(){if(st.seenV===APPV)return;const first=!st.seenV;st.seenV=APPV;save();if(first)return;
  fetch('version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{if(v.notes)setTimeout(()=>toast('✨ '+(EN()?v.notes.en:v.notes.ta)),1200)}).catch(()=>{})}
@@ -1504,6 +1531,7 @@ function mergeData(a,b){const o=JSON.parse(JSON.stringify(a)),uniq=(x,y,k)=>{con
  o.srs=Object.assign({},b.srs||{},o.srs||{});o.mst=o.mst||{};for(const k in b.mst||{}){const x=o.mst[k]||[0,0],y=b.mst[k];o.mst[k]=[Math.max(x[0],y[0]),Math.max(x[1],y[1])]}o.reps=Object.assign({},b.reps||{},o.reps||{});o.ups=Object.assign({},b.ups||{},o.ups||{});o.tasks=Object.assign({},b.tasks||{},o.tasks||{});
  const newer=(o.mtime||0)>=(b.mtime||0)?o:b;   // settings/schedule/pledge: the most recently edited copy wins
  for(const k of ['settings','sched','pledge','commitAt','filt','first','obAt','wkSeen'])if(newer[k]!=null)o[k]=JSON.parse(JSON.stringify(newer[k]));
+ {const end=Math.max(o.liveEnd||0,b.liveEnd||0),lv=[o.live,b.live].filter(x=>x&&x.at>end).sort((x,y)=>y.at-x.at)[0];if(lv)o.live=lv;else delete o.live;if(end)o.liveEnd=end}
  o.mtime=Math.max(o.mtime||0,b.mtime||0);return o}
 const portable=()=>{const d=JSON.parse(JSON.stringify(st));delete d.cloud;return d};
 let syncing=false,syncT=0;
@@ -1988,7 +2016,7 @@ function render(){const r=(location.hash||'#today').slice(1),v=views[r]?r:'today
  document.documentElement.lang=en?'en':'ta';tsApply();document.title=L('app');
  document.querySelectorAll('nav a').forEach((a,i)=>{a.innerHTML=ic(NI[i],22)+'<span>'+L('nav')[i]+'</span>';a.toggleAttribute('aria-current',a.hash==='#'+v)});
  $('nav').style.display=qz&&!qz.done&&(v==='test'||v==='play')?'none':'';
- render.wk=winKey();$('app').innerHTML=winBar()+views[v]();if(hf)hfStatus();navGuard();
+ render.wk=winKey();$('app').innerHTML=winBar()+views[v]();if(hf)hfStatus();navGuard();liveTick();
  if(!(qz&&!qz.done)&&notify.q&&notify.q.length){const q=notify.q;notify.q=[];q.forEach(a=>notify(...a))}
  if(!(qz&&!qz.done)&&alertSheet.q){const a=alertSheet.q;alertSheet.q=null;setTimeout(()=>alertSheet(a),400)}}
 let qqT=0;document.addEventListener('input',e=>{if(e.target.id!=='qq')return;clearTimeout(qqT);const v=e.target.value;qqT=setTimeout(()=>{F.qq=v.trim();saveLocal();ensureStds(F.std).then(()=>{render();const el=$('qq');if(el){el.focus();const n=el.value.length;try{el.setSelectionRange(n,n)}catch(_){}}})},350)});
@@ -2025,6 +2053,7 @@ document.addEventListener('click',async e=>{
  if(d.wn){st.settings.wN=+d.wn;save();render();return}
  if(id==='w1'){t.water++;save();render();return toast(L('niceWater')+t.water+' / '+waterSlots().length)}
  if(id==='plOk'){st.pledge=$('pl').value.trim();st.commitAt=dk();save();unsheet();render();return toast(L('committed'))}
+ if((id==='lvGo'||id==='lvDrop')&&liveClick(id))return;
  if(/^c(Send|Back|Verify|Sync|Out|Later|Go)$/.test(id))return cloudClick(id);
  // updates
  if(id==='updNow')return applyUpd();
@@ -2100,7 +2129,8 @@ document.addEventListener('click',async e=>{
 /* ---------- Start ---------- */
 const resumed=snapLoad();
 save();render();if(tm)drawTimer(true);if(resumed)setTimeout(()=>toast(L('resumed')),400);
-if(!st.settings.ob)showOb();else if(!resumed)setTimeout(()=>missedReport(),900);
+if(resumed&&st.live)liveOwn=true;   // the update snapshot already restored this test
+if(!st.settings.ob)showOb();else if(!resumed&&!liveOffer())setTimeout(()=>missedReport(),900);
 whatsNew();setTimeout(()=>syncNow(),2000);setInterval(()=>{if(C().dirty)syncNow()},5*60e3);try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}   // ask the browser not to evict our data
 setTimeout(()=>fetchUps(),3000);setInterval(()=>fetchUps(),3*3600e3);
 mtJoinHash();lgHash();setTimeout(()=>mtLoad(),2500);setInterval(()=>mtLoad(),15*60e3);

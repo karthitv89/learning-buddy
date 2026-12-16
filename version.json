@@ -1,8 +1,8 @@
 {
- "v": "2.24.0",
- "sw": "padippu-v2.24.0",
+ "v": "2.25.0",
+ "sw": "padippu-v2.25.0",
  "notes": {
-  "ta": "புதிது: குரூப் 4 பொது அறிவு + திறனறிவு – 6 தேர்வுத்தாள்கள் (2016–2025), அலகு வாரியாகவும். தமிழ் / English மாற்றலாம்.",
-  "en": "New: Group 4 General Studies + aptitude – 6 papers (2016–2025), also by unit. Switch Tamil / English."
+  "ta": "தேர்வு நடுவில் page refresh ஆனாலும், தவறி back அழுத்தினாலும் உங்கள் பதில்கள் இனி போகாது – “தொடர்ந்து எழுது” அழுத்துங்க.",
+  "en": "A refresh or a back press in the middle of a test no longer loses your answers – tap “Continue”."
  }
 }
