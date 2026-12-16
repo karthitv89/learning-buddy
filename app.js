@@ -235,7 +235,7 @@ Object.assign(W,{
  rep:['⚠ பிழை சொல்லு','⚠ Report a mistake'],repT:['இந்தக் கேள்வியில் என்ன பிழை?','What is wrong with this question?'],
  repA:['விடை தவறு','The answer is wrong'],repQ:['கேள்வி தவறு / புரியல','The question is wrong / unclear'],repO:['விருப்பங்களில் பிழை (2 சரி / எழுத்துப் பிழை)','Problem in the options (two correct / typo)'],
  repNote:['சரியானது என்ன? (விருப்பப்பட்டா)','What is correct? (optional)'],repNotePh:['எ.கா.: பாடநூல் பக்கம் 12-ல் விடை “…”','e.g. Textbook page 12 says “…”'],
- repSend:['அனுப்பு','Send report'],repHow:['Report நேரடியா admin-க்குப் போகும் (எந்தக் கணக்கும் தேவையில்ல). சரிபார்த்து, அடுத்த update-ல் திருத்தப்படும்.','Your report goes straight to the admin (no account needed). It is checked and fixed in a coming update.'],
+ repSend:['அனுப்பு','Send report'],repNick:['உங்கள் பெயர் (விருப்பப்பட்டா)','Your name (optional)'],repNickPh:['admin நன்றி சொல்ல உதவும்','So the admin can thank you'],repHow:['Report நேரடியா admin-க்குப் போகும் (எந்தக் கணக்கும் தேவையில்ல). சரிபார்த்து, அடுத்த update-ல் திருத்தப்படும்.','Your report goes straight to the admin (no account needed). It is checked and fixed in a coming update.'],
  repThx:['நன்றி! உங்க report பதிவாச்சு.','Thanks! Your report is recorded.'],repDone:['✔ ஏற்கனவே report செய்தீங்க','✔ Already reported'],
  repCopy:['Internet இல்லையா? இந்த விவரத்தை நகலெடுத்து admin-க்கு அனுப்புங்க.','Offline? Copy these details and send them to the admin.'],copy:['நகலெடு','Copy'],copied:['நகலெடுத்தாச்சு','Copied']
 });
@@ -1598,22 +1598,23 @@ function mastery(){const keys=Object.keys(st.mst);if(!keys.length)return '';cons
 function shareApp(){const url=location.origin+location.pathname,text=L('shareAppText',{n:totalQ()||'7500+',u:url});
  if(navigator.share)navigator.share({title:L('app'),text}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener')}
 /* ---------- Report a wrong question → GitHub issue (admin fixes, scheduled task deploys) ---------- */
-const QBY=id=>(Q||[]).find(q=>q.id===id);
-function repText(q,kind,note){const L0=k=>W[k][0];return [`**${L0(kind)}** (${W[kind][1]})`,'',`- id: \`${q.id}\``,`- ${stdName(q.s)} · ${q.t}/${q.i} · ${q.l} · ${q.src}`,`- கேள்வி: ${q.q}`,`- விருப்பங்கள்: ${q.o.map((o,j)=>(j===q.a?'✅ ':'')+o).join(' | ')}`,`- App: v${APPV}`,'',`குறிப்பு / Note: ${note||'-'}`].join('\n')}
+const QBY=id=>{const b=/^gs-/.test(id)?(GS&&GS.q):/^tn-/.test(id)?(TN&&TN.q):Q;return (b||[]).find(q=>q.id===id)};
+function repText(q,kind,note){const L0=k=>W[k][0];return [`**${L0(kind)}** (${W[kind][1]})`,'',`- id: \`${q.id}\``,q.s!=null?`- ${stdName(q.s)} · ${q.t}/${q.i} · ${q.l} · ${q.src}`:`- ${q.p||''}`,`- கேள்வி: ${q.q}`,`- விருப்பங்கள்: ${q.o.map((o,j)=>(j===q.a?'✅ ':'')+o).join(' | ')}`,`- App: v${APPV}`,'',`குறிப்பு / Note: ${note||'-'}`].join('\n')}
 function repSheet(id){const q=QBY(id);if(!q)return;st.reps=st.reps||{};
  sheet(`<div class="scrim" data-close="1"></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="rpT"><div class="in"><div class="grab"></div><h2 id="rpT" style="margin-bottom:8px">${L('repT')}</h2>
  <p class="mute sm" style="margin-bottom:12px">${esc(q.q)}</p>
  <div class="stack" role="radiogroup">${['repA','repQ','repO'].map((k,i)=>`<label class="opt" style="grid-template-columns:28px minmax(0,1fr);min-height:52px;margin:0"><input type="radio" name="rk" value="${k}" ${i?'':'checked'}><span>${L(k)}</span></label>`).join('')}</div>
  <label class="label" for="rN" style="display:block;margin-top:14px">${L('repNote')}</label><input id="rN" placeholder="${esc(L('repNotePh'))}" maxlength="300">
+ <label class="label" for="rNk" style="display:block;margin-top:12px">${L('repNick')}</label><input id="rNk" placeholder="${esc(L('repNickPh'))}" maxlength="40" value="${esc(st.repNick||'')}">
  <button class="pri" id="rSend" data-rid="${q.id}" style="width:100%;margin-top:14px">${L('repSend')}</button>
  <p class="mute sm" style="margin-top:10px">${L('repHow')}</p>
  <p class="mute sm" style="margin-top:10px">${L('repCopy')} <button class="ghost" id="rCopy" data-rid="${q.id}" style="min-height:36px;padding:4px 10px;font-size:14px;color:var(--brand)">${L('copy')}</button></p></div></div>`)}
-async function sendRep(id,copyOnly){const q=QBY(id);if(!q)return;const kind=(document.querySelector('input[name=rk]:checked')||{}).value||'repA',note=$('rN').value.trim().slice(0,300),body=repText(q,kind,note);
+async function sendRep(id,copyOnly){const q=QBY(id);if(!q)return;const kind=(document.querySelector('input[name=rk]:checked')||{}).value||'repA',note=$('rN').value.trim().slice(0,300),nick=(($('rNk')||{}).value||'').trim().slice(0,40),body=repText(q,kind,note)+(nick?`\nபெயர் / Name: ${nick}`:'');
  if(copyOnly){navigator.clipboard?.writeText(body).then(()=>toast(L('copied'))).catch(()=>toast(body.slice(0,80)));return}
  if(!cloudOn()||!navigator.onLine)return toast(L('repCopy'));const b=$('rSend');if(b)b.disabled=true;
- try{const signed=!!C().uid;const row=await sbFetch('/rest/v1/lb_reports',{method:'POST',headers:{Prefer:signed?'return=representation':'return=minimal'},body:JSON.stringify({qid:q.id,kind,note,app_v:APPV})},signed);
+ try{const signed=!!C().uid;const row=await sbFetch('/rest/v1/lb_reports',{method:'POST',headers:{Prefer:signed?'return=representation':'return=minimal'},body:JSON.stringify(Object.assign({qid:q.id,kind,note,app_v:APPV},nick?{nick}:{}))},signed);
   const r=Array.isArray(row)?row[0]:null;if(r&&r.id){st.ups=st.ups||{};st.ups['r'+r.id]={k:'rep',id:r.id,t:`${q.id} · ${L(kind)}`,s:'wait',r:'',at:Date.now()}}
-  st.reps[q.id]=dk();save();unsheet();toast(L('repThx'))}
+  st.reps[q.id]=dk();if(nick)st.repNick=nick;else delete st.repNick;save();unsheet();toast(L('repThx'))}
  catch(e){if(b)b.disabled=false;toast(L('cloudFail')+' '+e.message)}}
 
 /* ---------- Schedule (tap a time to change it) ---------- */
