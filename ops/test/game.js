@@ -15,7 +15,7 @@ async function answer(right){const t=(await p.textContent('.qs')).trim(),q=byQ[t
  const opts=await p.$$eval('[data-o]',e=>e.map(x=>x.querySelectorAll('span')[1].textContent));const good=opts.indexOf(q.o[q.a]);
  await p.click(`[data-o="${right?good:(good+1)%4}"]`);await p.waitForSelector('.fb');const fin=await p.$('.fb #fin');await p.click(fin?'.fb #fin':'.fb #nx');await p.waitForTimeout(120)}
 async function round(plan){for(let k=0;;k++){if(await p.$('.gmres'))return;await answer(plan[k]!==false)}}
-await p.goto(U+'/#play');await p.waitForSelector('.kol');await clean();
+await p.goto(U+'/#play');await p.waitForSelector('.kol');await p.waitForTimeout(1200);await clean();   // the missed-report sheet opens ~0.9 s after start
 ok((await p.$$('#nav a')).length===5&&/ஆட்டம்/.test(await p.textContent('#nav')),'5th tab "ஆட்டம்" in the tab bar');
 ok(!!(await p.$('[data-gmg="60"]')),'first visit asks for a daily goal');
 await p.click('[data-gmg="60"]');await p.waitForTimeout(200);ok((await G()).goal===60,'goal 60 saved');
