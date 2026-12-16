@@ -1,8 +1,8 @@
 {
- "v": "2.26.0",
- "sw": "padippu-v2.26.0",
+ "v": "2.27.0",
+ "sw": "padippu-v2.27.0",
  "notes": {
-  "ta": "விளையாட்டு tab-இல் புதிய “பொது அறிவு” கோலங்கள் – தமிழ் | பொது அறிவு என்று மாற்றி, GS தலைப்புகளிலும் புள்ளிகள் சேருங்க.",
-  "en": "New General Studies kolams in Play – switch Tamil | General Studies and earn pulli from GS topics too."
+  "ta": "புதிய பொது அறிவு கோலங்கள் (விளையாட்டு tab). கேள்வி தவறு என்று சொல்லும்போது உங்கள் பெயரையும் சேர்க்கலாம்; TNPSC, பொது அறிவு கேள்விகளையும் இனி report செய்யலாம்.",
+  "en": "New General Studies kolams in Play. Reports can now carry your name (optional), and TNPSC and GS questions can be reported too."
  }
 }
