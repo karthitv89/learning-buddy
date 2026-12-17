@@ -142,3 +142,4 @@ If a run stops early (usage limit, crash), the next run, 5 hours later, picks up
 - 2026-12-17: v2.28.2 – owner ran the weekly GS job for the 3 papers it found: g1-2021 added (195/200 read, 163 kept; keys spot-checked). g2-2022 and g2-2015 marked skip in ops/papers/new_papers.json – TNPSC links only their General Tamil booklets (no GS part). Reader/import skip papers with "skip". gs.json 1614 paper Q from 13 papers.
 - 2026-12-17 10:34: scheduled run – Supabase ping OK; faster first load still held for token budget. Nothing released.
 - 2026-12-17 15:34: scheduled run – Supabase ping OK; faster first load still held for token budget. Nothing released.
+- 2026-12-17 20:34: scheduled run – Supabase ping OK; faster first load still held for token budget. The 18:10 question-report check did not run (database approval left unanswered). Nothing released.
