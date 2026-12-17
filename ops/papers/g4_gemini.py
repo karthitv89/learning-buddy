@@ -199,7 +199,7 @@ def run(p):
 
 if __name__ == '__main__':
     only = sys.argv[sys.argv.index('--paper') + 1] if '--paper' in sys.argv else None
-    ps = [p for p in CFG['papers'] if not only or p['id'] == only]
+    ps = [p for p in CFG['papers'] if (not only or p['id'] == only) and not p.get('skip')]
     if not ps:
         sys.exit('No such paper. Choose from: ' + ', '.join(p['id'] for p in CFG['papers']))
     for p in ps:

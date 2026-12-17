@@ -1,0 +1,94 @@
+{
+ "note": "Papers found by ops/weekly/gs_weekly.py (final key published). Answers only from the FINAL key.",
+ "exam": "Group 1 / 2 / 4 preliminary",
+ "base": "https://www.tnpsc.gov.in/",
+ "units": [
+  {
+   "id": "gs.u1",
+   "nm": [
+    "பொது அறிவியல்",
+    "General Science"
+   ]
+  },
+  {
+   "id": "gs.u2",
+   "nm": [
+    "புவியியல்",
+    "Geography"
+   ]
+  },
+  {
+   "id": "gs.u3",
+   "nm": [
+    "இந்திய வரலாறு, பண்பாடு, தேசிய இயக்கம்",
+    "History, Culture of India & National Movement"
+   ]
+  },
+  {
+   "id": "gs.u4",
+   "nm": [
+    "இந்திய அரசியலமைப்பு",
+    "Indian Polity"
+   ]
+  },
+  {
+   "id": "gs.u5",
+   "nm": [
+    "இந்தியப் பொருளாதாரம், தமிழ்நாட்டில் வளர்ச்சி நிர்வாகம்",
+    "Indian Economy & Development Administration in TN"
+   ]
+  },
+  {
+   "id": "gs.u6",
+   "nm": [
+    "தமிழ்நாட்டின் வரலாறு, பண்பாடு, மரபு, சமூக-அரசியல் இயக்கங்கள்",
+    "History, Culture, Heritage & Movements of Tamil Nadu"
+   ]
+  },
+  {
+   "id": "apt.u1",
+   "nm": [
+    "திறனறிவு (கணக்கு)",
+    "Aptitude"
+   ]
+  },
+  {
+   "id": "apt.u2",
+   "nm": [
+    "காரணவியல்",
+    "Reasoning"
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "g2-2022",
+   "date": "2022-05-21",
+   "paper": "Tentative/Document/General%20Tamil%20-%20CCS2T%20-%202022%20answer%20key_opt.pdf",
+   "key": "Document/Answerkeyfinalresult/GROUP_II_032022_PRELIMS_FIN_KEY.pdf",
+   "from": 1,
+   "to": 200,
+   "syl": "new",
+   "skip": "TNPSC links only the General Tamil booklet for this exam (no GS part)"
+  },
+  {
+   "id": "g1-2021",
+   "date": "2021-01-07",
+   "paper": "Tentative/Document/07_01_2021_G1P-GS.pdf",
+   "key": "Document/Answerkeyfinalresult/01_2020_GR_I_FINANS_KEY.pdf",
+   "from": 1,
+   "to": 200,
+   "syl": "new"
+  },
+  {
+   "id": "g2-2015",
+   "date": "2015-07-26",
+   "paper": "Tentative/Document/26_07_2015_general_tamil.pdf",
+   "key": "Document/Answerkeyfinalresult/g2_prelims_finanskeys_2k15.pdf",
+   "from": 1,
+   "to": 200,
+   "syl": "new",
+   "skip": "TNPSC links only the General Tamil booklet for this exam (no GS part)"
+  }
+ ]
+}

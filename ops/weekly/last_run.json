@@ -1,22 +1,21 @@
 {
- "at": "2026-12-17 04:20 UTC",
- "papers": [],
- "practice": {
-  "tb": 0,
-  "ca": 8,
-  "web": 0
- },
- "dropped": {
-  "invalid": 1,
-  "quote-not-in-page": 0,
-  "check-failed": 1,
-  "not-exam-worthy": 7
- },
- "notes": [],
+ "at": "2026-12-17 07:58 UTC",
+ "papers": [
+  "g2-2022",
+  "g1-2021",
+  "g2-2015"
+ ],
+ "practice": {},
+ "dropped": {},
+ "notes": [
+  "g2-2022:   ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/urllib/request.py\", line 1334, in do_open\n    raise URLError(err)\nurllib.error.URLError: <urlopen error [Errno 104] Connection reset by peer>",
+  "g1-2021: done: 195 questions read; could not read [16, 17, 18, 19, 20]",
+  "g2-2015: 3: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}"
+ ],
  "import": [
-  "topics: g1.phy=33 g1.che=29 g1.bio=50 g2.ind=52 g3.anc=48 g3.mod=59 g3.cul=32 g4.con=49 g4.gov=71 g5.eco=125 g5.tn=40 g6.his=84 g6.cul=61 a1.pct=61 a1.num=71 a1.mes=40 a2.rea=43 | no topic: 0",
-  "948 questions from 10 papers; dropped {'X': 55, 'fig': 6, 'bad': 34}",
-  "gs.u1=112 gs.u2=52 gs.u3=139 gs.u4=120 gs.u5=165 gs.u6=145 apt.u1=172 apt.u2=43",
+  "topics: g1.phy=61 g1.che=53 g1.bio=94 g2.ind=100 g3.anc=80 g3.mod=132 g3.cul=37 g4.con=87 g4.gov=119 g5.eco=206 g5.tn=74 g6.his=122 g6.cul=92 a1.pct=99 a1.num=122 a1.mes=79 a2.rea=57 | no topic: 0",
+  "1614 questions from 13 papers; dropped {'X': 95, 'fig': 6, 'bad': 83}",
+  "gs.u1=208 gs.u2=100 gs.u3=249 gs.u4=206 gs.u5=280 gs.u6=214 apt.u1=300 apt.u2=57",
   "wrote questions/gs.json"
  ]
 }

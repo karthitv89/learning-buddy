@@ -30,6 +30,8 @@ has_list = lambda t: bool(re.search(r'(^|\s)1[\.\)]\s*\S', t) and re.search(r'(^
 def main():
     papers, qs, drop = [], [], {'X': 0, 'fig': 0, 'bad': 0}
     for p in sorted(CFG['papers'], key=lambda p: p['date'], reverse=True):
+        if p.get('skip'):
+            continue                       # e.g. only the language booklet is published
         f = os.path.join(R, 'out', p['id'] + '.json')
         if not os.path.exists(f):
             print('missing', f); continue
