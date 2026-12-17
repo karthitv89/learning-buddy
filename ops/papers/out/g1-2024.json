@@ -1,0 +1,4898 @@
+{
+ "paper": "g1-2024",
+ "model": "gemini-3.5-flash-lite",
+ "key": {
+  "1": "D",
+  "2": "B",
+  "3": "C",
+  "4": "B",
+  "5": "X",
+  "6": "C",
+  "7": "B",
+  "8": "A",
+  "9": "D",
+  "10": "D",
+  "11": "X",
+  "12": "A",
+  "13": "A",
+  "14": "D",
+  "15": "X",
+  "16": "C",
+  "17": "B",
+  "18": "A",
+  "19": "B",
+  "20": "B",
+  "21": "B",
+  "22": "A",
+  "23": "A",
+  "24": "X",
+  "25": "B",
+  "26": "C",
+  "27": "D",
+  "28": "C",
+  "29": "B",
+  "30": "B",
+  "31": "A",
+  "32": "X",
+  "33": "C",
+  "34": "D",
+  "35": "D",
+  "36": "A",
+  "37": "D",
+  "38": "A",
+  "39": "B",
+  "40": "C",
+  "41": "B",
+  "42": "C",
+  "43": "B",
+  "44": "D",
+  "45": "A",
+  "46": "D",
+  "47": "C",
+  "48": "A",
+  "49": "C",
+  "50": "C",
+  "51": "A",
+  "52": "B",
+  "53": "D",
+  "54": "B",
+  "55": "B",
+  "56": "B",
+  "57": "D",
+  "58": "D",
+  "59": "D",
+  "60": "X",
+  "61": "B",
+  "62": "D",
+  "63": "A",
+  "64": "D",
+  "65": "A",
+  "66": "C",
+  "67": "A",
+  "68": "A",
+  "69": "A",
+  "70": "A",
+  "71": "D",
+  "72": "C",
+  "73": "B",
+  "74": "A",
+  "75": "A",
+  "76": "C",
+  "77": "C",
+  "78": "A",
+  "79": "B",
+  "80": "C",
+  "81": "A",
+  "82": "B",
+  "83": "A",
+  "84": "D",
+  "85": "C",
+  "86": "A",
+  "87": "A",
+  "88": "B",
+  "89": "X",
+  "90": "C",
+  "91": "C",
+  "92": "A",
+  "93": "B",
+  "94": "A",
+  "95": "D",
+  "96": "C",
+  "97": "C",
+  "98": "D",
+  "99": "C",
+  "100": "B",
+  "101": "A",
+  "102": "D",
+  "103": "B",
+  "104": "C",
+  "105": "D",
+  "106": "B",
+  "107": "B",
+  "108": "A",
+  "109": "D",
+  "110": "C",
+  "111": "D",
+  "112": "C",
+  "113": "D",
+  "114": "A",
+  "115": "B",
+  "116": "B",
+  "117": "B",
+  "118": "B",
+  "119": "C",
+  "120": "B",
+  "121": "D",
+  "122": "C",
+  "123": "A",
+  "124": "X",
+  "125": "B",
+  "126": "D",
+  "127": "A",
+  "128": "B",
+  "129": "B",
+  "130": "C",
+  "131": "C",
+  "132": "B",
+  "133": "X",
+  "134": "C",
+  "135": "A",
+  "136": "C",
+  "137": "D",
+  "138": "C",
+  "139": "C",
+  "140": "A",
+  "141": "D",
+  "142": "A",
+  "143": "B",
+  "144": "C",
+  "145": "A",
+  "146": "C",
+  "147": "A",
+  "148": "B",
+  "149": "B",
+  "150": "B",
+  "151": "B",
+  "152": "D",
+  "153": "D",
+  "154": "C",
+  "155": "D",
+  "156": "C",
+  "157": "D",
+  "158": "C",
+  "159": "B",
+  "160": "A",
+  "161": "A",
+  "162": "A",
+  "163": "A",
+  "164": "A",
+  "165": "C",
+  "166": "A",
+  "167": "A",
+  "168": "D",
+  "169": "A",
+  "170": "D",
+  "171": "X",
+  "172": "A",
+  "173": "A",
+  "174": "B",
+  "175": "C",
+  "176": "B",
+  "177": "C",
+  "178": "B",
+  "179": "C",
+  "180": "A",
+  "181": "D",
+  "182": "B",
+  "183": "C",
+  "184": "A",
+  "185": "C",
+  "186": "C",
+  "187": "D",
+  "188": "D",
+  "189": "A",
+  "190": "X",
+  "191": "C",
+  "192": "A",
+  "193": "D",
+  "194": "A",
+  "195": "D",
+  "196": "B",
+  "197": "B",
+  "198": "A",
+  "199": "C",
+  "200": "C"
+ },
+ "q": {
+  "1": {
+   "n": 1,
+   "en": "Reason and Assertion type :\nAssertion [A] : C.N. Annadurai organised small labour unions.\nReason [R] : Labour welfare is related to time and place.",
+   "ta": "காரணம் மற்றும் வலிவூத்துதல் :\nவலிவூத்துதல் [A] : C.N. அண்ணாதுரை சிறு தொழிற்சங்கங்களை அமைக்க ஏற்பாடு செய்தார்.\nகாரணம் [R] : தொழிலாளர் நலன் என்பது நேரம் மற்றும் இடத்துடன் தொடர்புடையது.",
+   "o": [
+    {
+     "en": "[A] is true but [R] is false",
+     "ta": "[A] சரி, ஆனால் [R] தவறு"
+    },
+    {
+     "en": "Both [A] and [R] are true; and [R] is the correct explanation of [A]",
+     "ta": "[A] ம் [R] ம் சரி; மற்றும் [R] என்பது [A] க்கு சரியான விளக்கம்"
+    },
+    {
+     "en": "[A] is false, [R] is true",
+     "ta": "[A] தவறு [R] சரி"
+    },
+    {
+     "en": "Both [A] and [R] are true, but [R] is not the correct explanation of [A]",
+     "ta": "[A] ம் [R] ம் சரி ஆனால் [R] என்பது [A] க்கு சரியான விளக்கம் அல்ல"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "2": {
+   "n": 2,
+   "en": "Choose the right matches among the following :\n(1) Madurai Gandhi - N.M. Subburaman\n(2) Thatchina Gandhi - Rajaji\n(3) Vidyalaya Iyya - Kamaraj\n(4) Father of Tamilnadu Library Movement - A. Ramasamy",
+   "ta": "பின்வருவனவற்றுள் சரியான பொருத்தத்தை தேர்ந்தெடு\n(1) மதுரை காந்தி - N.M. சுப்புராமன்\n(2) தட்சிணா காந்தி - இராஜாஜி\n(3) வித்யாலயா அய்யா - காமராஜ்\n(4) தமிழ்நாடு நூலக இயக்கத்தின் தந்தை - A. ராமசாமி",
+   "o": [
+    {
+     "en": "(1) and (3) are correct",
+     "ta": "(1) ம் (3) ம் சரி"
+    },
+    {
+     "en": "(1) and (2) are correct",
+     "ta": "(1) ம் (2) ம் சரி"
+    },
+    {
+     "en": "(2) and (3) are correct",
+     "ta": "(2) ம் (3) ம் சரி"
+    },
+    {
+     "en": "(3) and (4) are correct",
+     "ta": "(3) ம் (4) ம் சரி"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "3": {
+   "n": 3,
+   "en": "Rao Bahadur Sir A.T. Pannirselvam was a ____________ leader, who previously served in the Governor Erskine's Executive council.",
+   "ta": "ராவ் பகதூர் சர் அ.த. பன்னீர்செல்வம் ____________ தலைவராக இருந்தார், இதற்கு முன்பு ஆளுநர் எர்ஸ்கினின் நிர்வாக குழுவில் பணியாற்றினார்.",
+   "o": [
+    {
+     "en": "Swarajya Party",
+     "ta": "சுயராஜ்யக் கட்சி"
+    },
+    {
+     "en": "Congress Party",
+     "ta": "காங்கிரஸ் கட்சி"
+    },
+    {
+     "en": "Justice Party",
+     "ta": "நீதிக் கட்சி"
+    },
+    {
+     "en": "Samajwadi Party",
+     "ta": "சமாஜ்வாதி கட்சி"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "4": {
+   "n": 4,
+   "en": "In accordance with the recommendation of the 15th Finance Commission, states will be allowed a fiscal deficit of 4.0% of GSDP of which 0.5% will be tied to reform the following sector.",
+   "ta": "15வது நிதி குழுவின் பரிந்துரைகளின்படி, மாநிலங்களுக்கு GSDP-ல் 4.0% நிதிப்பற்றாக்குறை அனுமதிக்கப்படும், அதில் 0.5% பின்வரும் துறையைச் சீர்திருத்துவதற்கு இணைக்கப்படும்..",
+   "o": [
+    {
+     "en": "Agriculture reform",
+     "ta": "விவசாயத் துறை"
+    },
+    {
+     "en": "Power sector reform",
+     "ta": "எரிசக்தி துறை"
+    },
+    {
+     "en": "Industrial sector reform",
+     "ta": "தொழில் துறை"
+    },
+    {
+     "en": "Service sector reform",
+     "ta": "சேவை துறை"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "5": {
+   "n": 5,
+   "en": "Which of the following statements are true about Temple Entry Movement?\n(i) The British Government in the Madras Presidency passed an Act on November 1 of 1817\n(ii) It supported the identical powers of Temple Management\n(iii) It was the model of the Bengal Act No. XIX of 1810",
+   "ta": "கீழ்காணவற்றுள் ஆலய நுழைவுப் போராட்டத்தினைப் பற்றிய உண்மையான கூற்றினை கூறு :\n(i) நவம்பர் 1, 1817 ல் பிரிட்டிஷ் அரசு மெட்ராஸ் பிரசிடென்சியில் ஒரு சட்டத்தை நிறைவேற்றியது\n(ii) இது கோவில் நிர்வாகத்தின் ஒரே மாதிரியான அதிகாரங்களை ஆதரிக்கிறது\n(iii) இது வங்காளச் சட்டம் நம்பர் XIX, 1810 ல் உள்ள மாதிரியாக இருக்கிறது.",
+   "o": [
+    {
+     "en": "(ii) and (iii) only",
+     "ta": "(ii) மற்றும் (iii) மட்டும்"
+    },
+    {
+     "en": "(i) and (ii) only",
+     "ta": "(i) மற்றும் (ii) மட்டும்"
+    },
+    {
+     "en": "(i) and (iii) only",
+     "ta": "(i) மற்றும் (iii) மட்டும்"
+    },
+    {
+     "en": "(iii) only",
+     "ta": "(iii) மட்டும்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "6": {
+   "n": 6,
+   "en": "Which book guided the Poligar confederacy against British which had a maxim\n\"Pretend submission and Procrastinate surrender before the formidable enemy\"?",
+   "ta": "\"வலிமையான எதிரியின் முன் அடிணிதலின் பாசாங்கும் சரணடைதலின் ஒத்திவைப்பு\" என்ற பழமொழியின்படி ஆங்கிலேயருக்கு எதிரான பாளையக்காரர் கூட்டமைப்புக்கு வழிகாட்டிய நூல்",
+   "o": [
+    {
+     "en": "Mahabharatam",
+     "ta": "மகாபாரதம்"
+    },
+    {
+     "en": "Ramayanam",
+     "ta": "இராமாயணம்"
+    },
+    {
+     "en": "Panchathantram",
+     "ta": "பஞ்சதந்திரம்"
+    },
+    {
+     "en": "Silappathikaram",
+     "ta": "சிலப்பதிகாரம்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "7": {
+   "n": 7,
+   "en": "Arrange the following events in the chronological order\n(1) Bharatha Matha Society\n(2) Madras Mahajana Sabha\n(3) Home Rule League\n(4) Madras Dravidian Association",
+   "ta": "கீழ்கண்டவற்றை கால வரிசைப்படுத்துக :\n(1) பாரத மாதா சங்கம்\n(2) சென்னை மகாஜன சபை\n(3) ஹோம் ரூல் இயக்கம்\n(4) மட்ராஸ் திராவிட சங்கம்",
+   "o": [
+    {
+     "en": "(3), (4), (2), (1)",
+     "ta": "(3), (4), (2), (1)"
+    },
+    {
+     "en": "(2), (1), (4), (3)",
+     "ta": "(2), (1), (4), (3)"
+    },
+    {
+     "en": "(1), (2), (3), (4)",
+     "ta": "(1), (2), (3), (4)"
+    },
+    {
+     "en": "(4), (3), (2), (1)",
+     "ta": "(4), (3), (2), (1)"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "8": {
+   "n": 8,
+   "en": "According to Valluvar, what is Venmai (Stupidity)?",
+   "ta": "வெண்மை எனப்படுவது யாதென வள்ளுவர் கூறுகிறார்?",
+   "o": [
+    {
+     "en": "Arrogance that cries, \"Behold we claim that glory of wise\"",
+     "ta": "தாம் அறிவொளி படைத்தவர்கள் என்று நினைக்கும் செருக்கு"
+    },
+    {
+     "en": "The fools would conceal nakedness",
+     "ta": "உடம்பை ஆடையால் மறைப்பது போல குற்றங்களை மறைத்தல்"
+    },
+    {
+     "en": "Fools think what they know is knowledge serene and pretend",
+     "ta": "‘கண்டதே காட்சி’, ‘கொண்டதே கொள்கை’ என்று நடப்பது"
+    },
+    {
+     "en": "The shallow who are lazy to listen to wise counsel",
+     "ta": "மறை நூல்கள் கூறும் அறிவுரையை ஏற்காதிருத்தல்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "9": {
+   "n": 9,
+   "en": "What are the things \"Being with Kings, Discerning unspoken thoughts, knowing the audience\", stated in these Chapters by Thiruvalluvar?\n(1) About Minister's behaviour\n(2) Minister's advised to King\n(3) How a king should treat another King\n(4) Related Psychology Ideas",
+   "ta": "\"மன்னரைச் சேர்ந்தொழுகுதல், குறிப்பறிதல், அவையறிதல்\" ஆகிய அதிகாரங்களில் வள்ளுவர் உணர்த்துவன யாவை?\n(1) அமைச்சரின் நடத்தை பற்றியது\n(2) அமைச்சர் மன்னனுக்கு ஆலோசனை வழங்குவது\n(3) மன்னன் பிற மன்னர்களோடு நடந்து கொள்ள வேண்டிய முறை பற்றியது\n(4) உளவியல் கருத்துக்கள் நிறைந்தது",
+   "o": [
+    {
+     "en": "(1) and (3) only",
+     "ta": "(1) மற்றும் (3) மட்டும்"
+    },
+    {
+     "en": "(2) and (4) only",
+     "ta": "(2) மற்றும் (4) மட்டும்"
+    },
+    {
+     "en": "(3) only",
+     "ta": "(3) மட்டும்"
+    },
+    {
+     "en": "(1), (2) and (4) only",
+     "ta": "(1), (2) மற்றும் (4) மட்டும்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "10": {
+   "n": 10,
+   "en": "Makkale Polvar 'Kayavar' Avaranna\nOppaari yaanganta thil :\n- In this verse who is mentioned as Kayavar?",
+   "ta": "மக்களே போல்வர் 'கயவர்' அவரன்ன\nஒப்பாரி யாங்கண்ட தில்\n- என்ற குறளில் 'கயவர்' என யாரைக் குறிப்பிடுகின்றார்?",
+   "o": [
+    {
+     "en": "Irresponsible persons",
+     "ta": "பொறுப்பில்லாதவர்கள்"
+    },
+    {
+     "en": "Individual peoples",
+     "ta": "விருப்பம்போல் நடப்பவர்கள்"
+    },
+    {
+     "en": "Aimless peoples",
+     "ta": "நெறியற்று வாழ்பவர்கள்"
+    },
+    {
+     "en": "All of these",
+     "ta": "இவை மூன்றும்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "11": {
+   "n": 11,
+   "en": "According to Valluvar instruction, 'The person who follows an ascetic life', what should be done to avoid contempt?",
+   "ta": "‘துறவிகளுக்கு இகழ்ச்சி வராமல் இருக்க’ அவர்கள் என்ன ஒழுக்கம் மேற்கொள்ள வேண்டும் என்று வள்ளுவர் கூறுகிறார்?",
+   "o": [
+    {
+     "en": "Non stealing",
+     "ta": "கள்ளாமை"
+    },
+    {
+     "en": "Non killing",
+     "ta": "கொல்லாமை"
+    },
+    {
+     "en": "Non angry",
+     "ta": "கோபம் கொள்ளாமை"
+    },
+    {
+     "en": "Non desire",
+     "ta": "ஆசைப்படாமை"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "12": {
+   "n": 12,
+   "en": "To whom wealth compared to the full water of city tank?",
+   "ta": "யாருடைய செல்வத்தை வள்ளுவர் நீர் நிறைந்த ஊருணியோடு ஒப்பிடுகிறார்?",
+   "o": [
+    {
+     "en": "Man of eminent knowledge",
+     "ta": "பேறிவாளன்"
+    },
+    {
+     "en": "Evil friends",
+     "ta": "தீ நட்பு"
+    },
+    {
+     "en": "Gambling",
+     "ta": "சூது"
+    },
+    {
+     "en": "Baseness",
+     "ta": "கயவர்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "13": {
+   "n": 13,
+   "en": "Who is the author of the Novel \"Kaagetha Sangiligal\"?",
+   "ta": "\"காகிதச் சங்கிலிகள்\" என்ற புதினத்தின் ஆசிரியர் யார்?",
+   "o": [
+    {
+     "en": "Sujatha Rangarajan",
+     "ta": "சுஜாதா రంగరాజన్"
+    },
+    {
+     "en": "Vaali",
+     "ta": "வாலி"
+    },
+    {
+     "en": "Jayagandan",
+     "ta": "ஜெயகாந்தன்"
+    },
+    {
+     "en": "Pudumaipithan",
+     "ta": "புதுமைப்பித்தன்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "14": {
+   "n": 14,
+   "en": "Match the authors with their magazines :\nAuthor | Magazine\n(a) Jeyakanthan | 1. Thendral\n(b) Na. Parthasarathy | 2. Annam Vidu Thoothu\n(c) Kannadasan | 3. Gnanaratham\n(d) Meera | 4. Deepam",
+   "ta": "ஆசிரியர்களை அவர்களது இதழ்களுடன் பொருத்துக :\nஆசிரியர் | இதழ்கள்\n(a) ஜெயகாந்தன் | 1. தென்றல்\n(b) நா. பார்த்தசாரதி | 2. அன்னம் விடு தூது\n(c) கண்ணதாசன் | 3. ஞானரதம்\n(d) மீரா | 4. தீபம்",
+   "o": [
+    {
+     "en": "(a) 2, (b) 1, (c) 3, (d) 4",
+     "ta": "(a) 2, (b) 1, (c) 3, (d) 4"
+    },
+    {
+     "en": "(a) 4, (b) 3, (c) 2, (d) 1",
+     "ta": "(a) 4, (b) 3, (c) 2, (d) 1"
+    },
+    {
+     "en": "(a) 1, (b) 2, (c) 4, (d) 3",
+     "ta": "(a) 1, (b) 2, (c) 4, (d) 3"
+    },
+    {
+     "en": "(a) 3, (b) 4, (c) 1, (d) 2",
+     "ta": "(a) 3, (b) 4, (c) 1, (d) 2"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "15": {
+   "n": 15,
+   "en": "Which work refers to the war at 'Kazhumalam'?",
+   "ta": "‘கழுமலம்’ என்ற இடத்து போர் நிகழ்வை கூறுவது",
+   "o": [
+    {
+     "en": "Kurunthogai",
+     "ta": "குறுந்தொகை"
+    },
+    {
+     "en": "Agananooru",
+     "ta": "அகநானூறு"
+    },
+    {
+     "en": "Natrinai",
+     "ta": "நற்றிணை"
+    },
+    {
+     "en": "Paripadal",
+     "ta": "பரிபாடல்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "16": {
+   "n": 16,
+   "en": "Malaiyulae pirapinum malaiku\navaitham en seiyum\n- In which book does these lines occur?",
+   "ta": "“மலையுளே பிறப்பினும் மலைக்கு\nஅவைதாம் என் செய்யும்”\n- என்ற பாடல் வரிகள் இடம் பெற்ற நூல் எது?",
+   "o": [
+    {
+     "en": "Kurunthogai",
+     "ta": "குறுந்தொகை"
+    },
+    {
+     "en": "Agananooru",
+     "ta": "அகநானூறு"
+    },
+    {
+     "en": "Kalithogai",
+     "ta": "கலித்தொகை"
+    },
+    {
+     "en": "Natrinai",
+     "ta": "நற்றிணை"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "17": {
+   "n": 17,
+   "en": "Who was the first accused in the Ashe murder case?",
+   "ta": "ஆஷ் கொலை வழக்கில் முதல் குற்றவாளி யார்?",
+   "o": [
+    {
+     "en": "Sankara Krishnan",
+     "ta": "சங்கர கிருஷ்ணன்"
+    },
+    {
+     "en": "Nilakanda Brahmachari",
+     "ta": "நீலகண்ட பிரம்மச்சாரி"
+    },
+    {
+     "en": "Madasami",
+     "ta": "மாடசாமி"
+    },
+    {
+     "en": "Vanchinathan",
+     "ta": "வாஞ்சிநாதன்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "18": {
+   "n": 18,
+   "en": "Which place was the most important learning center of the Jain Scholars?",
+   "ta": "பின்வருவனவற்றுள் சமண அறிஞர்களின் முக்கிய கற்றல் மையமாக இருந்த இடம் எது?",
+   "o": [
+    {
+     "en": "Madurai",
+     "ta": "மதுரை"
+    },
+    {
+     "en": "Trichy",
+     "ta": "திருச்சி"
+    },
+    {
+     "en": "Tanjore",
+     "ta": "தஞ்சாவூர்"
+    },
+    {
+     "en": "Thiruvalangadu",
+     "ta": "திருவாலங்காடு"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "19": {
+   "n": 19,
+   "en": "Match the following Titles of the Kings:\n(a) Pandiyar | 1. Aadhavan\n(b) Cherar | 2. Thithiyan\n(c) Chola | 3. Chezhiyan\n(d) Aai | 4. Sembian",
+   "ta": "மன்னர்களின் பட்டங்களைப் பொருத்துக :\n(a) பாண்டியர் | 1. ஆதவன்\n(b) சேரர் | 2. திதியன்\n(c) சோழர் | 3. செழியன்\n(d) ஆய் | 4. செம்பியன்",
+   "o": [
+    {
+     "en": "(a) 3, (b) 4, (c) 2, (d) 1",
+     "ta": "(a) 3, (b) 4, (c) 2, (d) 1"
+    },
+    {
+     "en": "(a) 3, (b) 1, (c) 4, (d) 2",
+     "ta": "(a) 3, (b) 1, (c) 4, (d) 2"
+    },
+    {
+     "en": "(a) 3, (b) 2, (c) 1, (d) 4",
+     "ta": "(a) 3, (b) 2, (c) 1, (d) 4"
+    },
+    {
+     "en": "(a) 4, (b) 3, (c) 1, (d) 2",
+     "ta": "(a) 4, (b) 3, (c) 1, (d) 2"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "20": {
+   "n": 20,
+   "en": "Tamil Nadu Disaster Recovery Centre (TNDRC) is located at",
+   "ta": "தமிழ்நாடு பேரிடர் மீட்பு மையம் (TNDRC) அமைந்துள்ள இடம்",
+   "o": [
+    {
+     "en": "Chennai",
+     "ta": "சென்னை"
+    },
+    {
+     "en": "Tiruchirapalli",
+     "ta": "திருச்சிராப்பள்ளி"
+    },
+    {
+     "en": "Coimbatore",
+     "ta": "கோயம்புத்தூர்"
+    },
+    {
+     "en": "Madurai",
+     "ta": "மதுரை"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "61": {
+   "n": 61,
+   "en": "Assertion [A] : Organic farming is becoming increasingly popular as if protects the environment.\nReason [R] : Organic farming based agricultural system that uses ecologically based pest controls and biological fertilisers derived from animal waste and nitrogen fixing cover crops.",
+   "ta": "கூற்று [A] : கரிம வேளான்மையில் சூழல் பாதுகாப்படுவதால், பெருகிய முறையில் பிரபலமடைந்து வருகிறது.\nகாரணம் [R] : சுற்றுச்சூழல் அடிப்படையிலான பூச்சிக் கட்டுப்பாடுகள் மற்றும் விலங்குக் கழிவுகள் மற்றும் நைট্রஜனை நிலைநிறுத்தும் பயிர்களில் இருந்து பெறப்பட்ட உயிரியல் உரங்களைப் பயன்படுத்தும் இயற்கை வேளாண்மை அடிப்படையிலான விவசாய முறை.",
+   "o": [
+    {
+     "en": "[A] is true but [R] is false",
+     "ta": "[A] உண்மை, ஆனால் [R] தவறானது"
+    },
+    {
+     "en": "Both [A] and [R] are true; and [R] is the correct explanation of [A]",
+     "ta": "[A] மற்றும் [R] இரண்டும் உண்மை மற்றும் [R] என்பது [A] இன் சரியான விளக்கம்"
+    },
+    {
+     "en": "[A] is false, [R] is true",
+     "ta": "[A] தவறானது, [R] உண்மை"
+    },
+    {
+     "en": "Both [A] and [R] are true, but [R] is not the correct explanation of [A]",
+     "ta": "[A] மற்றும் [R] இரண்டும் உண்மை தான், ஆனால் [A] என்பதற்கு [R] சரியான விளக்கம் இல்லை"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "62": {
+   "n": 62,
+   "en": "Find out the incorrect statement about 2024 - Padmashri awardee, Dr. Narayan Chakraborty.",
+   "ta": "2024 ம ஆண்டிற்கான பத்மஸ்ரீ விருது பெற்ற முனைவர். நாராயணன் சக்ரவர்த்தி பற்றிய தவறான கூற்றை கண்டுபிடிக்கவும்.",
+   "o": [
+    {
+     "en": "He is from West Bengal",
+     "ta": "அவர் மேற்கு வங்காளத்தைச் சேர்ந்தவர்"
+    },
+    {
+     "en": "He significantly contributed to the field of environmental health and safety",
+     "ta": "அவர் சுற்றுச்சூழல் சுகாதாரம் மற்றும் பாதுகாப்புத் துறையில் குறிப்பிடத்தக்க பங்களித்துள்ளார்"
+    },
+    {
+     "en": "His research primarily focuses on remediation and treatment of arsenic poisoning",
+     "ta": "அவரது ஆராய்ச்சி ஆர்சனிக் நச்சுத்தன்மையின் தீர்வு மற்றும் சிகிச்சையை முதன்மையாகக் கொண்டது"
+    },
+    {
+     "en": "He had been conferred Padmashri Award (2024) in the field of Medicine",
+     "ta": "அவருக்கு 2024 ம ஆண்டிற்கான பத்மஸ்ரீ விருது மருத்துவத் துறையில் வழங்கப்பட்டது"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": true
+  },
+  "63": {
+   "n": 63,
+   "en": "In which hills of Mehalaya, 'Geological Survey of India' (GSI), discovered ancient fossils?",
+   "ta": "இந்திய புவியியல் ஆய்வு மையம், மேகாலயாவில் எந்த மலையில் பழமையான புதைபடிவத்தைக் கண்டறிந்தது?",
+   "o": [
+    {
+     "en": "South Garo hills",
+     "ta": "தெற்கு கேரோ மலைகள்"
+    },
+    {
+     "en": "East Khasi hills",
+     "ta": "கிழக்கு காசி மலைகள்"
+    },
+    {
+     "en": "West Khasi hills",
+     "ta": "மேற்கு காசி மலைகள்"
+    },
+    {
+     "en": "Jaintia hills",
+     "ta": "ஜைன்டியா மலைகள்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u2",
+   "ca": false
+  },
+  "64": {
+   "n": 64,
+   "en": "Dust particles from thermal destruction of wastes can be prevented from escaping into the air by using",
+   "ta": "கழிவுப்பொருட்களின் வெப்ப அழிவிலிருந்து உருவாகும் தூசி துகள்களை மூலம் காற்றில் கலப்பதைத் தடுக்கலாம்",
+   "o": [
+    {
+     "en": "Air conditioner",
+     "ta": "குளிரூாதனம்"
+    },
+    {
+     "en": "Bioreactor",
+     "ta": "உயிர்உலை"
+    },
+    {
+     "en": "Ventilator",
+     "ta": "சுவாசக் கருவிகள்"
+    },
+    {
+     "en": "Electrostatic precipitator",
+     "ta": "மின்நிலை விரைவுக்கி"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "65": {
+   "n": 65,
+   "en": "Match correctly the disasters with their corresponding characteristics :\n(a) Volcanic eruption 1. Violent wind\n(b) Cyclone 2. Submarine earthquake/landslides\n(c) Tsunami 3. Desertification\n(d) Drought 4. Magma",
+   "ta": "பேரிழிவுகளை அவற்றின் தொடர்புடைய பண்புகளுடன் சரியாகப் பொருத்தவும் :\n(a) எரிமலை வெடிப்பு 1. கடுமையான காற்று\n(b) சூறாவளி 2. கடலடி நிலநடுக்கம்/பிளவு\n(c) ஆழிப் பேரலை 3. பாலைவனமாதல்\n(d) வறட்சி 4. பாறைக் குழம்பு",
+   "o": [
+    {
+     "en": "(a) 4, (b) 1, (c) 2, (d) 3",
+     "ta": "(a) 4, (b) 1, (c) 2, (d) 3"
+    },
+    {
+     "en": "(a) 3, (b) 2, (c) 1, (d) 4",
+     "ta": "(a) 3, (b) 2, (c) 1, (d) 4"
+    },
+    {
+     "en": "(a) 3, (b) 1, (c) 2, (d) 4",
+     "ta": "(a) 3, (b) 1, (c) 2, (d) 4"
+    },
+    {
+     "en": "(a) 2, (b) 3, (c) 1, (d) 4",
+     "ta": "(a) 2, (b) 3, (c) 1, (d) 4"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u2",
+   "ca": false
+  },
+  "66": {
+   "n": 66,
+   "en": "Which of the following statements are true in respect of laterite soil?\n(i) This word is derived from Greek\n(ii) This soils are rich in Iron and Aluminium\n(iii) Poor in nitrogen, potassium and lime",
+   "ta": "சரளைமண் பற்றிய பின்வரும் கூற்றுகளில் எது சரியானது?\n(i) இந்த வார்த்தையானது கிரேக்க மொழியில் இருந்து வந்தது\n(ii) இதில் இரும்பு மற்றும் அலுமினியம் சக்தி அதிகமாக உள்ளது\n(iii) இதில் நைট্রஜன், பொட்டாசியம் மற்றும் சுண்ணாம்பு குறைவாக உள்ளது",
+   "o": [
+    {
+     "en": "(i) only",
+     "ta": "(i) மட்டும்"
+    },
+    {
+     "en": "(i) and (iii) only",
+     "ta": "(i) மற்றும் (iii) மட்டும்"
+    },
+    {
+     "en": "(ii) and (iii) only",
+     "ta": "(ii) மற்றும் (iii) மட்டும்"
+    },
+    {
+     "en": "(i) and (ii) only",
+     "ta": "(i) மற்றும் (ii) மட்டும்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u2",
+   "ca": false
+  },
+  "67": {
+   "n": 67,
+   "en": "The river which has the largest basin among the following in India is",
+   "ta": "பின்வரும் இந்திய நதிகள்ள் அதிக ஆற்றுப்படுகையை கொண்டது",
+   "o": [
+    {
+     "en": "Godavari",
+     "ta": "கோதாவரி"
+    },
+    {
+     "en": "Kaveri",
+     "ta": "காவேரி"
+    },
+    {
+     "en": "Mahanadi",
+     "ta": "மகாநதி"
+    },
+    {
+     "en": "Krishna",
+     "ta": "கிருஷ்ணா"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u2",
+   "ca": false
+  },
+  "68": {
+   "n": 68,
+   "en": "The Norwesters bring about 50 cm rainfall in",
+   "ta": "நார்வெஸ்டர், 50 செ.மீ மழைப்பொழிவை இடத்தில் தருகிறது",
+   "o": [
+    {
+     "en": "Assam",
+     "ta": "அசாம்"
+    },
+    {
+     "en": "Odisha",
+     "ta": "ஒடிசா"
+    },
+    {
+     "en": "West Bengal",
+     "ta": "மேற்கு வங்காளம்"
+    },
+    {
+     "en": "Karnataka",
+     "ta": "கர்நாடகம்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u2",
+   "ca": false
+  },
+  "69": {
+   "n": 69,
+   "en": "Which of the following pairs are correctly matched?\nTribe State\n(1) Limboo (Limbu) : Sikkim\n(2) Karbi : Himachal Pradesh\n(3) Dongaria : Odiya\n(4) Bonda : Tamil Nadu",
+   "ta": "கீழ்க்கண்டவற்றுள் எவை சரியாக பொருந்தியுள்ளன :\nஇனம் மாநிலம்\n(1) லீம்போ அல்லது லிம்பு : சிக்கீம்\n(2) கார்பி : இமாச்சலப் பிரதேசம்\n(3) தோங்காரியா : ஒடியா\n(4) போண்டா : தமிழ் நாடு",
+   "o": [
+    {
+     "en": "(1) and (3) only",
+     "ta": "(1) மற்றும் (3) மட்டும்"
+    },
+    {
+     "en": "(2) and (4) only",
+     "ta": "(2) மற்றும் (4) மட்டும்"
+    },
+    {
+     "en": "(1), (3) and (4) only",
+     "ta": "(1), (3) மற்றும் (4) மட்டும்"
+    },
+    {
+     "en": "(1), (2), (3) and (4)",
+     "ta": "(1), (2), (3) மற்றும் (4)"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u2",
+   "ca": false
+  },
+  "70": {
+   "n": 70,
+   "en": "Dakhni literature was patronised by the Qutb Shahi Sultans of",
+   "ta": "தாக்கினி இலக்கியம் குதுப் ஷாகி சுல்தான் ஆல் ஆதரிக்கப்பட்டது",
+   "o": [
+    {
+     "en": "Golkonda",
+     "ta": "கோல்கொண்டா"
+    },
+    {
+     "en": "Bijapur",
+     "ta": "பிஜாப்பூர்"
+    },
+    {
+     "en": "Ahmednagar",
+     "ta": "அகமது நகர்"
+    },
+    {
+     "en": "Bidar",
+     "ta": "பிடார்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "71": {
+   "n": 71,
+   "en": "Choose the correct answer :\nAssertion [A] : Bahman Shah attempted to exact an annual tribute from the State of Warrangal, the Reddi Kingdoms Rajamundry and Kondaveedu.\nReason [R] : This led to frequent wars.",
+   "ta": "சரியான விடையைத் தேர்ந்தெடு :\nகூற்று [A] : பாமன் ஷா மிகச் சரியாகத் தாக்குதல் தொடுத்து வாரங்கல் மற்றும் ரெட்டி அரசுகளான ராஜமுந்திரி, கொண்டவீடு ஆகிய மீது ஆதிக்கம் செலுத்தி ஆண்டுதோறும் திறை செலுத்திவைத்தார்.\nகாரணம் [R] : இது அடிக்கடி போர்கள் ஏற்பட வழி வகுத்தது.",
+   "o": [
+    {
+     "en": "[A] is correct [R] is not the correct explanation of [A]",
+     "ta": "கூற்று [A] சரி, காரணம் [R] கூற்று [A] விற்கு சரியான விளக்கமன்று."
+    },
+    {
+     "en": "[A] is correct [R] is wrong",
+     "ta": "கூற்று [A] சரி; காரணம் [R] தவறு."
+    },
+    {
+     "en": "[A] and [R] are wrong",
+     "ta": "கூற்று [A]-வும் காரணம் [R]-ம் தவறு"
+    },
+    {
+     "en": "[A] is correct, [R] is the correct explanation of [A]",
+     "ta": "கூற்று [A] சரி, காரணம் [R], கூற்று [A]-ன் சரியான விளக்கமாகும்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "72": {
+   "n": 72,
+   "en": "The second founder of the Maratha Kingdom was",
+   "ta": "மராட்டிய பேரரசின் இரண்டாவது நிறுவனர்",
+   "o": [
+    {
+     "en": "Bajirao",
+     "ta": "பாஜிராவ்"
+    },
+    {
+     "en": "Balaji Bajirao",
+     "ta": "பாலாஜி பாஜிராவ்"
+    },
+    {
+     "en": "Balaji Viswanath",
+     "ta": "பாலாஜி விஸ்வநாத்"
+    },
+    {
+     "en": "Madhavrao",
+     "ta": "மாதவராவ்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "73": {
+   "n": 73,
+   "en": "Arrange chronologically - conquests of Akbar\n(1) Kashmir\n(2) Kabul\n(3) Qandhar\n(4) Ahmednagar",
+   "ta": "அக்பரின் படையெடுப்பு வெற்றிகளைக் காலவரிசைப்படுத்துக.\n(1) காஷ்மீர்\n(2) காபுல்\n(3) கந்தஹார்\n(4) அகமதுநகர்",
+   "o": [
+    {
+     "en": "(1), (3), (2), (4)",
+     "ta": "(1), (3), (2), (4)"
+    },
+    {
+     "en": "(2), (1), (3), (4)",
+     "ta": "(2), (1), (3), (4)"
+    },
+    {
+     "en": "(1), (3), (4), (2)",
+     "ta": "(1), (3), (4), (2)"
+    },
+    {
+     "en": "(3), (2), (4), (1)",
+     "ta": "(3), (2), (4), (1)"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "74": {
+   "n": 74,
+   "en": "In the Sultanate rule, the Prime Minister was known as Wazir\n(i) He was primarily the head of the finance department called the Devani-i-Wazarat.\n(ii) He was in a position to supervise only the income and expenditure of the department.\nWhich of the above statements are correct?",
+   "ta": "சுல்தானியர்களின் ஆட்சியில், பிரதம மந்திரி வாசிர் என்று அழைக்கப்பட்டார்.\n(i) திவானி-இ-விசாராத் என்றழைக்கப்பட்ட நிதித் துறைக்கு அவர்தான் தலைவராகச் செயல்பட்டார்.\n(ii) துறையிலுள்ள வரவு செலவுக் கணக்குகளை மேற்பார்வையிடும் இடத்தில் இருந்தார்\nமேற்கூறிய கூற்றுகளில் எவை சரியானவை?",
+   "o": [
+    {
+     "en": "(i)",
+     "ta": "(i)"
+    },
+    {
+     "en": "(ii)",
+     "ta": "(ii)"
+    },
+    {
+     "en": "(i) and (ii)",
+     "ta": "(i) மற்றும் (ii)"
+    },
+    {
+     "en": "None of the above",
+     "ta": "மேற்கூறியவற்றில் எதுவும் இல்லை"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "75": {
+   "n": 75,
+   "en": "Choose the right matches among the following :\n(1) Aryabhatta - Aryabhatiyam\n(2) Varahamihira - Hast yayu veda\n(3) Brahma Gupta - Brihat Samhita\n(4) Vagbhatta - Ashtanga Sangrah",
+   "ta": "கீழ்க்கண்டவற்றுள் சரியாகப் பொருந்தியதைத் தேர்வு செய்க.\n(1) ஆரிய பட்டார் - ஆரிய பாட்டியம்\n(2) வராகமிகிரர் - ஹாஸ் யாযু வேதா\n(3) பிரம்மகுப்தர் - பிருகத் சம்ஹிதா\n(4) வாக்பாட்டா - அஷ்டாங்க சங்கரா",
+   "o": [
+    {
+     "en": "(1) and (4) are correct",
+     "ta": "(1) மற்றும் (4) சரியானவை"
+    },
+    {
+     "en": "(1) and (2) are correct",
+     "ta": "(1) மற்றும் (2) சரியானவை"
+    },
+    {
+     "en": "(2) and (4) are correct",
+     "ta": "(2) மற்றும் (4) சரியானவை"
+    },
+    {
+     "en": "(2) and (3) are correct",
+     "ta": "(2) மற்றும் (3) சரியானவை"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "76": {
+   "n": 76,
+   "en": "Consider the following statements on State Information Commission. Find out incorrect statement.\n(i) The Commission consists of Chief Information Commissioner and not more than 5 Information Commissioner.\n(ii) The State Information Commissioners are not eligible for reappointment.\n(iii) The Governor can remove the State Information Commissioner.\n(iv) High Court Chief Justice is one of the members of the committee which recommends State Information Commissioner.",
+   "ta": "மாநில தகவல் ஆணையம் பற்றிய கீழ்கண்ட கூற்றுகளை கவனி. தவறானவற்றை கண்டறிக.\n(i) ஆணையம் ஒரு தலைமை ஆணையர் மற்றும் ஐந்துக்கு மிகாமல் தகவல் ஆணையர்களைக் கொண்டிருக்க வேண்டும்.\n(ii) மாநில தகவல் ஆணையர்கள் பணியில் அமர்த்தப்பட்ட பிறகு மீண்டும் மறு நியமனத்திற்கு தகுதியுடையோர் அல்ல.\n(iii) மாநில தகவல் ஆணையரை ஆளுநர் பதவி நீக்கம் செய்ய முடியும்.\n(iv) மாநில தகவல் ஆணையத்துக்கு, ஆணையர்களை பரிந்துரைக்கும் குழுவில் மாநிலத்தின் உயர்நீதிமன்ற தலைமை நீதிபதியும் ஒரு உறுப்பினர்.",
+   "o": [
+    {
+     "en": "(ii) and (iv) are incorrect",
+     "ta": "(ii) மற்றும் (iv) தவறு"
+    },
+    {
+     "en": "(ii) and (iii) are incorrect",
+     "ta": "(ii) மற்றும் (iii) தவறு"
+    },
+    {
+     "en": "(i) and (iv) are incorrect",
+     "ta": "(i) மற்றும் (iv) தவறு"
+    },
+    {
+     "en": "(i) and (ii) are incorrect",
+     "ta": "(i) மற்றும் (ii) தவறு"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "77": {
+   "n": 77,
+   "en": "A State Human Rights Commission inquires into violations of Human Rights related to lists enumerated in the",
+   "ta": "மாநில மனித உரிமை ஆணையம், மனித உரிமை மீறல்கள் தொடர்பான மீறல்களை விசாரிக்க கீழ்கண்ட பட்டியலில் இருந்து மேற்கொள்ளலாம்",
+   "o": [
+    {
+     "en": "State list",
+     "ta": "மாநில பட்டியல்"
+    },
+    {
+     "en": "Union list",
+     "ta": "ஒன்றிய பட்டியல்"
+    },
+    {
+     "en": "State list and Concurrent list",
+     "ta": "மாநில மற்றும் பொது பட்டியல்"
+    },
+    {
+     "en": "State, Union and Concurrent list",
+     "ta": "மாநில, ஒன்றிய மற்றும் பொது பட்டியல்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "78": {
+   "n": 78,
+   "en": "Match the following :\nArticle Subject\n(a) 124 C 1. Seat of Supreme Court\n(b) 125 2. Power of Parliament to make law\n(c) 126 3. Salaries\n(d) 130 4. Appointment of Acting Chief Justice",
+   "ta": "பொருத்துக :\nவிதி பொருள்\n(a) 124 C 1. உச்ச நீதிமன்றத்தின் இருப்பிடம்\n(b) 125 2. நாடாளுமன்றத்தின் சட்டமியற்றும் அதிகாரம்\n(c) 126 3. ஊதியங்கள்\n(d) 130 4. இடைக்கால தலைமை நீதிபதி நியமனம்",
+   "o": [
+    {
+     "en": "(a) 2, (b) 3, (c) 4, (d) 1",
+     "ta": "(a) 2, (b) 3, (c) 4, (d) 1"
+    },
+    {
+     "en": "(a) 1, (b) 4, (c) 3, (d) 2",
+     "ta": "(a) 1, (b) 4, (c) 3, (d) 2"
+    },
+    {
+     "en": "(a) 2, (b) 1, (c) 3, (d) 4",
+     "ta": "(a) 2, (b) 1, (c) 3, (d) 4"
+    },
+    {
+     "en": "(a) 4, (b) 3, (c) 2, (d) 1",
+     "ta": "(a) 4, (b) 3, (c) 2, (d) 1"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "79": {
+   "n": 79,
+   "en": "Arrange the following bodies in their chronological order of establishment.",
+   "ta": "பின்வரும் ஆணையங்களை, அதன் அமைப்பின் கால வரிசைப்படி ஒழுங்கமைக்கவும்.",
+   "o": [
+    {
+     "en": "Sarkaria Commission, Punchhi Commission, Rajamannar Committee, First Administrative Reforms Commission",
+     "ta": "சர்க்காரியா ஆணையம், பூஞ்சி ஆணையம், ராஜமன்னார் குழு, முதல் நிர்வாக சீர்திருத்த ஆணையம்"
+    },
+    {
+     "en": "First Administrative Reforms Commission, Rajamannar Committee, Sarkaria Commission, Punchhi Commission",
+     "ta": "முதல் நிர்வாக சீர்திருத்த ஆணையம், ராஜமன்னார் குழு, சர்க்காரியா ஆணையம், பூஞ்சி ஆணையம்"
+    },
+    {
+     "en": "Rajamannar Committee, First Administrative Reforms Commission, Sarkaria Commission, Punchhi Commission",
+     "ta": "ராஜமன்னார் குழு, முதல் நிர்வாக சீர்திருத்த ஆணையம், சர்க்காரியா ஆணையம், பூஞ்சி ஆணையம்"
+    },
+    {
+     "en": "Punchhi Commission, First Administrative Reforms Commission, Rajamannar Committee, Sarkaria Commission",
+     "ta": "பூஞ்சி ஆணையம், முதல் நிர்வாக சீர்திருத்த ஆணையம், ராஜமன்னார் குழு, சர்க்காரியா ஆணையம்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "80": {
+   "n": 80,
+   "en": "The Article which is not related to Chief Minister?",
+   "ta": "அரசியலமைப்பின் எந்த விதி ஒரு மாநில முதலமைச்சருடன் தொடர்புடையதல்ல?",
+   "o": [
+    {
+     "en": "Article 163",
+     "ta": "விதி 163"
+    },
+    {
+     "en": "Article 164",
+     "ta": "விதி 164"
+    },
+    {
+     "en": "Article 165",
+     "ta": "விதி 165"
+    },
+    {
+     "en": "Article 167",
+     "ta": "விதி 167"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "81": {
+   "n": 81,
+   "en": "The word 'Parliament' is derived from the ______________ word 'Parle' which means to talk.",
+   "ta": "‘பாராளுமன்றம்’ என்னும் சொல், பேச என்று பொருளடங்கிய ‘பார்லே’ என்னும் சொல்லிலிருந்து பெறப்பட்டது.",
+   "o": [
+    {
+     "en": "French word",
+     "ta": "பிரெஞ்சு மொழி"
+    },
+    {
+     "en": "Latin word",
+     "ta": "லத்தின் மொழி"
+    },
+    {
+     "en": "Greek word",
+     "ta": "கிரேக மொழ"
+    },
+    {
+     "en": "Spanish word",
+     "ta": "ஸ்பானிஷ் மொழி"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "82": {
+   "n": 82,
+   "en": "(i) The President of India is elected by the system of direct elections.\n(ii) The President of India is the Nominal Head of the State.\nWhich of the above statement are true?",
+   "ta": "(i) இந்திய ஜனாதிபதி நேர்முக தேர்தல் மூலம் தேர்ந்தெடுக்கப்படுகிறார்.\n(ii) இந்திய ஜனாதிபதி பெயரளவில் அரசின் தலைவர் ஆவார்.\nமேற்கண்ட கூற்றுகளில் எது சரியானது?",
+   "o": [
+    {
+     "en": "(i) only",
+     "ta": "(i) மட்டும்"
+    },
+    {
+     "en": "(ii) only",
+     "ta": "(ii) மட்டும்"
+    },
+    {
+     "en": "Both (i) and (ii)",
+     "ta": "(i) மற்றும் (ii) இரண்டும்"
+    },
+    {
+     "en": "None of the above",
+     "ta": "மேற்கண்ட எவையுமில்லை"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "83": {
+   "n": 83,
+   "en": "Who called the Directive Principles of state policy as \"a manifesto of aims and aspirations\"?",
+   "ta": "அரசு நெறிமுறைக் கொள்கைகளை “நோக்கங்கள் மற்றும் விழைவுகளின் அறிக்கை” என அழைத்தவர் யார்?",
+   "o": [
+    {
+     "en": "K.C. Wheare",
+     "ta": "கே.சி. வேயர்"
+    },
+    {
+     "en": "T.T. Krishnamachari",
+     "ta": "டி.டி. கிருஷ்ணமாச்சாரி"
+    },
+    {
+     "en": "Sir Ivor Jennings",
+     "ta": "சார் ஐவர் ஜென்னிங்ஸ்"
+    },
+    {
+     "en": "B.R. Ambedkar",
+     "ta": "பி.ஆர். அம்பேத்கர்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "84": {
+   "n": 84,
+   "en": "Consider the following statements on Fundamental Duties. Find out the incorrect statement\n(i) Paying taxes\n(ii) Safeguarding public property\n(iii) Preserving the rich heritage of the country\n(iv) Casting the vote in the elections",
+   "ta": "அடிப்படை கடமைகள் பற்றிய கூற்றுகளை கருதுக. தவறான கூற்றினை கண்டறிக.\n(i) வரிகளை செலுத்துதல்\n(ii) பொது சொத்துக்களை பாதுகாத்தல்\n(iii) இந்தியாவின் வளமான பாரம்பரியத்தை பேணிக்காத்தல்\n(iv) தேர்தல்களில் வாக்களித்தல்",
+   "o": [
+    {
+     "en": "(i) and (ii) are incorrect",
+     "ta": "(i) மற்றும் (ii) தவறு"
+    },
+    {
+     "en": "(ii) and (iii) are incorrect",
+     "ta": "(ii) மற்றும் (iii) தவறு"
+    },
+    {
+     "en": "(iii) and (iv) are incorrect",
+     "ta": "(iii) மற்றும் (iv) தவறு"
+    },
+    {
+     "en": "(i) and (iv) are incorrect",
+     "ta": "(i) மற்றும் (iv) தவறு"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "85": {
+   "n": 85,
+   "en": "Identify the case which did not deal with the basic structure of the Indian Constitution?",
+   "ta": "இந்திய அரசியலமைப்பின் அடிப்படை கட்டமைப்புடன் தொடர்பில்லாத வழக்கினை கண்டறிக.",
+   "o": [
+    {
+     "en": "Kesavananda Bharati vs State of Kerala, 1973",
+     "ta": "கேசவானந்த பாரதி எதிர் கேரள மாநிலம், 1973"
+    },
+    {
+     "en": "Minerva Mills vs Union of India, 1980",
+     "ta": "மினர்வா மில்ஸ் எதிர் இந்திய ஒன்றியம், 1980"
+    },
+    {
+     "en": "A.K. Roy vs Union of India, 1982",
+     "ta": "ஏ.கே. ராய் எதிர் இந்திய ஒன்றியம், 1982"
+    },
+    {
+     "en": "Golaknath vs State of Punjab, 1967",
+     "ta": "கோலக்நாத் எதிர் பஞ்சாப் மாநிலம், 1967"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "86": {
+   "n": 86,
+   "en": "The First Amendment incorporated ____________ Article in the Constitution of India in 1951.",
+   "ta": "முதல் அரசமைப்பு திருத்தம் – 1951 - மூலம் இந்த சட்ட உறுப்பு சேர்க்கப்பட்டது",
+   "o": [
+    {
+     "en": "Article 15(4)",
+     "ta": "விதி 15(4)"
+    },
+    {
+     "en": "Article 15(2)",
+     "ta": "விதி 15(2)"
+    },
+    {
+     "en": "Article 15(3)",
+     "ta": "விதி 15(3)"
+    },
+    {
+     "en": "Article 15(1)",
+     "ta": "விதி 15(1)"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "87": {
+   "n": 87,
+   "en": "Consider the following statements and related to Janani Suraksha Yojana choose the correct answer.\n(1) The Scheme was introduced to reduce Maternal Mortality and Infant Mortality Rate\n(2) It is 100% centrally sponsored\n(3) It is 100% state sponsored",
+   "ta": "ஜனனி சுரக்ஷா யோஜனா தொடர்புடைய வாக்கியங்களைக் கருத்தில் கொண்டு, சரியான விடையை தேர்ந்தெடுக்கவும்.\n(1) மகப்பேறு இறப்பு விகிதம் மற்றும் குழந்தை இறப்பு விகிதத்தை குறைப்பதற்காக ஏற்படுத்தப்பட்ட திட்டம்\n(2) 100 சதவீதம் மத்திய அரசால் நிதிஉதவி\n(3) 100 சதவீதம் மாநில அரசால் நிதிஉதவி",
+   "o": [
+    {
+     "en": "(1) and (2)",
+     "ta": "(1) மற்றும் (2)"
+    },
+    {
+     "en": "(1) and (3)",
+     "ta": "(1) மற்றும் (3)"
+    },
+    {
+     "en": "(2) and (3)",
+     "ta": "(2) மற்றும் (3)"
+    },
+    {
+     "en": "(3) only",
+     "ta": "(3) மட்டும்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "88": {
+   "n": 88,
+   "en": "Which of the following schemes are about The Rural Electrification?\n(i) Deen Dayal Upathyaya Gram Jyoti Yojana (DDUGJY)\n(ii) Deen Dayal Upathyaya Grameen Koushalya Yojana (DDUGKY)\n(iii) Pradhan Mantri Sahaj Bijli Har Ghar Yojana (SAUBHAGYA)",
+   "ta": "கிராம மின்மயமாதல் என்பது இந்த திட்டங்களின் மூலமாக நடைபெற்றுக் கொண்டு இருக்கிறது\n(i) தீன தயாள உபாத்யாய கிராம ஜோதி திட்டம்\n(ii) தீன தயாள உபாத்யாய கிராமின் கௌசல்யா திட்டம்\n(iii) பிரதான் மந்திரி சஹாஜ் பிஜலி ஹர் கர் யோஜனா",
+   "o": [
+    {
+     "en": "(i) and (ii) only",
+     "ta": "(i) மற்றும் (ii) மட்டும்"
+    },
+    {
+     "en": "(i) and (iii) only",
+     "ta": "(i) மற்றும் (iii) மட்டும்"
+    },
+    {
+     "en": "(ii) and (iii) only",
+     "ta": "(ii) மற்றும் (iii) மட்டும்"
+    },
+    {
+     "en": "(i), (ii) and (iii)",
+     "ta": "(i), (ii) மற்றும் (iii)"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "89": {
+   "n": 89,
+   "en": "Which of the following is not correct abbreviation?\n(1) RLEGP - Rural Landless Employment Guarantee Programme\n(2) SGSY - Sampoorna Grameen Self Reliance Yojana\n(3) CSRE - Central Scheme for Rural Employment\n(4) NREGA - National Rural Education Guarantee Act",
+   "ta": "பின்வருவனவற்றில் எது தவறாக பொருத்தப்பட்டுள்ளது?\n(1) RLEGP - ஊரக நிலமற்றோருக்கான வேலை உறுதி திட்டம்\n(2) SGSY - சம்பூர்ணா ஊரக சுயசார்பு திட்டம்\n(3) CSRE - மத்திய ஊரக வேலைவாய்ப்பு திட்டம்\n(4) NREGA - தேசிய ஊரக கல்வி உறுதி திட்டம்",
+   "o": [
+    {
+     "en": "(1) and (3)",
+     "ta": "(1) மற்றும் (3)"
+    },
+    {
+     "en": "(2) and (4)",
+     "ta": "(2) மற்றும் (4)"
+    },
+    {
+     "en": "(1) and (2)",
+     "ta": "(1) மற்றும் (2)"
+    },
+    {
+     "en": "(3) and (4)",
+     "ta": "(3) மற்றும் (4)"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "90": {
+   "n": 90,
+   "en": "Deendayal Antyodaya Yojana is for",
+   "ta": "தீனதயாள் அந்தியோதயா திட்டம் உருவாக்கப்பட்டது",
+   "o": [
+    {
+     "en": "Reducing rural poverty",
+     "ta": "ஊரக வறுமையைக் குறைக்க"
+    },
+    {
+     "en": "Reducing infant mortality rate",
+     "ta": "சிசு மரண வீதத்தை குறைக்க"
+    },
+    {
+     "en": "Reducing urban poverty",
+     "ta": "நகர்ப்புற வறுமையைக் குறைக்க"
+    },
+    {
+     "en": "Increase agricultural production",
+     "ta": "வேளாண் உற்பத்தியை அதிகரிக்க"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "91": {
+   "n": 91,
+   "en": "The motto 'One Tax, One Market, One Nation' is associated with",
+   "ta": "'ஒரே வரி, ஒரே சந்தை, ஒரே நாடு' என்ற பொன்மொழி எதனுடன் தொடர்புடையது",
+   "o": [
+    {
+     "en": "Central tax",
+     "ta": "மத்திய வரி"
+    },
+    {
+     "en": "Corporate tax",
+     "ta": "நிறுவன வரி"
+    },
+    {
+     "en": "Goods and Services Tax (GST)",
+     "ta": "சரக்கு மற்றும் சேவை வரி (GST)"
+    },
+    {
+     "en": "State tax",
+     "ta": "மாநில வரி"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "92": {
+   "n": 92,
+   "en": "Match the following type:\n(a) Fiscal Policy - 1. Issue of Currency Notes\n(b) Monetary Policy - 2. Rationing of Credit\n(c) RBI - 3. Cash Reserve Ratio\n(d) Credit Control - 4. Taxation",
+   "ta": "பின்வரும் வகையைப் பொருத்துக:\n(a) நிதிக் கொள்கை - 1. நாணயத் தாள்களின் வெளியீடு\n(b) பணவியல் கொள்கை - 2. கடன் விநியோகம்\n(c) RBI - 3. ரொக்க இருப்பு விகிதம்\n(d) கடன் கட்டுப்பாடு - 4. வரி விதிப்பு",
+   "o": [
+    {
+     "en": "(a) 4, (b) 3, (c) 1, (d) 2",
+     "ta": "(a) 4, (b) 3, (c) 1, (d) 2"
+    },
+    {
+     "en": "(a) 3, (b) 4, (c) 1, (d) 2",
+     "ta": "(a) 3, (b) 4, (c) 1, (d) 2"
+    },
+    {
+     "en": "(a) 2, (b) 1, (c) 3, (d) 4",
+     "ta": "(a) 2, (b) 1, (c) 3, (d) 4"
+    },
+    {
+     "en": "(a) 1, (b) 2, (c) 4, (d) 3",
+     "ta": "(a) 1, (b) 2, (c) 4, (d) 3"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "93": {
+   "n": 93,
+   "en": "Which of the following statements are true about the first five year plan?\n(i) It was focused on agriculture and irrigation to boost farm output.\n(ii) It was based on the Harrod-Domar model with few modifications.\n(iii) It was followed the Mahalanobis model.",
+   "ta": "முதல் ஐந்தாண்டு திட்டத்தைப் பற்றி பின்வரும் கூற்றுகளில் எது உண்மை?\n(i) விவசாய உற்பத்தியை அதிகரிக்க விவசாயம் மற்றும் நீர்ப்பாசனத்தில் கவனம் செலுத்தப்பட்டது.\n(ii) இது சில மாற்றங்களுடன் ஹாரோட்-டோமார் மாதிரியை அடிப்படையாகக் கொண்டது.\n(iii) அது மகாலனோபிஸ் மாதிரி பின்பற்றப்பட்டது.",
+   "o": [
+    {
+     "en": "(i) only",
+     "ta": "(i) மட்டும்"
+    },
+    {
+     "en": "(i) and (ii) only",
+     "ta": "(i), (ii) மட்டும்"
+    },
+    {
+     "en": "(i) and (iii) only",
+     "ta": "(i), (iii) மட்டும்"
+    },
+    {
+     "en": "(ii) and (iii) only",
+     "ta": "(ii), (iii) மட்டும்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "94": {
+   "n": 94,
+   "en": "Arrange the chronological order:\n(1) Mitra Mela\n(2) Anu Shilan Samithi\n(3) Indian Home Rule Society\n(4) Hindustan Ghadar",
+   "ta": "கீழ்கண்டவற்றை கால வரிசைப்படுத்துக:\n(1) மித்திர மேளா\n(2) அனு சீலன் சமிதி\n(3) இந்திய தன்னாட்சி கழகம்\n(4) ஹிந்துஸ்தான் கதர்",
+   "o": [
+    {
+     "en": "(1) - (2) - (3) - (4)",
+     "ta": "(1) - (2) - (3) - (4)"
+    },
+    {
+     "en": "(4) - (3) - (2) - (1)",
+     "ta": "(4) - (3) - (2) - (1)"
+    },
+    {
+     "en": "(3) - (4) - (1) - (2)",
+     "ta": "(3) - (4) - (1) - (2)"
+    },
+    {
+     "en": "(4) - (2) - (3) - (1)",
+     "ta": "(4) - (2) - (3) - (1)"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "95": {
+   "n": 95,
+   "en": "In 1947 Indian National Congress agreed for the partition, because\n(1) The principle of two-nation theory was then acceptable to them\n(2) It was imposed by the British Govt. and the congress was helpless in this regard\n(3) They wanted to avoid large-scale communal riots\n(4) All the above reasons",
+   "ta": "1947-ல் இந்திய தேசிய காங்கிரஸ் கட்சி பிரிவினைக்கு ஒப்புக் கொண்டது. ஏனெனில்\n(1) இரு தேசக் கோட்பாடு அவர்களால் ஏற்றுக்கொள்ளப்பட்டது\n(2) பிரிட்டிஷ் அரசால் திணிக்கப்பட்டது மற்றும் காங்கிரஸ் இந்த விஷயத்தில் உதவியற்றது\n(3) அவர்கள் பெரிய அளவிலான வகுப்புவாத கலவரங்களை தவிர்க்க விரும்பினர்\n(4) மேற்கூறிய அனைத்து காரணங்களும்",
+   "o": [
+    {
+     "en": "(1) and (2) are correct",
+     "ta": "(1) மற்றும் (2) சரி"
+    },
+    {
+     "en": "(3) and (1) are correct",
+     "ta": "(3) மற்றும் (1) சரி"
+    },
+    {
+     "en": "(3) only correct",
+     "ta": "(3) மட்டும் சரி"
+    },
+    {
+     "en": "all the above are correct",
+     "ta": "அனைத்தும் சரியானது"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "96": {
+   "n": 96,
+   "en": "Arrange the following events in chronological order:\n(1) Government of India Act 1935\n(2) Gandhi-Irwin Pact\n(3) Communal Award\n(4) Cripps Mission",
+   "ta": "பின்வரும் நிகழ்வுகளை காலவரிசைப்படி ஒழுங்கமைக்கவும்:\n(1) இந்திய அரசின் சட்டம் - 1935\n(2) காந்தி-இர்வின் ஒப்பந்தம்\n(3) வகுப்புவாத ஒதுக்கீடு\n(4) கிரிப்ஸ் தூதுக்குழு",
+   "o": [
+    {
+     "en": "(1), (2), (3), (4)",
+     "ta": "(1), (2), (3), (4)"
+    },
+    {
+     "en": "(3), (2), (4), (1)",
+     "ta": "(3), (2), (4), (1)"
+    },
+    {
+     "en": "(2), (3), (1), (4)",
+     "ta": "(2), (3), (1), (4)"
+    },
+    {
+     "en": "(3), (2), (1), (4)",
+     "ta": "(3), (2), (1), (4)"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "97": {
+   "n": 97,
+   "en": "Which one of the following was proved to be an important association in Socio-Religious Movement in South India?",
+   "ta": "பின்வருவனவற்றில் தென் இந்தியாவில் சமூக மத இயக்கத்தில் ஒரு முக்கிய சங்கமாக நிரூபிக்கப்பட்டது எது?",
+   "o": [
+    {
+     "en": "Prarthana Samaj",
+     "ta": "பிரார்த்தனா சமாஜம்"
+    },
+    {
+     "en": "Arya Samaj",
+     "ta": "ஆரிய சமாஜம்"
+    },
+    {
+     "en": "Theosophical Society",
+     "ta": "பிரம்மஞான சபை"
+    },
+    {
+     "en": "Brahma Samaj",
+     "ta": "பிரம்ம சமாஜம்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "98": {
+   "n": 98,
+   "en": "The National Civil Service Day is observed on",
+   "ta": "தேசிய குடிமைப் பணியாளர்கள் தினம் என்று அனுசரிக்கப்படுகிறது",
+   "o": [
+    {
+     "en": "March 8",
+     "ta": "மார்ச் 8"
+    },
+    {
+     "en": "January 7",
+     "ta": "ஜனவரி 7"
+    },
+    {
+     "en": "May 11",
+     "ta": "மே 11"
+    },
+    {
+     "en": "April 21",
+     "ta": "ஏப்ரல் 21"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "99": {
+   "n": 99,
+   "en": "In which session of Indian National Congress the Song, Jana Gana Mana was First Sung?",
+   "ta": "முதன் முதலாக “ஜன கன மன” எனும் பாடல் இந்திய தேசிய காங்கிரஸின் எந்த மாநாட்டில் பாடப்பட்டது?",
+   "o": [
+    {
+     "en": "1911 session at Mumbai",
+     "ta": "1911 மும்பை மாநாட்டில்"
+    },
+    {
+     "en": "1911 session at Delhi",
+     "ta": "1911 டெல்லி மாநாட்டில்"
+    },
+    {
+     "en": "1911 session held at Calcutta",
+     "ta": "1911 கல்கத்தா மாநாட்டில்"
+    },
+    {
+     "en": "1911 session held at Bihar",
+     "ta": "1911 பீகார் மாநாட்டில்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "100": {
+   "n": 100,
+   "en": "Which of the following is not correctly matched?\n(1) Dadabhai Naoroji - East India Association\n(2) Savitri Bai Phule - Servants of India Society\n(3) Surendranath Banerjee - Indian Association\n(4) A.O. Hume - Indian National Congress",
+   "ta": "பின்வருவனவற்றில் எது சரியாக பொருந்தவில்லை?\n(1) தாதாபாய் நௌரோஜி - கிழக்கு இந்திய சங்கம்\n(2) சாவித்ரி பாய் பூலே - இந்தியாவின் ஊழியர் சங்கம்\n(3) சுரேந்திர நாத் பானர்ஜி - இந்திய சங்கம்\n(4) ஏ.ஓ. ஹியூம் - இந்திய தேசிய காங்கிரஸ்",
+   "o": [
+    {
+     "en": "Dadabhai Naoroji - East India Association",
+     "ta": "தாதாபாய் நௌரோஜி - கிழக்கு இந்திய சங்கம்"
+    },
+    {
+     "en": "Savitri Bai Phule - Servants of India Society",
+     "ta": "சாவித்ரி பாய் பூலே - இந்தியாவின் ஊழியர் சங்கம்"
+    },
+    {
+     "en": "Surendranath Banerjee - Indian Association",
+     "ta": "சுரேந்திர நாத் பானர்ஜி - இந்திய சங்கம்"
+    },
+    {
+     "en": "A.O. Hume - Indian National Congress",
+     "ta": "ஏ.ஓ. ஹியூம் - இந்திய தேசிய காங்கிரஸ்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "101": {
+   "n": 101,
+   "en": "According to Valluvar which one is compared to hand of one whose garment is loosened?",
+   "ta": "உடுக்கை இழந்தவன் கைபோல என்பது வள்ளுவர் எதனை ஒப்பிடுகிறார்?",
+   "o": [
+    {
+     "en": "Friendship",
+     "ta": "நட்பு"
+    },
+    {
+     "en": "Baseness",
+     "ta": "கயமை"
+    },
+    {
+     "en": "Renown",
+     "ta": "புகழ்"
+    },
+    {
+     "en": "Evil friendship",
+     "ta": "தீ நட்பு"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "102": {
+   "n": 102,
+   "en": "Thirukkural has got 'Quality of Religious Equity'\n- The reason for this remark.\n(i) Accepted by all religious people as theirs\n(ii) Accepted by both theists and atheists\n(iii) Kural is beyond race, caste, religion, sect.\n(iv) Kural teaches all virtues to Mankind",
+   "ta": "'சமய நடுநிலைப் பண்பு' கொண்டது திருக்குறள்\n- என்பார் கூற்றுக்குக் காரணம்.\n(i) எல்லாச் சமயத்தவரும் இது எம் நூல் என்று கூறும் சிறப்புப்பெற்றதால்\n(ii) கடவுள் உண்டு என்பவர் மட்டுமின்றி இல்லை என்பவரும் உவந்து ஏற்கும் சிறப்புப்பெற்றதால்\n(iii) இனம், சாதி, சமயம், வகுப்பு எல்லாவற்றிற்கும் அப்பார்பட்டதால்\n(iv) மனித இனத்திற்குப் பொதுவான ஒழுக்கமும் அறிவும் அறிவுறுத்தப்படுவதால்",
+   "o": [
+    {
+     "en": "(i) is correct",
+     "ta": "(i) மட்டும் சரி"
+    },
+    {
+     "en": "(ii) is correct",
+     "ta": "(ii) மட்டும் சரி"
+    },
+    {
+     "en": "(iii) and (iv) are correct",
+     "ta": "(iii) மற்றும் (iv) சரி"
+    },
+    {
+     "en": "All the above correct",
+     "ta": "அனைத்தும் சரி"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "103": {
+   "n": 103,
+   "en": "Which of the following is/are wrongly paired?\n(1) Self Respect conference led by Annadurai - Thuraiyur\n(2) Bharathidasan entitled Annadurai as Arignar - Chennai\n(3) Justice Party was named as Dravida Kazhagam - Erode\n(4) Black Shirt Resolution - Salem",
+   "ta": "பின்வருவையில் தவறான பொருத்தம் எதது?\n(1) அண்ணாதுரை தலைமையில் சுய மரியாதை மாநாடு - துறையூர்\n(2) பாரதிதாசன் அண்ணாதுரையை அறிஞர் என பட்டம் சூட்டியது - சென்னை\n(3) நீதிக்கட்சி திராவிட கழகம் என பெயர் சூட்டப்பட்டது - ஈரோடு\n(4) கருப்பு சட்டை தீர்மானம் - சேலம்",
+   "o": [
+    {
+     "en": "(2) and (3)",
+     "ta": "(2) மற்றும் (3)"
+    },
+    {
+     "en": "(3) and (4)",
+     "ta": "(3) மற்றும் (4)"
+    },
+    {
+     "en": "(4) and (2)",
+     "ta": "(4) மற்றும் (2)"
+    },
+    {
+     "en": "(3) and (1)",
+     "ta": "(3) மற்றும் (1)"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "104": {
+   "n": 104,
+   "en": "Who was the Chairman of the first Self Respect Conference in 1929?",
+   "ta": "1929ல் நடைபெற்ற முதல் சுயமரியாதை மாநாட்டின் தலைவர் யார்?",
+   "o": [
+    {
+     "en": "E.V.R. Periyar",
+     "ta": "ஈ.வெ.ரா. பெரியார்"
+    },
+    {
+     "en": "Sathyamoorthy",
+     "ta": "சத்தியமூர்த்தி"
+    },
+    {
+     "en": "W.P.A. Soundarapandian",
+     "ta": "W.P.A. சௌந்தரபாண்டியன்"
+    },
+    {
+     "en": "Ramasamy Raja",
+     "ta": "இராமசாமி ராஜா"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "105": {
+   "n": 105,
+   "en": "Match the following :\n(a) Temple Entry Authorisation and Indemnity Act\n(b) Temple Authorisation Act\n(c) Self Respect Marriages Act\n(d) Madras State abolition of Zamindari system\n1. Annadurai\n2. Rajaji\n3. Omandurar\n4. Kumarasamy Raja",
+   "ta": "கீழ்கண்டவற்றை பொருத்துக:\n(a) ஆலய நுழைவு மற்றும் இழப்பீட்டுச் சட்டம்\n(b) ஆலய நுழைவுச் சட்டம்\n(c) சுய மரியாதைத் திருமணங்கள் சட்டம்\n(d) சென்னை மாகாண ஜமீன் ஒழிப்பு சட்டம்\n1. அண்ணாதுரை\n2. இராஜাজি\n3. ஓமந்தூரார்\n4. குமாரசாமி ராஜா",
+   "o": [
+    {
+     "en": "(a) 1, (b) 2, (c) 3, (d) 4",
+     "ta": "(a) 1, (b) 2, (c) 3, (d) 4"
+    },
+    {
+     "en": "(a) 2, (b) 3, (c) 4, (d) 1",
+     "ta": "(a) 2, (b) 3, (c) 4, (d) 1"
+    },
+    {
+     "en": "(a) 3, (b) 4, (c) 2, (d) 1",
+     "ta": "(a) 3, (b) 4, (c) 2, (d) 1"
+    },
+    {
+     "en": "(a) 2, (b) 3, (c) 1, (d) 4",
+     "ta": "(a) 2, (b) 3, (c) 1, (d) 4"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "106": {
+   "n": 106,
+   "en": "Who among the following was the India's first woman House Surgeon in the Government Maternity and Ophthalmic Hospital?",
+   "ta": "பின்வருவனவற்றில் அரசு மகப்பேறு மற்றும் கண் மருத்துவமனையில் இந்தியாவின் முதல் பெண் பயிற்சி அறுவை சிகிச்சை நிபுணர் யார்?",
+   "o": [
+    {
+     "en": "Rukmani Lakshmipathi",
+     "ta": "ருக்மணி லட்சுமிபதி"
+    },
+    {
+     "en": "Muthulakshmi Ammaiyar",
+     "ta": "முத்துலட்சுமி அம்மையார்"
+    },
+    {
+     "en": "Sarojini Naidu",
+     "ta": "சரோஜினி நாயுடு"
+    },
+    {
+     "en": "Moovalur Ramamirdham",
+     "ta": "மூவலூர் இராமாமிர்தம்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "107": {
+   "n": 107,
+   "en": "Which of the following statements are true about S. Ambujammal?\n(i) She joined the Non Cooperation Movement in 1920\n(ii) She was nominated to the Madras Legislative Council in 1926\n(iii) She formed the Women's Swadeshi League in Madras.",
+   "ta": "S. அம்புஜம்மாள் பற்றிய பின்வரும் கூற்றுகளில் எது உண்மை?\n(i) இவர் 1920-ல் நடந்த ஒத்துழையாமை இயக்கத்தில் தम्मे இணைத்துக் கொண்டார்\n(ii) இவர் 1926-ல் மெட்ராஸ் சட்டசபை கவுன்சிலுக்கு நியமனம் செய்யப்பட்டார்\n(iii) இவர் சென்னையில் பெண்கள் சுதேசி இயக்கத்தை உருவாக்கினார்.",
+   "o": [
+    {
+     "en": "(i) only",
+     "ta": "(i) மட்டும்"
+    },
+    {
+     "en": "(i) and (iii) only",
+     "ta": "(i) மற்றும் (iii) மட்டும்"
+    },
+    {
+     "en": "(i) and (ii) only",
+     "ta": "(i) மற்றும் (ii) மட்டும்"
+    },
+    {
+     "en": "(ii) and (iii) only",
+     "ta": "(ii) மற்றும் (iii) மட்டும்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "108": {
+   "n": 108,
+   "en": "Match the following:\n(a) E.V.R Periyar - 1. First Indian Judge\n(b) T. Muthuswami - 2. Veeraraghavachari\n(c) Madras Mahajana Sabha - 3. Puducherry\n(d) Bharathiyar - 4. Kudi Arasu",
+   "ta": "பின்வருவனவற்றை பொருத்துக:\n(a) ஈ.வெ.ரா. பெரியார் - 1. முதல் இந்திய நீதிபதி\n(b) டி. முத்துசாமி - 2. வீரராகவாச்சாரி\n(c) மெட்ராஸ் மகாஜன சபா - 3. புதுச்சேரி\n(d) பாரதியார் - 4. குடியரசு",
+   "o": [
+    {
+     "en": "(a) 4, (b) 1, (c) 2, (d) 3",
+     "ta": "(a) 4, (b) 1, (c) 2, (d) 3"
+    },
+    {
+     "en": "(a) 1, (b) 4, (c) 3, (d) 2",
+     "ta": "(a) 1, (b) 4, (c) 3, (d) 2"
+    },
+    {
+     "en": "(a) 2, (b) 3, (c) 4, (d) 1",
+     "ta": "(a) 2, (b) 3, (c) 4, (d) 1"
+    },
+    {
+     "en": "(a) 3, (b) 4, (c) 1, (d) 2",
+     "ta": "(a) 3, (b) 4, (c) 1, (d) 2"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "109": {
+   "n": 109,
+   "en": "Why is Thirukkural called, 'Ulaga Pothumarai' (Universal Book of Principles)?",
+   "ta": "திருக்குறள் 'உலகப் பொதுமறை' என அழைக்கப்படக் காரணம் யாது?",
+   "o": [
+    {
+     "en": "It is translated in many languages",
+     "ta": "பல மொழிகளில் மொழி பெயர்க்கப்பட்டுள்ளது"
+    },
+    {
+     "en": "Many have written paraphrase",
+     "ta": "பலர் உரை எழுதி உள்ளனர்"
+    },
+    {
+     "en": "It was composed 2000 years ago",
+     "ta": "இரண்டாயிரம் ஆண்டுகளுக்கு முன் தோன்றியது"
+    },
+    {
+     "en": "It has principles common for all, irrespective of country, religion and time",
+     "ta": "அனைத்து நாட்டினருக்கும், சமயத்தவருக்கும், காலத்திற்கும் பொருந்துகிறது"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "110": {
+   "n": 110,
+   "en": "Who is the poet for the verse \"Pottruvaar Potrattum...\"?",
+   "ta": "\"போற்றுவார் போற்றட்டும்\" என்ற பாடலைப் பாடியவர் யார்?",
+   "o": [
+    {
+     "en": "Bharathiyar",
+     "ta": "பாரதியார்"
+    },
+    {
+     "en": "Kavimani",
+     "ta": "கவிமணி"
+    },
+    {
+     "en": "Kannadasan",
+     "ta": "கண்ணதாசன்"
+    },
+    {
+     "en": "Vairamuthu",
+     "ta": "வைரமுத்து"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "111": {
+   "n": 111,
+   "en": "The life line of Thirukkural is reverence for life towards all the living beings on the earth. This idea was perpetrated because",
+   "ta": "உலகில் உள்ள எல்லா உயிர்களையும் மதித்துப் போற்றுதல் (Reverence for life) வள்ளுவனின் உயிர் நாடியாகியும் என்னும் கருத்து முக்கியத்துவம் பெறக்காரணம் :",
+   "o": [
+    {
+     "en": "It insists that we should think of the suffering of others as our own",
+     "ta": "பிற உயிர்கள் படும் துன்பத்தை தன் துன்பமாகக் கருதி நீக்க வலியுறுத்துதல்"
+    },
+    {
+     "en": "It insists that we not do to others what we think is bad",
+     "ta": "துன்பம் என்று தான் அறிந்ததை மற்றவர்களுக்குச் செய்யாதிருத்தல்"
+    },
+    {
+     "en": "It insists that we never do any harm to others even if we think its very small",
+     "ta": "சிறிய தீமை தானே என்று எண்ணி யாருக்கும் எப்போதும் தீமை செய்யாதிருத்தல்"
+    },
+    {
+     "en": "All the above",
+     "ta": "மேற்கண்ட அனைத்தும்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "112": {
+   "n": 112,
+   "en": "\"...... than neermai kunrum thatindhthezhili thaan nalkaathaaki vitin\" - What reduces in the mention above Thirukkural, by Thiruvalluvar?\n(.... wealth will waste away except the cloud its stores repay)",
+   "ta": "\"...... தந்நீர்மை குன்றும் தடிந்து எழிலி தான் நல்காதாகி விடின்\" - என்ற குறளில் எது குன்றும் என்று திருவள்ளுவர் கூறுகிறார்?",
+   "o": [
+    {
+     "en": "Land plowing",
+     "ta": "ஏரின் உழாஅர்"
+    },
+    {
+     "en": "Donation",
+     "ta": "தானம்"
+    },
+    {
+     "en": "Great sea",
+     "ta": "நெடுங்கடல்"
+    },
+    {
+     "en": "Worship",
+     "ta": "பூசனை"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "113": {
+   "n": 113,
+   "en": "\".....ivvirandum kanenba vazhum uyirku\" these two are the eyes of human beings\nWhich of the following pair is compared to eyes of all human beings?",
+   "ta": "\"... இவ்விரண்டும் கண்ணென்ப வாழு முயிர்க்கு\"\nமேற்காணும் திருக்குறளில் எவை இரண்டைத் திருள்ளுவர் கண்களுக்கு ஒப்பாகக் கூறுகிறார்?",
+   "o": [
+    {
+     "en": "Virtue and Wealth",
+     "ta": "அறமும் பொருளும்"
+    },
+    {
+     "en": "Impartiality and Self control",
+     "ta": "நடுவு நிலைமையும் அடக்கமுடைமையும்"
+    },
+    {
+     "en": "Wealth and Love",
+     "ta": "பொருளும் இன்பமும்"
+    },
+    {
+     "en": "Numbers and Letters",
+     "ta": "எண்ணும் எழுத்தும்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "114": {
+   "n": 114,
+   "en": "Which of the following is incorrectly paired?\n(1) World Water Day - 22nd March\n(2) World Environment Day - 22nd April\n(3) Earth Day - 5th June\n(4) World Energy Conservation Day - 14th December",
+   "ta": "பின்வருவனவற்றில் எது தவறாக இணைக்கப்பட்டுள்ளது?\n(1) உலக தண்ணீர் தினம் - மார்ச் 22\n(2) உலக சுற்றுச்சூழல் தினம் - ஏப்ரல் 22\n(3) பூமி தினம் - ஜூன் 5\n(4) உலக ஆற்றல் பாதுகாப்பு தினம் - டிசம்பர் 14",
+   "o": [
+    {
+     "en": "(2) and (3)",
+     "ta": "(2) மற்றும் (3)"
+    },
+    {
+     "en": "(1) and (3)",
+     "ta": "(1) மற்றும் (3)"
+    },
+    {
+     "en": "(3) and (4)",
+     "ta": "(3) மற்றும் (4)"
+    },
+    {
+     "en": "(1) and (4)",
+     "ta": "(1) மற்றும் (4)"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u2",
+   "ca": false
+  },
+  "115": {
+   "n": 115,
+   "en": "The attitude of Rama to accept joy and sorrows equally is compared to a flower by Kamban. Which is the flower?",
+   "ta": "இன்ப துன்பத்தை ஒன்றாக ஏற்றுக் கொள்ளும் இராமனின் மனப் பக்குவத்தை எந்த மலருக்குக் கம்பர் ஒப்புமை செய்கிறார்?",
+   "o": [
+    {
+     "en": "Jasmine",
+     "ta": "மல்லிகை"
+    },
+    {
+     "en": "Lotus",
+     "ta": "தாமரை"
+    },
+    {
+     "en": "Lily",
+     "ta": "லில்லி"
+    },
+    {
+     "en": "Mullai",
+     "ta": "முல்லை"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "116": {
+   "n": 116,
+   "en": "Which is the excellent description of \"Maruthanilam Nanda Villakam\" based on Chitrilakkiyam?",
+   "ta": "\"மருதநில நந்தா விளக்கம்\" எனச் சிறப்பிக்கப் பெறும் சிற்றிலக்கிய வகை",
+   "o": [
+    {
+     "en": "Ula",
+     "ta": "உலா"
+    },
+    {
+     "en": "Pallu",
+     "ta": "பள்ளு"
+    },
+    {
+     "en": "Barani",
+     "ta": "பரணி"
+    },
+    {
+     "en": "Pillai Tamil",
+     "ta": "பிள்ளைத் தமிழ்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "117": {
+   "n": 117,
+   "en": "Find out whose statement is this?\nLike a bird that flies to a tree bearing fruit, I went to the broad palace of Karikal's court.",
+   "ta": "யாருடைய சொற்றொடர் என்பதை சரியாக அறிந்திட.\n\"பழங்களை அதிகம் கொண்டுள்ள மரங்களைச் சுற்றியும் பறவைகள் பறந்து வருவது போல நான் மிகவும் பெரிய கரிகாலனின் அரண்மனை அவைக்குச் சென்றேன்\"",
+   "o": [
+    {
+     "en": "Kapilar",
+     "ta": "கபிலர்"
+    },
+    {
+     "en": "Mudathamakanniyar",
+     "ta": "முடத்தாமக்கண்ணியார்"
+    },
+    {
+     "en": "Nedumkilliyar",
+     "ta": "நெடுங்கிள்ளியார்"
+    },
+    {
+     "en": "Alawanthar",
+     "ta": "ஆளவந்தார்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "118": {
+   "n": 118,
+   "en": "Which Pathupattu literature is also called as \"Nenjatrupadai\"?",
+   "ta": "'நெஞ்சாற்றுப்படை' என்னும் வேறு பெயர் கொண்ட பத்துப்பாட்டு நூல் எது?",
+   "o": [
+    {
+     "en": "Kurunthogai",
+     "ta": "குறுந்தொகை"
+    },
+    {
+     "en": "Mullaipaattu",
+     "ta": "முல்லைப்பாட்டு"
+    },
+    {
+     "en": "Sirupanaatrupadai",
+     "ta": "சிறூபாணாற்றுப்படை"
+    },
+    {
+     "en": "Thirumurugaatrupadai",
+     "ta": "திருமுருகாற்றுப்படை"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "119": {
+   "n": 119,
+   "en": "Which one of the following statements is/are correct regarding the Arikamedu excavation?\n(1) Arikamedu found at Tanjavur\n(2) It was a port under the Cholas\n(3) It has a trade relation with Rome\n(4) The Arikamedu Fort has close trading contact with Kaveripattanam, Alagankulam and Musiri",
+   "ta": "அரிக்கமேடு தொல்லியல் ஆய்வுகளின் கூற்றுகளில் கீழ்கண்டவைகளில் சரியானது எது?\n(1) அரிக்கமேடு தஞ்சாவூர் மாவட்டத்தில் அமைந்துள்ளது\n(2) இது ஒரு சோழர்களின் துறைமுகம்\n(3) இத்துறைமுகம் ரோம் நாட்டுடன் வாணிப உறவு கொண்டிருந்தது\n(4) அரிக்கமேடு துறைமுகம் காவேரிப்பட்டணம், அழகன்குளம் மற்றும் முசிறி துறைமுகங்களுடன் நெருங்கிய வணிகத் தொடர்பு கொண்டிருந்தது.",
+   "o": [
+    {
+     "en": "(1), (2) are correct (3), (4) are incorrect",
+     "ta": "(1), (2) சரியானது (3), (4) தவறானது"
+    },
+    {
+     "en": "(1), (2), (3) are correct (4) is incorrect",
+     "ta": "(1), (2), (3) சரியானது (4) தவறானது"
+    },
+    {
+     "en": "(2), (3), (4) are correct (1) is incorrect",
+     "ta": "(2), (3), (4) சரியானது (1) மட்டும் தவறானது"
+    },
+    {
+     "en": "(1), (3), (4) are correct (2) is incorrect",
+     "ta": "(1), (3), (4) சரியானது (2) மட்டும் தவறானது"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "120": {
+   "n": 120,
+   "en": "The temple for \"Kannagi\" was constructed by",
+   "ta": "'கண்ணகி' க்கு..................ஆல் கோயில் கட்டப்பட்டது.",
+   "o": [
+    {
+     "en": "Karikalan",
+     "ta": "கரிகாலன்"
+    },
+    {
+     "en": "Senguttuvan",
+     "ta": "செங்குட்டுவன்"
+    },
+    {
+     "en": "Ugraperuvazhudhi",
+     "ta": "உக்கிரபெருவழுதி"
+    },
+    {
+     "en": "Nediyon",
+     "ta": "நெடியோன்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "121": {
+   "n": 121,
+   "en": "The Uttiramerur inscription reveals\n(1) Village Administration\n(2) Written Constitution\n(3) Perfect Electoral System\n(4) Paranthaka Administration",
+   "ta": "உத்திரமேரூர் கல்வெட்டுகள் தெரிவிப்பவை :\n(1) கிராம நிர்வாகம்\n(2) எழுதப்பட்ட அரசியல் அமைப்பு\n(3) முழுமையான தேர்தல் முறை\n(4) பராந்தகனின் நிர்வாகம்",
+   "o": [
+    {
+     "en": "(1) only",
+     "ta": "(1) மட்டும்"
+    },
+    {
+     "en": "(1), (2), (3) only",
+     "ta": "(1), (2), (3) மட்டும்"
+    },
+    {
+     "en": "(1), (2) only",
+     "ta": "(1), (2) மட்டும்"
+    },
+    {
+     "en": "All the above",
+     "ta": "மேற்கூறிய அனைத்தும்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "122": {
+   "n": 122,
+   "en": "Which of the following statements are true about the Chief Minister's\nBreakfast Scheme?\n(1) This scheme has been started by the Tamil Nadu state\n(2) It will be implemented in all the Higher Secondary School students\nin the state of Tamil Nadu\n(3) This scheme is the first of its kind in Tamil Nadu\nChoose the correct answer from the options given below :",
+   "ta": "முதலமைச்சரின் காலை உணவு திட்டத்தைப் பற்றி வழங்கும் அறிக்கைகளைக்\nகவளியுங்கள்.\n(1) இந்த திட்டம் தமிழகத்தால் தொடங்கப்பட்டது\n(2) இது தமிழகத்தில் உள்ள அனைத்து மேல்நிலை பள்ளி மாணவர்களுக்காக\nசெயல்படுத்தப்படும்\n(3) இந்த திட்டம் நாட்டிலேயே தமிழ்நாட்டில் முதல் முறையாகும்\nகீழே கொடுக்கப்பட்ட குறியீட்டை பயன்படுத்தி சரியான பதिलाई தேர்ந்தெடுக்கவும்.",
+   "o": [
+    {
+     "en": "(1) and (2) only",
+     "ta": "(1) மற்றும் (2) மட்டும்"
+    },
+    {
+     "en": "(2) and (3) only",
+     "ta": "(2) மற்றும் (3) மட்டும்"
+    },
+    {
+     "en": "(1) and (3) only",
+     "ta": "(1) மற்றும் (3) மட்டும்"
+    },
+    {
+     "en": "(1), (2) and (3)",
+     "ta": "(1), (2) மற்றும் (3)"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": true
+  },
+  "123": {
+   "n": 123,
+   "en": "The total number of river basins in Tamil Nadu",
+   "ta": "தமிழ்நாட்டில் உள்ள ஆற்றுப்படுகைகளின் எண்ணிக்கை",
+   "o": [
+    {
+     "en": "17",
+     "ta": "17"
+    },
+    {
+     "en": "18",
+     "ta": "18"
+    },
+    {
+     "en": "19",
+     "ta": "19"
+    },
+    {
+     "en": "16",
+     "ta": "16"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u2",
+   "ca": false
+  },
+  "124": {
+   "n": 124,
+   "en": "Match the following :\n(a) Bauxite\n1. Salem\n(b) Gypsum\n2. Servaroy hills\n(c) Iron\n3. Coimbatore\n(d) Limestone\n4. Tiruchirappalli",
+   "ta": "சரியாக பொருத்துக :\n(a) பாக்ஸைட்\n1. சேலம்\n(b) ஜிப்சம்\n2. சேர்வராயன் மலை\n(c) இரும்பு\n3. கோயம்புத்தூர்\n(d) சுண்ணாம்புக்கல்\n4. திருச்சிராப்பள்ளி",
+   "o": [
+    {
+     "en": "2 4 1 3",
+     "ta": "2 4 1 3"
+    },
+    {
+     "en": "1 2 3 4",
+     "ta": "1 2 3 4"
+    },
+    {
+     "en": "2 4 3 1",
+     "ta": "2 4 3 1"
+    },
+    {
+     "en": "2 1 3 4",
+     "ta": "2 1 3 4"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u2",
+   "ca": false
+  },
+  "125": {
+   "n": 125,
+   "en": "Which of the following is correctly paired?\n(1) AIIMS - All India Institute of Medical Sciences\n(2) ICCW - International Council for Child Welfare\n(3) NIPCCD - National Institute of Public Cooperation and Child\nDevelopment\n(4) ICDS - Institute of Child Development Service",
+   "ta": "கீழ்கண்டவற்றுள் எது சரியாக பொருத்தப்பட்டுள்ளது?\n(1) AIIMS - அகில இந்திய மருத்துவ அறிவியல் நிறுவனம்\n(2) ICCW - குழந்தைகள் நலனுக்கான சர்வதேச அமைப்பு\n(3) NIPCCD - தேசிய பொது ஒத்துழைப்பு மற்றும் குழந்தைகள் மேம்பாட்டு\n நிறுவனம்\n(4) ICDS - குழந்தைகள் மேம்பாட்டு திட்ட நிறுவனம்",
+   "o": [
+    {
+     "en": "(1) and (2) are correct",
+     "ta": "(1) மற்றும் (2) சரியானது"
+    },
+    {
+     "en": "(1) and (3) are correct",
+     "ta": "(1) மற்றும் (3) சரியானது"
+    },
+    {
+     "en": "(2) and (3) are correct",
+     "ta": "(2) மற்றும் (3) சரியானது"
+    },
+    {
+     "en": "(3) and (4) are correct",
+     "ta": "(3) மற்றும் (4) சரியானது"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "126": {
+   "n": 126,
+   "en": "TICEL is associated with\n(1) Rubber Park\n(2) Textile Park\n(3) Food park\n(4) Bio park",
+   "ta": "TICEL இதனுடன் தொடர்புடையது\n(1) இரப்பர் பூங்கா\n(2) ஜவுளி பூங்கா\n(3) உணவு பூங்கா\n(4) உயிரி பூங்கா",
+   "o": [
+    {
+     "en": "(1), (3)",
+     "ta": "(1), (3)"
+    },
+    {
+     "en": "(2), (3)",
+     "ta": "(2), (3)"
+    },
+    {
+     "en": "(3), (4)",
+     "ta": "(3), (4)"
+    },
+    {
+     "en": "(4)",
+     "ta": "(4)"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "127": {
+   "n": 127,
+   "en": "Arrange the following in the chronological order :\n(1) Skills acquisition and knowledge awareness for livelihood promotion\n(2) Make in India\n(3) Tamil Nadu Corporation for Development of Women\n(4) National skill Development Mission",
+   "ta": "பின்வருவனவற்றை காலவரிசைப்படி ஒழுங்கமைக்கவும் :\n(1) வாழ்வாதார மேம்பாட்டிற்கான திறன்களைப் பெறுதல் மற்றும் அறிவு\n விழிப்புணர்வு\n(2) இந்தியாவில் தயார் செய்க\n(3) தமிழ்நாடு பெண்கள் மேம்பாட்டு ஆணையம்\n(4) தேசிய திறன் மேம்பாட்டு திட்டம்",
+   "o": [
+    {
+     "en": "(3), (2), (4), (1)",
+     "ta": "(3), (2), (4), (1)"
+    },
+    {
+     "en": "(3), (1), (4), (2)",
+     "ta": "(3), (1), (4), (2)"
+    },
+    {
+     "en": "(3), (4), (2), (1)",
+     "ta": "(3), (4), (2), (1)"
+    },
+    {
+     "en": "(4), (2), (3), (1)",
+     "ta": "(4), (2), (3), (1)"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "128": {
+   "n": 128,
+   "en": "Identify the emergency care scheme 2021 introduced in Tamil Nadu",
+   "ta": "தமிழகத்தில் துவக்கப்பட்ட அவசரகால பாதுகாப்பு கொள்கையை 2021 அடையாளம்\nகாண்க.",
+   "o": [
+    {
+     "en": "Makkalai Thedi Maruthuvam Scheme 2021",
+     "ta": "மக்களைத் தேடி மருத்துவம் திட்டம் 2021"
+    },
+    {
+     "en": "Nammai Kakkum 48 Scheme 2021",
+     "ta": "நம்மை காக்கும் 48 திட்டம் 2021"
+    },
+    {
+     "en": "Athikadavu Avinashi Scheme 2021",
+     "ta": "அதிகடவு அவினாசி திட்டம் 2021"
+    },
+    {
+     "en": "Accident Relief Scheme 2021",
+     "ta": "விபத்து நிவாரணத்திட்டம் 2021"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": true
+  },
+  "129": {
+   "n": 129,
+   "en": "'Free and compulsory education to all children of the age of 6 to 14 years\nin such manner as the State may, by law, determine' through\n_________________ Constitutional Amendment Act.",
+   "ta": "கட்டாயம் மற்றும் இலவசகல்வி அனைத்து 6 முதல் 14 வயது வரை உள்ளக்\nகுழந்தைகளுக்கு சட்டபூர்வமாக அரசு வழங்க வேண்டும் என நிர்ணயமானது\n_________________ சட்டத்திருத்தத்தின் மூலமாகும்.",
+   "o": [
+    {
+     "en": "73rd",
+     "ta": "73-ஆம்"
+    },
+    {
+     "en": "86th",
+     "ta": "86-ஆம்"
+    },
+    {
+     "en": "72nd",
+     "ta": "72-ஆம்"
+    },
+    {
+     "en": "80th",
+     "ta": "80-ஆம்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "130": {
+   "n": 130,
+   "en": "Which are the constitutional provisions for the protection of other\nbackward classes (OBCs)?\n(1) Article 15 (4)\n(2) Article 16 (4)\n(3) Article 17 (1)\n(4) Article 19 (2)",
+   "ta": "பிற பிற்படுத்தப்பட்ட வகுப்பினரின் (OBC) பாதுகாப்புக்கான அரசியலமைப்பு விதிகள்\nயாவை?\n(1) அதிகாரம் எண் 15 (4)\n(2) அதிகாரம் எண் 16 (4)\n(3) அதிகாரம் எண் 17 (1)\n(4) அதிகாரம் எண் 19 (2)",
+   "o": [
+    {
+     "en": "(1) and (3) are correct",
+     "ta": "(1) மற்றும் (3) சரியானது"
+    },
+    {
+     "en": "(1) and (4) are correct",
+     "ta": "(1) மற்றும் (4) சரியானது"
+    },
+    {
+     "en": "(1) and (2) are correct",
+     "ta": "(1) மற்றும் (2) சரியானது"
+    },
+    {
+     "en": "(2) and (3) are correct",
+     "ta": "(2) மற்றும் (3) சரியானது"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "131": {
+   "n": 131,
+   "en": "Protection of women from Domestic Violence Act, 2005, protection to\nwomen to 'live in violence free home'. Though this act has civil and\ncriminal provisions, it also enables a women to get immediate civil\nremedies within ____________ days.",
+   "ta": "குடும்ப வன்முறையில் இருந்து பெண்களைப் பாதுகாக்கும் சட்டம் 2005, பெண்களுக்குப்\n\"வன்முறையில்லா வாழ்வதற்கான\" பாதுகாப்பு. இச்சட்டத்தில் சிவில் மற்றும் கிரிமினல்\nவிதிகள் இருந்தாலும் இது பெண்கள் உடனடி சிவில் தீர்வுகளைப் பெற\n____________ நாட்கள் மட்டும் உதவுகிறது.",
+   "o": [
+    {
+     "en": "40 days",
+     "ta": "40 நாட்கள்"
+    },
+    {
+     "en": "50 days",
+     "ta": "50 நாட்கள்"
+    },
+    {
+     "en": "60 days",
+     "ta": "60 நாட்கள்"
+    },
+    {
+     "en": "65 days",
+     "ta": "65 நாட்கள்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "132": {
+   "n": 132,
+   "en": "Pension scheme for destitute Transgenders who are above ____________ years\nhas been implemented in Tamil Nadu, where is Rs. 1,000 is paid as monthly\npension.",
+   "ta": "வயதுக்கு மேற்பட்ட ஆதரவற்ற திருநங்கைகளுக்கான ஓய்வூதியத் திட்டம்\nதமிழகத்தில் செயல்படுத்தப்பட்டு அவர்களுக்கு ரூ. 1,000 மாதமாக வழங்கப்படுகிறது.",
+   "o": [
+    {
+     "en": "39",
+     "ta": "39"
+    },
+    {
+     "en": "40",
+     "ta": "40"
+    },
+    {
+     "en": "50",
+     "ta": "50"
+    },
+    {
+     "en": "60",
+     "ta": "60"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "133": {
+   "n": 133,
+   "en": "Who is certified as, \"Socrates of South Asia\" by UNESCO, a unit\norganization of United Nations?",
+   "ta": "ஐக்கிய நாடுகள் மன்றத்தின் நிறுவனமான 'யுனெஸ்கோ' அமைப்பினால்\n\"தெற்கிழக்கு ஆசியாவின் சாக்ரடீஸ்\" என்று சான்றளிக்கப்பட்ட தலைவர் யார்?",
+   "o": [
+    {
+     "en": "Arignar Anna",
+     "ta": "அறிஞர் அண்ணா"
+    },
+    {
+     "en": "Karmaverar Kamarajar",
+     "ta": "கர்மவீரர் காமராஜர்"
+    },
+    {
+     "en": "Rajaji",
+     "ta": "இராஜாஜி"
+    },
+    {
+     "en": "E.V. Ramasamy",
+     "ta": "ஈ.வெ. இராமசாமி"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "134": {
+   "n": 134,
+   "en": "The government of Tamil Nadu launched its startup policy in",
+   "ta": "தமிழ் நாடு அரசு புத்தொழில் கொள்கையை நடைமுறைப்படுத்திய ஆண்டு",
+   "o": [
+    {
+     "en": "2016",
+     "ta": "2016"
+    },
+    {
+     "en": "2017",
+     "ta": "2017"
+    },
+    {
+     "en": "2018",
+     "ta": "2018"
+    },
+    {
+     "en": "2019",
+     "ta": "2019"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": true
+  },
+  "135": {
+   "n": 135,
+   "en": "Assertion [A] : Periyar left the Congress Party and started Self\nRespect Movement in 1925.\nReason [R] : Periyar visited a school of Gurukulam style run at\nSheranmadevi, he noticed the segregation of\nNon-Brahmins students from the Brahmins by\nproviding drinking water and food in separate\nplaces. He moved a resolution for reservation in\ngovernment services for non-Brahmins. But this\nwas not allowed.",
+   "ta": "கருத்து [A] : பெரியார் காங்கிரஸ் கட்சியை விட்டு வெளியேறி, 1925-ஆம்\nஆண்டு சுயமரியாதை இயக்கத்தைத் தொடங்கினார்.\nகாரணம் [R] : சேரன்மாதேவியில் குருகுல அமைப்பில் நடைபெற்ற ஒரு\nபள்ளிக்குப் பெரியார் விஜயம் செய்தார். அங்கு பிராமணர்\nமாணவர்கள் மற்றும் பிராமணரல்லாத மாணவர்களுக்குக்\nகுடிக்கும் தண்ணீர், உணவுநூந்தும் கூடம் தனித்தனியே\nஇருப்பதைக் கண்டார். அரசுப் பணிகளில்\nபிராமணரல்லாதவர்களுக்கு தனி ஒதுக்கீடு வழங்க மசோதா\nதாக்கலாக முடிவு செய்தார். ஆனால் அவருக்கு அனுமதி\nமறுக்கப்பட்டது.",
+   "o": [
+    {
+     "en": "[A] is true, [R] is false",
+     "ta": "[A] சரி, [R] மட்டும் தவறு"
+    },
+    {
+     "en": "Both [A] and [R] are true, but [R] is not the correct explanation\nof [A]",
+     "ta": "[A] மற்றும் [R] இரண்டும் சரி, ஆனால் [R] [A] விற்கான சரியான விளக்கம்\nஅல்ல"
+    },
+    {
+     "en": "[A] is false, [R] is true",
+     "ta": "[A] தவறு [R] மட்டும் சரி"
+    },
+    {
+     "en": "Both [A] and [R] are true and [R] is the correct explanation\nof [A]",
+     "ta": "[A] மற்றும் [R] இரண்டும் சரி மற்றும் [A] விற்கான [R] சரியான விளக்கம்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "136": {
+   "n": 136,
+   "en": "((963 + 476)^2 + (963 - 476)^2) / (963 x 963 + 476 x 476) = ?",
+   "ta": "((963 + 476)^2 + (963 - 476)^2) / (963 x 963 + 476 x 476) = ?",
+   "o": [
+    {
+     "en": "1449",
+     "ta": "1449"
+    },
+    {
+     "en": "497",
+     "ta": "497"
+    },
+    {
+     "en": "2",
+     "ta": "2"
+    },
+    {
+     "en": "4",
+     "ta": "4"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "137": {
+   "n": 137,
+   "en": "In an A.P\nt_20 + t_21 + t_22 + ..... + t_30 = 0\nWhich one of the following is false?",
+   "ta": "t_20 + t_21 + t_22 + ..... + t_30 = 0 என ஒரு கூட்டுத் தொடரில் அமைந்தால்\nபின்வருவனவற்றுள் எது தவறானது?",
+   "o": [
+    {
+     "en": "t_25 = 0",
+     "ta": "t_25 = 0"
+    },
+    {
+     "en": "t_10, t_20, t_30, t_40 form an A.P",
+     "ta": "t_10, t_20, t_30, t_40 என்பவை கூட்டுத் தொடரை உருவாக்கும்"
+    },
+    {
+     "en": "If n_1 + n_2 = 50 then t_{n_1} + t_{n_2} = 0",
+     "ta": "n_1 + n_2 = 50 எனில் t_{n_1} + t_{n_2} = 0"
+    },
+    {
+     "en": "If d is positive, a is also positive",
+     "ta": "d மிகை எனில் a யும் மிகை ஆகும்"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "138": {
+   "n": 138,
+   "en": "In a class of 35 students Kamal is placed seventh from the bottom\nwhereas Suresh is placed ninth from the top. Ramesh is placed exactly in\nbetween the two. What is Kamal's position from Ramesh?",
+   "ta": "ஒரு வகுப்பில் 35 மாணவர்கள் உள்ளனர். கீழிருந்து கணக்கிடும்போது கமல் என்பவர்\nஏழாவது இடத்தில் உள்ளார், மேல் இருந்து கணக்கிடும் போது சுரேஷ் என்பவர்\nஒன்பதாவது இடத்தில் உள்ளார். ரமேஷ் என்பவர் இவூவருக்கும் இடையில்\nஉள்ளார். ரமேஷ் உடன் ஒப்பிடும் போது கமல் எந்த இடத்தில் உள்ளார்?",
+   "o": [
+    {
+     "en": "9",
+     "ta": "9"
+    },
+    {
+     "en": "10",
+     "ta": "10"
+    },
+    {
+     "en": "11",
+     "ta": "11"
+    },
+    {
+     "en": "13",
+     "ta": "13"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u2",
+   "ca": false
+  },
+  "139": {
+   "n": 139,
+   "en": "What is the probability of getting a prime number as a sum from two\nthrows of a dice?",
+   "ta": "இரு முறை ஒரு பகடை உருட்டப்படும் போது கூடுதலாக பகா எண் கிடைக்க நிகழ்தகவு\nஎன்ன?",
+   "o": [
+    {
+     "en": "7/18",
+     "ta": "7/18"
+    },
+    {
+     "en": "13/36",
+     "ta": "13/36"
+    },
+    {
+     "en": "15/36",
+     "ta": "15/36"
+    },
+    {
+     "en": "17/36",
+     "ta": "17/36"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "140": {
+   "n": 140,
+   "en": "The radius of a circle is increased so that its circumference is increased\nby 5%. Find the percentage of increase in its area.",
+   "ta": "ஒரு வட்டத்தின் ஆரமானது, அதனுடைய சுற்றளவில் 5% அதிகரிக்கும் அளவிற்கு\nஉயர்கிறது எனில், அவ்வட்டத்தின் பரப்பளவு எத்தனை சதவீதம் அதிகரிக்கும்?",
+   "o": [
+    {
+     "en": "10.25%",
+     "ta": "10.25%"
+    },
+    {
+     "en": "10%",
+     "ta": "10%"
+    },
+    {
+     "en": "5.5%",
+     "ta": "5.5%"
+    },
+    {
+     "en": "25%",
+     "ta": "25%"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "141": {
+   "n": 141,
+   "en": "The diagonal of a cubic room is 11\\sqrt{3} feet. Find the volume of it.",
+   "ta": "11\\sqrt{3} அடி நீளமுடைய மூலைவிட்டமொண்ட கொண்ட ஒரு கன சதுர அறையின் கன அளவு என்ன?",
+   "o": [
+    {
+     "en": "3993\\sqrt{3} cu.feet",
+     "ta": "3993\\sqrt{3} க.அடி"
+    },
+    {
+     "en": "2178 cu.feet",
+     "ta": "2178 க.அடி"
+    },
+    {
+     "en": "2178\\sqrt{3} cu.feet",
+     "ta": "2178\\sqrt{3} க.அடி"
+    },
+    {
+     "en": "1331 cu.feet",
+     "ta": "1331 க.அடி"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "142": {
+   "n": 142,
+   "en": "Certain type of bacteria grows 5% in first hour and decreases in number by 12% in second hour and grows 10% in third hour. Initially 20000 bacteria were present. Find the number of bacteria after 3 hours.",
+   "ta": "ஒரு வகையான பாக்டீரியா முதலாவது ஒரு மணி நேரத்தில் 5% வளர்ச்சியும், இரண்டாவது மணி நேரத்தில் 12% வளர்ச்சிக் குன்றியும், மூன்றாவது மணி நேரத்தில் 10% வளர்ச்சியும் அடைகிறது. தொடக்கத்தில் அதன் எண்ணிக்கை 20000 ஆக இருந்தது எனில் மூன்று மணி நேரத்திற்குப் பிறகு அதன் எண்ணிக்கையைக் காண்க.",
+   "o": [
+    {
+     "en": "20328",
+     "ta": "20328"
+    },
+    {
+     "en": "25872",
+     "ta": "25872"
+    },
+    {
+     "en": "10164",
+     "ta": "10164"
+    },
+    {
+     "en": "12936",
+     "ta": "12936"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "143": {
+   "n": 143,
+   "en": "Find the amount to be received after 2 years 6 months at the rate of 5% p.a. of Simple Interest on a sum Rs. 6,400",
+   "ta": "ஆண்டொன்றிற்கு 5% தனி வட்டி வீதத்தில் 2 ஆண்டுகள் 6 மாதத்திற்கு ரூ. 6,400 வினால் பெறப்படும் தொகை என்ன?",
+   "o": [
+    {
+     "en": "800",
+     "ta": "800"
+    },
+    {
+     "en": "7,200",
+     "ta": "7,200"
+    },
+    {
+     "en": "640",
+     "ta": "640"
+    },
+    {
+     "en": "7,040",
+     "ta": "7,040"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "144": {
+   "n": 144,
+   "en": "The maximum speed of the Elephant is 20 km/hr, the Lion is 80 km/hr and the Cheetah is 100 km/hr. Find the ratio of the speed and find which ratio is the least one.",
+   "ta": "யானையின் அதிகளவு வேகம் 20 கி.மீ./மணி, சிங்கத்தின் வேகம் 80 கி.மீ./மணி, சிறுத்தையின் வேகம் 100 கி.மீ./மணி. அதன் வேகங்களின் விகிதங்களை கண்டு எந்த விகிதம் சிறியது என காண்க.",
+   "o": [
+    {
+     "en": "The Elephant and the Lion",
+     "ta": "யானை மற்றும் சிங்கம்"
+    },
+    {
+     "en": "The Lion and the Cheetah",
+     "ta": "சிங்கம் மற்றும் சிறுத்தை"
+    },
+    {
+     "en": "The Elephant and the Cheetah",
+     "ta": "யானை மற்றும் சிறுத்தை"
+    },
+    {
+     "en": "The Lion and the Elephant",
+     "ta": "சிங்கம் மற்றும் யானை"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "145": {
+   "n": 145,
+   "en": "The traffic lights at three different road crossings change after every 48 sec, 72 sec and 108 sec respectively. If they all change simultaneously at 8 : 20 : 00 hours. Then at what time will they again change simultaneously?",
+   "ta": "மூன்று வெவ்வேறு சாலை சந்திப்புகளில் உள்ள போக்குவரத்து குறியீட்டு விளக்குகள் முறையே ஒவ்வொரு 48 வி, 72 வி, 108 விநாடிகளில் மாற்றம் அடைகின்றன. மூன்று சந்திப்புகளில் உள்ள விளக்குகளும் ஒரே சமயத்தில் 8 : 20 : 00 மணிக்கு மாற்றம் அடைகின்றன எனில், அடுத்த முறை அவை இணைந்து மாற்றம் அடைவது எப்போது?",
+   "o": [
+    {
+     "en": "8 : 27 : 12 hrs",
+     "ta": "8 : 27 : 12 மணி"
+    },
+    {
+     "en": "8 : 36 : 42 hrs",
+     "ta": "8 : 36 : 42 மணி"
+    },
+    {
+     "en": "9 : 02 : 00 hrs",
+     "ta": "9 : 02 : 00 மணி"
+    },
+    {
+     "en": "9 : 27 : 36 hrs",
+     "ta": "9 : 27 : 36 மணி"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "146": {
+   "n": 146,
+   "en": "Find the greatest number which on dividing 1657 and 2037 leaves remainders 6 and 5 respectively",
+   "ta": "1657 மற்றும் 2037 ஆகிய எண்களை வகுக்கும் போது முறையே 6 மற்றும் 5 மீதியை தரக்கூடிய மிகப் பெரிய எண் எது?",
+   "o": [
+    {
+     "en": "95",
+     "ta": "95"
+    },
+    {
+     "en": "381",
+     "ta": "381"
+    },
+    {
+     "en": "127",
+     "ta": "127"
+    },
+    {
+     "en": "254",
+     "ta": "254"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "147": {
+   "n": 147,
+   "en": "The greatest number which can divide 1356, 1868 and 2764 having the same remainder 12 in each case is _______ ?",
+   "ta": "1356, 1868 மற்றும் 2764 ஆகிய எண்களை வகுக்கக் கூடிய பெரிய எண்கள் மீதி 12 கிடைக்கும் எனில் அந்த எண் எதுவாக இருக்கும்?",
+   "o": [
+    {
+     "en": "64",
+     "ta": "64"
+    },
+    {
+     "en": "124",
+     "ta": "124"
+    },
+    {
+     "en": "156",
+     "ta": "156"
+    },
+    {
+     "en": "260",
+     "ta": "260"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "148": {
+   "n": 148,
+   "en": "A water heater is sold by a trader for Rs. 10,502 including GST at 18%. Find the GST amount.",
+   "ta": "வணிகர் ஒருவர் ஒரு தண்ணீர் கொதிகலனை 18% சரக்கு மற்றும் சேவை வரியுடன் சேர்த்து ரூ. 10,502-க்கு விற்றார். தண்ணீர் கொதிகலனின் சரக்கு மற்றும் சேவை வரியைக் காண்க",
+   "o": [
+    {
+     "en": "Rs. 1,802",
+     "ta": "ரூ. 1,802"
+    },
+    {
+     "en": "Rs. 1,602",
+     "ta": "ரூ. 1,602"
+    },
+    {
+     "en": "Rs. 1,620",
+     "ta": "ரூ. 1,620"
+    },
+    {
+     "en": "Rs. 1,820",
+     "ta": "ரூ. 1,820"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "149": {
+   "n": 149,
+   "en": "The principle of transformer is",
+   "ta": "மின்மாற்றியின் தத்துவம் ஆனது",
+   "o": [
+    {
+     "en": "Self induction",
+     "ta": "தன் மின்தூண்டல்"
+    },
+    {
+     "en": "Mutual induction",
+     "ta": "பரிமாற்று மின்தூண்டல்"
+    },
+    {
+     "en": "Lenz law",
+     "ta": "லென்ஸ் விதி"
+    },
+    {
+     "en": "Fleming's Right hand Rule",
+     "ta": "பிளம்மிங் வலது கை விதி"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "150": {
+   "n": 150,
+   "en": "The work done in moving a positive charge on an equipotential surface is\n(i) Finite\n(ii) Positive\n(iii) Negative\n(iv) Zero",
+   "ta": "சம மின் அழுத்தப் பரப்பின் மீது ஒரு நேர் மின்னூட்டத்தை நகர்த்தச் செய்யப்படும் வேலையின் மதிப்பு\n(i) வரையறுக்கப்பட்ட மதிப்பாகும்\n(ii) நேற்குறி கொண்டது\n(iii) எதிரற்குறி கொண்டது\n(iv) சுழியாகும்",
+   "o": [
+    {
+     "en": "(i) and (ii) only",
+     "ta": "(i) மற்றும் (ii) மட்டும்"
+    },
+    {
+     "en": "(iv) only",
+     "ta": "(iv) மட்டும்"
+    },
+    {
+     "en": "(i) and (iii) only",
+     "ta": "(i) மற்றும் (iii) மட்டும்"
+    },
+    {
+     "en": "(ii) only",
+     "ta": "(ii) மட்டும்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "151": {
+   "n": 151,
+   "en": "The approach of learning and reasoning from \"general concepts to detailed faces\" is called",
+   "ta": "பொதுவானக் கருத்தியலிலிருந்து சிறப்பான கருத்தியலுக்குச் செல்லும் கற்றலின் வழிமுறையானது இவ்வாறு அழைக்கப்படுகின்றது?",
+   "o": [
+    {
+     "en": "Inductive Learning",
+     "ta": "தூண்டும் கற்றல்"
+    },
+    {
+     "en": "Deductive Learning",
+     "ta": "துப்பறியும் கற்றல்"
+    },
+    {
+     "en": "Logical Learning",
+     "ta": "தர்க்க ரீதியிலானக் கற்றல்"
+    },
+    {
+     "en": "Affirmative Learning",
+     "ta": "உடன்பாடானக் கற்றல்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "152": {
+   "n": 152,
+   "en": "Conceptual learning lays emphasis on :\n(i) making interdisciplinary connections\n(ii) recalling concepts\n(iii) applying knowledge in new situations\n(iv) integrated application of key principles",
+   "ta": "கருத்தியல் கற்றல் வலியுறுத்துகிறது.\n(i) பல்வேறு துறைகளுக்கிடையே இணைப்பினை\n(ii) கருத்துக்களை நினைவு கூர்தலை\n(iii) அறிவினை புதுச் சூழலில் பயன்படுத்துதலை\n(iv) முக்கிய கோட்பாடுகளின் ஒருங்கிணைந்த பயன்பாட்டினை",
+   "o": [
+    {
+     "en": "(i) and (ii) only",
+     "ta": "(i) மற்றும் (ii) மட்டும்"
+    },
+    {
+     "en": "(ii) and (iii) only",
+     "ta": "(ii) மற்றும் (iii) மட்டும்"
+    },
+    {
+     "en": "(i), (ii) and (iii) only",
+     "ta": "(i), (ii) மற்றும் (iii) மட்டும்"
+    },
+    {
+     "en": "(i), (iii) and (iv) only",
+     "ta": "(i), (iii) மற்றும் (iv) மட்டும்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "153": {
+   "n": 153,
+   "en": "Skepticism means",
+   "ta": "அஞ்ஞானவாதம் என்பது",
+   "o": [
+    {
+     "en": "Unbiased attitude of an individual",
+     "ta": "ஒரு தனிநபரின் பாரபட்சமற்ற அணுகுமுறை"
+    },
+    {
+     "en": "It is an appeal to simplicity",
+     "ta": "இது ஒரு எளிமையான வேண்டுகோள்"
+    },
+    {
+     "en": "The preference for scientific explanation",
+     "ta": "அறிவியல் விளக்கத்திற்கான முன்னுரிமை"
+    },
+    {
+     "en": "The belief that nothing is final and permanent alternatives are available and there is always a scope for innovation and finding something new",
+     "ta": "எதுவும் இறுதியானது அல்ல என்ற நம்பிக்கை மற்றும் நிரந்தரமான மாற்று வழிகள் கொண்ட புதுமைக்கான புதியவனவற்றை கண்டுபிடிப்பதற்கான வாய்ப்பு உள்ளனவே"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "154": {
+   "n": 154,
+   "en": "Which is also called as Triptane?",
+   "ta": "எது டிரிப்டேன் எனவும் அழைக்கப்படுகிறது?",
+   "o": [
+    {
+     "en": "2, 4, 6 - Trimethyl Benzene",
+     "ta": "2, 4, 6 - டிரைமெத்தில் பென்சீன்"
+    },
+    {
+     "en": "2, 2, 4 - Trimethyl Pentane",
+     "ta": "2, 2, 4 - டிரைமெத்தில் பென்டேன்"
+    },
+    {
+     "en": "2, 2, 3 - Trimethyl Butane",
+     "ta": "2, 2, 3 - டிரைமெத்தில் பியூட்டேன்"
+    },
+    {
+     "en": "1, 2, 3 - Trimethyl Butane",
+     "ta": "1, 2, 3 - டிரைமெத்தில் பியூட்டேன்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "155": {
+   "n": 155,
+   "en": "Among the following, which will have highest dissociation constant (ka) value?",
+   "ta": "கீழ்க்காணும் அமிலங்களில் அதிக பிரிகை மாறிலி (ka) கொண்ட அமிலம் எது?",
+   "o": [
+    {
+     "en": "HClO",
+     "ta": "HClO"
+    },
+    {
+     "en": "HBrO",
+     "ta": "HBrO"
+    },
+    {
+     "en": "HIO",
+     "ta": "HIO"
+    },
+    {
+     "en": "HClO_3",
+     "ta": "HClO_3"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "156": {
+   "n": 156,
+   "en": "Arrange the following Sustainable Development Goals by UNO :\n(1) Zero Hunger\n(2) Good Health\n(3) No Poverty\n(4) Quality Education",
+   "ta": "ஐ.நா சபை வரிசைப்படுத்திய வளங்குன்றா வளர்ச்சிக் குறிக்கோள்களை சரியாக வரிசைப்படுத்துக :\n(1) பசியின்மை\n(2) நல்வாழ்வு\n(3) வறுமையின்மை\n(4) தரமான கல்வி",
+   "o": [
+    {
+     "en": "(1), (2), (3), (4)",
+     "ta": "(1), (2), (3), (4)"
+    },
+    {
+     "en": "(3), (2), (1), (4)",
+     "ta": "(3), (2), (1), (4)"
+    },
+    {
+     "en": "(3), (1), (2), (4)",
+     "ta": "(3), (1), (2), (4)"
+    },
+    {
+     "en": "(1), (3), (4), (2)",
+     "ta": "(1), (3), (4), (2)"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "157": {
+   "n": 157,
+   "en": "Match the following type :\n(a) SLP\n(b) GAI\n(c) DL\n(d) NCAI\n1. Deep Learning\n2. National Centre on AI\n3. Statistical Language Processing\n4. Generative Artificial Intelligence",
+   "ta": "பின்வருவனவற்றை பொருத்து :\n(a) எஸ் எல் பி\n(b) ஜி ஏ ஐ\n(c) டி எல்\n(d) என் சி ஏ ஐ\n1. ஆழ்ந்த கற்றல்\n2. AI இல் தேசிய மையம்\n3. புள்ளி விவர மொழி செயலாக்கம்\n4. உருவாக்கும் செயற்கை நுண்ணறிவு",
+   "o": [
+    {
+     "en": "(a) 1, (b) 4, (c) 3, (d) 2",
+     "ta": "(a) 1, (b) 4, (c) 3, (d) 2"
+    },
+    {
+     "en": "(a) 3, (b) 4, (c) 2, (d) 1",
+     "ta": "(a) 3, (b) 4, (c) 2, (d) 1"
+    },
+    {
+     "en": "(a) 2, (b) 4, (c) 1, (d) 3",
+     "ta": "(a) 2, (b) 4, (c) 1, (d) 3"
+    },
+    {
+     "en": "(a) 3, (b) 4, (c) 1, (d) 2",
+     "ta": "(a) 3, (b) 4, (c) 1, (d) 2"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "158": {
+   "n": 158,
+   "en": "Match the following :\n(a) Dr. Ambedkar Award\n(b) Thanthai Periyar Award\n(c) Kamarajar Award\n(d) Tamil Thendral Thiru.V.K. Award\n1. S. Jeyaseela Stephen\n2. U. Balaraman\n3. Suba. Veera Pandiyan\n4. P. Sanmugam",
+   "ta": "பொருத்துக :\n(a) டாக்டர். அம்பேத்கர் விருது\n(b) தந்தை பெரியார் விருது\n(c) காமராஜர் விருது\n(d) தமிழ்த் தென்றல் திரு.வி.க விருது\n1. எஸ். ஜெயசீலா ஸ்டீபன்\n2. உ. பலராமன்\n3. சுப. வீர பாண்டியன்\n4. பெ. சண்முகம்",
+   "o": [
+    {
+     "en": "(a) 3, (b) 2, (c) 1, (d) 4",
+     "ta": "(a) 3, (b) 2, (c) 1, (d) 4"
+    },
+    {
+     "en": "(a) 4, (b) 1, (c) 3, (d) 2",
+     "ta": "(a) 4, (b) 1, (c) 3, (d) 2"
+    },
+    {
+     "en": "(a) 4, (b) 3, (c) 2, (d) 1",
+     "ta": "(a) 4, (b) 3, (c) 2, (d) 1"
+    },
+    {
+     "en": "(a) 3, (b) 2, (c) 4, (d) 1",
+     "ta": "(a) 3, (b) 2, (c) 4, (d) 1"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "159": {
+   "n": 159,
+   "en": "Who is the author of the book \"The Romance of Salt\" which is mentioned about Gandhiji's Thandi March?",
+   "ta": "காந்தியின் தண்டி நடைபயணத்தைப் பற்றிய \"The Romance of Salt\" என்ற நூலை எழுதியவர் யார்?",
+   "o": [
+    {
+     "en": "Anil Kakodkar",
+     "ta": "அனில் ககோட்கர்"
+    },
+    {
+     "en": "Anil Tharkar",
+     "ta": "அனில் தார்கள்"
+    },
+    {
+     "en": "N.K. Singh",
+     "ta": "என்.கே. சிங்"
+    },
+    {
+     "en": "M.S. Swaminathan",
+     "ta": "எம்.எஸ். சுவாமிநாதன்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "160": {
+   "n": 160,
+   "en": "Storm in UAE :\nAssertion [A] : United Arab Emirates faced a severe thunder storm, brought one of the heaviest rainfall on record.\nReason [R] : Causes for the heavy rainfall is due to trade winds and waves.",
+   "ta": "ஐக்கிய அரபு எமிரேட்டில் புயல் :\nகூற்று [A] : ஐக்கிய அரபு எமிரேட்ஸ் கடுமையான இடியுடன் கூடிய மழையை எதிர் கொண்டது.\nகாரணம் [R] : பலத்த மழைக்கான காரணங்கள் வர்த்தக காற்று மற்றும் அலைகள்.",
+   "o": [
+    {
+     "en": "[A] is true, but [R] is false",
+     "ta": "[A] சரியானது, ஆனால் [R] தவறு"
+    },
+    {
+     "en": "Both [A] and [R] are true, and [R] is the correct explanation of [A]",
+     "ta": "[A] மற்றும் [R] இரண்டும் சரி, மற்றும் [R] என்பது [A] விற்கு சரியான விளக்கம்"
+    },
+    {
+     "en": "[A] is false, but [R] is true",
+     "ta": "[A] தவறு, ஆனால் [R] சரி"
+    },
+    {
+     "en": "Both [A] and [R] are true, but [R] is not the correct explanation of [A]",
+     "ta": "[A] மற்றும் [R] இரண்டும் சரி ஆனால் [R] என்பது [A] விற்கு சரியான விளக்கமல்ல"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u2",
+   "ca": true
+  },
+  "161": {
+   "n": 161,
+   "en": "The bird that was affected by an oil spill in Kosasthalaiyar in December 2023.",
+   "ta": "2023, டிசம்பரில் கொசஸ்தலையாற்றில் ஏற்பட்ட எண்ணெய் கசிவினால் மிகவும் பாதிக்கப்பட்ட பறவை?",
+   "o": [
+    {
+     "en": "Spot-billed Pelican",
+     "ta": "ஸ்பாட்-பில்டு பெலிகன்"
+    },
+    {
+     "en": "Flamingo",
+     "ta": "ஃபிளமிங்கோ"
+    },
+    {
+     "en": "Macaw",
+     "ta": "மக்கா"
+    },
+    {
+     "en": "Pigeon",
+     "ta": "புறா"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": true
+  },
+  "162": {
+   "n": 162,
+   "en": "Choose the right match among the following :\n(1) Mars - Mangalyan\n(2) Pinatubo - Volcano in Japan\n(3) Crust - Inner layer\n(4) Ganymede - Saturn's moon",
+   "ta": "கீழ்க்கண்டவற்றுள் சரியான பொருத்தத்தை தேர்வு செய் :\n(1) செவ்வாய் - மங்கள்யான்\n(2) பினாடுபொ - ஜப்பானின் எரிமலை\n(3) கிரஸ்ட் - உள் அடுக்கு\n(4) கானிமிடு - சனியின் நிலவு",
+   "o": [
+    {
+     "en": "(1) alone is correct",
+     "ta": "(1) மட்டும் சரியானது"
+    },
+    {
+     "en": "(1) and (2) are correct",
+     "ta": "(1) மற்றும் (2) சரியானவை"
+    },
+    {
+     "en": "(1), (2) and (3) are correct",
+     "ta": "(1), (2) மற்றும் (3) சரியானவை"
+    },
+    {
+     "en": "All are correct",
+     "ta": "அனைத்தும் சரி"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u2",
+   "ca": false
+  },
+  "163": {
+   "n": 163,
+   "en": "Choose the right matches among type :\n(1) Hydrogen - Alternative energy\n(2) Biogas - From Non-degradable waste\n(3) Solar energy - Water heating\n(4) Geothermal energy - Wind speed and direction",
+   "ta": "சரியான வகையிலான பொருத்தத்தை தேர்வு செய்க :\n(1) ஹைட்ரஜன் - மாற்று ஆற்றல்\n(2) உயிர்வாறு - மக்காத கழிவுகளில் இருந்து பெறப்படுகிறது\n(3) சூரிய ஆற்றல் - நீர் சூடாக்குதல்\n(4) புவி வெப்ப ஆற்றல் - காற்றின் வேகம் மற்றும் திசை",
+   "o": [
+    {
+     "en": "(1) and (3) are correct",
+     "ta": "(1) மற்றும் (3) சரியானது"
+    },
+    {
+     "en": "(1) and (2) are correct",
+     "ta": "(1) மற்றும் (2) சரியானது"
+    },
+    {
+     "en": "(2) and (3) are correct",
+     "ta": "(2) மற்றும் (3) சரியானது"
+    },
+    {
+     "en": "(3) and (4) are correct",
+     "ta": "(3) மற்றும் (4) சரியானது"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "164": {
+   "n": 164,
+   "en": "The abundant growth of algae in water reservoirs is due to",
+   "ta": "நீர்நிலைகளில் அபரிதமான (அல்கே) பாசி வளர்ச்சி காணப்படுவதற்கான காரணம்",
+   "o": [
+    {
+     "en": "Eutrophication",
+     "ta": "யுட்ரோபிகேஷன்"
+    },
+    {
+     "en": "Thermal pollution",
+     "ta": "வெப்ப மாசு"
+    },
+    {
+     "en": "Bio magnification",
+     "ta": "உயிர் உருப்பெருக்கம்"
+    },
+    {
+     "en": "Radioactive pollution",
+     "ta": "கதிரியக்க மாசு"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "165": {
+   "n": 165,
+   "en": "In India, Dafla tribe is found in",
+   "ta": "டப்லா பழங்குடியினர் இந்தியாவில் எங்கு காணப்படுகின்றனர்?",
+   "o": [
+    {
+     "en": "Tripura",
+     "ta": "திரிபுரா"
+    },
+    {
+     "en": "Assam",
+     "ta": "அஸ்ஸாம்"
+    },
+    {
+     "en": "Arunachal Pradesh",
+     "ta": "அருணாச்சலப்பிரதேசம்"
+    },
+    {
+     "en": "Sikkim",
+     "ta": "சிக்கிம்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u2",
+   "ca": false
+  },
+  "166": {
+   "n": 166,
+   "en": "India's population census system was started during the year",
+   "ta": "இந்தியாவில் மக்கள்தொகைக் கணக்கெடுப்பு தொடங்கப்பட்ட ஆண்டு",
+   "o": [
+    {
+     "en": "1881",
+     "ta": "1881"
+    },
+    {
+     "en": "1861",
+     "ta": "1861"
+    },
+    {
+     "en": "1851",
+     "ta": "1851"
+    },
+    {
+     "en": "1871",
+     "ta": "1871"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "167": {
+   "n": 167,
+   "en": "The term \"Operation Flood\" is related to which of the following products?",
+   "ta": "\"வெள்ள நடவடிக்கை\" என்ற சொல்லானது எதுனுடன் தொடர்புடையது?",
+   "o": [
+    {
+     "en": "Milk Production",
+     "ta": "பால் உற்பத்தி"
+    },
+    {
+     "en": "Fish Production",
+     "ta": "மீன் உற்பத்தி"
+    },
+    {
+     "en": "Apiculture",
+     "ta": "தேனீ வளர்ப்பு"
+    },
+    {
+     "en": "Alga culture",
+     "ta": "ஆல்கா வளர்ப்பு"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "168": {
+   "n": 168,
+   "en": "Krishna Devaraya belongs to dynasty of the Vijayanagar Empire.",
+   "ta": "கிருஷ்ண தேவராயர் விஜய நகரப் பேரரசின் இராஜ வம்சத்தை சேர்ந்தவர்",
+   "o": [
+    {
+     "en": "Aravidu",
+     "ta": "அரவீடு"
+    },
+    {
+     "en": "Saluva",
+     "ta": "சலுவா"
+    },
+    {
+     "en": "Sangama",
+     "ta": "சங்கமா"
+    },
+    {
+     "en": "Tuluva",
+     "ta": "துளுவா"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "169": {
+   "n": 169,
+   "en": "The great religious thinker and philosopher Shankaracharya was born in",
+   "ta": "சிறந்த மதசிந்தனையாளரும், தத்துவஞானியுமான சங்கராச்சாரியார் பிறந்த இடம்",
+   "o": [
+    {
+     "en": "Kaladi, Kerala",
+     "ta": "காலடி, கேரளா"
+    },
+    {
+     "en": "Kanchipuram, Tamilnadu",
+     "ta": "காஞ்சிபுரம், தமிழ்நாடு"
+    },
+    {
+     "en": "Kasi, Uttarpradesh",
+     "ta": "காசி, உத்திரப்பிரதேசம்"
+    },
+    {
+     "en": "Kolkatta, West Bengal",
+     "ta": "கல்கத்தா, மேற்கு வங்காளம்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "170": {
+   "n": 170,
+   "en": "Choose the right matches among the following :\n(1) Vedanta - Fountain Head of Indian philosophy\n(2) Brahmanas - Musical Hymns\n(3) Rigveda - Gayatri mantra\n(4) Puranas - Upanishad",
+   "ta": "கீழ் குறிப்பிடப்படுவதில் சரியான பொருத்தத்தைத் தேர்வு செய்க\n(1) வேதாந்தம் - இந்திய தத்துவத்தின் அடிப்படை\n(2) பிராமணாஸ் - இசைப்பாடல்\n(3) ரிக் வேதம் - காயத்ரி மந்திரம்\n(4) புராணங்கள் - உபநிஷத்",
+   "o": [
+    {
+     "en": "(1) and (4) are correct",
+     "ta": "(1) மற்றும் (4) சரி"
+    },
+    {
+     "en": "(3) and (4) are correct",
+     "ta": "(3) மற்றும் (4) சரி"
+    },
+    {
+     "en": "(2) and (1) are correct",
+     "ta": "(2) மற்றும் (1) சரி"
+    },
+    {
+     "en": "(1) and (3) are correct",
+     "ta": "(1) மற்றும் (3) சரி"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "171": {
+   "n": 171,
+   "en": "Arrange the following as per the year of establishment in the chronological order :\n(1) Sangeet Natak Akademi\n(2) Kalakshetra Foundation\n(3) Lalit Kala Academy\n(4) National School of Drama",
+   "ta": "பின்வருவனவற்றை காலவரிசைப்படி முறைப்படுத்துக :\n(1) சங்கீத் நாடக அகாடமி\n(2) கலாம்கேத்ரா குழுமம்\n(3) லலித் கலா அகாடமி\n(4) நேஷனல் ஸ்கூல் ஆஃப் டிராமா",
+   "o": [
+    {
+     "en": "(1), (2), (3), (4)",
+     "ta": "(1), (2), (3), (4)"
+    },
+    {
+     "en": "(2), (3), (4), (1)",
+     "ta": "(2), (3), (4), (1)"
+    },
+    {
+     "en": "(4), (3), (2), (1)",
+     "ta": "(4), (3), (2), (1)"
+    },
+    {
+     "en": "(2), (4), (3), (1)",
+     "ta": "(2), (4), (3), (1)"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "172": {
+   "n": 172,
+   "en": "Match the following :\n(a) Abolition of Jiziya\n(b) Abolition of Pilgrimage tax\n(c) Abolition of enslaving war prisoners\n(d) Fall of Bairam Khan\n1. A.D. 1563\n2. A.D. 1564\n3. A.D. 1562\n4. A.D. 1560",
+   "ta": "பொருத்துக :\n(a) ஜிசியாவை ஒழித்தல்\n(b) புனிதப் பயண வரியை ஒழித்தல்\n(c) போர்க் கைதிகளை அடிமைகளாக வைத்திருத்தலை ஒழித்தல்\n(d) பைரம் கான் வீழ்ச்சி\n1. கி.பி. 1563\n2. கி.பி. 1564\n3. கி.பி. 1562\n4. கி.பி. 1560",
+   "o": [
+    {
+     "en": "(a) 2, (b) 1, (c) 3, (d) 4",
+     "ta": "(a) 2, (b) 1, (c) 3, (d) 4"
+    },
+    {
+     "en": "(a) 4, (b) 1, (c) 3, (d) 2",
+     "ta": "(a) 4, (b) 1, (c) 3, (d) 2"
+    },
+    {
+     "en": "(a) 1, (b) 2, (c) 3, (d) 4",
+     "ta": "(a) 1, (b) 2, (c) 3, (d) 4"
+    },
+    {
+     "en": "(a) 3, (b) 4, (c) 2, (d) 1",
+     "ta": "(a) 3, (b) 4, (c) 2, (d) 1"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "173": {
+   "n": 173,
+   "en": "Match the following :\n(a) Gwalior Fort\n(b) Shahjahanabad\n(c) The Jama Masjid\n(d) The Purana Quila\n1. Shah Jahan\n2. Mansingh Tomar\n3. Shershah Suri\n4. Babur",
+   "ta": "பின்வருவனவற்றை பொருத்துக :\n(a) குவாலியர் கோட்டை\n(b) ஷாஜகானாபாத்\n(c) ஜம்மா மசூதி\n(d) புராணா குயிலா\n1. ஷாஜகான்\n2. மான்சிங் தோமர்\n3. ஷெர்ஷா சூரி\n4. பாபர்",
+   "o": [
+    {
+     "en": "(a) 2, (b) 1, (c) 4, (d) 3",
+     "ta": "(a) 2, (b) 1, (c) 4, (d) 3"
+    },
+    {
+     "en": "(a) 1, (b) 2, (c) 3, (d) 4",
+     "ta": "(a) 1, (b) 2, (c) 3, (d) 4"
+    },
+    {
+     "en": "(a) 1, (b) 3, (c) 4, (d) 2",
+     "ta": "(a) 1, (b) 3, (c) 4, (d) 2"
+    },
+    {
+     "en": "(a) 1, (b) 2, (c) 4, (d) 3",
+     "ta": "(a) 1, (b) 2, (c) 4, (d) 3"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "174": {
+   "n": 174,
+   "en": "type of Indus pottery is the earliest example of its kind in the ancient world",
+   "ta": "என்ற வகையிலான சிந்துசவெளி மட்பாண்டம் பண்டைய உலகின் முதன்மைச் சான்றோடு ஒத்துுள்ளது",
+   "o": [
+    {
+     "en": "Incised",
+     "ta": "வெட்டப்பட்ட"
+    },
+    {
+     "en": "Glazed",
+     "ta": "பளபளப்பான"
+    },
+    {
+     "en": "Knobbed",
+     "ta": "குமிழிடப்பட்ட"
+    },
+    {
+     "en": "Perforated",
+     "ta": "துளையிடப்பட்ட"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "175": {
+   "n": 175,
+   "en": "Which of the following statements about the Harappan Civilisation is not correct?",
+   "ta": "பின்வருவனவற்றுள் ஹரப்பா நாகரீகம் குறித்த தவறான கூற்று எது?",
+   "o": [
+    {
+     "en": "Pipal and Acacia trees were regarded as celestial plants",
+     "ta": "அரச மரமும் அகேஷியா மரமும் புனித மரமாகக் கருதப்பட்டன"
+    },
+    {
+     "en": "Terracotta female figures are considered to be representation of mother goddess",
+     "ta": "களிமண் பெண் உருவங்கள் பெண் தெய்வங்களின் பிரதிநிதித்துவமாக கருதப்பட்டன"
+    },
+    {
+     "en": "The people of Harappan Civilisation never disposed of their dead by the method of cremation",
+     "ta": "ஹரப்பா நாகரீகத்தில் இறந்த உடல்களைத் தகனம் செய்யும் முறை பின்பற்றப்படவில்லை"
+    },
+    {
+     "en": "Indus people worshipped the prototype of siva",
+     "ta": "சிவனின் ஆதி வடிவத்தை வழிப்பட்டனர்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "176": {
+   "n": 176,
+   "en": "The power of Judicial Review relates to",
+   "ta": "நீதிப்புனராய்வு அதிகாரம் இதனுடன் தொடர்புடையதாகும்",
+   "o": [
+    {
+     "en": "Advising the President on Constitutional matters",
+     "ta": "அரசியலமைப்பு சார்ந்த விவகாரங்களில் குடியரசுத் தலைவருக்கு அறிவுரை வழங்குதல்"
+    },
+    {
+     "en": "Declaring laws of Parliament unconstitutional that are against Constitution",
+     "ta": "அரசியலமைப்பிற்கு எதிரான நாடாளுமன்ற கூட்டங்கள் அரசியலமைப்பிற்கு முரணானவை என அறிவித்தல்"
+    },
+    {
+     "en": "Reviewing the organisation of Judiciary",
+     "ta": "நீதி துறையின் அமைப்பினை சீராய்வு செய்தல்"
+    },
+    {
+     "en": "Preparing law to preserve the rule of law",
+     "ta": "சட்டத்தின் ஆட்சியை பாதுகாக்கும் சட்டங்களை கொண்டு வருதல்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "177": {
+   "n": 177,
+   "en": "Find the incorrect pairs in the following :\n(1) ICT - Information and Communication Technology\n(2) NJDG - National Judicial Data Governance\n(3) CIS - Case Information Software\n(4) ADR - Alternate Dispute Redressal",
+   "ta": "கீழ்கண்டவற்றுள், தவறான இணையை கண்டறிக :\n(1) ICT - தகவல் தொடர்பு தொழிநுட்பம்\n(2) NJDG - தேசிய நீதித்துறை தரவு நிர்வாகம்\n(3) CIS - வழக்கு தகவல் மென்பொருள்\n(4) ADR - தகராறுகளுக்கான மாற்றுத் தீர்வு.",
+   "o": [
+    {
+     "en": "(1) and (3) only",
+     "ta": "(1) மற்றும் (3) மட்டும்"
+    },
+    {
+     "en": "(2) and (3) only",
+     "ta": "(2) மற்றும் (3) மட்டும்"
+    },
+    {
+     "en": "(2) and (4) only",
+     "ta": "(2) மற்றும் (4) மட்டும்"
+    },
+    {
+     "en": "(4) and (1) only",
+     "ta": "(4) மற்றும் (1) மட்டும்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "178": {
+   "n": 178,
+   "en": "The list system of the distribution of Legislative powers originated in India by",
+   "ta": "இந்திய சட்டமியற்றும் அதிகாரங்களை பகிர்ந்தளிப்பதற்கான பட்டியல் அமைப்பு முறை இந்தச் சட்டத்திலிருந்து உருவானது",
+   "o": [
+    {
+     "en": "Minto-Morley Act, 1909",
+     "ta": "மண்டோ-மார்லி சீர்திருத்தச் சட்டம், 1909"
+    },
+    {
+     "en": "Montagu-Chelmsford Act, 1919",
+     "ta": "மாண்டேகு-செம்ஸ்போர்ட் சட்டம், 1919"
+    },
+    {
+     "en": "Government of India Act, 1935",
+     "ta": "இந்திய அரசாங்கச் சட்டம், 1935"
+    },
+    {
+     "en": "The India's Independent Act, 1947",
+     "ta": "இந்திய சுதந்திரச் சட்டம், 1947"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "179": {
+   "n": 179,
+   "en": "Find out the incorrect articles on the disqualification of State Legislative members.\n(i) Article 189\n(ii) Article 190\n(iii) Article 191\n(iv) Article 192",
+   "ta": "மாநில சட்டமன்ற உறுப்பினர்களின் தகுதி இழப்பு தொடர்பான தவறான சட்ட உறுப்பை கண்டறிக.\n(i) கூறு 189\n(ii) கூறு 190\n(iii) கூறு 191\n(iv) கூறு 192",
+   "o": [
+    {
+     "en": "(i) and (ii)",
+     "ta": "(i) மற்றும் (ii)"
+    },
+    {
+     "en": "(ii) and (iii)",
+     "ta": "(ii) மற்றும் (iii)"
+    },
+    {
+     "en": "(i) only",
+     "ta": "(i) மட்டும்"
+    },
+    {
+     "en": "(iii) only",
+     "ta": "(iii) மட்டும்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "180": {
+   "n": 180,
+   "en": "Choose the correct matches among the following on State Legislature.\n(1) Abolition or creation of legislative councils in States - Article 169\n(2) Duration of State Legislatures - Article 172\n(3) Special Address by the Governor - Article 174\n(4) Assent to bills - Article 176",
+   "ta": "மாநில சட்டமன்றம் தொடர்பான கீழ்க்கண்ட இணைகளில் சரியானவற்றை தேர்ந்தெடு.\n(1) மாநிலங்களில் மேலவைகளை நீக்குதல் அல்லது உருவாக்குதல் - உறுப்பு 169\n(2) மாநில சட்டமன்றங்களின் பதவிக்காலம் - உறுப்பு 172\n(3) ஆளுநரின் சிறப்புரை - உறுப்பு 174\n(4) மசோதாக்களுக்கு ஒப்புதல் - உறுப்பு 176",
+   "o": [
+    {
+     "en": "(1) and (2) only",
+     "ta": "(1) மற்றும் (2) மட்டும்"
+    },
+    {
+     "en": "(1) and (3) only",
+     "ta": "(1) மற்றும் (3) மட்டும்"
+    },
+    {
+     "en": "(2) and (3) only",
+     "ta": "(2) மற்றும் (3) மட்டும்"
+    },
+    {
+     "en": "(1), (2) and (3) only",
+     "ta": "(1), (2) மற்றும் (3) மட்டும்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "181": {
+   "n": 181,
+   "en": "Assertion [A] : Attorney - General of India has the previlege of addressing both the houses of Parliament.\nReason [R] : Attorney - General enjoys the same previleges and immunities as the members of Parliament.",
+   "ta": "கூற்று [A] : நாடாளுமன்றத்தின் இரு அவைகளிலும் உரையாற்றும் சிறப்புரிமை இந்திய தலைமை வழக்குநருக்கு உண்டு.\nகாரணம் [R] : நாடாளுமன்ற உறுப்பினர்களை போன்றே இந்திய தலைமை வழக்குநருக்கும் சிறப்பு சலுகைகளையும் விலக்களிப்புகளையும் கொண்டுள்ளார்.",
+   "o": [
+    {
+     "en": "[A] is true but [R] is false",
+     "ta": "[A] கூற்று [A] சரி, ஆனால் காரணம் [R] தவறு"
+    },
+    {
+     "en": "Both [A] and [R] are true; and [R] is the correct explanation of [A]",
+     "ta": "[A] மற்றும் காரணம் [R] இரண்டும் சரி; மற்றும் காரணம் [R] கூற்று [A] வின் சரியான விளக்கம்"
+    },
+    {
+     "en": "[A] is false, but [R] is true",
+     "ta": "கூற்று [A] தவறு, ஆனால் காரணம் [R] சரி"
+    },
+    {
+     "en": "Both [A] and [R] are true, but [R] is not the correct explanation of [A]",
+     "ta": "கூற்று [A] மற்றும் காரணம் [R] இரண்டும் சரி; ஆனால் காரணம் [R] கூற்று [A]-வின் சரியான விளக்கமல்ல"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "182": {
+   "n": 182,
+   "en": "Equal Justice and free legal aid to the poor are guaranteed under",
+   "ta": "ஏழைகளுக்கு சம நீதி மற்றும் இலவச சட்ட உதவி இதன் மூலம் உத்திரவாதப்படுத்தப்பட்டுள்ளது",
+   "o": [
+    {
+     "en": "Article 39",
+     "ta": "அரசமைப்பபு விதி 39"
+    },
+    {
+     "en": "Article 39 A",
+     "ta": "அரசமைப்பபு விதி 39 A"
+    },
+    {
+     "en": "Article 43 A",
+     "ta": "அரசமைப்பபு விதி 43 A"
+    },
+    {
+     "en": "Article 21",
+     "ta": "அரசமைப்பபு விதி 21"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "183": {
+   "n": 183,
+   "en": "Consider the following statements on Right Against Exploitation and find out the correct statement.\n(i) Protection of Language, script and culture of minorities\n(ii) Prohibition of Traffic in human being\n(iii) Protection of life\n(iv) Prohibition of employment of children in factories",
+   "ta": "கீழ்க்காணும் சுரண்டலுக்கு, எதிரான உரிமை பற்றிய வாக்கியங்களை கவனி, சரியான வாக்கியங்களை கண்டறிக.\n(i) எழுத்து வடிவம் மற்றும் சிறுபான்மையினரின் கலாச்சாரம் மற்றும் மொழிகளை பாதுகாத்தல்\n(ii) ஆள் கடத்தலை தடுத்தல்\n(iii) உயிர் வாழ்வதற்கான பாதுகாப்பு\n(iv) தொழிற்சாலைகளில் குழந்தை தொழிலாளர்களை தடுத்தல்",
+   "o": [
+    {
+     "en": "(i) and (ii) only correct",
+     "ta": "(i) மற்றும் (ii) மட்டும் சரி"
+    },
+    {
+     "en": "(i) and (iii) only correct",
+     "ta": "(i) மற்றும் (iii) மட்டும் சரி"
+    },
+    {
+     "en": "(ii) and (iv) only correct",
+     "ta": "(ii) மற்றும் (iv) மட்டும் சரி"
+    },
+    {
+     "en": "(iv) only correct",
+     "ta": "(iv) மட்டும் சரி"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "184": {
+   "n": 184,
+   "en": "Consider the following statements.\n(i) Preamble is a part of the Constitution\n(ii) Preamble can be amended\n(iii) The provisions of the preamble are not enforceable in courts of law\n(iv) The preamble is a source of power\nChoose the correct answer :",
+   "ta": "கீழ்கண்ட வாக்கியங்களை கவனிக்கவும் :\n(i) முகவுரை இந்திய அரசியலமைப்பின் ஒரு பகுதி ஆகும்\n(ii) முகவுரை திருத்தப்படலாம்\n(iii) முகவுரையில் கூறப்பட்டிருக்கும் ஏற்பாடுகள் நீதி மன்றங்கள் மூலம் செயல்படுத்த முடியாது\n(iv) முகவுரையே அதிகாரத்தின் மூலமும் ஆதாரமும் ஆகும்\nசரியான விடையைத் தேர்ந்தெடுக்கவும்",
+   "o": [
+    {
+     "en": "(i), (ii) and (iii) are correct",
+     "ta": "(i), (ii) மற்றும் (iii) சரி"
+    },
+    {
+     "en": "(i), (ii) and (iv) are correct",
+     "ta": "(i), (ii) மற்றும் (iv) சரி"
+    },
+    {
+     "en": "(ii), (iii) and (iv) are correct",
+     "ta": "(ii), (iii) மற்றும் (iv) சரி"
+    },
+    {
+     "en": "(i) and (ii) are correct",
+     "ta": "(i) மற்றும் (ii) சரி"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "185": {
+   "n": 185,
+   "en": "The following scheme is implemented with an objective of reducing maternal and neo-natal mortality by promoting institutional delivery amongst the poor pregnant women?",
+   "ta": "பின்வரும் திட்டங்களில் ஏழை கர்ப்பினிப் பெண்களிடையே நிறுவன ரீதியான பிரசவத்தை ஊக்குவித்து அதன் மூலம் தாய் மற்றும் பிறந்த குழந்தை இறப்பை குறைக்கும் நோக்கத்துடன் செயல்படுகிறது?",
+   "o": [
+    {
+     "en": "Pradhan Mantri Swasthya Suraksha Yojana",
+     "ta": "பிரதான் மந்திரி ஸ்வஸ்திய சுரக்ஷா யோஜனா"
+    },
+    {
+     "en": "National Urban Health Mission",
+     "ta": "தேசிய நகர்ப்புற சுகாதார திட்டம்"
+    },
+    {
+     "en": "Janani Suraksha Yojana",
+     "ta": "ஜனனி சுரக்ஷா யோஜனா"
+    },
+    {
+     "en": "Swachh Bharat Mission",
+     "ta": "சுகாதார இந்தியா இயக்கம்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "186": {
+   "n": 186,
+   "en": "Match the following :\n(a) PM eVidya\n(b) PM Poshan Shakti Nirman\n(c) Vidyanjali 2.0\n(d) SAFAL\n1. Testing core concepts, application based questions, higher order thinking\n2. Volunteers to contribute assets / materials / equipments to schools\n3. Digital education to coherent multi-mode access to education\n4. Provision of supplementary nutrition at School",
+   "ta": "பின்வருவனவற்றைப் பொருத்துக :\n(a) PM eவித்யா\n(b) PM போஷாண் சக்தி நிர்மாண்\n(c) வித்யாஞ்சலி 2.0\n(d) சஃப்பல்\n1. சோதனை அடிப்படை கருத்துக்கள், பயன்பாடு சார்ந்த கேள்விகள், உயர் வரிசை சிந்தனை\n2. தன்னார்வலர்கள், பள்ளிகளுக்கு சொத்துக்கள்/பொருட்கள்/உபகரணங்கள் போன்றவற்றை கொடுப்பது\n3. டிஜிட்டல் கல்வியின் வாயிலாக பன்முக முறை கல்வி அணுகுதல்\n4. பள்ளியில் கூடுதல் ஊட்டச்சத்தை வழங்குதல்",
+   "o": [
+    {
+     "en": "1 2 3 4",
+     "ta": "1 2 3 4"
+    },
+    {
+     "en": "4 3 2 1",
+     "ta": "4 3 2 1"
+    },
+    {
+     "en": "3 4 2 1",
+     "ta": "3 4 2 1"
+    },
+    {
+     "en": "2 3 1 4",
+     "ta": "2 3 1 4"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "187": {
+   "n": 187,
+   "en": "Which among the following was announced in Union Budget 2022-23, with regard to crop assessment, digitisation of land records and spraying of insecticides and nutrients?",
+   "ta": "பின்வருவனவற்றுள் பயிர் மதிப்பீடு, நில ஆவணங்களை டிஜிட்டல் மயமாக்குதல், பூச்சிக் கொல்லிகள் தெளித்தல் மற்றும் ஊட்டச்சத்துக்கள் ஆகியவை குறித்து மத்திய பட்ஜெட் 2022-23-ல் அறிவிக்கப்பட்டவை எது?",
+   "o": [
+    {
+     "en": "PM eVidya",
+     "ta": "பி.எம். இவித்யா"
+    },
+    {
+     "en": "PM Sampada",
+     "ta": "பி.எம். சம்பதா"
+    },
+    {
+     "en": "Rashtriya Krishi Vikas Yojana",
+     "ta": "ராஷ்டிரிய கிரிஷ் விகாஸ் யோஜனா"
+    },
+    {
+     "en": "Kisan Drones",
+     "ta": "கிசான் ட்ரோன்கள்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": true
+  },
+  "188": {
+   "n": 188,
+   "en": "\"Kissan Rath\" a friendly Mobile App is launched for\n(i) Locate the Mandi\n(ii) Transporting agro-products\n(iii) e-trading",
+   "ta": "\"கிசான் ரத்\" என்ற செயலி இதற்காகப் பயன்படுகிறது\n(i) சந்தையைக் கண்டறிய\n(ii) வேளாண் பொருட்கள் போக்குவரத்திற்கு\n(iii) இணைய வழி வணிகம்",
+   "o": [
+    {
+     "en": "(i) only",
+     "ta": "(i) மட்டும்"
+    },
+    {
+     "en": "(ii) and (iii) only",
+     "ta": "(ii) மற்றும் (iii) மட்டும்"
+    },
+    {
+     "en": "(i) and (iii) only",
+     "ta": "(i) மற்றும் (iii) மட்டும்"
+    },
+    {
+     "en": "(ii) only",
+     "ta": "(ii) மட்டும்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": true
+  },
+  "189": {
+   "n": 189,
+   "en": "Consider the following statement about GST :\n(1) Both Central and State taxes will be collected at the point of sale\n(2) The Central and State GST will be charged on the manufacturing cost\nWhich of the above statements are correct?",
+   "ta": "GST பற்றிய கீழ்க்கண்ட தகவல்களில் கருத்தில் கொள்க :\n(1) விற்பனை முனையில் மத்திய மாநில அரசுகள் வசூல் செய்வது\n(2) மத்திய, மாநில GST உற்பத்தி முறையில் விதிக்கப்படுவது\nமேற்கண்ட கூற்றுகளில் எது சரியானது?",
+   "o": [
+    {
+     "en": "Only (1)",
+     "ta": "(1) மட்டும்"
+    },
+    {
+     "en": "Only (2)",
+     "ta": "(2) மட்டும்"
+    },
+    {
+     "en": "Both (1) and (2)",
+     "ta": "(1)-ம் (2)-ம் (இரண்டும்)"
+    },
+    {
+     "en": "None",
+     "ta": "எதுவுமே இல்லை"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "190": {
+   "n": 190,
+   "en": "The Effect of deficit financing is",
+   "ta": "பற்றாக்குறை நிதியாக்கத்தின் விளைவு என்பது",
+   "o": [
+    {
+     "en": "increase in money supply",
+     "ta": "பண அளிப்பு அதிகரிப்பு"
+    },
+    {
+     "en": "decrease in prices",
+     "ta": "விலைகள் குறைதல்"
+    },
+    {
+     "en": "increase in unemployment",
+     "ta": "வேலையின்மை அதிகரிப்பு"
+    },
+    {
+     "en": "increase in interest rates",
+     "ta": "வட்டி வீதம் உயர்தல்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "191": {
+   "n": 191,
+   "en": "Some of the indices launched by NITI Aayog are\n(i) Composite Water Management Index\n(ii) School Education Quality Index\n(iii) Urban Development Index",
+   "ta": "NITI ஆயோக் அறிமுகப்படுத்திய சில குறியீடுகள் அவை\n(i) கூட்டு நீர் மேலாண்மை குறியீடு\n(ii) பள்ளி கல்வி தர குறியீடு\n(iii) நகர்ப்புற வளர்ச்சி குறியீடு",
+   "o": [
+    {
+     "en": "(i) only",
+     "ta": "(i) மட்டும்"
+    },
+    {
+     "en": "(ii) and (iii) only",
+     "ta": "(ii) மற்றும் (iii) மட்டும்"
+    },
+    {
+     "en": "(i) and (ii) only",
+     "ta": "(i) மற்றும் (ii) மட்டும்"
+    },
+    {
+     "en": "(i) and (iii) only",
+     "ta": "(i) மற்றும் (iii) மட்டும்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "192": {
+   "n": 192,
+   "en": "In the study conducted by Dandekar and Rath regarding poverty line, which of the following statement is true?",
+   "ta": "தாண்டேகர் மற்றும் ராத் குறிப்பிடும் வறுமைக் கோடு அளவு, கீழ்க்கண்டவற்றுள் எது சரியானது?",
+   "o": [
+    {
+     "en": "40 percent rural and 50 percent urban",
+     "ta": "40 சதவீதம் கிராமம் மற்றும் 50 சதவீதம் நகரம்"
+    },
+    {
+     "en": "30 percent rural and 40 percent urban",
+     "ta": "30 சதவீதம் கிராமம் மற்றும் 40 சதவீதம் நகரம்"
+    },
+    {
+     "en": "40 percent rural and 30 percent urban",
+     "ta": "40 சதவீதம் கிராமம் மற்றும் 30 சதவீதம் நகரம்"
+    },
+    {
+     "en": "50 percent rural and 40 percent urban",
+     "ta": "50 சதவீதம் கிராமம் மற்றும் 40 சதவீதம் நகரம்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "193": {
+   "n": 193,
+   "en": "was the first Muslim leader to demand for Pakistan in 1933.",
+   "ta": "1933 ஆம் ஆண்டில் பாகிஸ்தானக்கான கோரிக்கை விடுத்த முதல் முஸ்லீம் தலைவர் ஆவார்.",
+   "o": [
+    {
+     "en": "Maulana Azad",
+     "ta": "மெலனாநா ஆசாத்"
+    },
+    {
+     "en": "Muhammed Ali Jinnah",
+     "ta": "முகமது அலி ஜின்னா"
+    },
+    {
+     "en": "Sayyid Ahamed",
+     "ta": "சையது அகமது"
+    },
+    {
+     "en": "Rehmat Ali",
+     "ta": "ரெஹமத் அலி"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "194": {
+   "n": 194,
+   "en": "Read the following passage and answer which event or movement is mentioned here :\n\"It left a profound impact on the political history of India. From a political angle the measure accentuated Hindu-Muslim differences in the region. By giving Muslims a separate territorial identity and a communal electorate the British government in a subtle manner tried to neutralise the possibility of major Muslim participation in the \"Indian National Congress\".",
+   "ta": "பின்வரும் பத்தியைப் படித்து எந்த நிகழ்வு அல்லது இயக்கம் குறிப்பிடப்பட்டுள்ளது என்று பதில் தரவும்.\n\"இது இந்திய அரசியல் வரலாற்றில் ஆழமான தாக்கத்தை ஏற்படுத்தியது. ஒரு அரசியல் கோணத்தில் இந்த நடவடிக்கை அப்பகுதியில் இந்து - முஸ்லீம் வேறுபாடுகளை வலியுறுத்தியது. முஸ்லீம்களுக்கு ஒரு பிராந்திய அடையாளத்தையும் வகுப்புவாத வாக்காளர்களையும் வழங்குவதன் மூலம் பிரிட்டிஷ் அரசாங்கம் நுட்பமான முறையில் இந்திய தேசிய காங்கிரஸில் முஸ்லீம் பங்கேற்பின் சாத்தியத்தை முறியடிக்க முயற்쳤து\".",
+   "o": [
+    {
+     "en": "Partition of Bengal",
+     "ta": "வங்காளப்பிரிவினை"
+    },
+    {
+     "en": "Non Co-operation Movement",
+     "ta": "ஒத்துழையாமை இயக்கம்"
+    },
+    {
+     "en": "Partition of India",
+     "ta": "இந்தியப் பிரிவினை"
+    },
+    {
+     "en": "Poona Pact",
+     "ta": "பூனா ஒப்பந்தம்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "195": {
+   "n": 195,
+   "en": "Reason and Assertion type :\nAssertion [A] : Mahatma Gandhi suspended the Non-Cooperation movement in 1922 due to Chauri Chaura Incident\nReason [R] : Subhash Chandra Bose and some other leaders opposed the idea of Non-Violent struggle",
+   "ta": "காரணம் மற்றும் கூற்று :\nகூற்று [A] : 1922-ல் மகாத்மா காந்தி சவுரி சவுரா நிகழ்வால் ஒத்துழையாமை இயக்கத்தை நிறுத்தினார்.\nகாரணம் [R] : சுபாஷ் சந்திரபோஸ் மற்றும் சில தலைவர்கள் வன்முறையற்ற போராட்டம் என்ற கருத்தை எதிர்த்தனர்.",
+   "o": [
+    {
+     "en": "[A] is true [R] is false",
+     "ta": "[A] சரி [R] தவறு"
+    },
+    {
+     "en": "Both [A] and [R] are true and [R] is [A]-yinudaiya sariyaana vilakkam",
+     "ta": "[A] மற்றும் [R] இரண்டும் சரி [R] என்பது [A]-யினுடைய சரியான விளக்கம்"
+    },
+    {
+     "en": "[A] is false, [R] is true",
+     "ta": "[A] தவறு [R] சரி"
+    },
+    {
+     "en": "Both [A] and [R] are true, but [R] is not [A]-yinudaiya sariyaana vilakkamalla",
+     "ta": "[A] மற்றும் [R] இரண்டும் சரி, ஆனால் [R] - [A]-யினுடைய சரியான விளக்கமல்ல"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "196": {
+   "n": 196,
+   "en": "Which of the following statements are true about Mahatma Gandhi?\n(i) Khadi is the symbol of the economic programme of Gandhi\n(ii) Gandhi started peasant movement in North Bihar\n(iii) Gandhi wrote about 'Quit India' in New India\n(iv) Gandhi's Satyagraha Movement was against Indian National Congress",
+   "ta": "பின்வருவனவற்றுள் மகாத்மா காந்தியைப் பற்றிய சரியானக் கூற்றுகள் எவை?\n(i) காந்தியின் பொருளாதார திட்டத்தின் சின்னம் காதி\n(ii) வடக்கு பீகாரில் விவசாயிகளின் இயக்கத்தை காந்தி தொடங்கினார்\n(iii) நியூ இந்தியாவில் காந்தி வெள்ளையனே வெளியேறு பற்றி எழுதினார்\n(iv) காந்தியின் சத்தியாகிரக இயக்கம் இந்திய தேசிய காங்கிரஸிற்கு எதிரானது",
+   "o": [
+    {
+     "en": "(i) and (iv) only",
+     "ta": "(i) மற்றும் (iv) மட்டும்"
+    },
+    {
+     "en": "(i) and (ii) only",
+     "ta": "(i) மற்றும் (ii) மட்டும்"
+    },
+    {
+     "en": "(ii), (iii) and (iv) only",
+     "ta": "(ii), (iii) மற்றும் (iv) மட்டும்"
+    },
+    {
+     "en": "(i) and (iii) only",
+     "ta": "(i) மற்றும் (iii) மட்டும்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "197": {
+   "n": 197,
+   "en": "Choose the right matches among type\n(1) Rajaji - Sakravarthi Thirumagal\n(2) Subramania Siva - Prabanchamitran\n(3) Bharathiyar - Kadavul Oruvare\n(4) V.O.C. - Meiyyarivu",
+   "ta": "சரியாக பொருந்துள்ளவற்றை தேர்வு செய்க :\n(1) இராஜாஜி - சக்கரவர்த்தி திருமகள்\n(2) சுப்பிரமணிய சிவா - பிரபஞ்சமித்திரன்\n(3) பாரதியார் - கடவுள் ஒருவரே\n(4) வ.உ.சி - மெய்யறிவு",
+   "o": [
+    {
+     "en": "(3) and (4)",
+     "ta": "(3) மற்றும் (4)"
+    },
+    {
+     "en": "(1), (2) and (4)",
+     "ta": "(1), (2) மற்றும் (4)"
+    },
+    {
+     "en": "(2), (3) and (4)",
+     "ta": "(2), (3) மற்றும் (4)"
+    },
+    {
+     "en": "(1), (3) and (4)",
+     "ta": "(1), (3) மற்றும் (4)"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "198": {
+   "n": 198,
+   "en": "Who remarked, about Rani Lakshmi Bai as \"Here lay the women who was the only man among the rebels\", during the Revolt of 1857?",
+   "ta": "1857 புரட்சியின் போது ராணி லட்சுமி பாய் பற்றி \"கிளர்ச்சியாளர்களில் ஒரே ஆணாக இருந்த பெண் இங்கே கிடடப்பட்டு இருக்கிறார்\" என்று யார் குறிப்பிட்டார்?",
+   "o": [
+    {
+     "en": "General Hugh Rose",
+     "ta": "ஜென்ரல் ஹியு ரோஸ்"
+    },
+    {
+     "en": "John Lawrence",
+     "ta": "ஜான் லாரன்ஸ்"
+    },
+    {
+     "en": "Colonel Smyth",
+     "ta": "கர்னல் ஸ்மித்"
+    },
+    {
+     "en": "Colonel Wheeler",
+     "ta": "கர்னல் வீலர்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "199": {
+   "n": 199,
+   "en": "Which of the following statements are true about 1857 Revolt?\n(1) Even before the out break of the Revolt Mangal Pandey had become a martyr\n(2) At Kanpur the revolt was led by Zeenat Mahal\n(3) Kunwar Singh was the Chief Organiser of the revolt in Bihar\n(4) Rani Lakshmi Bai died while fighting on 17 June 1859",
+   "ta": "1857 - கிளர்ச்சி பற்றிய பின்வரும் கூற்றுகளில் எது உண்மை?\n(1) கிளர்ச்சி வெடிப்பதற்கு முன்பே மங்கல் பாண்டே இறந்து தியாகியாகி விட்டார்\n(2) கான்பூரில் ஸீனத் மஹால் தலைமையில் கிளர்ச்சி நடந்தது\n(3) கன்வர் சிங் பீகாரில் நடந்த கிளர்ச்சியை தலைமையேற்று நடத்தினார்\n(4) இராணி லெக்ஷிமிபாய் 1859 ஜூன் 17 அன்று போரில் இறந்தார்",
+   "o": [
+    {
+     "en": "(1) only",
+     "ta": "(1) மட்டும்"
+    },
+    {
+     "en": "(4) and (2) only",
+     "ta": "(4) மற்றும் (2) மட்டும்"
+    },
+    {
+     "en": "(1) and (3) only",
+     "ta": "(1) மற்றும் (3) மட்டும்"
+    },
+    {
+     "en": "(2) and (3) only",
+     "ta": "(2) மற்றும் (3) மட்டும்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "200": {
+   "n": 200,
+   "en": "Match the following :\nList - I (Author)\n(a) Bankimchandra\n(b) Dinabandhu Mitra\n(c) Premchand\nList - II (Works)\n1. Shatranj Ke Khilari\n2. Devi Chaudharani\n3. Nil Darpan",
+   "ta": "பொருத்துக :\nபட்டியல் - I (நூலாசிரியர்)\n(a) பங்கிம்சந்திரா\n(b) தீனபந்து மித்ரா\n(c) பிரேம்சந்த்\nபட்டியல் - II (படைப்புகள்)\n1. சத்ரஞ் கே கிலாரி\n2. தேவி சௌதாரானி\n3. நீல் தர்பன்",
+   "o": [
+    {
+     "en": "2 1 3",
+     "ta": "2 1 3"
+    },
+    {
+     "en": "3 1 2",
+     "ta": "3 1 2"
+    },
+    {
+     "en": "2 3 1",
+     "ta": "2 3 1"
+    },
+    {
+     "en": "3 2 1",
+     "ta": "3 2 1"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "21": {
+   "n": 21,
+   "en": "Tamil Nadu Government's 'Pudhumai Penn' Scheme ensures",
+   "ta": "தமிழக அரசின் 'புதுமை பெண்' திட்டம் எதை உறுதிப்படுத்துகிறது?",
+   "o": [
+    {
+     "en": "Women Participation in Politics",
+     "ta": "அரசியலில் பெண்களின் பங்கு"
+    },
+    {
+     "en": "Higher Education for Women",
+     "ta": "பெண்களுக்கு உயர் கல்வி"
+    },
+    {
+     "en": "Increased Women Employment Opportunities",
+     "ta": "பெண்களுக்கான வேலைவாய்ப்பை அதிகப்படுத்துதல்"
+    },
+    {
+     "en": "Marriage Assistance Scheme",
+     "ta": "திருமண உதவி திட்டம்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "22": {
+   "n": 22,
+   "en": "Compared to the year 2017 - 2018 Tamil Nadu in terms of health index falls on the category of ________________ in the 3rd round of 2018 - 2019.",
+   "ta": "2017 - 2018 ஆண்டுடன் ஒப்பிடும் போது 2018 - 2019-இல் மூன்றாவது சுற்றில் சுகாதாரக் குறியீட்டின் அடிப்படையில் தமிழ்நாடு ______________ பிரிவைச் சேர்ந்ததாகிறது.",
+   "o": [
+    {
+     "en": "Improved rank",
+     "ta": "மேம்படுத்தப்பட்ட தரவரிசை"
+    },
+    {
+     "en": "Retained rank",
+     "ta": "தக்கவைத்த தரவரிசை"
+    },
+    {
+     "en": "Deteriorated rank",
+     "ta": "சீர்குன்றல்/ சரிவு தரவரிசை"
+    },
+    {
+     "en": "Negative incremental performance",
+     "ta": "அதிகரிக்கும் எதிர்மறை செயல்திறன்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "23": {
+   "n": 23,
+   "en": "Tamil Nadu follows' ________________ to implement the family welfare and Child Health Programmes in the state.",
+   "ta": "மாநிலத்தில் குடும்ப நலன் மற்றும் குழந்தைகள் சுகாதார திட்டங்களை செயல்படுத்த _____________ தமிழ்நாடு பின்பற்றுகிறது.",
+   "o": [
+    {
+     "en": "Community needs Assessment Approach",
+     "ta": "சமூக தேவைகள் மதிப்பீட்டு அணுகுமுறை"
+    },
+    {
+     "en": "Strategic Plan Approach",
+     "ta": "மூலோபாய திட்ட அணுகுமுறை"
+    },
+    {
+     "en": "Top-down approach",
+     "ta": "மேலிருந்து கீழ் அணுகுமுறை"
+    },
+    {
+     "en": "Strategic Management Approach",
+     "ta": "மூலோபாய மேலாண்மை அணுகுமுறை"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "24": {
+   "n": 24,
+   "en": "The prime duty of the Central Health Education Bureau 1956 was in",
+   "ta": "1956-ல் மத்திய சுகாதாரக் கல்வி பணியகத்தின் முதன்மைக் கடமை",
+   "o": [
+    {
+     "en": "Free Health Care Service and activities",
+     "ta": "இலவச சுகாதார சேவை மற்றும் செயல்பாடுகள்"
+    },
+    {
+     "en": "Health education in primary level",
+     "ta": "ஆரம்ப நிலை - சுகாதார கல்வி"
+    },
+    {
+     "en": "Health for all",
+     "ta": "அனைவருக்கும் ஆரோக்கியம்"
+    },
+    {
+     "en": "Coordinate and promote health education through various divisions",
+     "ta": "பல்வேறு பிரிவுகளின் மூலம் சுகாதாரக் கல்வியை ஒருங்கிணைத்து மேம்படுத்துதல்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "25": {
+   "n": 25,
+   "en": "What is the recent addition to the existing family of AYUSH system?",
+   "ta": "AYUSH அமைப்பின் குடும்பத்தில் சமீபத்தில் சேர்க்கப்பட்ட முறை யாது?",
+   "o": [
+    {
+     "en": "Reflexology",
+     "ta": "ரிப்லெக்ஸ்ஸாலஜி"
+    },
+    {
+     "en": "Sowa Rigpa",
+     "ta": "சோவ ரிக்பா"
+    },
+    {
+     "en": "Naturopathy",
+     "ta": "இயற்கை மருத்துவம்"
+    },
+    {
+     "en": "Accupuncture",
+     "ta": "அக்குपंச்சர்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "26": {
+   "n": 26,
+   "en": "Under Chief Minister's Girl Child Protection Scheme an annual incentive of Rs. _________ is given to the girl child every year from the 6th Year of deposit in order to meet education expenses, the value is",
+   "ta": "முதலமைச்சரின் பெண் குழந்தை பாதுகாப்பு திட்டத்தின் கீழ் கல்விச் செலவுகளை ஈடுசெய்வதற்காக ஒவ்வொரு ஆண்டும் பெண் குழந்தைக்கு வைப்புத் தொகையின் 6வது ஆண்டு முதல் வழங்கப்படும் வருடாந்திர ஊக்கத்தொகையின் மதிப்பு",
+   "o": [
+    {
+     "en": "Rs. 1,000/-",
+     "ta": "ரூ. 1,000/-"
+    },
+    {
+     "en": "Rs. 1,200/-",
+     "ta": "ரூ. 1,200/-"
+    },
+    {
+     "en": "Rs. 1,800/-",
+     "ta": "ரூ. 1,800/-"
+    },
+    {
+     "en": "Rs. 2,000/-",
+     "ta": "ரூ. 2,000/-"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "27": {
+   "n": 27,
+   "en": "Which Housing Scheme assures a house not only to the homeless slum dwellers but to the urban poor, LIG and MIG categories?",
+   "ta": "அரசின் எந்த வீட்டு வசதி திட்டமானது வீட்டற்ற மக்களுக்கு மட்டுமல்லாது நகர ஏழைகள், குறைந்த வருமானம் உள்ளவர்கள் மற்றும் நடுத்தர வர்க்க மக்களுக்கும் ஒரு வீட்டை உறுதி செய்கிறது?",
+   "o": [
+    {
+     "en": "MUDF",
+     "ta": "MUDF"
+    },
+    {
+     "en": "TNUDP",
+     "ta": "TNUDP"
+    },
+    {
+     "en": "JNNURM",
+     "ta": "JNNURM"
+    },
+    {
+     "en": "PMAY(U)",
+     "ta": "PMAY(U)"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "28": {
+   "n": 28,
+   "en": "Dr. Dharmambal Ammaiyar Ninaivu Assistance was given to which category of women?",
+   "ta": "டாக்டர். தர்மாம்பாள் அம்மையார் நினைவு உதவி எந்த வகைப் பெண்களுக்கு வழங்கப்பட்டது?",
+   "o": [
+    {
+     "en": "Poor Women Marriage Financial Assistance",
+     "ta": "ஏழைப் பெண்கள் திருமண உதவித் தொகை"
+    },
+    {
+     "en": "Nutrition Food for Women",
+     "ta": "பெண்களுக்கான ஊட்டச்சத்து குறைபாட்டை நீக்க"
+    },
+    {
+     "en": "Widow Remarriage Financial Assistance Scheme",
+     "ta": "விதவை மறுமணம் உதவித்தொகை"
+    },
+    {
+     "en": "Marriage Assistance for Orphan girls",
+     "ta": "ஆதரவற்ற பெண்கள் திருமணத் தொகை"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "29": {
+   "n": 29,
+   "en": "Post Covid-19 _________ percentage of economic growth increased at constant price in TN.",
+   "ta": "கோவிட் 19-ற்கு பிறகு தமிழ்நாட்டின் பொருளாதார வளர்ச்சி நிலையான விலையில் ________ சதவீதம் உயர்ந்துள்ளது.",
+   "o": [
+    {
+     "en": "11%",
+     "ta": "11%"
+    },
+    {
+     "en": "8%",
+     "ta": "8%"
+    },
+    {
+     "en": "6%",
+     "ta": "6%"
+    },
+    {
+     "en": "5%",
+     "ta": "5%"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "30": {
+   "n": 30,
+   "en": "Which of the following is incorrectly paired?\n(1) Child Helpline - 1098\n(2) Women Helpline - 1090\n(3) Cyber Crime Helpline - 1940\n(4) Coastal Security Helpline - 1093",
+   "ta": "பின்வருவனவற்றில் எது தவறாக இணைக்கப்பட்டுள்ளது?\n(1) குழந்தைகள் உதவி எண் - 1098\n(2) பெண்கள் உதவி எண் - 1090\n(3) சைபர் கிரைம் உதவி எண் - 1940\n(4) கடலோரப் பாதுகாப்பு உதவி எண் - 1093",
+   "o": [
+    {
+     "en": "(1) and (2)",
+     "ta": "(1) மற்றும் (2)"
+    },
+    {
+     "en": "(2) and (3)",
+     "ta": "(2) மற்றும் (3)"
+    },
+    {
+     "en": "(3) and (4)",
+     "ta": "(3) மற்றும் (4)"
+    },
+    {
+     "en": "(1) and (4)",
+     "ta": "(1) மற்றும் (4)"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "31": {
+   "n": 31,
+   "en": "The goal of the Public Distribution system in Tamilnadu is to ensure _________ to all citizens.",
+   "ta": "நாட்டின் பொது விநியோகத் திட்டத்தின் குறிக்கோள் _________ உணவு பாதுகாப்பு",
+   "o": [
+    {
+     "en": "Food security",
+     "ta": "உணவு பாதுகாப்பு"
+    },
+    {
+     "en": "Equal distribution",
+     "ta": "சம விநியோகம்"
+    },
+    {
+     "en": "Social security",
+     "ta": "சமூக பாதுகாப்பு"
+    },
+    {
+     "en": "Economic security",
+     "ta": "பொருளாதார பாதுகாப்பு"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "32": {
+   "n": 32,
+   "en": "Read the following :\n(I) Dream Home Scheme for Tamil Scholars.\n(II) 15 cents of land free of cost in the preferred places in their native\ndistrict.\n(III) Tamil writers benefit through the scheme in Tamil Nadu.\n(IV) Only 5 cents of land for those writers.",
+   "ta": "வாக்கியங்களை வாசிக்க:\n(I) கனவு இல்லத் திட்டம் தமிழ் ஆய்வாளர்களுக்கு\n(II) அவரவர் மாவட்டங்களில் அவர்களின் விருப்பப்படி 15 சென்ட் நிலங்கள் வழங்கப்படும்.\n(III) தமிழ் நாட்டில், தமிழ் எழுத்தாளர்கள் இத்திட்டம் மூலம் பயனடைகின்றனர்.\n(IV) தமிழ் எழுத்தாளர்களுக்கு ஐந்து சென்ட் நிலம் வழங்கப்படும்.",
+   "o": [
+    {
+     "en": "(I), (IV) only",
+     "ta": "(I), (IV) மட்டும்"
+    },
+    {
+     "en": "(II), (III) only",
+     "ta": "(II), (III) மட்டும்"
+    },
+    {
+     "en": "(III), (IV) only",
+     "ta": "(III), (IV) மட்டும்"
+    },
+    {
+     "en": "(I), (III) only",
+     "ta": "(I), (III) மட்டும்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "33": {
+   "n": 33,
+   "en": "Match the following reformist with their life period :\n(a) Raja Ram Mohan Roy\n1. 1858-1962\n(b) Jotiba Phule\n2. 1842-1901\n(c) M.G. Ranade\n3. 1828-1890\n(d) D.K. Karve\n4. 1772-1833",
+   "ta": "பின்வரும் சீர்திருத்தவாதிகளை அவர்களின் வாழ்நாளுடன் பொருத்துக:\n(a) ராஜா ராம் மோகன் ராய்\n1. 1858-1962\n(b) ஜோதிபா பூலே\n2. 1842-1901\n(c) எம்.ஜி. ரானடே\n3. 1828-1890\n(d) டி.கே. கார்வே\n4. 1772-1833",
+   "o": [
+    {
+     "en": "1 2 3 4",
+     "ta": "1 2 3 4"
+    },
+    {
+     "en": "1 2 4 3",
+     "ta": "1 2 4 3"
+    },
+    {
+     "en": "4 3 2 1",
+     "ta": "4 3 2 1"
+    },
+    {
+     "en": "1 3 2 4",
+     "ta": "1 3 2 4"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "34": {
+   "n": 34,
+   "en": "Choose the correct one which is not included in Human Development Index estimate.\n(A) Life expectancy\n(B) Education\n(C) Per capita income\n(D) Birth rate",
+   "ta": "மனித வளர்ச்சி குறியீட்டு மதிப்பீட்டில் சேர்க்கப்படாத சரியான ஒன்றைத் தேர்ந்தெடுக்கவும்.\n(A) ஆயுள் எதிர்பார்ப்பு\n(B) கல்வி\n(C) தனிநபர் வருமானம்\n(D) பிறப்பு வீதம்",
+   "o": [
+    {
+     "en": "Life expectancy",
+     "ta": "ஆயுள் எதிர்பார்ப்பு"
+    },
+    {
+     "en": "Education",
+     "ta": "கல்வி"
+    },
+    {
+     "en": "Per capita income",
+     "ta": "தனிநபர் வருமானம்"
+    },
+    {
+     "en": "Birth rate",
+     "ta": "பிறப்பு வீதம்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "35": {
+   "n": 35,
+   "en": "Consider the following districts of Tamil Nadu :\n(1) Kanyakumari\n(2) Vellore\n(3) Ariyalur\n(4) Coimbatore\n(5) Tuticorin\nSelect the top three districts in Child Development Index.",
+   "ta": "கீழ்க்காணும் தமிழக மாவட்டங்களை கருத்தில் கொள்க:\n(1) கன்னியாகுமரி\n(2) வேலூர்\n(3) அரியலூர்\n(4) கோயம்புத்தூர்\n(5) தூத்துக்குடி\nகுழந்தை வளர்ச்சி குறியீட்டில் முன்னிலையில் உள்ள முதல் மூன்று மாவட்டங்களைத் தெரிவு செய்க.",
+   "o": [
+    {
+     "en": "(1), (2) and (3) only",
+     "ta": "(1), (2) மற்றும் (3) மட்டும்"
+    },
+    {
+     "en": "(2), (4) and (5) only",
+     "ta": "(2), (4) மற்றும் (5) மட்டும்"
+    },
+    {
+     "en": "(1), (3) and (4) only",
+     "ta": "(1), (3) மற்றும் (4) மட்டும்"
+    },
+    {
+     "en": "(1), (4) and (5) only",
+     "ta": "(1), (4) மற்றும் (5) மட்டும்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "41": {
+   "n": 41,
+   "en": "The population of a town is increasing at the rate of 6% per annum. It was 238765 in the year 2018. Find the population of the year 2020.",
+   "ta": "ஒரு நகரத்தில் மக்கள் தொகை ஆண்டுக்கு 6% அதிகரிக்கிறது. 2018 ஆம் ஆண்டு மக்கள் தொகை 238765 ஆக இருந்தது. 2020ஆம் ஆண்டின் மக்கள் தொகையைக் காண்க.",
+   "o": [
+    {
+     "en": "286726",
+     "ta": "286726"
+    },
+    {
+     "en": "268276",
+     "ta": "268276"
+    },
+    {
+     "en": "212500",
+     "ta": "212500"
+    },
+    {
+     "en": "286722",
+     "ta": "286722"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "42": {
+   "n": 42,
+   "en": "If the Simple Interest on Rs. 20,000 be more than the Simple Interest on Rs. 15,000 by Rs. 3,000 in 5 years, the rate percent p.a. is?",
+   "ta": "5 ஆண்டுகளில் அசல் ரூ. 20,000 மேல் கிடைக்கும் தனி வட்டியானது அசல் ரூ. 15,000 மேல் கிடைக்கும் தனி வட்டியை விட ரூ. 3,000 அதிகம் எனில் ஆண்டு வட்டி வீதம் காண்க.",
+   "o": [
+    {
+     "en": "9.8%",
+     "ta": "9.8%"
+    },
+    {
+     "en": "10%",
+     "ta": "10%"
+    },
+    {
+     "en": "12%",
+     "ta": "12%"
+    },
+    {
+     "en": "12.5%",
+     "ta": "12.5%"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "43": {
+   "n": 43,
+   "en": "If (6x + 2y) / (3x + 4y) = 3/4 and (x + z) / (2x + 3z) = 3/7 Then find x:y:z",
+   "ta": "(6x + 2y) / (3x + 4y) = 3/4 மற்றும் (x + z) / (2x + 3z) = 3/7 எனில் x:y:z ஐ காண்க",
+   "o": [
+    {
+     "en": "4:15:4",
+     "ta": "4:15:4"
+    },
+    {
+     "en": "4:15:2",
+     "ta": "4:15:2"
+    },
+    {
+     "en": "3:4:7",
+     "ta": "3:4:7"
+    },
+    {
+     "en": "4:13:2",
+     "ta": "4:13:2"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "44": {
+   "n": 44,
+   "en": "The LCM of three different numbers is 120. Which of the following cannot be their HCF?",
+   "ta": "மூன்று எண்களின் மீ.சி.ம. ஆனது 120 எனில் கொடுக்கப்பட்ட எண்ணில் எது மீ.பொ.வ. ஆக இருக்க இயலாது?",
+   "o": [
+    {
+     "en": "8",
+     "ta": "8"
+    },
+    {
+     "en": "12",
+     "ta": "12"
+    },
+    {
+     "en": "24",
+     "ta": "24"
+    },
+    {
+     "en": "35",
+     "ta": "35"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "45": {
+   "n": 45,
+   "en": "If a = 2^2 x 3^3, b = 3^2 x 5^3, c = 5^2 x 2^3 then find the value of HCF(a^2, b^3) + HCF(b^2, c^3) + HCF(c^2, a^3)",
+   "ta": "எனில் மீ.பொ.வ. (a^2, b^3) + மீ.பொ.வ. (b^2, c^3) + மீ.பொ.வ. (c^2, a^3) ன் மதிப்பு காண்க",
+   "o": [
+    {
+     "en": "3^6 + 2^6 + 5^6",
+     "ta": "3^6 + 2^6 + 5^6"
+    },
+    {
+     "en": "3^9 + 2^9 + 5^9",
+     "ta": "3^9 + 2^9 + 5^9"
+    },
+    {
+     "en": "2^3 + 3^6 + 5^9",
+     "ta": "2^3 + 3^6 + 5^9"
+    },
+    {
+     "en": "5^3 + 3^6 + 2^9",
+     "ta": "5^3 + 3^6 + 2^9"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  }
+ },
+ "_files": {
+  "key": {
+   "uri": "https://generativelanguage.googleapis.com/v1beta/files/qykzcvhv7djc",
+   "t": 1797481252.7646875
+  },
+  "paper": {
+   "uri": "https://generativelanguage.googleapis.com/v1beta/files/ygppy4f0k003",
+   "t": 1797481273.5904562
+  }
+ }
+}

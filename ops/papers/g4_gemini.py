@@ -173,10 +173,11 @@ def run(p):
     uri = upload(f['paper'], state, 'paper')
     for a in range(a0, b0 + 1, CHUNK):
         b = min(a + CHUNK - 1, b0)
-        for attempt in range(3):
+        for attempt in range(6):          # a block that fails is asked again in smaller pieces: 20, 10, 5, 5…
             miss = [n for n in range(a, b + 1) if str(n) not in res['q']]
             if not miss:
                 break
+            miss = miss[:max(5, CHUNK >> attempt)]
             print(f'  questions {miss[0]}–{miss[-1]} ({len(miss)} to read)…')
             r = ask(uri, Q_PROMPT.format(exam=EXAM, a=miss[0], b=miss[-1], units=UNITS)) or {}
             items = r if isinstance(r, list) else (r.get('q') or r.get('questions') or []) if isinstance(r, dict) else []
