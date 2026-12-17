@@ -89,7 +89,16 @@ def known_ids():
     return ids
 
 
+def resume():
+    """finish any configured paper that is only partly read (the reader resumes and skips finished ones)"""
+    for f in ('g12_papers.json', 'new_papers.json'):
+        p = os.path.join(PAP, f)
+        if os.path.exists(p) and not DRY:
+            subprocess.run([sys.executable, os.path.join(PAP, 'g4_gemini.py'), '--cfg', p], capture_output=True, text=True, timeout=7200)
+
+
 def official():
+    resume()
     s = get(TNPSC + 'English/AnswerKeys.aspx')
     have, found = known_ids(), []
     for row in re.findall(r'<tr.*?</tr>', s, re.S):
