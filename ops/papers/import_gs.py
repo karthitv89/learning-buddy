@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build questions/gs.json (TNPSC Group 4 General Studies + Aptitude) from the Gemini readings in ops/papers/out/.
+"""Build questions/gs.json (TNPSC Group 1, 2 and 4 General Studies + Aptitude, plus weekly practice questions) from the Gemini readings in ops/papers/out/.
 Answers come only from the FINAL key in each reading. Dropped: key X (cancelled), picture questions (fig),
 questions without 4 options. Current-affairs questions keep ca=1 (shown as "of that year").
 Re-runnable: ids are gs-<paper>-<printed number>, so a re-run never renumbers.
@@ -7,7 +7,11 @@ Re-runnable: ids are gs-<paper>-<printed number>, so a re-run never renumbers.
 import json, os, re, sys
 R = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(R))
-CFG = json.load(open(os.path.join(R, 'g4_papers.json'), encoding='utf-8'))
+CFGS = [json.load(open(os.path.join(R, f), encoding='utf-8')) for f in ('g4_papers.json', 'g12_papers.json', 'new_papers.json')
+        if os.path.exists(os.path.join(R, f))]   # new_papers.json: added by the weekly job (ops/weekly/gs_weekly.py)
+CFG = {'units': CFGS[0]['units'], 'papers': [p for c in CFGS for p in c['papers']]}
+GNM = {'g1': ['குரூப் 1', 'Group 1'], 'g2': ['குரூப் 2 / 2A', 'Group 2 / 2A'], 'g4': ['குரூப் 4', 'Group 4']}
+PRACTICE = os.path.join(ROOT, 'ops', 'weekly', 'practice.json')   # made-by-us practice questions (weekly job)
 UNITS = {u['id'] for u in CFG['units']}
 REASON = re.compile(r'\b(series|next (term|number)|missing (number|term)|coded?|coding|blood|relation|dice|analog|odd (one|man) out|'
                     r'direction|facing|arrange|puzzle|rank(ing)?|sequence|pattern|mirror|cube|clock|calendar|day of the week|statement)\b', re.I)
@@ -64,7 +68,10 @@ def main():
             if x.get('ca'): q['ca'] = 1
             qs.append(q)
         y = int(p['date'][:4])
-        papers.append({'id': p['id'], 'y': y, 'd': p['date'], 'nm': ['குரூப் 4', 'Group 4'], 'n': len(qs) - n0})
+        papers.append({'id': p['id'], 'y': y, 'd': p['date'], 'nm': GNM.get(p['id'][:2], GNM['g4']), 'n': len(qs) - n0})
+    # weekly practice questions: no paper; shown by unit / topic only (src: tb textbook, ca current affairs, web)
+    px = json.load(open(PRACTICE, encoding='utf-8'))['q'] if os.path.exists(PRACTICE) else []
+    qs += [x for x in px if x.get('u') in UNITS]
     # topics (kolam dots in the game): Gemini labels from ops/syllabus/label_gs.py; a topic with fewer than 15
     # questions joins a neighbour in its unit so every question stays playable
     TP = json.load(open(os.path.join(ROOT, 'ops', 'syllabus', 'gs_topics.json'), encoding='utf-8'))['topics']
@@ -75,7 +82,7 @@ def main():
               'g6.cul': ['திருக்குறள், தமிழ்ப் பண்பாடு', 'Thirukkural & Tamil culture']}
     tu = {t['id']: t['u'] for t in TP}
     for q in qs:
-        t = lab.get(q['id'])
+        t = q.get('st') or lab.get(q['id'])
         t = MERGE.get(t, t)
         if t and tu.get(t) == q['u']: q['st'] = t
     gt = [{'id': t['id'], 'u': t['u'], 'nm': RENAME.get(t['id'], t['nm']), 'n': sum(1 for q in qs if q.get('st') == t['id'])}

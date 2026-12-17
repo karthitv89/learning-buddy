@@ -21,20 +21,22 @@ import json, os, sys, time, urllib.request, urllib.error
 
 R = os.path.dirname(os.path.abspath(__file__))
 PDF, OUT = os.path.join(R, 'pdf'), os.path.join(R, 'out')
-CFG = json.load(open(os.path.join(R, 'g4_papers.json'), encoding='utf-8'))
+CFGF = sys.argv[sys.argv.index('--cfg') + 1] if '--cfg' in sys.argv else os.path.join(R, 'g4_papers.json')
+CFG = json.load(open(CFGF, encoding='utf-8'))
+EXAM = CFG.get('exam', 'Group 4')
 MODEL = os.environ.get('GEMINI_MODEL', 'gemini-3.5-flash-lite')
 API = 'https://generativelanguage.googleapis.com'
 CHUNK, PAUSE = 20, 15            # 20 questions per request; pause keeps us inside free-tier limits
 DRY = '--dry-run' in sys.argv
 UNITS = '\n'.join(f"{u['id']}: {u['nm'][1]}" for u in CFG['units'])
 
-KEY_PROMPT = """This PDF is the FINAL answer key of a TNPSC (Tamil Nadu Public Service Commission) Group 4 exam.
+KEY_PROMPT = """This PDF is the FINAL answer key of a TNPSC (Tamil Nadu Public Service Commission) {exam} exam.
 Give the correct answer for each question number from {a} to {b} of the paper that contains General Studies
 (if the key lists several subjects/booklets, use the General Studies / General Tamil-with-GS paper, booklet/series A if there is a choice).
 Answer letters are A, B, C or D. If the key marks a question as deleted/cancelled/"all answers", or gives
 more than one answer, write "X". Reply JSON only: {{"<question number>": "<A|B|C|D|X>", ...}} for every number from {a} to {b}."""
 
-Q_PROMPT = """This PDF is a TNPSC (Tamil Nadu Public Service Commission) Group 4 question paper. Questions are printed in
+Q_PROMPT = """This PDF is a TNPSC (Tamil Nadu Public Service Commission) {exam} question paper. Questions are printed in
 English and Tamil. Read questions number {a} to {b} exactly as printed (they are General Studies or Aptitude).
 For each question return:
   "n": the printed question number,
@@ -147,8 +149,8 @@ def good(q, a, b):
 def run(p):
     a0, b0 = p['from'], p['to']
     if DRY:
-        print(KEY_PROMPT.format(a=a0, b=b0)); print('-' * 60)
-        print(Q_PROMPT.format(a=a0, b=min(a0 + CHUNK - 1, b0), units=UNITS)); return
+        print(KEY_PROMPT.format(exam=EXAM, a=a0, b=b0)); print('-' * 60)
+        print(Q_PROMPT.format(exam=EXAM, a=a0, b=min(a0 + CHUNK - 1, b0), units=UNITS)); return
     os.makedirs(OUT, exist_ok=True)
     of = os.path.join(OUT, p['id'] + '.json')
     res = json.load(open(of, encoding='utf-8')) if os.path.exists(of) else {'paper': p['id'], 'model': MODEL, 'key': {}, 'q': {}}
@@ -157,7 +159,7 @@ def run(p):
     f = download(p)
     if any(str(n) not in res['key'] for n in range(a0, b0 + 1)):   # key missing or read for other question numbers
         print('  reading the final answer key…')
-        k = ask(upload(f['key'], state, 'key'), KEY_PROMPT.format(a=a0, b=b0)) or {}
+        k = ask(upload(f['key'], state, 'key'), KEY_PROMPT.format(exam=EXAM, a=a0, b=b0)) or {}
         res['key'] = {str(n): str(v).strip().upper()[:1] for n, v in k.items() if str(v).strip()}
         save()
     uri = upload(f['paper'], state, 'paper')
@@ -168,7 +170,7 @@ def run(p):
             if not miss:
                 break
             print(f'  questions {miss[0]}–{miss[-1]} ({len(miss)} to read)…')
-            r = ask(uri, Q_PROMPT.format(a=miss[0], b=miss[-1], units=UNITS)) or {}
+            r = ask(uri, Q_PROMPT.format(exam=EXAM, a=miss[0], b=miss[-1], units=UNITS)) or {}
             items = r if isinstance(r, list) else (r.get('q') or r.get('questions') or []) if isinstance(r, dict) else []
             n0 = len(res['q'])
             for q in items:
