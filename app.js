@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.27.0';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.28.0';
 /* ---------- Health logs: anonymous error reports so problems can be found and fixed (no names, no answers, no study data) ---------- */
 const HL={url:'https://gsszlmvuxmdpunyidgpk.supabase.co',key:'sb_publishable_64vuQTrtyEbzrjPMH5PYnw_NFJtLM8Y',q:[],seen:{},cr:[]};
 const DEV=(()=>{try{let d=localStorage.getItem('padippu.dev');if(!/^[a-z0-9]{10,24}$/.test(d||'')){d=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');localStorage.setItem('padippu.dev',d)}return d}catch(e){return 'nostorage00'}})();
@@ -169,8 +169,8 @@ Object.assign(W,{
  gtPr:['பயிற்சி','Practice'],gtEx:['தேர்வு · {n} வினா','Exam · {n} Q'],gtOld:['2023-க்கு முந்தைய பாடத்திட்டம்: பழைய தாள்களில் மட்டும்.','Old syllabus: only in papers before 2023.'],
  gtNone:['முதலில் ஒரு தலைப்பைத் தேர்வு செய்யுங்கள்','Pick a topic first'],gtName:['என் தேர்வு · {n} பகுதிகள்','My test · {n} parts'],tnExH:['உண்மைத் தேர்வு போல – அதே வரிசை, அதே நேரம், கடைசியில் மார்க்.','Like the real exam – same order, same pace, score at the end.'],tnTpH:['ஒவ்வொரு வினாவுக்கும் உடனே விடை காட்டும்.','Shows the answer after each question.'],
  tnSrc:['ஒன்றுக்கு மேற்பட்ட விடை ஏற்கப்பட்ட வினாக்கள் சேர்க்கப்படவில்லை. மூலம்: tnpsc.gov.in','Questions with more than one accepted answer are left out. Source: tnpsc.gov.in'],tnFin:['இறுதி விடை','Final key'],tnTen:['தற்காலிக விடை','Tentative key'],
- gsT:['குரூப் 4 – பொது அறிவு','Group 4 – General Studies'],gsD:['பொது அறிவு + திறனறிவு · 2016–2025 · தமிழ் / English','GS + aptitude · 2016–2025 · Tamil / English'],
- gsP:['TNPSC குரூப் 4 தேர்வுகளின் பொது அறிவு, திறனறிவு வினாக்கள். விடைகள் TNPSC இறுதி விடைக்குறிப்பிலிருந்து மட்டும்.','General Studies and aptitude questions from TNPSC Group 4 exams. Answers only from TNPSC final keys.'],
+ gsT:['TNPSC பொது அறிவு','TNPSC General Studies'],gsD:['குரூப் 1, 2, 4 · 2016–2025 · ஒவ்வொரு வாரமும் புதியவை','Group 1, 2, 4 · 2016–2025 · new every week'],
+ gsP:['TNPSC குரூப் 1, 2, 4 தேர்வுகளின் பொது அறிவு, திறனறிவு வினாக்கள் (விடைகள் TNPSC இறுதி விடைக்குறிப்பிலிருந்து மட்டும்), கூடவே பாடநூல், நடப்பு நிகழ்வுகளிலிருந்து ஒவ்வொரு வாரமும் புதிய பயிற்சி வினாக்கள்.','General Studies and aptitude questions from TNPSC Group 1, 2 and 4 exams (answers only from TNPSC final keys), plus new practice questions every week from textbooks and current affairs.'],
  gsByP:['தேர்வுத்தாள் வாரியாக','By paper'],gsByU:['அலகு வாரியாக','By unit'],
  gsPx:['Study Buddy எழுதியது','Written by Study Buddy'],gsTb:['📘 பாடநூல் அடிப்படை','📘 From textbooks'],gsWeb:['🔎 அடிக்கடி கேட்கப்படுவது','🔎 Often asked'],gsCaN:['📰 நடப்பு நிகழ்வு','📰 Current affairs'],gsWk:['🆕 இந்த வாரப் புதிய கேள்விகள்','🆕 New this week'],gsCaAll:['📰 நடப்பு நிகழ்வுகள் (அனைத்தும்)','📰 Current affairs (all)'],
  gsPH:['முழுத் தாள் – நேரத்துடன், உண்மையான தேர்வு போல.','A whole paper, timed like the real exam.'],gsUH:['ஒரு அலகின் எல்லா ஆண்டு வினாக்களும் – பயிற்சி முறையில்.','One unit across all years – practice mode.'],
