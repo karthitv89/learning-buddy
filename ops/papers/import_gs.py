@@ -36,6 +36,8 @@ def main():
         d = json.load(open(f, encoding='utf-8'))
         key, items = d['key'], d['q']
         items = items.values() if isinstance(items, dict) else items
+        if len(items) < 0.9 * (p['to'] - p['from'] + 1):     # still being read: never show half a paper
+            print('incomplete', p['id'], len(items)); continue
         n0 = len(qs)
         for x in sorted(items, key=lambda x: int(x['n'])):
             if x.get('u') == 'lang':
@@ -73,7 +75,7 @@ def main():
         papers.append({'id': p['id'], 'y': y, 'd': p['date'], 'nm': GNM.get(p['id'][:2], GNM['g4']), 'n': len(qs) - n0})
     # weekly practice questions: no paper; shown by unit / topic only (src: tb textbook, ca current affairs, web)
     px = json.load(open(PRACTICE, encoding='utf-8'))['q'] if os.path.exists(PRACTICE) else []
-    qs += [x for x in px if x.get('u') in UNITS]
+    qs += [{k: v for k, v in x.items() if k not in ('url', 'quote', 'fact')} for x in px if x.get('u') in UNITS]
     # topics (kolam dots in the game): Gemini labels from ops/syllabus/label_gs.py; a topic with fewer than 15
     # questions joins a neighbour in its unit so every question stays playable
     TP = json.load(open(os.path.join(ROOT, 'ops', 'syllabus', 'gs_topics.json'), encoding='utf-8'))['topics']

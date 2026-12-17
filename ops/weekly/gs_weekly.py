@@ -355,7 +355,7 @@ def practice(counts):
                 q = {'id': f'gs-{mode}-{tag}-{nxt[mode]}', 'src': mode, 'u': TU[x['t']], 'st': MERGE.get(x['t'], x['t']),
                      'q': x['ta'].strip(), 'o': [e['ta'].strip() for e in o], 'a': perm.index(int(x['a'])),
                      'qe': x['en'].strip(), 'oe': [e['en'].strip() for e in o],
-                     'quote': str(x['quote'])[:400], 'url': url, 'wk': tag}
+                     'url': url, 'wk': tag}            # the quote was only for the check; not kept (public repo)
                 if mode == 'ca':
                     q['ca'] = 1; q['cd'] = str(x.get('cd', ''))[:10]
                 nxt[mode] += 1; got += 1
