@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Label each Group 4 GS question (questions/gs.json) with one topic of its own unit from ops/syllabus/gs_topics.json,
+"""Label each past-paper GS question (Group 1, 2, 4) (questions/gs.json) with one topic of its own unit from ops/syllabus/gs_topics.json,
 using Google Gemini (free tier). Runs in the Claude cloud (key = network secret) or on a laptop (GEMINI_API_KEY).
   python3 ops/syllabus/label_gs.py          # resumes if stopped
 Output: ops/syllabus/gs_topics_gemini.json  {question id: topic id}; ops/papers/import_gs.py reads it."""
@@ -43,7 +43,7 @@ def ask(unit, qs):
 
 
 done = json.load(open(OUT, encoding='utf-8')) if os.path.exists(OUT) else {}
-todo = [q for q in GS['q'] if q['id'] not in done]
+todo = [q for q in GS['q'] if q['id'] not in done and not q.get('st') and 'p' in q]   # practice questions carry their own topic
 print(f'{len(done)} already labelled, {len(todo)} to go, model {MODEL}')
 by = {}
 for q in todo:

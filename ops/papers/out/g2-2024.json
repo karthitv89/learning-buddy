@@ -1,0 +1,2718 @@
+{
+ "paper": "g2-2024",
+ "model": "gemini-3.5-flash-lite",
+ "key": {
+  "1": "B",
+  "2": "A",
+  "3": "D",
+  "4": "B",
+  "5": "A",
+  "6": "B",
+  "7": "A",
+  "8": "D",
+  "9": "A",
+  "10": "C",
+  "11": "A",
+  "12": "B",
+  "13": "A",
+  "14": "A",
+  "15": "B",
+  "16": "C",
+  "17": "B",
+  "18": "A",
+  "19": "D",
+  "20": "B",
+  "21": "D",
+  "22": "X",
+  "23": "C",
+  "24": "B",
+  "25": "C",
+  "26": "A",
+  "27": "B",
+  "28": "C",
+  "29": "D",
+  "30": "C",
+  "31": "D",
+  "32": "A",
+  "33": "B",
+  "34": "B",
+  "35": "A",
+  "36": "C",
+  "37": "D",
+  "38": "A",
+  "39": "A",
+  "40": "A",
+  "41": "A",
+  "42": "D",
+  "43": "C",
+  "44": "D",
+  "45": "D",
+  "46": "C",
+  "47": "C",
+  "48": "B",
+  "49": "D",
+  "50": "B",
+  "51": "B",
+  "52": "B",
+  "53": "B",
+  "54": "B",
+  "55": "B",
+  "56": "A",
+  "57": "A",
+  "58": "A",
+  "59": "A",
+  "60": "C",
+  "61": "A",
+  "62": "A",
+  "63": "D",
+  "64": "D",
+  "65": "A",
+  "66": "D",
+  "67": "C",
+  "68": "A",
+  "69": "C",
+  "70": "X",
+  "71": "D",
+  "72": "A",
+  "73": "X",
+  "74": "D",
+  "75": "A",
+  "76": "C",
+  "77": "B",
+  "78": "B",
+  "79": "A",
+  "80": "C",
+  "81": "B",
+  "82": "A",
+  "83": "A",
+  "84": "B",
+  "85": "D",
+  "86": "A",
+  "87": "X",
+  "88": "A",
+  "89": "B",
+  "90": "D",
+  "91": "D",
+  "92": "C",
+  "93": "D",
+  "94": "A",
+  "95": "B",
+  "96": "B",
+  "97": "B",
+  "98": "C",
+  "99": "X",
+  "100": "X"
+ },
+ "q": {
+  "1": {
+   "n": 1,
+   "en": "Which one of the following pairs is wrongly matched?\nRevolt Area\n(I) Ramosis - Poona\n(II) Kuka - Punjab\n(III) Santhals - Orissa\n(IV) Kittur - Malabar",
+   "ta": "பின்வரும் இணைகளில் தவறானவற்றை கண்டுபிடி :\nகிளர்ச்சி பகுதி\n(I) ராமோசிஸ் - பூனா\n(II) குகா - பஞ்சாப்\n(III) சந்தல்ஸ் - ஒரிசா\n(IV) கிட்டுர் - மலபார்",
+   "o": [
+    {
+     "en": "(I) and (III) only",
+     "ta": "(I) மற்றும் (III) மட்டும்"
+    },
+    {
+     "en": "(III) and (IV) only",
+     "ta": "(III) மற்றும் (IV) மட்டும்"
+    },
+    {
+     "en": "(IV) only",
+     "ta": "(IV) மட்டும்"
+    },
+    {
+     "en": "(III) only",
+     "ta": "(III) மட்டும்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "2": {
+   "n": 2,
+   "en": "\"Problem of the Rupee\" is the thesis submitted by",
+   "ta": "\"ரூபாயின் பிரச்சனை\" என்ற ஆய்வுக்கிகையை ____________ சமர்ப்பித்தார்.",
+   "o": [
+    {
+     "en": "Dr. B.R. Ambedkar",
+     "ta": "டாக்டர் பி.ஆர். அம்பேத்கர்"
+    },
+    {
+     "en": "M.G. Ranade",
+     "ta": "மகா. கோ. ரானடே"
+    },
+    {
+     "en": "J.C. Kumarappa",
+     "ta": "ஜே.சி. குமரப்பா"
+    },
+    {
+     "en": "Mahalanobis",
+     "ta": "மகாலனோபிஸ்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "3": {
+   "n": 3,
+   "en": "Who wrote a series of articles entitled 'New Lamps for Old'?",
+   "ta": "'நியூ லாம்ப்ஸ் ஃபார் வோல்ட்' என்னும் தலைப்பில் கட்டுரைத் தொடரை எழுதியவர் யார்?",
+   "o": [
+    {
+     "en": "Dinshaw Wacha",
+     "ta": "தீன்ஷா வாச்சா"
+    },
+    {
+     "en": "Dadabhai Naoroji",
+     "ta": "தாதாபாய் நௌரோஜி"
+    },
+    {
+     "en": "Surendranath Banerjee",
+     "ta": "சுரேந்திரநாத் பானர்ஜி"
+    },
+    {
+     "en": "Aurobindo Ghosh",
+     "ta": "அரவிந்தோ கோஷ்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "4": {
+   "n": 4,
+   "en": "Match the following correct Institutions with its location :\n(a) NIPHATT 1. Bangalore\n(b) CICEF 2. Kochi\n(c) NFDB 3. Chennai\n(d) CAA 4. Hyderabad",
+   "ta": "பின்வரும் நிறுவனங்களை அதன் சரியான இருப்பிடத்துடன் பொருத்தவும் :\n(a) NIPHATT 1. பெங்களூரு\n(b) CICEF 2. கொச்சி\n(c) NFDB 3. சென்னை\n(d) CAA 4. ஹைதராபாத்",
+   "o": [
+    {
+     "en": "(a) 1, (b) 2, (c) 3, (d) 4",
+     "ta": "(a) 1, (b) 2, (c) 3, (d) 4"
+    },
+    {
+     "en": "(a) 2, (b) 1, (c) 4, (d) 3",
+     "ta": "(a) 2, (b) 1, (c) 4, (d) 3"
+    },
+    {
+     "en": "(a) 2, (b) 4, (c) 1, (d) 3",
+     "ta": "(a) 2, (b) 4, (c) 1, (d) 3"
+    },
+    {
+     "en": "(a) 3, (b) 1, (c) 4, (d) 2",
+     "ta": "(a) 3, (b) 1, (c) 4, (d) 2"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "5": {
+   "n": 5,
+   "en": "Assertion [A] : In India, the traditional small scale industries have greater employment potential than the modern small scale industries.\nReason [R] : The value of capital per worker in traditional small scale industries is smaller than the value of capital per worker in the modern small scale industries.",
+   "ta": "கூற்று [A] : இந்தியாவில் பாரம்பரிய சிறுதொழில்கள் அதிக வேலைவாய்ப்பை நவீன சிறு தொழில்களைவிட வழங்குகின்றன.\nகாரணம் [R] : பாரம்பரிய சிறுதொழில்களில் தொழிலாளருக்கு தேவைப்படும் மூலதன மதிப்பு குறைவாகவும் நவீன சிறு தொழில்களில் தொழிலாளருக்கு தேவைப்படும் மூலதன மதிப்பு அதிகமாகவும் உள்ளது.",
+   "o": [
+    {
+     "en": "Both [A] and [R] are true and [R] is the correct explanation of [A]",
+     "ta": "[A] மற்றும் [R] இரண்டும் சரி மற்றும் [R] என்பது [A]க்கான சரியான விளக்கம்"
+    },
+    {
+     "en": "Both [A] and [R] are true but [R] is not a correct explanation of [A]",
+     "ta": "[A] மற்றும் [R] இரண்டும் சரி ஆனால் [R] என்பது [A]யின் சரியான விளக்கம் இல்லை"
+    },
+    {
+     "en": "[A] is true but [R] is false",
+     "ta": "[A] சரி ஆனால் [R] தவறு"
+    },
+    {
+     "en": "[A] is false but [R] is true",
+     "ta": "[A] தவறு ஆனால் [R] சரி"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "6": {
+   "n": 6,
+   "en": "Which of the following statement is correct?\n(a) Equitable development is the main target of Eleventh Five Year Plan (XI FYP)\n(b) Rapid, sustainable and more inclusive growth are main targets of Eleventh Five Year Plan.",
+   "ta": "பின்வருவனவற்றுள் எது சரியானவை?\n(a) சமத்துவமான முன்னேற்றம் 11வது ஐந்தாண்டுத் திட்டத்தின் நோக்கமாகும்.\n(b) அதிவேகமான, நிலையான மற்றும் அதிகப்படியான உள்ளடக்கியை வளர்ச்சி 11வது ஐந்தாண்டுத் திட்டத்தின் முக்கிய நோக்கங்களாகும்",
+   "o": [
+    {
+     "en": "Both (a) and (b) are correct",
+     "ta": "(a) மற்றும் (b) இரண்டும் சரியானவை"
+    },
+    {
+     "en": "(b) alone is correct",
+     "ta": "(b) மட்டும் சரியானது"
+    },
+    {
+     "en": "(a) alone is correct",
+     "ta": "(a) மட்டும் சரியானது"
+    },
+    {
+     "en": "Both (a) and (b) are incorrect",
+     "ta": "(a) மற்றும் (b) இரண்டும் தவறானவை"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "7": {
+   "n": 7,
+   "en": "Which among the following is correct regarding the target of literacy in Tenth Plan?\n(A) to increase of literacy to 75% within the plan period\n(B) to increase of literacy to 80% within the plan period\n(C) to increase of literacy to 70% within the plan period\n(D) to increase of literacy to 85% within the plan period",
+   "ta": "பின்வருவனவற்றுள் பத்தாண்டு காலத்தில் சரியான கல்வியறிவு தொடர்பான இலக்கு\n(A) திட்டக்காலத்தில் 75 விழுக்காடாக கல்வியறிவில் உயர்வு\n(B) திட்டக்காலத்தில் 80 விழுக்காடாக கல்வியறிவில் உயர்வு\n(C) திட்டக்காலத்தில் 70 விழுக்காடாக கல்வியறிவில் உயர்வு\n(D) திட்டக்காலத்தில் 85 விழுக்காடாக கல்வியறிவில் உயர்வு",
+   "o": [
+    {
+     "en": "to increase of literacy to 75% within the plan period",
+     "ta": "திட்டக்காலத்தில் 75 விழுக்காடாக கல்வியறிவில் உயர்வு"
+    },
+    {
+     "en": "to increase of literacy to 80% within the plan period",
+     "ta": "திட்டக்காலத்தில் 80 விழுக்காடாக கல்வியறிவில் உயர்வு"
+    },
+    {
+     "en": "to increase of literacy to 70% within the plan period",
+     "ta": "திட்டக்காலத்தில் 70 விழுக்காடாக கல்வியறிவில் உயர்வு"
+    },
+    {
+     "en": "to increase of literacy to 85% within the plan period",
+     "ta": "திட்டக்காலத்தில் 85 விழுக்காடாக கல்வியறிவில் உயர்வு"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "8": {
+   "n": 8,
+   "en": "Consider the following statements and identify the correct answer :\n(A) The Central CIC is eligible for reappointment but the State CIC is not eligible for reappointment\n(B) The State CIC is eligible for reappointment but the Central CIC is not eligible for reappointment\n(C) Both are eligible for reappointment\n(D) Both are not eligible for reappointment",
+   "ta": "கீழ்காணும் கூற்றுகளை கருத்தில் கொண்டு, சரியான விடையைத் தேர்ந்தெடுக்க :\n(A) மத்திய தலைமை தகவல் ஆணையருக்கு மறுநியமனம் சாத்தியம், ஆனால் மாநில தலைமை தகவல் ஆணையருக்கு மறுநியமனம் சாத்தியமல்ல\n(B) மாநில தலைமை தகவல் ஆணையருக்கு மறுநியமனம் சாத்தியம், ஆனால் மத்திய தலைமை தகவல் ஆணையருக்கு மறுநியமனம் சாத்தியமல்ல\n(C) இருவருக்குமே மறுநியமனம் சாத்தியம்\n(D) இருவருக்குமே மறுநியமனம் சாத்தியமல்ல",
+   "o": [
+    {
+     "en": "The Central CIC is eligible for reappointment but the State CIC is not eligible for reappointment",
+     "ta": "மத்திய தலைமை தகவல் ஆணையருக்கு மறுநியமனம் சாத்தியம், ஆனால் மாநில தலைமை தகவல் ஆணையருக்கு மறுநியமனம் சாத்தியமல்ல"
+    },
+    {
+     "en": "The State CIC is eligible for reappointment but the Central CIC is not eligible for reappointment",
+     "ta": "மாநில தலைமை தகவல் ஆணையருக்கு மறுநியமனம் சாத்தியம், ஆனால் மத்திய தலைமை தகவல் ஆணையருக்கு மறுநியமனம் சாத்தியமல்ல"
+    },
+    {
+     "en": "Both are eligible for reappointment",
+     "ta": "இருவருக்குமே மறுநியமனம் சாத்தியம்"
+    },
+    {
+     "en": "Both are not eligible for reappointment",
+     "ta": "இருவருக்குமே மறுநியமனம் சாத்தியமல்ல"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "9": {
+   "n": 9,
+   "en": "Find out the incorrect statement about the Sarkaria Commission :\n(i) The Commission was appointed on 1983\n(ii) The Commission made 247 recommendations\n(iii) The Commission recommended to scrap the Article 356\n(iv) The Commission recommended that the residuary powers of taxation should be given to the states",
+   "ta": "சர்க்காரியா ஆணையம் பற்றிய தவறான கூற்றினை கண்டறிக :\n(i) சர்க்காரியா ஆணையம் 1983-ம் ஆண்டு ஏற்படுத்தப்பட்டது\n(ii) இந்த ஆணையம் 247 பரிந்துரைகளை அளித்தது\n(iii) கூறு 356-ஐ நீக்குவதற்கு இந்த ஆணையம் பரிந்துரைத்தது\n(iv) வரிவிதிப்பில் உள்ள எஞ்சிய அதிகாரங்கள் மாநிலங்களிடம் இருக்க வேண்டும் என்று இந்த ஆணையம் பரிந்துரைத்தது.",
+   "o": [
+    {
+     "en": "(iii) and (iv) only",
+     "ta": "(iii) மற்றும் (iv) மட்டும்"
+    },
+    {
+     "en": "(ii) and (iii) only",
+     "ta": "(ii) மற்றும் (iii) மட்டும்"
+    },
+    {
+     "en": "only (iv)",
+     "ta": "(iv) மட்டும்"
+    },
+    {
+     "en": "(ii), (iii) and (iv)",
+     "ta": "(ii), (iii) மற்றும் (iv)"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "10": {
+   "n": 10,
+   "en": "Choose the correct pair :\nName of the President Elected Year\n(1) Dr. S. Radha Krishnan - 1961\n(2) Dr. Zakir Hussain - 1966\n(3) Fakhruddin Ali Ahmed - 1974\n(4) N. Sanjeeva Reddy - 1977",
+   "ta": "சரியான இணையை கண்டறிக :\nகுடியரசுத் தலைவர் பெயர் தேர்ந்தெடுக்கப்பட்ட ஆண்டு\n(1) Dr. S. ராதா கிருஷ்ணன் - 1961\n(2) Dr. சாகீர் உசேன் - 1966\n(3) பக்ருதீன் அலி அகமத் - 1974\n(4) N. சஞ்சீவ ரெட்டி - 1977",
+   "o": [
+    {
+     "en": "(1) and (2) are correct",
+     "ta": "(1) மற்றும் (2) சரியானது"
+    },
+    {
+     "en": "(2) and (3) are correct",
+     "ta": "(2) மற்றும் (3) சரியானது"
+    },
+    {
+     "en": "(3) and (4) are correct",
+     "ta": "(3) மற்றும் (4) சரியானது"
+    },
+    {
+     "en": "(1) and (4) are correct",
+     "ta": "(1) மற்றும் (4) சரியானது"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "11": {
+   "n": 11,
+   "en": "Find out the incorrectly matched.\n(i) Article 18 - Abolition of Titles\n(ii) Article 21 - Protection of life and personal liberty\n(iii) Article 23 - Protection against arrest\n(iv) Article 20 - Right to free movement",
+   "ta": "கீழ்க்கண்டவற்றுள் தவறான இணையை கண்டறிக :\n(i) சட்ட உறுப்பு 18 - பட்டங்களை ஒழித்தல்\n(ii) சட்ட உறுப்பு 21 - உயிர்வாழ்தல் மற்றும் தனி மனித சுதந்திரத்திற்கான பாதுகாப்பு\n(iii) சட்ட உறுப்பு 23 - கைது செய்யப்படுவதிலிருந்து பாதுகாப்பு\n(iv) சட்ட உறுப்பு 20 - சுதந்திரமாக நடமாடுவதற்கான உரிமை",
+   "o": [
+    {
+     "en": "(iii) and (iv) are incorrectly matched",
+     "ta": "(iii) மற்றும் (iv) தவறான இணை"
+    },
+    {
+     "en": "(ii) and (iii) are incorrectly matched",
+     "ta": "(ii) மற்றும் (iii) தவறான இணை"
+    },
+    {
+     "en": "(i) and (iv) are incorrectly matched",
+     "ta": "(i) மற்றும் (iv) தவறான இணை"
+    },
+    {
+     "en": "(ii) and (iv) are incorrectly matched",
+     "ta": "(ii) மற்றும் (iv) தவறான இணை"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "12": {
+   "n": 12,
+   "en": "Which of the Vedic Gods is described as the \"Destroyer of cities\"?",
+   "ta": "'நகரங்களை அழிப்பவர்' என்று எந்த வேதக் கடவுள் அறியப்படுகிறார்?",
+   "o": [
+    {
+     "en": "Agni",
+     "ta": "அக்னி"
+    },
+    {
+     "en": "Indra",
+     "ta": "இந்திரன்"
+    },
+    {
+     "en": "Rudra",
+     "ta": "ருத்திரன்"
+    },
+    {
+     "en": "Vishnu",
+     "ta": "விஷ்ணு"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "13": {
+   "n": 13,
+   "en": "Which one of the following is not correct about Harappan culture?",
+   "ta": "கீழ்கண்டவற்றுள் ஹரப்பா நாகரிகம் பற்றி தவறான கூற்று எமது?",
+   "o": [
+    {
+     "en": "All Harappan sites are urban character",
+     "ta": "ஹரப்பா நாகரிகத்தில் அனைத்து இடங்களும் நகர நாகரிகம் கொண்டது"
+    },
+    {
+     "en": "The Harappan cities depended on villages for food and labourers",
+     "ta": "ஹரப்பா நகரங்கள் உணவுக்காகவும், பணியாளர்களுக்காகவும் கிராமங்களை சார்ந்துிருந்தது"
+    },
+    {
+     "en": "Harappan remains discovered even at small village sites",
+     "ta": "ஹரப்பா நாகரிகத்தின் எச்சங்கள் சிறிய கிராமங்களிலும் கிடைக்கின்றது"
+    },
+    {
+     "en": "The most distinctive feature of Lothal is dockyard",
+     "ta": "லோத்தலின் சிறப்பம்சம் துறைமுகம் ஆகும்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "14": {
+   "n": 14,
+   "en": "The Gupta emperors before Chandragupta-II issued only _________ coins.",
+   "ta": "இரண்டாம் சந்திர குப்தருக்கு முந்தைய குப்த மன்னர்கள் _________ நாணயங்களை மட்டுமே வெளியிட்டனர்.",
+   "o": [
+    {
+     "en": "Gold",
+     "ta": "தங்கம்"
+    },
+    {
+     "en": "Silver",
+     "ta": "வெள்ளி"
+    },
+    {
+     "en": "Tin",
+     "ta": "தகரம்"
+    },
+    {
+     "en": "Copper",
+     "ta": "செம்பு"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "15": {
+   "n": 15,
+   "en": "Haque-i-Sharb (or) Hasil-i-Sharb means",
+   "ta": "ஹாக்-இ-ஷார்ப் அல்லது ஹஸில்-இ-ஷார்ப் என்பதன் பொருள்",
+   "o": [
+    {
+     "en": "Land Tax",
+     "ta": "நில வரி"
+    },
+    {
+     "en": "Irrigation Tax",
+     "ta": "நீர்ப்பாசன வரி"
+    },
+    {
+     "en": "Commercial Tax",
+     "ta": "வணிக வரி"
+    },
+    {
+     "en": "Toll Tax",
+     "ta": "சுங்க வரி"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "16": {
+   "n": 16,
+   "en": "Which of the following is correctly paired?\n(i) Hematite Ore - Oxide of iron\n(ii) Magnetite Ore - Black ore\n(iii) Limonite - Dolomite\n(iv) Siderite - Iron Carbonate",
+   "ta": "பின்வருவனவற்றில் எவை சரியாக இணைக்கப்பட்டுள்ளன?\n(i) ஹெமடைட் தாது - இரும்பின் ஆக்சைடு\n(ii) மேக்னடைட் தாது - கருப்பு தாது\n(iii) லிமோனைட் - டோலமைட்\n(iv) சிட்ரைட் - இரும்பு கார்பனேட்",
+   "o": [
+    {
+     "en": "(i) only",
+     "ta": "(i) மட்டும்"
+    },
+    {
+     "en": "(ii) and (iii) only",
+     "ta": "(ii) மற்றும் (iii) மட்டும்"
+    },
+    {
+     "en": "(i), (ii) and (iv) only",
+     "ta": "(i), (ii) மற்றும் (iv) மட்டும்"
+    },
+    {
+     "en": "(iii) and (iv) only",
+     "ta": "(iii) மற்றும் (iv) மட்டும்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "17": {
+   "n": 17,
+   "en": "Densification and compaction are unit operations that are used to increase the density of recovered materials to reduce transportation costs and simplify storage. This method is used in",
+   "ta": "அடர்த்தி மற்றும் சுருக்கம் என்பது போக்குவரத்துச் செலவுகளை குறைப்பதற்கும், சேமிப்பகத்தை எளிதாக்குவதும், மீட்டெடுக்கப்பட்ட பொருட்களின் அடர்த்தியை அதிகரிக்கப் பயன்படும் அலகு செயல்பாடுகள் ஆகும். இந்த முறை பின்வரும் எந்த முறையில் பயன்படுத்தப்படுகிறது?",
+   "o": [
+    {
+     "en": "Composting of degradable waste in MSW",
+     "ta": "MSWஇல் மக்கும் குப்பைகளை உரமாக்குதல்"
+    },
+    {
+     "en": "Transportation and Transfer station storage of MSW",
+     "ta": "MSWஇன் போக்குவரத்து மற்றும் பரிமாற்ற நிலைய சேமிப்பு"
+    },
+    {
+     "en": "Construction of Landfill site for MSW",
+     "ta": "MSWக்கான நில நிரப்பும் தளத்தின் கட்டுமானம்"
+    },
+    {
+     "en": "Processing and the Recovery of waste components from MSW",
+     "ta": "MSWலிருந்து கழிவு கூறுகளைச் செயலாக்குதல் மற்றும் மீட்டெடுத்தல்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "18": {
+   "n": 18,
+   "en": "Recently in Dubai, cloud seeding technology is used to get artificial rain. The most commonly used seeding agents among the following are\n(1) Silver iodide\n(2) Dry ice\n(3) Sodium chloride\n(4) Lead iodide\n(5) Ammonium sulphate",
+   "ta": "அண்மையில், துபாயில் மேக விதைப்பு தொழில்நுட்பம் செயற்கை மழையை பெற பயன்படுத்தப்பட்டது.\nபின்வருவனவற்றுள் எவை பொதுவாக விதைப்பு முகவர்களாக உபயோகிக்கப்படுத்தப்படுகின்றன?\n(1) வெள்ளி அயோடைடு\n(2) உலர் பனி\n(3) சோடியம் குளோரைடு\n(4) ஈய அயோடைடு\n(5) அம்மோனியம் சல்பேட்",
+   "o": [
+    {
+     "en": "(1), (2) and (3) only",
+     "ta": "(1), (2) மற்றும் (3) மட்டும்"
+    },
+    {
+     "en": "(3), (4) and (5) only",
+     "ta": "(3), (4) மற்றும் (5) மட்டும்"
+    },
+    {
+     "en": "(1), (3) and (5) only",
+     "ta": "(1), (3) மற்றும் (5) மட்டும்"
+    },
+    {
+     "en": "(1), (3) and (4) only",
+     "ta": "(1), (3) மற்றும் (4) மட்டும்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": true
+  },
+  "19": {
+   "n": 19,
+   "en": "'Tamil Nadu Day' celebrated every year on",
+   "ta": "'தமிழ்நாடு தினம்' ஒவ்வொரு வருடமும் இந்த தினத்தில் கொண்டாடப்படுகிறது",
+   "o": [
+    {
+     "en": "June 8",
+     "ta": "ஜூன் 8"
+    },
+    {
+     "en": "June 18",
+     "ta": "ஜூன் 18"
+    },
+    {
+     "en": "July 8",
+     "ta": "ஜூலை 8"
+    },
+    {
+     "en": "July 18",
+     "ta": "ஜூலை 18"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": true
+  },
+  "20": {
+   "n": 20,
+   "en": "Which of the following is correctly paired?\n(1) 2014 - Target Olympic Podium Scheme\n(2) 2023 - Mera Yuva Bharat (MY Bharat)\n(3) 1982 - Sports Authority of India (SAI)\n(4) 1984 - Dronacharya Award was instituted",
+   "ta": "கீழ்க்கண்டவற்றில் சரியாகப் பொருத்தப்பட்ட இணை எவை?\n(1) 2014 - ஒலிம்பிக் மேடை இலக்குத் திட்டம்\n(2) 2023 - எனது இளைய பாரதம் (MY பாரத்)\n(3) 1982 - இந்திய விளையாட்டு ஆணையம் (SAI)\n(4) 1984 - துரோணாச்சாரியார் விருது நிறுவப்பட்டது",
+   "o": [
+    {
+     "en": "Only (3) is correct",
+     "ta": "(3) மட்டும் சரி"
+    },
+    {
+     "en": "(1) and (2) are correct",
+     "ta": "(1) மற்றும் (2) சரி"
+    },
+    {
+     "en": "Only (4) is correct",
+     "ta": "(4) மட்டும் சரி"
+    },
+    {
+     "en": "(3) and (4) are correct",
+     "ta": "(3) மற்றும் (4) சரி"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": true
+  },
+  "21": {
+   "n": 21,
+   "en": "A current of 0.5 A passes through a lamp for two minutes, then the number of electrons pass through the lamp is",
+   "ta": "0.5 A மின்னோட்டம் ஒளிரும் விளக்கு வழியாக இரண்டு நிமிடங்கள் பாய்கிறது எனில், விளக்கு வழியே சென்ற எதிர்மின்னணுக்களின் எண்ணிக்கை",
+   "o": [
+    {
+     "en": "6.25 x 10^18 electrons",
+     "ta": "6.25 x 10^18 எலக்ட்ரான்கள்"
+    },
+    {
+     "en": "6.023 x 10^23 electrons",
+     "ta": "6.023 x 10^23 எலக்ட்ரான்கள்"
+    },
+    {
+     "en": "1.6 x 10^-19 electrons",
+     "ta": "1.6 x 10^-19 எலக்ட்ரான்கள்"
+    },
+    {
+     "en": "3.8 x 10^20 electrons",
+     "ta": "3.8 x 10^20 எலக்ட்ரான்கள்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "22": {
+   "n": 22,
+   "en": "ISRO prefer to launch Human space flight mission during 75th independence, the (crew member) explorer is named as",
+   "ta": "இந்திய விண்வெளி ஆய்வு மையத்தால் 75வது சுதந்திரத்தின் போது ஏவப்படும் மனிதனைக் கொண்டு செல்லும் விண்கலத்தின் விண்வெளிப் பயணம் மேற்கொள்ளும் குழு உறுப்பினர் எவ்வாறு அழைக்கப்படுவார்?",
+   "o": [
+    {
+     "en": "Astronaut",
+     "ta": "ஆஸ்ட்ரோநாட்"
+    },
+    {
+     "en": "Cosmonaut",
+     "ta": "காஸ்மோநாட்"
+    },
+    {
+     "en": "Gagannaut",
+     "ta": "ககானாட்"
+    },
+    {
+     "en": "Ganganaut",
+     "ta": "கங்காநாட்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": true
+  },
+  "23": {
+   "n": 23,
+   "en": "Select the chronological order of mentor - student chain in the establishment of scientific methods",
+   "ta": "விஞ்ஞான முறைகளை நிறுவுவதில் வழிகாட்டி - மாணவர் சங்கிலியை காலவரிசைப்படி தேர்ந்தெடுக்கவும்.",
+   "o": [
+    {
+     "en": "Aristotle - Alexander - Socrates - Plato",
+     "ta": "அரிஸ்டாட்டில் - அலெக்சாண்டர் - சாக்ரடீஸ் - பிளேட்டோ"
+    },
+    {
+     "en": "Plato - Socrates - Aristotle - Alexander",
+     "ta": "பிளேட்டோ - சாக்ரடீஸ் - அரிஸ்டாட்டில் - அலெக்சாண்டர்"
+    },
+    {
+     "en": "Socrates - Plato - Aristotle - Alexander",
+     "ta": "சாக்ரடீஸ் - பிளேட்டோ - அரிஸ்டாட்டில் - அலெக்சாண்டர்"
+    },
+    {
+     "en": "Alexander - Aristotle - Socrates - Plato",
+     "ta": "அலெக்சாண்டர் - அரிஸ்டாட்டில் - சாக்ரடீஸ் - பிளேட்டோ"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "24": {
+   "n": 24,
+   "en": "A force of 1N acts on a body of mass 10 kg. As a result, the body covers 100 cm in 4 seconds moving along a straight line. Find the initial velocity of the body.",
+   "ta": "10 கிலோ எடையுள்ள ஒரு பொருளில் 1N விசை செயல்படுகிறது. இதன் விளைவாக அந்த பொருள் 4 வினாடிகளில் 100 செ.மீ நேர்க்கோட்டில் நகரும் எனில் அதன் ஆரம்ப வேகத்தைக் கண்டறியவும்.",
+   "o": [
+    {
+     "en": "6 cm/s",
+     "ta": "6 செ.மீ/வினாடி"
+    },
+    {
+     "en": "5 cm/s",
+     "ta": "5 செ.மீ/வினாடி"
+    },
+    {
+     "en": "8 cm/s",
+     "ta": "8 செ.மீ/வினாடி"
+    },
+    {
+     "en": "12 cm/s",
+     "ta": "12 செ.மீ/வினாடி"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "25": {
+   "n": 25,
+   "en": "Green light shines on a rose flower. Then, the colour of its petals seems to be",
+   "ta": "ஒரு ரோஜா நிற்பூவில் பச்சை ஒளி ஒளிவிடுகிறது. அப்போது, அதன் இதழ்களின் நிறமாகத் தோன்றுவது",
+   "o": [
+    {
+     "en": "Green",
+     "ta": "பச்சை"
+    },
+    {
+     "en": "Pink",
+     "ta": "வெளிர்சிவப்பு"
+    },
+    {
+     "en": "Black",
+     "ta": "கருப்பு"
+    },
+    {
+     "en": "Red",
+     "ta": "சிவப்பு"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "26": {
+   "n": 26,
+   "en": "The Neyveli Lignite Corporation was established by the Government of India in the year",
+   "ta": "நெய்வேலி லிக்னைட் கார்ப்பரேசன் நிறுவனம் இந்திய அரசால் எப்போது நிறுவப்பட்டது?",
+   "o": [
+    {
+     "en": "1956",
+     "ta": "1956"
+    },
+    {
+     "en": "1972",
+     "ta": "1972"
+    },
+    {
+     "en": "1980",
+     "ta": "1980"
+    },
+    {
+     "en": "1959",
+     "ta": "1959"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "27": {
+   "n": 27,
+   "en": "Arrange the following universities in chronological order based on the year of establishment :\n(1) Manonmaniam Sundaranar University\n(2) Bharathidasan University\n(3) Thiruvalluvar University\n(4) Periyar University",
+   "ta": "பின்வரும் பல்கலைக்கழகங்களை அவை நிறுவப்பட்ட ஆண்டின் காலவரிசைப்படி ஒழுங்கமைக்கவும் :\n(1) மனோன்மணியம் சுந்தரனார் பல்கலைக்கழகம்\n(2) பாரதிதாசன் பல்கலைக்கழகம்\n(3) திருவள்ளுவர் பல்கலைக்கழகம்\n(4) பெரியார் பல்கலைக்கழகம்",
+   "o": [
+    {
+     "en": "(2), (4), (1), (3)",
+     "ta": "(2), (4), (1), (3)"
+    },
+    {
+     "en": "(2), (1), (4), (3)",
+     "ta": "(2), (1), (4), (3)"
+    },
+    {
+     "en": "(1), (2), (4), (3)",
+     "ta": "(1), (2), (4), (3)"
+    },
+    {
+     "en": "(1), (3), (4), (2)",
+     "ta": "(1), (3), (4), (2)"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "28": {
+   "n": 28,
+   "en": "Assertion [A] : Backward class commission under chairmanship of B.P. Mandal was appointed by the President in exercise of the powers confessed by Article 240.\nReason [R] : The commission has developed eleven indicators to determine backwardness.",
+   "ta": "கூற்று [A] : சட்டப்பிரிவு 240ன் மூலம் தனக்கு வழங்கப்பட்ட அதிகாரத்தின்படி ஜனாதிபதி B.P. மண்டல் என்பவரை பிற்படுத்தப்பட்ட வகுப்பினருக்கான ஆணையத் தலைவராக நியமித்தார்.\nகாரணம் [R] : இவ்வாணையம் பின்தங்கிய நிலையை தீர்மானிக்க பதினொரு குறிகாட்டிகளை உருவாக்கியுள்ளது.",
+   "o": [
+    {
+     "en": "[A] is true but [R] is false",
+     "ta": "[A] சரியானது ஆனால் [R] தவறானது"
+    },
+    {
+     "en": "Both [A] and [R] are true; and [R] is the correct explanation of [A]",
+     "ta": "[A] மற்றும் [R] இரண்டும் சரியானது; மேலும் [R] ஆனது [A]விற்கான சரியான விளக்கம்"
+    },
+    {
+     "en": "[A] is false, [R] is true",
+     "ta": "[A] தவறானது; [R] சரியானது"
+    },
+    {
+     "en": "Both [A] and [R] are true; but [R] is not the correct explanation of [A]",
+     "ta": "[A] மற்றும் [R] இரண்டும் சரியானது; ஆனால் [R] ஆனது [A]விற்கான சரியான விளக்கம் அல்ல"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "29": {
+   "n": 29,
+   "en": "Match the following :\n(a) Non-Brahman Movement\n(b) Self-Respect Movement\n(c) Shuddhi Movement\n(d) Sathya Shodhak Samaj Movement",
+   "ta": "கீழ்க்கண்டவற்றைப் பொருத்துக :\n(a) பிராமணரல்லாதோர் இயக்கம்\n(b) சுயமரியாதை இயக்கம்\n(c) ஸூத்தி இயக்கம்\n(d) சத்ய சோதாக் சமாஜ் இயக்கம்",
+   "o": [
+    {
+     "en": "(a) 2, (b) 1, (c) 4, (d) 3",
+     "ta": "(a) 2, (b) 1, (c) 4, (d) 3"
+    },
+    {
+     "en": "(a) 1, (b) 4, (c) 2, (d) 3",
+     "ta": "(a) 1, (b) 4, (c) 2, (d) 3"
+    },
+    {
+     "en": "(a) 2, (b) 3, (c) 4, (d) 1",
+     "ta": "(a) 2, (b) 3, (c) 4, (d) 1"
+    },
+    {
+     "en": "(a) 1, (b) 2, (c) 3, (d) 4",
+     "ta": "(a) 1, (b) 2, (c) 3, (d) 4"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "30": {
+   "n": 30,
+   "en": "Arrange the following events in chronological order about E.V.R.\n(1) He became the President of Justice Party\n(2) He joined Congress\n(3) He became President of Tamil Nadu Congress Committee\n(4) He organised Vaikom Satyagraha",
+   "ta": "ஈ.வெ.ரா. பற்றி கால வரிசைப்படி பின்வரும் நிகழ்வுகளை ஒழுங்கமைக்கவும்.\n(1) அவர் நீதிக் கட்சியின் தலைவர் ஆனார்\n(2) அவர் காங்கிரஸில் சேர்ந்தார்\n(3) அவர் தமிழ்நாடு காங்கிரஸ் கமிட்டியின் தலைவர் ஆனார்\n(4) வைக்கம் சத்தியகிரகம் துவக்கினார்",
+   "o": [
+    {
+     "en": "(2), (4), (3), (1)",
+     "ta": "(2), (4), (3), (1)"
+    },
+    {
+     "en": "(4), (1), (3), (2)",
+     "ta": "(4), (1), (3), (2)"
+    },
+    {
+     "en": "(2), (3), (4), (1)",
+     "ta": "(2), (3), (4), (1)"
+    },
+    {
+     "en": "(3), (1), (4), (2)",
+     "ta": "(3), (1), (4), (2)"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "31": {
+   "n": 31,
+   "en": "\"Vaanalum Selvamum Mannarasum Yaan Venden\"\n[I don't want rule the sky, wealth and monarch]\nWho said these words?",
+   "ta": "\"வானாளும் செல்வமும் மண்ணரசும் யான்வேண்டேன்\" – என்று பாடியவர்.",
+   "o": [
+    {
+     "en": "Ramalinga Adigalar",
+     "ta": "இராமலிங்க அடிகளார்"
+    },
+    {
+     "en": "Sundarar",
+     "ta": "சுந்தரர்"
+    },
+    {
+     "en": "Nammalvar",
+     "ta": "நம்மாழ்வார்"
+    },
+    {
+     "en": "Kulasekharar",
+     "ta": "குலசேகரர்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "32": {
+   "n": 32,
+   "en": "Match correctly the Newspapers associated with its Founders :\n(a) Richard Johnston\n(b) G.P. Pillai\n(c) Charles Lawson and Henry Cornish\n(d) G. Subramania Iyer",
+   "ta": "தோற்றுவித்தவர்களுடன் தொடர்புடைய செய்தித்தாளை சரியாக பொருத்தவும் :\n(a) ரிச்சர்ட் ஜான்சன்\n(b) G.P. பிள்ளை\n(c) சார்லஸ் லாசன் மற்றும் ஹென்றி கார்னிஷ்\n(d) G. சுப்பிரமணிய ஐயர்",
+   "o": [
+    {
+     "en": "(a) 1, (b) 3, (c) 2, (d) 4",
+     "ta": "(a) 1, (b) 3, (c) 2, (d) 4"
+    },
+    {
+     "en": "(a) 1, (b) 2, (c) 3, (d) 4",
+     "ta": "(a) 1, (b) 2, (c) 3, (d) 4"
+    },
+    {
+     "en": "(a) 2, (b) 3, (c) 4, (d) 1",
+     "ta": "(a) 2, (b) 3, (c) 4, (d) 1"
+    },
+    {
+     "en": "(a) 3, (b) 2, (c) 1, (d) 4",
+     "ta": "(a) 3, (b) 2, (c) 1, (d) 4"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "33": {
+   "n": 33,
+   "en": "\"Number four and two are strengthening your words\"\nNumber 'two' refers to what?",
+   "ta": "\"நாலும் இரண்டும் சொல்லுக்குறுதி\" என்ற பழமொழியில் 'இரண்டு' எதனைக் குறிக்கின்றது?",
+   "o": [
+    {
+     "en": "Proverb",
+     "ta": "பழமொழி"
+    },
+    {
+     "en": "Thirukkural",
+     "ta": "திருக்குறள்"
+    },
+    {
+     "en": "Naaladiyar",
+     "ta": "நாலடியார்"
+    },
+    {
+     "en": "Aathisoodi",
+     "ta": "ஆத்திசூடி"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "34": {
+   "n": 34,
+   "en": "According to Valluvar, which will be considered with ulmost gratitude?",
+   "ta": "எதனை 'பனையளவு நன்றியாகக் கொள்வர்' என வள்ளுவர் குறிப்பிடுகிறார்?",
+   "o": [
+    {
+     "en": "As Bamboo as Benefit",
+     "ta": "மூங்கில் அளவு நன்றி"
+    },
+    {
+     "en": "As Millet as Benefit",
+     "ta": "தினை அளவு நன்றி"
+    },
+    {
+     "en": "As Sea as Benefit",
+     "ta": "கடல் அளவு நன்றி"
+    },
+    {
+     "en": "As Mount as Benefit",
+     "ta": "மலை அளவு நன்றி"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "35": {
+   "n": 35,
+   "en": "\"Kallaarai Kaanungal Kalvi Nalga\nKasadarukku thookkumaram angae undaam\"\nWho wrote these lines?",
+   "ta": "\"கல்லாரைக் காணுங்கால் கல்வி நல்காக்\nகசடர்க்குத் தூக்குமரம் அங்கே உண்டாம்\" – இக்கவிதை வரிகளுக்கு உரியவர் யார்?",
+   "o": [
+    {
+     "en": "Bharathidasan",
+     "ta": "பாரதிதாசன்"
+    },
+    {
+     "en": "Kannathasan",
+     "ta": "கண்ணதாசன்"
+    },
+    {
+     "en": "Vannathasan",
+     "ta": "வண்ணதாசன்"
+    },
+    {
+     "en": "Vaanithasan",
+     "ta": "வாணிதாசன்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "36": {
+   "n": 36,
+   "en": "The Pakistan resolution was passed by the All India Muslim League at its Lahore Session on",
+   "ta": "அகில இந்திய முஸ்லீம் லீக் பாகிஸ்தான் தீர்மானத்தை லாகூர் மாநாட்டில் எப்பொழுது நிறைவேற்றியது?",
+   "o": [
+    {
+     "en": "March 5th, 1933",
+     "ta": "மார்ச் 5, 1933"
+    },
+    {
+     "en": "August 5th, 1933",
+     "ta": "ஆகஸ்ட் 5, 1933"
+    },
+    {
+     "en": "March 23rd, 1940",
+     "ta": "மார்ச் 23, 1940"
+    },
+    {
+     "en": "March 22nd, 1941",
+     "ta": "மார்ச் 22, 1941"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "37": {
+   "n": 37,
+   "en": "If ABCDE = P1Q2R3S4T5 then which one of the following is equal to Q2BFV7A.",
+   "ta": "ABCDE = P1Q2R3S4T5 என இருந்தால் பின்வருவனவற்றுள் Q2BFV7A என்பதற்கு சமமானது எது?",
+   "o": [
+    {
+     "en": "BQ2V7GP1",
+     "ta": "BQ2V7GP1"
+    },
+    {
+     "en": "BQ2U6EP1",
+     "ta": "BQ2U6EP1"
+    },
+    {
+     "en": "BQ2V7EP1",
+     "ta": "BQ2V7EP1"
+    },
+    {
+     "en": "BQ2U6GP1",
+     "ta": "BQ2U6GP1"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u2",
+   "ca": false
+  },
+  "38": {
+   "n": 38,
+   "en": "Gopi sold a laptop at 12% gain. If it had been sold for Rs. 1,200 more, the gain would have been 20%. Find the cost price of the laptop.",
+   "ta": "கோபி ஒரு மடிக்கணினியை 12% இலாபத்திற்கு விற்றார். மேலும் அதை ரூ. 1,200-க்கு கூடுதலாக விற்றிருந்தால் இலாபம் 20% ஆக இருந்திருக்கும். மடிக்கணினியின் அடக்க விலையைக் காண்க.",
+   "o": [
+    {
+     "en": "Rs. 15,000",
+     "ta": "ரூ. 15,000"
+    },
+    {
+     "en": "Rs. 16,000",
+     "ta": "ரூ. 16,000"
+    },
+    {
+     "en": "Rs. 14,000",
+     "ta": "ரூ. 14,000"
+    },
+    {
+     "en": "Rs. 15,500",
+     "ta": "ரூ. 15,500"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "39": {
+   "n": 39,
+   "en": "What is 20% of 30% in 500?",
+   "ta": "500 இன் 30% மதிப்பில் 20% என்ன?",
+   "o": [
+    {
+     "en": "30",
+     "ta": "30"
+    },
+    {
+     "en": "150",
+     "ta": "150"
+    },
+    {
+     "en": "75",
+     "ta": "75"
+    },
+    {
+     "en": "100",
+     "ta": "100"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "40": {
+   "n": 40,
+   "en": "Find the missing number in the series.\n4, 18, ?, 100, 180, 294, 448",
+   "ta": "கொடுக்கப்பட்ட தொடரிலிருந்து விடுபட்ட எண்ணைக் காண்க.\n4, 18, ?, 100, 180, 294, 448",
+   "o": [
+    {
+     "en": "48",
+     "ta": "48"
+    },
+    {
+     "en": "50",
+     "ta": "50"
+    },
+    {
+     "en": "58",
+     "ta": "58"
+    },
+    {
+     "en": "60",
+     "ta": "60"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u2",
+   "ca": false
+  },
+  "41": {
+   "n": 41,
+   "en": "The sum of first n natural numbers is 253, then find the value of n.",
+   "ta": "முதல் n இயல் எண்களின் கூடுதல் 253 எனில், n-இன் மதிப்பு காண்க.",
+   "o": [
+    {
+     "en": "22",
+     "ta": "22"
+    },
+    {
+     "en": "18",
+     "ta": "18"
+    },
+    {
+     "en": "24",
+     "ta": "24"
+    },
+    {
+     "en": "16",
+     "ta": "16"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "42": {
+   "n": 42,
+   "en": "If fox=cat then xerox may be equal to",
+   "ta": "fox=cat எனில் xerox என்பது எதனை குறிக்கும்?",
+   "o": [
+    {
+     "en": "terct",
+     "ta": "terct"
+    },
+    {
+     "en": "tcroa",
+     "ta": "tcroa"
+    },
+    {
+     "en": "tcrot",
+     "ta": "tcrot"
+    },
+    {
+     "en": "terat",
+     "ta": "terat"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u2",
+   "ca": false
+  },
+  "43": {
+   "n": 43,
+   "en": "Three dice thrown at once. Find the probability of getting same numbers in all dice",
+   "ta": "மூன்று பகடைகள் ஒன்றாக உருட்டப்படும்போது அனைத்து பகடையிலும் ஒரே எண் கிடைக்க நிகழ்தகவு என்ன?",
+   "o": [
+    {
+     "en": "1/6",
+     "ta": "1/6"
+    },
+    {
+     "en": "1/216",
+     "ta": "1/216"
+    },
+    {
+     "en": "1/36",
+     "ta": "1/36"
+    },
+    {
+     "en": "1/2",
+     "ta": "1/2"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "44": {
+   "n": 44,
+   "en": "The curved surface area of a right circular cylinder of height 7 cm is 66 cm^2. Find the diameter of the cylinder.",
+   "ta": "66 செ.மீ வளைபரப்புடைய ஒரு நேர்வட்ட உருளையின் உயரம் 7 செ.மீ எனில், உருளையின் விட்டம் காண்க.",
+   "o": [
+    {
+     "en": "2 cm",
+     "ta": "2 செ.மீ"
+    },
+    {
+     "en": "4 cm",
+     "ta": "4 செ.மீ"
+    },
+    {
+     "en": "6 cm",
+     "ta": "6 செ.மீ"
+    },
+    {
+     "en": "3 cm",
+     "ta": "3 செ.மீ"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "45": {
+   "n": 45,
+   "en": "The value of a motor cycle 2 years ago was Rs. 80,000. It depreciates at the rate of 4% p.a. in first year. In second year it increases by 4% p.a. Find the present value.",
+   "ta": "இரு சக்கர வாகனம் ஒன்றின் விலை இரண்டு ஆண்டுகளுக்கு முன் ரூ. 80,000. முதல் ஆண்டு ஆண்டிற்கு 4% குறைகிறது. இரண்டாம் ஆண்டு 4% அதிகரிக்கிறது எனில் அதன் தற்போதைய விலை என்ன?",
+   "o": [
+    {
+     "en": "Rs. 76,800",
+     "ta": "ரூ. 76,800"
+    },
+    {
+     "en": "Rs. 80,000",
+     "ta": "ரூ. 80,000"
+    },
+    {
+     "en": "Rs. 80,128",
+     "ta": "ரூ. 80,128"
+    },
+    {
+     "en": "Rs. 79,872",
+     "ta": "ரூ. 79,872"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "46": {
+   "n": 46,
+   "en": "There are four cell phones in a house. At 5 a.m., all the four phones will ring together. Thereafter, the first one rings every 20 mins, the second one rings every 30 mins, the third one rings every 40 mins and the fourth one rings every 50 mins. At what time, will the four cell phones ring together again?",
+   "ta": "ஒரு வீட்டில் நான்கு அலைபேசிகள் உள்ளன. காலை 5 மணிக்கு, எல்லா அலைபேசிகளும் ஒன்றாக ஒலிக்கும். பின் முதல் அலைபேசியானது ஒவ்வொரு 20 நிமிடங்களிலும், இரண்டாவது அலைபேசி ஒவ்வொரு 30 நிமிடங்களிலும், மூன்றாவது அலைபேசி ஒவ்வொரு 40 நிமிடங்களிலும், நான்காவது அலைபேசி ஒவ்வொரு 50 நிமிடங்களிலும் ஒலிக்கின்றன எனில், அவை மீண்டும் எப்போது ஒன்றாக ஒலிக்கும்?",
+   "o": [
+    {
+     "en": "1 P.M.",
+     "ta": "ிற்பகல் 1 மணி"
+    },
+    {
+     "en": "1 A.M.",
+     "ta": "முற்பகல் 1 மணி"
+    },
+    {
+     "en": "3 P.M.",
+     "ta": "ிற்பகல் 3 மணி"
+    },
+    {
+     "en": "3 A.M.",
+     "ta": "முற்பகல் 3 மணி"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "47": {
+   "n": 47,
+   "en": "If HCF of x^3 - 8y^3 and x^2 - k^2y^2 is x + ky then value of k",
+   "ta": "x^3 - 8y^3 மற்றும் x^2 - k^2y^2 ன் மீப்பெரு பொது வகுத்தி x + ky எனில் k இன் மதிப்பு",
+   "o": [
+    {
+     "en": "2 or -2",
+     "ta": "2 அல்லது -2"
+    },
+    {
+     "en": "+2",
+     "ta": "+2"
+    },
+    {
+     "en": "-2",
+     "ta": "-2"
+    },
+    {
+     "en": "0",
+     "ta": "0"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "48": {
+   "n": 48,
+   "en": "In how many months the principal of Rs. 2,000 will double at 8% per annum in simple interest?",
+   "ta": "தனி வட்டி மூலம் அசல் ரூ. 2,000, 8% வட்டிவீதத்தில் இரட்டிப்பாக எவ்வளவு மாதம் ஆகும்?",
+   "o": [
+    {
+     "en": "144 months",
+     "ta": "144 மாதங்கள்"
+    },
+    {
+     "en": "150 months",
+     "ta": "150 மாதங்கள்"
+    },
+    {
+     "en": "120 months",
+     "ta": "120 மாதங்கள்"
+    },
+    {
+     "en": "140 months",
+     "ta": "140 மாதங்கள்"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "49": {
+   "n": 49,
+   "en": "The L.C.M. of 3, 2.7 and 0.09 is",
+   "ta": "3, 2.7 மற்றும் 0.09 ன் மீ.சி.ம",
+   "o": [
+    {
+     "en": "2.7",
+     "ta": "2.7"
+    },
+    {
+     "en": "0.27",
+     "ta": "0.27"
+    },
+    {
+     "en": "0.027",
+     "ta": "0.027"
+    },
+    {
+     "en": "27",
+     "ta": "27"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "50": {
+   "n": 50,
+   "en": "Which one of the following lies between 3^(1/3) and 4^(1/4)?",
+   "ta": "கீழ்க்காணவற்றில் எது 3^(1/3) மற்றும் 4^(1/4) இவற்றிற்கு இடையில் அமையும்?",
+   "o": [
+    {
+     "en": "sqrt(2)",
+     "ta": "sqrt(2)"
+    },
+    {
+     "en": "sqrt(3)",
+     "ta": "sqrt(3)"
+    },
+    {
+     "en": "sqrt(4)",
+     "ta": "sqrt(4)"
+    },
+    {
+     "en": "sqrt(5)",
+     "ta": "sqrt(5)"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "51": {
+   "n": 51,
+   "en": "Arrange the following Books of Jawaharlal Nehru in Chronological order considering their year of publication.\n(1) An Autobiography : Toward Freedom\n(2) Glimpses of world History\n(3) The Discovery of India\n(4) Before Freedom",
+   "ta": "ஜவஹர்லால் நேருவின் நூல்களை அவை வெளியிடப்பட்ட ஆண்டின் அடிப்படையில் காலவரிசைப்படுத்துக :\n(1) ஓர் சுயசரிதை : சுதந்திரம் நோக்கி\n(2) உலக வரலாறு ஓர் பார்வை\n(3) இந்தியாவின் கண்டுபிடிப்பு\n(4) சுதந்திரத்திற்கு முன்",
+   "o": [
+    {
+     "en": "(4), (3), (2), (1)",
+     "ta": "(4), (3), (2), (1)"
+    },
+    {
+     "en": "(2), (1), (3), (4)",
+     "ta": "(2), (1), (3), (4)"
+    },
+    {
+     "en": "(2), (3), (4), (1)",
+     "ta": "(2), (3), (4), (1)"
+    },
+    {
+     "en": "(2), (4), (3), (1)",
+     "ta": "(2), (4), (3), (1)"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "52": {
+   "n": 52,
+   "en": "Who among the following had started 'Mitra Mela' Association?",
+   "ta": "பின்வருவனவற்றിൽ 'மித்ரா மேளா' சங்கத்தை தொடங்கியவர் யார்?",
+   "o": [
+    {
+     "en": "Shyamji Krishna Varma",
+     "ta": "ஷ்யாம்ஜி கிருஷ்ண வர்மா"
+    },
+    {
+     "en": "Vinayak Damodar Savarkar",
+     "ta": "விநாயக் தாமோதர் சாவர்க்கர்"
+    },
+    {
+     "en": "Lala Hardayal",
+     "ta": "லாலா ஹர்தயாள்"
+    },
+    {
+     "en": "Sohan Singh Bakna",
+     "ta": "சோகன் சிங் பக்னா"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "54": {
+   "n": 54,
+   "en": "Assertion [A] : Swami Vivekananda founded Ramakrishna Mission to popularise the teachings of his master.\nReason [R] : Ramakrishna Mission was a monastic order and devoted itself to the spiritual development of Man.",
+   "ta": "கூற்று [A] : சுவாமி விவேகானந்தர் தனது குருவின் போதனைகளை பரப்ப இராமகிருஷ்ணா மிஷினை நிறுவினார்.\nகாரணம் [R] : இராமகிருஷ்ணா மிஷன் ஒரு துறவற அமைப்பு மற்றும் அது மனிதனின் ஆன்மீக வளர்ச்சிக்கு தன்னை அர்ப்பணித்தது.",
+   "o": [
+    {
+     "en": "[A] is true, [R] is false",
+     "ta": "[A] சரி, [R] தவறு"
+    },
+    {
+     "en": "Both [A] and [R] are true and [R] is the correct explanation of [A]",
+     "ta": "[A] மற்றும் [R] சரி, [R] [A]யினுடைய சரியான விளக்கம்"
+    },
+    {
+     "en": "[A] is false, [R] is true",
+     "ta": "[A] தவறு, [R] சரி"
+    },
+    {
+     "en": "Both [A] and [R] are true, but [R] is not the correct explanation of [A]",
+     "ta": "[A] மற்றும் [R] சரி ஆனால் [R], [A]யினுடைய சரியான விளக்கமல்ல"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "55": {
+   "n": 55,
+   "en": "Arrange the following studies of Poverty in India in chronological order:\n(1) Ojha's study\n(2) Bardhan's study\n(3) Minhas study\n(4) Dandekar and Rath study",
+   "ta": "இந்தியாவில் வறுமை பற்றிய பின்வரும் ஆய்வுகளை காலவரிசைப்படி ஒழுங்குமைக்கவும் :\n(1) ஓஜா ஆய்வு\n(2) பர்தான் ஆய்வு\n(3) மின்ஹாஸ் ஆய்வு\n(4) தண்டேகர் மற்றும் ராத் ஆய்வு",
+   "o": [
+    {
+     "en": "(2), (4), (1), (3)",
+     "ta": "(2), (4), (1), (3)"
+    },
+    {
+     "en": "(1), (4), (3), (2)",
+     "ta": "(1), (4), (3), (2)"
+    },
+    {
+     "en": "(3), (2), (1), (4)",
+     "ta": "(3), (2), (1), (4)"
+    },
+    {
+     "en": "(2), (1), (3), (4)",
+     "ta": "(2), (1), (3), (4)"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "56": {
+   "n": 56,
+   "en": "Inorder to double the Farmer's income through digital technologies, action should be taken from\n(i) Technology generation and dissemination, policies and reforms and development initiatives\n(ii) Policies and Reforms\n(iii) Reforms and Development\n(iv) Artificial Intelligence",
+   "ta": "டிஜிட்டல் தொழில்நுட்பங்கள் மூலம் விவசாயிகளின் வருமானத்தை இரட்டிப்பாக்க எடுக்க வேண்டிய நடவடிக்கை\n(i) தொழில்நுட்ப உருவாக்கம் மற்றும் பரவல், கொள்கைகள் மற்றும் சீர்திருத்தங்கள் மற்றும் வளர்ச்சி ஊக்கிகள்\n(ii) கொள்கைகளும், சீர்திருத்தங்களும்\n(iii) சீர்திருத்தங்களும், முன்னேற்றமும்\n(iv) செயற்கை நுண்ணறிவும்",
+   "o": [
+    {
+     "en": "(i) only",
+     "ta": "(i) மட்டும்"
+    },
+    {
+     "en": "(i) and (iv)",
+     "ta": "(i) மற்றும் (iv)"
+    },
+    {
+     "en": "(ii) and (iii)",
+     "ta": "(ii) மற்றும் (iii)"
+    },
+    {
+     "en": "(iv) only",
+     "ta": "(iv) மட்டும்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "57": {
+   "n": 57,
+   "en": "Match the following:\n(a) Tax Revenue\n(b) Non-tax revenue\n(c) Capital receipts\n1. Interest receipts\n2. Net market borrowings\n3. Taxes on Income and Expenditure",
+   "ta": "பின்வருவனவற்றை பொருத்துக :\n(a) வரி வருவாய்\n(b) வரி அல்லாத வருவாய்\n(c) மூலதன ரசீதுகள்\n1. வட்டி ரசீது\n2. நிகர சந்தை கடன்கள்\n3. வருமான மற்றும் செலவு மீதான வரிகள்",
+   "o": [
+    {
+     "en": "(a) 3, (b) 1, (c) 2",
+     "ta": "(a) 3, (b) 1, (c) 2"
+    },
+    {
+     "en": "(a) 1, (b) 2, (c) 3",
+     "ta": "(a) 1, (b) 2, (c) 3"
+    },
+    {
+     "en": "(a) 2, (b) 1, (c) 3",
+     "ta": "(a) 2, (b) 1, (c) 3"
+    },
+    {
+     "en": "(a) 3, (b) 2, (c) 1",
+     "ta": "(a) 3, (b) 2, (c) 1"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "58": {
+   "n": 58,
+   "en": "Match the following:\nEnacted Year\n(a) 1963\n(b) 1991\n(c) 1971\n(d) 1951\nName of the Act\n1. Prevention of Insults to National Honour Act\n2. Representation of People Act\n3. Government of Union Territory Act\n4. Government of National Capital Territory of Delhi Act",
+   "ta": "கீழ்க்கண்டவற்றைப் பொருத்துக :\nஇயற்றப்பட்ட ஆண்டு\n(a) 1963\n(b) 1991\n(c) 1971\n(d) 1951\nசட்டத்தின் பெயர்\n1. நாட்டின் பெருமை அவமதிக்கப்படுவதைத் தடை செய்யும் சட்டம்\n2. மக்கள் பிரதிநிதித்துவச் சட்டம்\n3. இந்திய ஒன்றியப் பகுதிச் சட்டம்\n4. தேசிய தலைநகர் டெல்லி ஒன்றியப் பகுதிச் சட்டம்",
+   "o": [
+    {
+     "en": "(a) 3, (b) 4, (c) 1, (d) 2",
+     "ta": "(a) 3, (b) 4, (c) 1, (d) 2"
+    },
+    {
+     "en": "(a) 1, (b) 2, (c) 3, (d) 4",
+     "ta": "(a) 1, (b) 2, (c) 3, (d) 4"
+    },
+    {
+     "en": "(a) 4, (b) 3, (c) 2, (d) 1",
+     "ta": "(a) 4, (b) 3, (c) 2, (d) 1"
+    },
+    {
+     "en": "(a) 2, (b) 1, (c) 4, (d) 3",
+     "ta": "(a) 2, (b) 1, (c) 4, (d) 3"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "59": {
+   "n": 59,
+   "en": "Assertion [A] : Governor in the Indian Federal System is assigned dual role, as the constitutional Head of the State as well as the representative of the Centre.\nReason [R] : The Office of Governor is against the Federal structure.",
+   "ta": "கூற்று [A] : இந்திய கூட்டாட்சியில், ஆளுநர், அரசின் தலைவர் மற்றும் மத்திய அரசின் பிரதிநிதி என்னும் இரு விதமான பணிகளை செய்கிறார்.\nகாரணம் [R] : ஆளுநர் என்ற நிறுவனமே கூட்டாட்சிக்கு எதிரானது",
+   "o": [
+    {
+     "en": "[A] is true, but [R] is false",
+     "ta": "கூற்று [A] சரி, ஆனால் காரணம் [R] தவறு"
+    },
+    {
+     "en": "Both [A] and [R] are true, and [R] is the correct explanation of [A]",
+     "ta": "கூற்று [A] மற்றும் காரணம் [R] சரி, மேலும் கூற்று [A]க்கான சரியான விளக்கமாக காரணம் [R] உள்ளது"
+    },
+    {
+     "en": "[A] is false, [R] is true",
+     "ta": "கூற்று [A] தவறு, காரணம் [R] சரி"
+    },
+    {
+     "en": "Both [A] and [R] are true, but [R] is not the correct explanation of [A]",
+     "ta": "கூற்று [A] மற்றும் காரணம் [R] இரண்டும் சரி, ஆனால் கூற்று [A]க்கான சரியான விளக்கமாக காரணம் [R] இல்லை"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "60": {
+   "n": 60,
+   "en": "The framers of the Constitution incorporated the duties of the State in the constitution in the form of the\n(A) Fundamental Duties\n(B) Fundamental Rights\n(C) Directive principle of state policy\n(D) Rights of Citizen",
+   "ta": "அரசியலமைப்பை உருவாக்கியவர்கள் அரசின் கடமைகளாக அரசியலமைப்பில் இந்த வடிவத்தில் சேர்த்தனர்.\n(A) அடிப்படை கடமைகள்\n(B) அடிப்படை உரிமைகள்\n(C) அரசின் வழிகாட்டும் நெறிமுறைகள்\n(D) குடிமக்களுக்கான உரிமைகள்",
+   "o": [
+    {
+     "en": "Fundamental Duties",
+     "ta": "அடிப்படை கடமைகள்"
+    },
+    {
+     "en": "Fundamental Rights",
+     "ta": "அடிப்படை உரிமைகள்"
+    },
+    {
+     "en": "Directive principle of state policy",
+     "ta": "அரசின் வழிகாட்டும் நெறிமுறைகள்"
+    },
+    {
+     "en": "Rights of Citizen",
+     "ta": "குடிமக்களுக்கான உரிமைகள்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "53": {
+   "n": 53,
+   "en": "Who founded the All-India Muslim League in 1906?",
+   "ta": "அனைத்திந்திய முஸ்லீம் லீக் கட்சியை 1906-ல் நிறுவியது யார்?",
+   "o": [
+    {
+     "en": "Muhammad Ali Jinnah",
+     "ta": "முகமது அலி ஜின்னா"
+    },
+    {
+     "en": "Khwaja Salimullah",
+     "ta": "க்வாஜா சலிமுல்லா"
+    },
+    {
+     "en": "Sir Aga Khan",
+     "ta": "சார் ஹக கான்"
+    },
+    {
+     "en": "A.K. Faizul Haq",
+     "ta": "எ.கே. பைசுல் ஹக்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "61": {
+   "n": 61,
+   "en": "Which of the following bodies doesn't/don't find mention in the Constitution?\n(1) National Development Council\n(2) NITI Aayog\n(3) Election Commission\n(4) Finance Commission",
+   "ta": "கீழ்கண்ட அமைப்புகளில் எவை/எவைகள் அமைப்புச் சட்டத்தில் காணப்படவில்லை?\n(1) தேசிய வளர்ச்சிக் குழு\n(2) நீதி ஆயோக்\n(3) தேர்தல் ஆணையம்\n(4) நிதி ஆணையம்",
+   "o": [
+    {
+     "en": "(1) and (2) only",
+     "ta": "(1) மற்றும் (2) மட்டும்"
+    },
+    {
+     "en": "(2) only",
+     "ta": "(2) மட்டும்"
+    },
+    {
+     "en": "(1) and (4) only",
+     "ta": "(1) மற்றும் (4) மட்டும்"
+    },
+    {
+     "en": "(1), (2) and (3) only",
+     "ta": "(1), (2) மற்றும் (3) மட்டும்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "62": {
+   "n": 62,
+   "en": "Who among the following is the only woman historian, to have written a historical account of Mughal period?",
+   "ta": "பின்வருவர்களில் முகலாயர்களின் காலத்தில் நடந்த வரலாற்று நிகழ்வுகளை எழுதிய ஒரே பெண் வரலாற்று ஆசிரியர் யார்?",
+   "o": [
+    {
+     "en": "Gulbadan Begum",
+     "ta": "குல்பதன் பேகம்"
+    },
+    {
+     "en": "Zeenat-un-Nisa Begum",
+     "ta": "ஜினாத்-உன்-நிசா பேகம்"
+    },
+    {
+     "en": "Jahanara Begum",
+     "ta": "ஜகனாரா பேகம்"
+    },
+    {
+     "en": "Zeb-un-Nissa Begum",
+     "ta": "ஜெப்-உன்-நிசா பேகம்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "63": {
+   "n": 63,
+   "en": "Which one of the following is false with regard to the reign of Ahmad Shah?\n(A) He transferred his capital from Gulbarga to Bidar (1425)\n(B) The rivalry between the Dakshin party and foreign party became accentuated during his period\n(C) He conquered Warrangal in 1424-25\n(D) He annexed the kingdom of Gujarat to his Empire",
+   "ta": "அகமது ஷாவின் ஆட்சியில் கீழே குறிப்பிடப்பட்டவற்றில் எது தவறானது?\n(A) தலைநகரை குல்பர்க்காவிலிருந்து பீடாருக்கு மாற்றினார் (1425)\n(B) அவர் காலத்தில் தட்சின் குழுவிற்கும் வெளிநாட்டுக் குழுவிற்கும் இடையிலான மோதல் பற்றி பேசப்பட்டு வந்தது\n(C) 1424-25ம் ஆண்டில் வாரங்கல் என்ற இடம் கைப்பற்றப்பட்டது\n(D) குஜராத் அரசை தன் பேரரசுடன் இணைத்துக் கொண்டார்",
+   "o": [
+    {
+     "en": "He transferred his capital from Gulbarga to Bidar (1425)",
+     "ta": "தலைநகரை குல்பர்க்காவிலிருந்து பீடாருக்கு மாற்றினார் (1425)"
+    },
+    {
+     "en": "The rivalry between the Dakshin party and foreign party became accentuated during his period",
+     "ta": "அவர் காலத்தில் தட்சின் குழுவிற்கும் வெளிநாட்டுக் குழுவிற்கும் இடையிலான மோதல் பற்றி பேசப்பட்டு வந்தது"
+    },
+    {
+     "en": "He conquered Warrangal in 1424-25",
+     "ta": "1424-25ம் ஆண்டில் வாரங்கல் என்ற இடம் கைப்பற்றப்பட்டது"
+    },
+    {
+     "en": "He annexed the kingdom of Gujarat to his Empire",
+     "ta": "குஜராத் அரசை தன் பேரரசுடன் இணைத்துக் கொண்டார்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "64": {
+   "n": 64,
+   "en": "Who called India as \"Ethnological Museum\"?",
+   "ta": "இந்தியா ஒரு 'மனித குலத்தின் அருங்காட்சியகம்' என அழைத்தவர் யார்?",
+   "o": [
+    {
+     "en": "R.C. Majumdar",
+     "ta": "ஆர்.சி. மஜும்தார்"
+    },
+    {
+     "en": "R.K. Mookerji",
+     "ta": "ஆர்.கே. முகர்ஜி"
+    },
+    {
+     "en": "H. Risley",
+     "ta": "ஹெச். ரிஸ்லி"
+    },
+    {
+     "en": "V.A. Smith",
+     "ta": "வி.ஏ. ஸ்மித்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u2",
+   "ca": false
+  },
+  "65": {
+   "n": 65,
+   "en": "Which of the following Harappan sites are not in India?\n(A) Mohenjodara and Harappa\n(B) Lothal and Kalibangan\n(C) Bhanwali and Ropar\n(D) Surkotada and Dholavira",
+   "ta": "கீழ்க்கண்டவற்றுள் எந்த ஹரப்பா நாகரீகத் தளங்கள் தப்பொழுது இந்தியாவில் இல்லை?\n(A) மொகஞ்சதாரோ மற்றும் ஹரப்பா\n(B) லோத்தல் மற்றும் காலிபங்கன்\n(C) பனவாலி மற்றும் ரூபார்\n(D) சுர்கோடாடா மற்றும் தோலாவிரா",
+   "o": [
+    {
+     "en": "Mohenjodara and Harappa",
+     "ta": "மொகஞ்சதாரோ மற்றும் ஹரப்பா"
+    },
+    {
+     "en": "Lothal and Kalibangan",
+     "ta": "லோத்தல் மற்றும் காலிபங்கன்"
+    },
+    {
+     "en": "Bhanwali and Ropar",
+     "ta": "பனவாலி மற்றும் ரூபார்"
+    },
+    {
+     "en": "Surkotada and Dholavira",
+     "ta": "சுர்கோடாடா மற்றும் தோலாவிரா"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "66": {
+   "n": 66,
+   "en": "Around 25 districts in the east coast; 10 in Tamil Nadu, 7 in Andhra Pradesh, 6 in Odisha and 2 in West Bengal - are vulnerable to cyclonic storms. Among these, which area accounts to 70 percent of the cyclones of severe categories?",
+   "ta": "கிழக்கு கடற்கரையில் சுமார் 25 மாவட்டங்கள்; தமிழ்நாட்டில் 10, ஆந்திராவில் 7, ஒடிசாவில் 6, மற்றும் மேற்கு வங்கத்தில் 2 - குறாவளி புயல்களால் பாதிக்கப்படக்கூடியவை. இவற்றில், எந்தப் பகுதியானது கடுமையான வகைப் புயல்களில் 70 சதவீத பாதிப்பை அடையும்?",
+   "o": [
+    {
+     "en": "Chilika region",
+     "ta": "சிலிகா பகுதி"
+    },
+    {
+     "en": "Nellore region",
+     "ta": "நெல்லூர் பகுதி"
+    },
+    {
+     "en": "Machillipatinam",
+     "ta": "மச்சிலிப்பட்டினம்"
+    },
+    {
+     "en": "Sundarbans Area",
+     "ta": "சுந்தரவனப்பகுதி"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u2",
+   "ca": false
+  },
+  "67": {
+   "n": 67,
+   "en": "A tribe of India is\n(1) Connected with Eklavya in the epic Mahabharatha\n(2) Lives in Aravallis, Vindhyan and Satpura Ranges\n(3) Hutment on a small Hillock\n(4) Maize is their staple food\nWhich tribal group of the following suits for the above conditions?",
+   "ta": "கீழ்க்காணும் கூற்றுகளுக்குரிய இந்தியாவின் ஒரு பழங்குடியினம் எது?\n(1) மகாபாரத இதிகாச கதாபாத்திரத் திறம் ஏகலைவனுடன் தொடர்புடையவர்கள்\n(2) ஆரவல்லி, விந்திய மற்றும் சтпуரா மலைத் தொடர்களில் வாழ்ழ்பவர்கள்\n(3) சிறிய குன்றுகளில் குடிசை அமைத்தல்\n(4) மக்காச் சோளமே பிரதான உணவு",
+   "o": [
+    {
+     "en": "Gonds",
+     "ta": "கோண்டுகள்"
+    },
+    {
+     "en": "Todas",
+     "ta": "தோடர்கள்"
+    },
+    {
+     "en": "Bhils",
+     "ta": "பில்ஸ்"
+    },
+    {
+     "en": "Santhals",
+     "ta": "சாந்தல்கள்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u2",
+   "ca": false
+  },
+  "68": {
+   "n": 68,
+   "en": "The northern upland of the Karnataka Plateau is known as",
+   "ta": "கர்நாடக பீடபூமியின் வடக்கு நிலப்பரப்பு அழைக்கப்படுகிறது.",
+   "o": [
+    {
+     "en": "Malnad",
+     "ta": "மால்நாடு"
+    },
+    {
+     "en": "Betwa",
+     "ta": "பெட்வா"
+    },
+    {
+     "en": "Dhasan",
+     "ta": "தாசன்"
+    },
+    {
+     "en": "Maidan",
+     "ta": "மைடான்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u2",
+   "ca": false
+  },
+  "69": {
+   "n": 69,
+   "en": "Which Ministry launched the Digital Intelligence Platform (DIP) and 'Chakshu' facility on Sanchar Saathi portal?",
+   "ta": "எந்த அமைச்சகம் சஞ்சார் சாத்தி போர்ட்டலில் டிஜிட்டல் நுண்ணறிவு தளம் மற்றும் 'சாக்ஷூ' வசதியை தொடங்கியது?",
+   "o": [
+    {
+     "en": "Ministry of Power",
+     "ta": "மின் அமைச்சகம்"
+    },
+    {
+     "en": "Ministry of Civil Aviation",
+     "ta": "சிவில் விமான போக்குவரத்து அமைச்சகம்"
+    },
+    {
+     "en": "Ministry of Communications and Information",
+     "ta": "தகவல் தொடர்பு அமைச்சகம்"
+    },
+    {
+     "en": "Ministry of Earth Sciences",
+     "ta": "புவி அறிவியல் அமைச்சகம்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": true
+  },
+  "70": {
+   "n": 70,
+   "en": "Match the following :\nPart I\n(a) India\n(b) Japan\n(c) United States\n(d) China\nPart II\n1. Bald Eagle\n2. Dolphin\n3. Peony\n4. Cherry blossom\n5. Royal Bengal Tiger",
+   "ta": "பின்வருவற்றை பொருத்துக :\nபகுதி I\n(a) இந்தியா\n(b) ஜப்பான்\n(c) அமெரிக்கா\n(d) சீனா\nபகுதி II\n1. வழுக்கை கழுகு\n2. டால்பின்\n3. பியோனி\n4. செர்ரி மலர்ச்சி\n5. அரச வங்கப்புலி",
+   "o": [
+    {
+     "en": "5 2 3 4",
+     "ta": "5 2 3 4"
+    },
+    {
+     "en": "2 1 4 5",
+     "ta": "2 1 4 5"
+    },
+    {
+     "en": "2 4 1 3",
+     "ta": "2 4 1 3"
+    },
+    {
+     "en": "5 3 1 2",
+     "ta": "5 3 1 2"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u2",
+   "ca": false
+  },
+  "71": {
+   "n": 71,
+   "en": "Who had been given the \"Shilp Awards\" by the Ministry of Textiles and Industry?",
+   "ta": "ஜவுளி மற்றும் தொழில்துறை அமைச்சகத்தால் சில்ப் விருதுகள் யாருக்கு வழங்கப்படுகிறது?",
+   "o": [
+    {
+     "en": "to legendary drama artists",
+     "ta": "புகழ்பெற்ற நாடகக் கலைஞர்களுக்கு"
+    },
+    {
+     "en": "to rural women entrepreneurs",
+     "ta": "கிராமப்புற பெண் தொழில்முனைவோர்"
+    },
+    {
+     "en": "to legendary farmers",
+     "ta": "புகழ்பெற்ற விவசாயிகள்"
+    },
+    {
+     "en": "to legendary crafts person",
+     "ta": "புகழ்பெற்ற கைவினைக் கலைஞர்கள்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "72": {
+   "n": 72,
+   "en": "Some parts of the moon never see sunlight. Because the axis of the moon is to the direction of the Sun's light.",
+   "ta": "நிலவின் சில பகுதிகள் எப்போதும் சூரிய ஒளியினைப் பார்த்ததேயில்லை. ஏன் என்றால் நிலவின் அச்சு சூரிய ஒளியின் திசைக்கு இருப்பதாக.",
+   "o": [
+    {
+     "en": "Perpendicular",
+     "ta": "செங்குத்தாக"
+    },
+    {
+     "en": "Parallel",
+     "ta": "இணையாக"
+    },
+    {
+     "en": "Same",
+     "ta": "சமமாக"
+    },
+    {
+     "en": "Opposite",
+     "ta": "எதிராக"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u2",
+   "ca": false
+  },
+  "73": {
+   "n": 73,
+   "en": "Match the following :\n(a) CO2\n(b) NOx\n(c) Lead (Pb)\n(d) Hydrocarbons (HC)\n1. Ground water pollution and particulate in air\n2. Global warming\n3. Acid rain\n4. An ingredient for the formation of photochemical smog",
+   "ta": "பின்வருவனவற்றைப் பொருத்துக :\n(a) CO2\n(b) NOx\n(c) ஈயம் (Pb)\n(d) ஹைட்ரோகார்பன் (HC)\n1. நிலத்தடி நீர் மாசுபாடு மற்றும் காற்றில் உள்ள துகளுரு மாசு\n2. புவி வெப்பமயமாதல்\n3. அமில மழை\n4. ஒளி வேதியியல் புகைபனி உருவாகுவதற்கான ஒரு மூலப்பொருள்",
+   "o": [
+    {
+     "en": "2 3 1 4",
+     "ta": "2 3 1 4"
+    },
+    {
+     "en": "2 1 4 3",
+     "ta": "2 1 4 3"
+    },
+    {
+     "en": "3 2 1 4",
+     "ta": "3 2 1 4"
+    },
+    {
+     "en": "2 4 3 1",
+     "ta": "2 4 3 1"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "74": {
+   "n": 74,
+   "en": "Assertion [A] : 2 - 4 - D is used as herbicides.\nReason [R] : 2 - 4 - D induces production of fruits without fertilization.",
+   "ta": "கூற்று [A] : 2 - 4 - D களைக்கொல்லியாக செயல்படுகிறது\nகாரணம் [R] : 2 - 4 - D கருவுறாமல் கனி உருவாக காரணமாகிறது.",
+   "o": [
+    {
+     "en": "[A] is true, [R] is the correct explanation",
+     "ta": "[A] சரியானது, [R] சரியான விளக்கம்"
+    },
+    {
+     "en": "Both [A] and [R] are true",
+     "ta": "[A] மற்றும் [R] சரியானது"
+    },
+    {
+     "en": "[A] is false, [R] is true",
+     "ta": "[A] தவறானது, [R] சரியானது"
+    },
+    {
+     "en": "[A] is true, [R] is not the correct explanation",
+     "ta": "[A] சரியானது [R] சரியான விளக்கமில்லை"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "75": {
+   "n": 75,
+   "en": "Objectivity, Predictability and Generality are the features of",
+   "ta": "புறவயப்பட்ட தன்மை, முன்கணிப்புத்தன்மை மற்றும் பொதுமைத்தன்மை ஆகியவை யின் அம்சங்களாக அமைகிறது.",
+   "o": [
+    {
+     "en": "Scientific method",
+     "ta": "அறிவியல் முறை"
+    },
+    {
+     "en": "Scientific enquiry",
+     "ta": "அறிவியல் விசாரணை"
+    },
+    {
+     "en": "Scientific attitude",
+     "ta": "அறிவியல் மனப்பான்மை"
+    },
+    {
+     "en": "Scientific experiment",
+     "ta": "அறிவியல் பரிசோதனை"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u1",
+   "ca": false
+  },
+  "76": {
+   "n": 76,
+   "en": "Identify the correct expansion/meaning of \"CEDAW\"",
+   "ta": "பின்வருவனவற்றில் “CEDAW” என்ற விரிவாக்கத்தின்/பொருளை சரியாகத் தேர்ந்தெடுக்கவும்.",
+   "o": [
+    {
+     "en": "Convention of the expansion and development of Adolescent Women",
+     "ta": "வளர்இளம் பருவப்பெண்களின் முன்னேற்றம் மற்றும் விரிவாக்க மாநாடு"
+    },
+    {
+     "en": "Convention of the execution of different ideas for women",
+     "ta": "பெண்களுக்கான பல்வேறு கருத்துருவாக்கங்களை நடைமுறைப்படுத்தும் மாநாடு"
+    },
+    {
+     "en": "Convention on the elimination of all forms of discrimination against women",
+     "ta": "பெண்களுக்கு எதிரான அனைத்து வித பாகுபாட்டினையும் நீக்குவதற்கான மாநாடு"
+    },
+    {
+     "en": "Congregation of the eradication of all forms of discrimination against women",
+     "ta": "பெண்களுக்கு எதிரான அனைத்து வித பாகுபாட்டினையும் ஒழிப்பதற்கான சபை"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "77": {
+   "n": 77,
+   "en": "Which one of the following is a one-stop source for all the geospatial data for the state of Tamil Nadu?",
+   "ta": "தமிழ்நாடு மாநிலத்திற்கான அனைத்து புவியியல் தரவுகளுக்கும் பின்வருவனவற்றில் எது ஒரே இடத்தில் உள்ளது?",
+   "o": [
+    {
+     "en": "Tamil Nadu Geographical Positioning System (TNGPS)",
+     "ta": "தமிழ்நாடு புவியியல் நிலைப்படுத்தல் அமைப்பு"
+    },
+    {
+     "en": "Tamil Nadu Geographical Information System (TNGIS)",
+     "ta": "தமிழ்நாடு புவியியல் தகவல் அமைப்பு"
+    },
+    {
+     "en": "Tamil Nadu Global Information System (TNGIS)",
+     "ta": "தமிழ்நாடு உலகளாவிய தகவல் அமைப்பு"
+    },
+    {
+     "en": "Tamil Nadu Global Positioning System (TNGPS)",
+     "ta": "தமிழ்நாடு உலகளாவிய நிலைப்படுத்தல் அமைப்பு"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "78": {
+   "n": 78,
+   "en": "The United Nation has declared 1987 as",
+   "ta": "1987 - ஐ ஐக்கிய நாட்டு சபை அறிவித்தது.",
+   "o": [
+    {
+     "en": "International year of Girl Children",
+     "ta": "சர்வதேச பெண் குழந்தைகள் ஆண்டு"
+    },
+    {
+     "en": "International year of Shelter for the homeless",
+     "ta": "சர்வதேச உறைவிடம் இல்லாதவர்களுக்கு உறைவிடம் வழங்கும் ஆண்டு"
+    },
+    {
+     "en": "International year of Women",
+     "ta": "சர்வதேச மகளிருக்கான ஆண்டு"
+    },
+    {
+     "en": "International year of Cleanliness",
+     "ta": "சர்வதேச சுத்தத்திற்கான ஆண்டு"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u4",
+   "ca": false
+  },
+  "79": {
+   "n": 79,
+   "en": "In which year Flipkart signed a memorandum of understanding with the Tamil Nadu MSME Trade and Investment Promotion Bureau?",
+   "ta": "எந்த ஆண்டு பிளிப்கார்ட், தமிழ்நாடு MSME வர்த்தகம் மற்றும் முதலீட்டு ஊக்குவிப்பு புரிந்துணர்வு பணியகத்துடன் ஒப்பந்தத்தில் கையெழுத்திட்டது?",
+   "o": [
+    {
+     "en": "2021",
+     "ta": "2021"
+    },
+    {
+     "en": "2018",
+     "ta": "2018"
+    },
+    {
+     "en": "2001",
+     "ta": "2001"
+    },
+    {
+     "en": "2011",
+     "ta": "2011"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": true
+  },
+  "80": {
+   "n": 80,
+   "en": "Match correctly the following foundations with their corresponding names :\n(a) South Indian Liberal Federation\n(b) Kudiyarasu Journal\n(c) Emergence of Labour Organisations\n(d) Swatantra Party\n1. A. Singaravelar\n2. C. Rajagopalachari\n3. Thanthai Periyar\n4. C. Natesan",
+   "ta": "பின்வரும் அடித்தளங்களை அது தொடர்புடைய பெயர்களோடு சரியாக பொருத்துக :\n(a) தென்னிந்திய நல உரிமைச் சங்கம்\n(b) குடியரசு இதழ்\n(c) தொழிலாளர் அமைப்புகளின் தோற்றம்\n(d) சுதந்திர கட்சி\n1. A. சிங்காரவேலர்\n2. C. ராஜகோபாலாச்சாரி\n3. தந்தை பெரியார்\n4. C. நடேசன்",
+   "o": [
+    {
+     "en": "4 2 1 3",
+     "ta": "4 2 1 3"
+    },
+    {
+     "en": "4 1 2 3",
+     "ta": "4 1 2 3"
+    },
+    {
+     "en": "4 3 1 2",
+     "ta": "4 3 1 2"
+    },
+    {
+     "en": "3 4 1 2",
+     "ta": "3 4 1 2"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "81": {
+   "n": 81,
+   "en": "According to 2011 census, the density of population in Tamil Nadu is",
+   "ta": "2011 மக்கள் தொகை கணக்கெடுப்பின்படி தமிழ்நாட்டின் மக்கள் தொகை அடர்த்தி",
+   "o": [
+    {
+     "en": "450 per square km",
+     "ta": "450 ஒரு சதுர கி.மீ"
+    },
+    {
+     "en": "555 per square km",
+     "ta": "555 ஒரு சதுர கி.மீ"
+    },
+    {
+     "en": "650 per square km",
+     "ta": "650 ஒரு சதுர கி.மீ"
+    },
+    {
+     "en": "750 per square km",
+     "ta": "750 ஒரு சதுர கி.மீ"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u5",
+   "ca": false
+  },
+  "82": {
+   "n": 82,
+   "en": "Tamil women who were competent in literature, music and drama were called as",
+   "ta": "இலக்கியம், இசை, நாடகம் ஆகியவற்றில் தேர்ச்சி பெற்ற தமிழ்ப் பெண்கள் என்று அழைக்கப்பட்டனர்.",
+   "o": [
+    {
+     "en": "Mudukkuravai",
+     "ta": "முதுக்குறைவை"
+    },
+    {
+     "en": "Mudinmagalir",
+     "ta": "முடின்மகளிர்"
+    },
+    {
+     "en": "Viraliyar",
+     "ta": "விரலியர்"
+    },
+    {
+     "en": "Kanigaiyar",
+     "ta": "கணிகையர்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "83": {
+   "n": 83,
+   "en": "Choose the right matches among the following:\n(1) Thiru.V.Ka - Desabakthan\n(2) Subramania Bharathiyar - Hindu\n(3) Annie Besant - New India\n(4) Kasthuri Ranga Ayyangar - India",
+   "ta": "பின்வரும் வகைக்கு இடையே சரியான பொருத்தங்களை தேர்வு செய்யவும்.\n(1) திரு.வி.க - தேசபக்தன்\n(2) சுப்பிரமணிய பாரதியார் - இந்து\n(3) அன்னிபெசன்ட் - நியூ இந்தியா\n(4) கஸ்தூரி ரங்க அய்யங்கார் - இந்தியா",
+   "o": [
+    {
+     "en": "(1) and (3) only",
+     "ta": "(1) மற்றும் (3) மட்டும்"
+    },
+    {
+     "en": "(1) and (4) only",
+     "ta": "(1) மற்றும் (4) மட்டும்"
+    },
+    {
+     "en": "(1), (3) and (4) only",
+     "ta": "(1), (3) மற்றும் (4) மட்டும்"
+    },
+    {
+     "en": "(2), (3) and (4) only",
+     "ta": "(2), (3) மற்றும் (4) மட்டும்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u3",
+   "ca": false
+  },
+  "84": {
+   "n": 84,
+   "en": "original name was Kumarasamy Nayak.",
+   "ta": "இன் இயற்பெயர் குமாரசாமி நாயக்கர்.",
+   "o": [
+    {
+     "en": "Kattabomman",
+     "ta": "கட்டபொம்மன்"
+    },
+    {
+     "en": "Oomaithurai",
+     "ta": "ஊமைத்துரை"
+    },
+    {
+     "en": "Dheeran Chinnamalai",
+     "ta": "தீரன் சின்னமலை"
+    },
+    {
+     "en": "Marudhu Pandiyar",
+     "ta": "மருது பாண்டியர்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "85": {
+   "n": 85,
+   "en": "According to Valluvar, what is the weapon to destroy the arrogance of foes?",
+   "ta": "'பகைவரின் கர்வம் அடக்கும் ஆயுதம்' என்று வள்ளுவர் எதனைக் குறிப்பிடுகிறார்?",
+   "o": [
+    {
+     "en": "Heroism",
+     "ta": "வீரம்"
+    },
+    {
+     "en": "Force",
+     "ta": "படை"
+    },
+    {
+     "en": "Fort",
+     "ta": "அரண்"
+    },
+    {
+     "en": "Wealth",
+     "ta": "செல்வம்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "86": {
+   "n": 86,
+   "en": "\" \" that man desire it is plain whom others wealth Delights not, feeling envious pain\". Whom does Thiruvalluvar refers to in the given above Thirukkural?",
+   "ta": "\" பிறனாக்கம் பேணாது அழுக்கறுப் பான்\". என்று யாரை திருவள்ளுவர் குறிப்பிடுகிறார்?",
+   "o": [
+    {
+     "en": "Nor wealth nor virtue does that man",
+     "ta": "அறன் ஆக்கம் வேண்டாதான்"
+    },
+    {
+     "en": "Man of envious heart",
+     "ta": "அவ்விய நெஞ்சத்தான்"
+    },
+    {
+     "en": "Envy they have within",
+     "ta": "அழுக்காறு உடையான்"
+    },
+    {
+     "en": "Goodman",
+     "ta": "செல்வியான்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "87": {
+   "n": 87,
+   "en": "What kind of Dhoti worn by maternal uncle while singing lullaby you identified?",
+   "ta": "லாலாட்டுப் பாடலில் தாய்மாமன் கட்டி வரும் வேட்டி வகை எது?",
+   "o": [
+    {
+     "en": "Silk Dhoti",
+     "ta": "பட்டு வேட்டி"
+    },
+    {
+     "en": "Sandal Dhoti",
+     "ta": "சந்தன வேட்டி"
+    },
+    {
+     "en": "Thuvai Dhoti",
+     "ta": "துவை வேட்டி"
+    },
+    {
+     "en": "Mallu Dhoti",
+     "ta": "மல்லு வேட்டி"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "88": {
+   "n": 88,
+   "en": "\"Utruzhi uthaviyum uruporul koduthum\" - What field is eulogised in this Purananooru Paadal?",
+   "ta": "\"உற்றுழி உதவியும் உறுபொருள் கொடுத்தும்\" - மேற்காணும் புறநானூற்றுப்பாடல் அடி எதன் சிறப்பை வலியுறுத்துகின்றது?",
+   "o": [
+    {
+     "en": "Education (Kalvi)",
+     "ta": "கல்வி"
+    },
+    {
+     "en": "Charity (Eegai)",
+     "ta": "ஈகை"
+    },
+    {
+     "en": "Integrity (Nermai)",
+     "ta": "நேர்மை"
+    },
+    {
+     "en": "Truth (Unmai)",
+     "ta": "உண்மை"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "89": {
+   "n": 89,
+   "en": "Choose the Sangam period in which the poet Nakkirar was considered the most predominant poet:\n(a) First Sangam\n(b) Third Sangam\n(c) Second Sangam\n(d) Fourth Sangam",
+   "ta": "கீழே கொடுக்கப்பட்டுள்ள காலத்தில் நக்கீரர் மிக முக்கிய புலவராக எந்தச் சங்க காலத்தைச் சேர்ந்தவராகக் கருதப்படுகிறார்?\n(a) முதல் சங்கம்\n(b) மூன்றாம் சங்கம்\n(c) இரண்டாம் சங்கம்\n(d) நான்காம் சங்கம்",
+   "o": [
+    {
+     "en": "(a) only",
+     "ta": "(a) மட்டும்"
+    },
+    {
+     "en": "(b) only",
+     "ta": "(b) மட்டும்"
+    },
+    {
+     "en": "(c) and (d) only",
+     "ta": "(c) மற்றும் (d) மட்டும்"
+    },
+    {
+     "en": "(b) and (c) only",
+     "ta": "(b) மற்றும் (c) மட்டும்"
+    }
+   ],
+   "fig": false,
+   "u": "gs.u6",
+   "ca": false
+  },
+  "90": {
+   "n": 90,
+   "en": "One side of a rectangular field is 15 m and one of its diagonals is 17 m. Find the area of the field.",
+   "ta": "ஒரு செவ்வக வடிவ நிலத்தின் ஒரு பக்க அளவு 15 மீ மற்றும் அதன் ஒரு மூலைவிட்டம் 17 மீ எனில், நிலத்தின் பரப்பளவை காண்க.",
+   "o": [
+    {
+     "en": "80 m^2",
+     "ta": "80 மீ^2"
+    },
+    {
+     "en": "100 m^2",
+     "ta": "100 மீ^2"
+    },
+    {
+     "en": "110 m^2",
+     "ta": "110 மீ^2"
+    },
+    {
+     "en": "120 m^2",
+     "ta": "120 மீ^2"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "91": {
+   "n": 91,
+   "en": "If 1, 2, 2, 3, 3, 3 are the faces of a die, 2 such dice are rolled. In how many cases 2nd die face is bigger than 1st die.",
+   "ta": "1, 2, 2, 3, 3, 3 முகமதிப்புகள் கொண்ட இரு பகடைகள் உருட்டப்படும் பொழுது, முதல் பகடையின் முக மதிப்பை விட இரண்டாவது பகடையின் முக மதிப்பு அதிகமாக இருக்க வாய்ப்புகள் எத்தனை?",
+   "o": [
+    {
+     "en": "3",
+     "ta": "3"
+    },
+    {
+     "en": "5",
+     "ta": "5"
+    },
+    {
+     "en": "8",
+     "ta": "8"
+    },
+    {
+     "en": "11",
+     "ta": "11"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "92": {
+   "n": 92,
+   "en": "If Rs. 10,890 is divided among A and B groups in the ratio 4:5 then the group B's share is",
+   "ta": "ரூ. 10,890 ஐ A மற்றும் B என்ற இரு குழுக்களுக்கு 4:5 என்ற விகிதத்தில் பிரித்துக் கொடுத்தால் B குழுவிற்கு கிடைக்கும் தொகை என்ன?",
+   "o": [
+    {
+     "en": "Rs. 1,210",
+     "ta": "ரூ. 1,210"
+    },
+    {
+     "en": "Rs. 4,840",
+     "ta": "ரூ. 4,840"
+    },
+    {
+     "en": "Rs. 6,050",
+     "ta": "ரூ. 6,050"
+    },
+    {
+     "en": "Rs. 5,445",
+     "ta": "ரூ. 5,445"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "93": {
+   "n": 93,
+   "en": "If cat = abc, dog = def. Then which one of the following may be equal to tan / cot",
+   "ta": "cat = abc, dog = def என இருந்தால் tan/cot என்பது பின்வருவனவற்றுள் எதனால் குறிக்கப்படலாம்?",
+   "o": [
+    {
+     "en": "cba / aec",
+     "ta": "cba / aec"
+    },
+    {
+     "en": "cba / ace",
+     "ta": "cba / ace"
+    },
+    {
+     "en": "cbn / ace",
+     "ta": "cbn / ace"
+    },
+    {
+     "en": "cbn / aec",
+     "ta": "cbn / aec"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u2",
+   "ca": false
+  },
+  "94": {
+   "n": 94,
+   "en": "E & G B D M 4 N K H 2 A C Z S V 3 F 1 J L O Q 5 P R. What will come in place of question mark in the following sequence? GDR BMP D45 ?",
+   "ta": "E & G B D M 4 N K H 2 A C Z S V 3 F 1 J L O Q 5 P R வினா குறியீட்டுக்குப் பதிலாக வரும் தொடர் எது? GDR BMP D45 ?",
+   "o": [
+    {
+     "en": "MNQ",
+     "ta": "MNQ"
+    },
+    {
+     "en": "4NQ",
+     "ta": "4NQ"
+    },
+    {
+     "en": "MKO",
+     "ta": "MKO"
+    },
+    {
+     "en": "M4Q",
+     "ta": "M4Q"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u2",
+   "ca": false
+  },
+  "95": {
+   "n": 95,
+   "en": "A can finish a job in 6 days whereas B finishes it in 12 days. The time taken to complete the job working together is ---------?",
+   "ta": "A என்பவர் ஒரு வேலையை 6 நாட்களிலும் B என்பவர் 12 நாட்களிலும் முடிப்பர் எனில், இருவரும் ஒன்றாக சேர்ந்து அந்த வேலையை எத்தனை நாட்களில் முடிப்பர்?",
+   "o": [
+    {
+     "en": "6 days",
+     "ta": "6 நாட்கள்"
+    },
+    {
+     "en": "4 days",
+     "ta": "4 நாட்கள்"
+    },
+    {
+     "en": "8 days",
+     "ta": "8 நாட்கள்"
+    },
+    {
+     "en": "3 days",
+     "ta": "3 நாட்கள்"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "96": {
+   "n": 96,
+   "en": "A swimming bath is 24 m long and 15 m broad. When a number of men dive into the bath, the height of water rises by 1 cm. If the average volume of water displaced by each man be 0.1 m^3, how many men are there in the bath?",
+   "ta": "ஒரு நீச்சல் குளம் 24 மீட்டர் நீளமும் 15 மீட்டர் அகலமும் கொண்டது. குறிப்பிட்ட எண்ணிக்கையிலான ஆண்கள் அந்தக் குளத்தில் குதிக்கும் போது, நீரின் உயரம் ஒரு செ.மீ உயர்கிறது. ஒரு ஆண் சராசரியாக வெளியேற்றும் நீரின் அளவு 0.1 மீ^3 எனில் அந்த நீச்சல் குளத்தில் எத்தனை ஆண்கள் உள்ளனர்?",
+   "o": [
+    {
+     "en": "32",
+     "ta": "32"
+    },
+    {
+     "en": "36",
+     "ta": "36"
+    },
+    {
+     "en": "42",
+     "ta": "42"
+    },
+    {
+     "en": "46",
+     "ta": "46"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "97": {
+   "n": 97,
+   "en": "Find the simple interest on Rs. 68,000, at 16 (2/3)% per annum for 9 months.",
+   "ta": "ஆண்டு வட்டி விகிதம் 16 2/3% எனில் ரூ. 68,000க்கு ஒன்பது மாதங்களுக்கு தனி வட்டி என்ன?",
+   "o": [
+    {
+     "en": "Rs. 7,500",
+     "ta": "ரூ. 7,500"
+    },
+    {
+     "en": "Rs. 8,500",
+     "ta": "ரூ. 8,500"
+    },
+    {
+     "en": "Rs. 6,500",
+     "ta": "ரூ. 6,500"
+    },
+    {
+     "en": "Rs. 5,500",
+     "ta": "ரூ. 5,500"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "98": {
+   "n": 98,
+   "en": "If A:B:C = 2:3:4 then A/B : B/C : C/A is equal to",
+   "ta": "A : B : C = 2 : 3 : 4 எனில் A/B : B/C : C/A ன் மதிப்பு",
+   "o": [
+    {
+     "en": "8 : 9 : 10",
+     "ta": "8 : 9 : 10"
+    },
+    {
+     "en": "8 : 16 : 24",
+     "ta": "8 : 16 : 24"
+    },
+    {
+     "en": "8 : 9 : 24",
+     "ta": "8 : 9 : 24"
+    },
+    {
+     "en": "24 : 9 : 8",
+     "ta": "24 : 9 : 8"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  },
+  "99": {
+   "n": 99,
+   "en": "Reaching the place of meeting 20 minutes before 8.50 hrs Sunil found himself thirty minutes earlier than the man who came 40 minutes late. What was the schedule time of the meeting?",
+   "ta": "கூட்டம் துவங்குவதற்கு 20 நிமிடம் முன்னமே சுனில் என்பவர் 8.50 மணிக்கு சென்றார். அங்கு கூட்டம் துவங்குவதற்கு 30 நிமிடம் முன்னரே வந்து விட்டதாக உணர்ந்தார். ஒரு மனிதர் கூட்டத்திற்கு 40 நிமிடம் காலதாமதமாக வந்தார் எனில் கூட்டம் துவங்க குறித்த நேரம் என்ன?",
+   "o": [
+    {
+     "en": "8.00",
+     "ta": "8.00"
+    },
+    {
+     "en": "8.05",
+     "ta": "8.05"
+    },
+    {
+     "en": "8.10",
+     "ta": "8.10"
+    },
+    {
+     "en": "8.20",
+     "ta": "8.20"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u2",
+   "ca": false
+  },
+  "100": {
+   "n": 100,
+   "en": "A can do a certain job in 7 1/2 hours. B is 20% more efficient than A. How many hours B alone take to do the same job?",
+   "ta": "'B' என்பவர் 'A' என்பவரை விட 20% அதிகமாக வேலை செய்கிறார். A ஒரு வேலையை 7 1/2 மணி நேரத்தில் செய்து முடிக்கிறார் எனில், B மட்டும் அந்த வேலையை செய்து முடிக்க எத்தனை மணி நேரம் எடுத்துக் கொள்வார்?",
+   "o": [
+    {
+     "en": "5 hours",
+     "ta": "5 மணி நேரம்"
+    },
+    {
+     "en": "5 1/2 hours",
+     "ta": "5 1/2 மணி நேரம்"
+    },
+    {
+     "en": "6 hours",
+     "ta": "6 மணி நேரம்"
+    },
+    {
+     "en": "6 1/2 hours",
+     "ta": "6 1/2 மணி நேரம்"
+    }
+   ],
+   "fig": false,
+   "u": "apt.u1",
+   "ca": false
+  }
+ },
+ "_files": {
+  "key": {
+   "uri": "https://generativelanguage.googleapis.com/v1beta/files/0gimvj9txn7k",
+   "t": 1797479375.3725896
+  },
+  "paper": {
+   "uri": "https://generativelanguage.googleapis.com/v1beta/files/o6abyuhlo8nr",
+   "t": 1797479394.8693197
+  }
+ }
+}
