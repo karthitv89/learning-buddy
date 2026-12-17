@@ -37,7 +37,8 @@ Answer letters are A, B, C or D. If the key marks a question as deleted/cancelle
 more than one answer, write "X". Reply JSON only: {{"<question number>": "<A|B|C|D|X>", ...}} for every number from {a} to {b}."""
 
 Q_PROMPT = """This PDF is a TNPSC (Tamil Nadu Public Service Commission) {exam} question paper. Questions are printed in
-English and Tamil. Read questions number {a} to {b} exactly as printed (they are General Studies or Aptitude).
+English and Tamil. Read questions number {a} to {b} exactly as printed (General Studies or Aptitude; some booklets also have a
+General Tamil or General English language part).
 For each question return:
   "n": the printed question number,
   "en": the English question text, "ta": the Tamil question text (copy; do not translate; "" if not printed),
@@ -49,6 +50,8 @@ For each question return:
   reformers and Tamil Nadu's role in the freedom struggle -> gs.u6 (not gs.u3); Tamil Nadu welfare schemes,
   economy and administration -> gs.u5; number series, puzzles, dice, blood relations, coding, analogies -> apt.u2;
   calculations (percentage, HCF/LCM, ratio, interest, area, volume, time and work, simplification) -> apt.u1.
+  If the question is part of the General Tamil / General English LANGUAGE section (grammar, meanings, literature
+  questions of the language paper), give "u": "lang" and leave "o" as [] — it will be skipped.
   "ca": true if it is a current-affairs question (an event, award, scheme or appointment of a particular year), else false.
 Do NOT give the answer. Keep Tamil in Tamil script. Write maths with plain characters (x^2, sqrt(3), 3/4).
 Reply JSON only: {{"q": [ ... ]}}"""
@@ -140,6 +143,8 @@ def ask(uri, prompt):
 
 def good(q, a, b):
     try:
+        if a <= int(q['n']) <= b and q.get('u') == 'lang':
+            return True                    # language-section question: kept as a marker, skipped on import
         return (a <= int(q['n']) <= b and isinstance(q.get('o'), list) and len(q['o']) == 4
                 and (q.get('en') or q.get('ta')) and q.get('u') in {u['id'] for u in CFG['units']})
     except Exception:
@@ -160,6 +165,9 @@ def run(p):
     if any(str(n) not in res['key'] for n in range(a0, b0 + 1)):   # key missing or read for other question numbers
         print('  reading the final answer key…')
         k = ask(upload(f['key'], state, 'key'), KEY_PROMPT.format(exam=EXAM, a=a0, b=b0)) or {}
+        if isinstance(k, list):        # sometimes a list: [{"n": 1, "a": "B"}, ...] or ["B", "C", ...] from a0
+            k = {str(x.get('n') or x.get('q') or x.get('number')): x.get('a') or x.get('answer') or '' for x in k if isinstance(x, dict)} \
+                if any(isinstance(x, dict) for x in k) else {str(a0 + i): v for i, v in enumerate(k)}
         res['key'] = {str(n): str(v).strip().upper()[:1] for n, v in k.items() if str(v).strip()}
         save()
     uri = upload(f['paper'], state, 'paper')

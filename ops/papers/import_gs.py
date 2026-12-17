@@ -38,6 +38,8 @@ def main():
         items = items.values() if isinstance(items, dict) else items
         n0 = len(qs)
         for x in sorted(items, key=lambda x: int(x['n'])):
+            if x.get('u') == 'lang':
+                continue                        # General Tamil / English part of a booklet
             k = key.get(str(x['n']), 'X')
             if k not in 'ABCD' or len(k) != 1:
                 drop['X'] += 1; continue
