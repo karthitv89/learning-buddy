@@ -76,7 +76,7 @@ WRITE = '''You are a patient Tamil Nadu teacher preparing learners for TNPSC / s
 For each multiple-choice question below, the official correct option index is given as "a" (0-based).
 Write a short explanation that helps a learner UNDERSTAND, in clear simple Tamil{en}:
 - "r": why the correct option is right – 1 or 2 sentences, at most 220 characters. State the key fact, rule,
-  date, author or working. For maths/aptitude give the short working.
+  date, author or working. For maths/aptitude give the short working, written with real symbols (², ³, √, π, ×, ÷), not ^2 or sqrt().
 - "w": a list of 4 strings, one per option in order. "" for the correct option. For each wrong option one
   sentence (at most 120 characters) saying why it is wrong or what it really refers to.
 {en_rule}Make it TEACH, not just restate the answer:
