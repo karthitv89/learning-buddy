@@ -100,11 +100,12 @@ EN_RULE = '- "re" and "we": the same explanation in English (same lengths).\n'
 
 CHECK = '''You are checking explanations written for multiple-choice exam questions (Tamil Nadu, TNPSC / school).
 For each item: read the question, the options and the explanation (r = why one option is right,
-w = why each other option is wrong). Using your own knowledge:
+w = why each other option is wrong; w has "" at the position of option "a" ON PURPOSE – never complain about that).
+Using your own knowledge:
 - "solve": the 0-based index of the option YOU believe is correct.
 - "facts_ok": true only if every statement in r and w is factually correct and r actually supports
   option "a"; false if anything is wrong, doubtful, or off the point.
-- Also set facts_ok false if a wrong-option line is generic (just "not correct") instead of naming the mistake.
+- Also set facts_ok false if a wrong-option line says nothing at all beyond "this is wrong" (a short but specific reason is fine).
 - "why": if facts_ok is false or solve != a, one short line saying what is wrong; else "".
 Return a JSON list of {{"id", "solve", "facts_ok", "why"}}.
 
@@ -147,6 +148,9 @@ def save(p, d):
 def main():
     bank = json.load(open(SRC, encoding='utf-8'))['q']
     have, flags = load(OUT, {}), load(FLAGS, {})
+    if '--retry' in sys.argv:                                   # give 'check' flags about form (not facts) another go
+        for i in [i for i, v in flags.items() if v.get('by') == 'check' and re.search(r'empty|generic|specific', v.get('why', ''), re.I)]:
+            del flags[i]
     todo = [q for q in bank if q['id'] not in have and q['id'] not in flags
             and isinstance(q.get('a'), int) and len(q.get('o', [])) == 4][:LIMIT]
     print(f'{BANK}: {len(bank)} questions, {len(have)} explained, {len(flags)} flagged, doing {len(todo)}', flush=True)
@@ -183,6 +187,9 @@ def main():
                 flags[i] = {'why': str(v.get('why') or '')[:300], 'solve': v.get('solve'), 'by': 'check'}
         if not DRY:
             save(OUT, have); save(FLAGS, flags)
+            ix = os.path.join(ROOT, 'questions', 'index.json'); I = json.load(open(ix, encoding='utf-8'))
+            if have and BANK not in I.setdefault('x', []):
+                I['x'].append(BANK); json.dump(I, open(ix, 'w', encoding='utf-8'), ensure_ascii=False, indent=1); open(ix, 'a').write('\n')
         print(f'  {s + len(part)}/{len(todo)}  kept {added}  flagged {len(flags)}  calls {calls["n"]}', flush=True)
     print(f'done: +{added}, total {len(have)}/{len(bank)}, flagged {len(flags)}, calls {calls["n"]}'
           + (f', errors {calls["err"][-3:]}' if calls['err'] else ''))
