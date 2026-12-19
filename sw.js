@@ -1,11 +1,13 @@
 /* Service worker: makes the app work fully offline after the first visit.
    On every deploy bump VERSION here AND "sw"/"v" in version.json – installed apps then show “Update available”. */
-const VERSION='padippu-v2.28.3';
-const ASSETS=['./','index.html','app.js','questions/index.json','questions/tnpsc.json','questions/gs.json','manifest.json','fonts/fonts.css',  'fonts/Catamaran-latin-2.woff2',  'fonts/Catamaran-latin-ext-1.woff2',  'fonts/Catamaran-tamil-0.woff2',  'fonts/Inter-latin-4.woff2',  'fonts/Inter-latin-ext-3.woff2',  'fonts/NotoSansTamil-latin-7.woff2',  'fonts/NotoSansTamil-latin-ext-6.woff2',  'fonts/NotoSansTamil-tamil-5.woff2',
+const VERSION='padippu-v2.29.0';
+const ASSETS=['./','index.html','app.js','extra.js','icons/logo-68.png','questions/index.json','questions/tnpsc.json','questions/gs.json','manifest.json','fonts/fonts.css',  'fonts/Catamaran-latin-2.woff2',  'fonts/Catamaran-latin-ext-1.woff2',  'fonts/Catamaran-tamil-0.woff2',  'fonts/Inter-latin-4.woff2',  'fonts/Inter-latin-ext-3.woff2',  'fonts/NotoSansTamil-latin-7.woff2',  'fonts/NotoSansTamil-latin-ext-6.woff2',  'fonts/NotoSansTamil-tamil-5.woff2',
   'icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png','icons/badge-96.png'];
-/* Install: cache the app + every question file listed in questions/index.json. Do NOT activate on our own:
+/* Install: cache the app (app.js, extra.js = lazy screens) + every question file. cache:'no-cache' asks the server whether a file changed (ETag),
+   so unchanged files (most question banks, fonts, icons) come back as a tiny 304 instead of a full download on every update.
+   Question files = those listed in questions/index.json. Do NOT activate on our own:
    the open app shows an “Update now” button that sends 'skip' (a cold start also activates it). */
-self.addEventListener('install',e=>{const fresh=u=>new Request(u,{cache:'reload'});e.waitUntil(caches.open(VERSION).then(async c=>{await c.addAll(ASSETS.map(fresh));
+self.addEventListener('install',e=>{const fresh=u=>new Request(u,{cache:'no-cache'});e.waitUntil(caches.open(VERSION).then(async c=>{await c.addAll(ASSETS.map(fresh));
   try{const ix=await (await fetch(fresh('questions/index.json'))).json();await c.addAll(ix.files.map(f=>fresh('questions/'+f.file)))}catch(err){}}))});
 self.addEventListener('message',e=>{if(e.data==='skip')self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VERSION&&k!=='padippu-state').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
