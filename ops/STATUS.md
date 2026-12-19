@@ -10,6 +10,7 @@ If a run stops early (usage limit, crash), the next run, 5 hours later, picks up
 ## Rules for every run
 - Never break saved user data: the `localStorage` key `padippu.v1` and its fields stay compatible. Migrate, never drop.
 - App code changes:
+  - syntax check ALL app scripts: `node --check app.js extra.js sw.js` (since v2.29.0 the Kolam game, league, mentors and hands-free screens live in `extra.js`, loaded on demand);
   - run the Playwright checks in `ops/test/` on a 390×844 phone viewport, in light and dark, including offline;
   - only then push to `main`;
   - then bump `VERSION` in `sw.js` and `sw`/`v`/`notes` in `version.json`, so installed apps show "Update available".
