@@ -1,8 +1,8 @@
 {
- "v": "2.30.0",
- "sw": "padippu-v2.30.0",
+ "v": "2.30.1",
+ "sw": "padippu-v2.30.1",
  "notes": {
-  "ta": "விடை விளக்கம்: பொது அறிவு வினாக்களில் சரியான விடை ஏன் சரி, நீங்கள் தேர்ந்த விடை ஏன் தவறு என்று காட்டும் (பயிற்சியில் உடனே, தேர்வில் முடிவுப் பார்வையில்). முதலில் 700 வினாக்கள்; மீதி விரைவில்.",
-  "en": "Answer explanations: GS questions now show why the right answer is right and why your choice was wrong (right away in practice, in the result review for tests). 700 questions first; the rest soon."
+  "ta": "விடை விளக்கங்கள் சேர்ப்பு: இப்போது 928 பொது அறிவு வினாக்களுக்கு விளக்கம்.",
+  "en": "More answer explanations: 928 GS questions now explained."
  }
 }
