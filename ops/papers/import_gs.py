@@ -17,7 +17,13 @@ REASON = re.compile(r'\b(series|next (term|number)|missing (number|term)|coded?|
                     r'direction|facing|arrange|puzzle|rank(ing)?|sequence|pattern|mirror|cube|clock|calendar|day of the week|statement)\b', re.I)
 KURAL = re.compile(r'kural|thiruvalluvar|திருக்குறள்|திருவள்ளுவர்|குறள்', re.I)
 clean = lambda s: re.sub(r'[ \t]+', ' ', (s or '').strip())
-opt = lambda s: re.sub(r'^\(?[A-Da-d]\)\s*', '', clean(s))   # the paper's own '(C) ' prefix
+LAB = re.compile(r'^\(?([A-Da-d])\)\s*')
+def opts(xs):
+    # drop the paper's own '(A) '…'(D) ' prefix only when all four options carry it in order;
+    # '(a) only', '(a) and (c)' or '(a) 1, (b) 4…' are the answer itself and stay whole
+    xs = [clean(x) for x in xs]
+    labs = [(LAB.match(x).group(1).upper() if LAB.match(x) else '') for x in xs]
+    return [LAB.sub('', x) for x in xs] if labs == list('ABCD') else xs
 MATCH = re.compile(r'match|பொருத்து', re.I)
 def strip_opts(t):
     # the paper repeats the A–D choices inside a match question; the app shows them as buttons
@@ -50,8 +56,8 @@ def main():
             if x.get('fig'):
                 drop['fig'] += 1; continue
             o = x.get('o') or []
-            ta = [opt(e.get('ta') or e.get('en')) for e in o]
-            en = [opt(e.get('en') or e.get('ta')) for e in o]
+            ta = opts([e.get('ta') or e.get('en') for e in o])
+            en = opts([e.get('en') or e.get('ta') for e in o])
             qt, qe = clean(x.get('ta') or x.get('en')), clean(x.get('en') or x.get('ta'))
             if len(o) != 4 or not qt or not all(ta) or len(set(en)) < 4 and len(set(ta)) < 4:
                 drop['bad'] += 1; continue
