@@ -978,7 +978,7 @@ async function tnStart(kind,id){await loadTN();if(!TN)return toast(L('noQ'));let
 let GS=null,GSP=null,gsv=null;
 /* ---------- answer explanations (questions/x/<bank>.json, loaded only when a quiz needs them) ---------- */
 const XD={},XQ={},xBank=id=>{id=String(id);return /^gs-/.test(id)?'gs':/^tn-/.test(id)?'tnpsc':id.split('-')[0]==='0'?'community':id.split('-')[0]};
-function xNeed(q){const b=xBank(q.id);if(XQ[b])return;XQ[b]=fetch('questions/x/'+b+'.json').then(r=>r.ok?r.json():{}).catch(()=>({})).then(d=>{XD[b]=d||{};if(document.querySelector('.fb,#rvw'))render()})}
+function xNeed(q){const b=xBank(q.id);if(XQ[b]||!(IX&&(IX.x||[]).includes(b)))return;XQ[b]=fetch('questions/x/'+b+'.json').then(r=>r.ok?r.json():{}).catch(()=>({})).then(d=>{XD[b]=d||{};if(document.querySelector('.fb,#rvw'))render()})}
 function explH(q,it,cls){const x=(XD[xBank(q.id)]||{})[q.id];xNeed(q);
  if(!x)return q.e?`<p class="${cls}">💡 ${esc(q.e)}</p>`:'';
  const en=isGS(q.id)?gsEn()&&x.re:EN()&&x.re,r=en?x.re:x.r,w=(en?x.we:x.w)||[],o=it.pick!=null&&it.opts[it.pick];

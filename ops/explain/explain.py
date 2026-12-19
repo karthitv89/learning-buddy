@@ -187,6 +187,9 @@ def main():
                 flags[i] = {'why': str(v.get('why') or '')[:300], 'solve': v.get('solve'), 'by': 'check'}
         if not DRY:
             save(OUT, have); save(FLAGS, flags)
+            ix = os.path.join(ROOT, 'questions', 'index.json'); I = json.load(open(ix, encoding='utf-8'))
+            if have and BANK not in I.setdefault('x', []):
+                I['x'].append(BANK); json.dump(I, open(ix, 'w', encoding='utf-8'), ensure_ascii=False, indent=1); open(ix, 'a').write('\n')
         print(f'  {s + len(part)}/{len(todo)}  kept {added}  flagged {len(flags)}  calls {calls["n"]}', flush=True)
     print(f'done: +{added}, total {len(have)}/{len(bank)}, flagged {len(flags)}, calls {calls["n"]}'
           + (f', errors {calls["err"][-3:]}' if calls['err'] else ''))
