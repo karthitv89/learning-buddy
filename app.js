@@ -233,7 +233,7 @@ Object.assign(W,{
  rerun:['வரவேற்புத் திரையை மறுபடி காட்டு','Show the welcome screens again'],
  nagL:['செய்யலைன்னா மறுபடி சொல்லு (நிமிடம்)','Repeat if not done (minutes)'],
  offline:['Internet இல்லாமலும் வேலை செய்யும் ✔','Works offline ✔'],
- rep:['⚠ பிழை சொல்லு','⚠ Report a mistake'],repT:['இந்தக் கேள்வியில் என்ன பிழை?','What is wrong with this question?'],
+ rep:['⚠ பிழை சொல்லு','⚠ Report a mistake'],xYour:['நீங்கள் தேர்ந்தது','Your choice'],xWhy:['ஏன்?','Why?'],repT:['இந்தக் கேள்வியில் என்ன பிழை?','What is wrong with this question?'],
  repA:['விடை தவறு','The answer is wrong'],repQ:['கேள்வி தவறு / புரியல','The question is wrong / unclear'],repO:['விருப்பங்களில் பிழை (2 சரி / எழுத்துப் பிழை)','Problem in the options (two correct / typo)'],
  repNote:['சரியானது என்ன? (விருப்பப்பட்டா)','What is correct? (optional)'],repNotePh:['எ.கா.: பாடநூல் பக்கம் 12-ல் விடை “…”','e.g. Textbook page 12 says “…”'],
  repSend:['அனுப்பு','Send report'],repNick:['உங்கள் பெயர் (விருப்பப்பட்டா)','Your name (optional)'],repNickPh:['admin நன்றி சொல்ல உதவும்','So the admin can thank you'],repHow:['Report நேரடியா admin-க்குப் போகும் (எந்தக் கணக்கும் தேவையில்ல). சரிபார்த்து, அடுத்த update-ல் திருத்தப்படும்.','Your report goes straight to the admin (no account needed). It is checked and fixed in a coming update.'],
@@ -976,6 +976,14 @@ async function tnStart(kind,id){await loadTN();if(!TN)return toast(L('noQ'));let
 /* ---------- Group 4 General Studies + Aptitude (v2.24.0): past papers, answers only from TNPSC final keys, Tamil + English.
    Built by ops/papers/import_gs.py. Options always keep the paper's A–D order, so switching language never moves an answer. */
 let GS=null,GSP=null,gsv=null;
+/* ---------- answer explanations (questions/x/<bank>.json, loaded only when a quiz needs them) ---------- */
+const XD={},XQ={},xBank=id=>{id=String(id);return /^gs-/.test(id)?'gs':/^tn-/.test(id)?'tnpsc':id.split('-')[0]==='0'?'community':id.split('-')[0]};
+function xNeed(q){const b=xBank(q.id);if(XQ[b]||!(IX&&(IX.x||[]).includes(b)))return;XQ[b]=fetch('questions/x/'+b+'.json').then(r=>r.ok?r.json():{}).catch(()=>({})).then(d=>{XD[b]=d||{};if(document.querySelector('.fb,#rvw'))render()})}
+function explH(q,it,cls){const x=(XD[xBank(q.id)]||{})[q.id];xNeed(q);
+ if(!x)return q.e?`<p class="${cls}">💡 ${esc(q.e)}</p>`:'';
+ const en=isGS(q.id)?gsEn()&&x.re:EN()&&x.re,r=en?x.re:x.r,w=(en?x.we:x.w)||[],o=it.pick!=null&&it.opts[it.pick];
+ const j=o&&!o.c?[q.o,q.oe||[],q.ot||[]].map(a=>(a||[]).indexOf(o.t)).find(v=>v>=0):-1,wl=j!=null&&j>=0&&w[j];
+ return `<p class="${cls} xr">💡 ${esc(r)}</p>${wl?`<p class="${cls} xw">✘ <b>${esc(L('xYour'))}:</b> ${esc(wl)}</p>`:''}`}
 const isGS=id=>String(id).startsWith('gs-'),gsEn=()=>st.gsEn!=null?st.gsEn:EN(),gsMin=n=>Math.round(n*.9);
 const gsApply=()=>{if(!GS)return;const e=gsEn();for(const q of GS.q){q.q=e&&q.qe?q.qe:q.qt;q.o=e&&q.oe?q.oe:q.ot}};
 const loadGS=()=>GSP||(GSP=fetch('questions/gs.json').then(r=>r.json()).then(d=>{d.byP={};d.papers.forEach(p=>d.byP[p.id]=p);d.byU={};d.units.forEach(u=>d.byU[u.id]=u);d.q.forEach(q=>{q.qt=q.q;q.ot=q.o});GS=d;gsApply();return d}).catch(()=>{GSP=null}));
@@ -1048,14 +1056,14 @@ const qMeta=q=>isGS(q.id)?(GS?gsMeta(q):''):q.p&&TN?tnMeta(q):`${esc(stdName(q.s
 const ans=q=>q.o[q.a];
 function vQ(){
  const it=qz.items[qz.i],ex=qz.mode==='ex',shown=!ex&&it.pick!=null,left=ex?Math.max(0,qz.end-Date.now()):0,ab=EN()?'ABCD':'அஆஇஈ',n=qz.items.length,last=qz.i===n-1;
- const ok=shown&&it.opts[it.pick].c;
+ const ok=shown&&it.opts[it.pick].c;xNeed(it.q);
  return `<div class="view"><div class="qtop"><button id="quit" aria-label="${L('quit')}">${ic('x',20)}</button><button id="tsGo" class="tsb" aria-label="${esc(L('tsBtn'))}">அ<sup>${({xs:'−−',ss:'−',s:'',m:'+',l:'++'})[tsK()]}</sup></button><button id="bmGo" class="tsb bmk${BM()[it.q.id]?' on':''}" aria-label="${esc(L('bmBtn'))}" aria-pressed="${!!BM()[it.q.id]}">${ic('star',20)}</button><div class="bar"><i style="width:${(qz.i+(it.pick!=null?1:0))/n*100}%"></i></div>${ex?`<span class="chip" id="clock">${ic('timer',14).replace('class="ic"','class="ic" style="display:inline;vertical-align:-2px"')} ${pad(Math.floor(left/60000))}:${pad(Math.floor(left/1000)%60)}</span>`:`<span class="chip">${qz.i+1}/${n}</span>`}</div>
  <p class="label" style="margin-left:0">${qMeta(it.q)}${ex?' · '+(qz.i+1)+'/'+n:''}</p>
  ${qz.gm?gmQBar(it):''}
  <p class="qs${it.q.p?' pl':''}">${esc(it.q.q)}</p>${isGS(it.q.id)&&(it.q.qe||it.q.oe)?`<button class="ghost gsl" id="gsLang">🔤 ${L(gsEn()?'gsToTa':'gsToEn')}</button>`:''}
  ${it.opts.map((o,j)=>{const c=shown?(o.c?'ok':(it.pick===j?'bad':'')):(it.pick===j?'sel':'');return `<button class="opt ${c}" data-o="${j}" ${shown?'disabled':''}><span class="k">${ab[j]}</span><span>${esc(o.t)}</span>${c==='ok'?ic('check',20):c==='bad'?ic('x',20):'<span></span>'}</button>`}).join('')}
  ${ex||!shown?`<div class="qnav${ex?' x3':''}">${qz.i?`<button id="prev" aria-label="${L('prev')}">${ic('left',20)}</button>`:'<span></span>'}${ex?`<button id="mapGo" class="mapb" aria-label="${esc(L('mapBtn'))}">${ic('grid',18)} <b>${qz.items.filter(x=>x.pick!=null).length}</b>/${n}</button>`:''}${last?`<button class="pri" id="fin">${L('fin')}</button>`:`<button class="pri" id="nx" ${ex||it.pick!=null?'':'disabled style="opacity:.5"'}>${L('nx')}</button>`}</div>`:''}
- ${shown?`<div class="fb ${ok?'ok':'bad'}"><div class="in"><h3>${ic(ok?'check':'x',22)} ${ok?L('right').replace('✔ ',''):L('correctIs').replace('✘ ','')+esc(ans(it.q))}</h3>${it.q.e?`<p>${esc(it.q.e)}</p>`:'<p></p>'}<button class="ghost" data-rep="${it.q.id}" style="min-height:36px;padding:0;margin:-6px 0 8px;font-size:14px">${L('rep')}</button><button class="pri" id="${last?'fin':'nx'}" style="width:100%;${ok?'background:var(--ok)':'background:var(--acc)'};box-shadow:none">${last?L('fin'):L('cont')}</button></div></div><div style="height:170px"></div>`:''}</div>`;
+ ${shown?`<div class="fb ${ok?'ok':'bad'}"><div class="in"><h3>${ic(ok?'check':'x',22)} ${ok?L('right').replace('✔ ',''):L('correctIs').replace('✘ ','')+esc(ans(it.q))}</h3>${explH(it.q,it,'fbx')||'<p></p>'}<button class="ghost" data-rep="${it.q.id}" style="min-height:36px;padding:0;margin:-6px 0 8px;font-size:14px">${L('rep')}</button><button class="pri" id="${last?'fin':'nx'}" style="width:100%;${ok?'background:var(--ok)':'background:var(--acc)'};box-shadow:none">${last?L('fin'):L('cont')}</button></div></div><div style="height:${(XD[xBank(it.q.id)]||{})[it.q.id]?290:170}px"></div>`:''}</div>`;
 }
 const isOk=x=>x.pick!=null&&x.opts[x.pick].c;
 function finish(){qz.done=true;qz.secs=Math.round((Date.now()-(qz.t0||Date.now()))/1e3);const ans2=qz.items.filter(x=>x.pick!=null),s=qz.items.filter(isOk).length;
@@ -1103,7 +1111,7 @@ function rvList(){const ex=qz.mode==='ex',its=qz.items.map((x,k)=>({x,k})).filte
  return `<div class="sec" id="rvw" style="scroll-margin-top:70px"><h2 class="gh">${L('rvwT')}</h2><div class="chips rvc">${ch('all',L('rvAll'))}${ch('bad','❌ '+L('rsBad'))}${ch('sk','⏭ '+L('rsSkip'))}${ch('bm','⭐ '+L('bmT').replace('⭐ ',''))}</div>
  <div class="stack" style="margin-top:10px">${list.map(({x,k})=>{const st2=x.pick==null?'sk':isOk(x)?'ok':'bad';return `<div class="card rv ${st2}"><div class="rvh"><span class="rvn">${k+1}</span><span class="mute sm grow">${qMeta(x.q)}</span><button class="ib bmk${BM()[x.q.id]?' on':''}" data-bm="${x.q.id}" aria-label="${esc(L('bmBtn'))}" aria-pressed="${!!BM()[x.q.id]}">${ic('star',18)}</button></div>
  <p class="rvq${x.q.p?' pl':''}">${esc(x.q.q)}</p>${x.opts.map((o,j)=>`<div class="rvo${o.c?' ok':x.pick===j?' bad':''}"><span class="k">${ab[j]}</span><span class="grow">${esc(o.t)}</span>${o.c?ic('check',18):x.pick===j?ic('x',18):''}</div>`).join('')}
- ${x.pick==null?`<p class="mute sm" style="margin-top:6px">⏭ ${L('noAns')}</p>`:''}${x.q.e?`<p class="rve">💡 ${esc(x.q.e)}</p>`:''}<button class="ghost" data-rep="${x.q.id}" style="min-height:32px;padding:0;font-size:13px">${L('rep')}</button></div>`}).join('')||`<div class="card"><p>${L('rvEmpty')}</p></div>`}</div></div>`}
+ ${x.pick==null?`<p class="mute sm" style="margin-top:6px">⏭ ${L('noAns')}</p>`:''}${explH(x.q,x,'rve')}<button class="ghost" data-rep="${x.q.id}" style="min-height:32px;padding:0;font-size:13px">${L('rep')}</button></div>`}).join('')||`<div class="card"><p>${L('rvEmpty')}</p></div>`}</div></div>`}
 function exitSheet(){const n=qz.items.length,a=qz.items.filter(x=>x.pick!=null).length;
  sheet(`<div class="scrim" data-close="1"></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="exH"><div class="in"><div class="grab"></div><h3 id="exH">${L('exT')}</h3>
  <div class="bar" style="margin:12px 0 6px"><i style="width:${a/n*100}%"></i></div><p class="mute sm">${L('exP',{a,n,l:n-a})}</p>
