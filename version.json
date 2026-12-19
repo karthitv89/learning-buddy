@@ -1,8 +1,8 @@
 {
- "v": "2.29.0",
- "sw": "padippu-v2.29.0",
+ "v": "2.30.0",
+ "sw": "padippu-v2.30.0",
  "notes": {
-  "ta": "வேகமாகத் திறக்கும்: முதல் திரைக்குக் குறைவான கோப்பு; ஆட்டம், வட்டம், வழிகாட்டிகள், கை இல்லா பயிற்சி தேவைப்படும்போது மட்டும் ஏறும். புதுப்பிப்பில் மாறாத கேள்விக் கோப்புகள் மீண்டும் இறங்காது.",
-  "en": "Opens faster: less to download for the first screen; Play, league, mentors and hands-free load only when opened. Updates no longer re-download unchanged question files."
+  "ta": "விடை விளக்கம்: பொது அறிவு வினாக்களில் சரியான விடை ஏன் சரி, நீங்கள் தேர்ந்த விடை ஏன் தவறு என்று காட்டும் (பயிற்சியில் உடனே, தேர்வில் முடிவுப் பார்வையில்). முதலில் 700 வினாக்கள்; மீதி விரைவில்.",
+  "en": "Answer explanations: GS questions now show why the right answer is right and why your choice was wrong (right away in practice, in the result review for tests). 700 questions first; the rest soon."
  }
 }
