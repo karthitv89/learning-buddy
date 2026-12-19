@@ -1,8 +1,8 @@
 {
- "v": "2.28.3",
- "sw": "padippu-v2.28.3",
+ "v": "2.29.0",
+ "sw": "padippu-v2.29.0",
  "notes": {
-  "ta": "கேள்வி திருத்தங்கள்: பயனர் புகார் செய்த 5 பொது அறிவு வினாக்கள் சரிசெய்யப்பட்டன; 85 பொருத்துக/கூற்று வினாக்களின் விடைகள் சீரமைப்பு; 20 வினாக்கள் மீண்டும் சேர்ப்பு (1634).",
-  "en": "Question fixes: 5 reported GS questions fixed; options of 85 match/statement questions repaired; 20 questions restored (1634)."
+  "ta": "வேகமாகத் திறக்கும்: முதல் திரைக்குக் குறைவான கோப்பு; ஆட்டம், வட்டம், வழிகாட்டிகள், கை இல்லா பயிற்சி தேவைப்படும்போது மட்டும் ஏறும். புதுப்பிப்பில் மாறாத கேள்விக் கோப்புகள் மீண்டும் இறங்காது.",
+  "en": "Opens faster: less to download for the first screen; Play, league, mentors and hands-free load only when opened. Updates no longer re-download unchanged question files."
  }
 }
