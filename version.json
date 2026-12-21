@@ -1,8 +1,8 @@
 {
- "v": "2.30.4",
- "sw": "padippu-v2.30.4",
+ "v": "2.30.5",
+ "sw": "padippu-v2.30.5",
  "notes": {
-  "ta": "கேள்வி திருத்தங்கள்: 2016 குரூப் 4 தாளில் 4 வினாக்களின் விடை வரிசை சரிசெய்யப்பட்டது; 1413 பொது அறிவு வினாக்களுக்கு விளக்கம்.",
-  "en": "Question fixes: answer order corrected in 4 questions of the 2016 Group 4 paper; 1413 GS questions now explained."
+  "ta": "பொது அறிவு: 9 கேள்விகளின் விடைகள் அதிகாரப்பூர்வ விடைக்குறிப்புடன் சரிபார்த்துத் திருத்தப்பட்டன; ரத்தான 3 கேள்விகள் நீக்கப்பட்டன.",
+  "en": "GS: 9 answers corrected against the official keys; 3 cancelled questions removed."
  }
 }
