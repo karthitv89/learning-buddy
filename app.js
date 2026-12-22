@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.30.5';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.31.0';
 /* ---------- Health logs: anonymous error reports so problems can be found and fixed (no names, no answers, no study data) ---------- */
 const HL={url:'https://gsszlmvuxmdpunyidgpk.supabase.co',key:'sb_publishable_64vuQTrtyEbzrjPMH5PYnw_NFJtLM8Y',q:[],seen:{},cr:[]};
 const DEV=(()=>{try{let d=localStorage.getItem('padippu.dev');if(!/^[a-z0-9]{10,24}$/.test(d||'')){d=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');localStorage.setItem('padippu.dev',d)}return d}catch(e){return 'nostorage00'}})();
@@ -241,7 +241,7 @@ Object.assign(W,{
  repCopy:['Internet இல்லையா? இந்த விவரத்தை நகலெடுத்து admin-க்கு அனுப்புங்க.','Offline? Copy these details and send them to the admin.'],copy:['நகலெடு','Copy'],copied:['நகலெடுத்தாச்சு','Copied']
 });
 Object.assign(W,{
- std:['வகுப்பு','Standard'],stdMulti:['பல தேர்வு செய்யலாம்','pick one or more'],community:['பயனர் கேள்விகள்','Community'],srcU:['பயனர்','User'],
+ std:['வகுப்பு','Standard'],stdMulti:['பல தேர்வு செய்யலாம்','pick one or more'],fltMultiCh:['இந்த வகுப்புகளில் இருந்து குறிப்பிட்ட இயல்களை மட்டும் சேர்த்துத் தேர்வு அமைக்க → உங்கள் தேர்வை உருவாக்குங்கள்','To mix chosen chapters (இயல்) from these books → Build your test'],community:['பயனர் கேள்விகள்','Community'],srcU:['பயனர்','User'],
  allStd:['எல்லா வகுப்புகளும்','All standards'],daily:['தினமும்','Daily'],weekdays:['வார நாட்கள்','Weekdays'],
  missedTag:['தவறவிட்டது','missed'],todayTag:['இன்று','today'],notToday:['இன்று இல்லை','not today'],offTag:['நிறுத்தப்பட்டது','paused'],penTag:['தண்டனை +50%','penalty +50%'],
  xT:['தினசரி தேர்வுகள்','Daily exams'],xNone:['இன்னும் தேர்வு அமைக்கல. நேரம், வகுப்பு, கேள்வி எண்ணிக்கை – நீங்களே முடிவு பண்ணுங்க.','No exams yet. You choose the time, standards and number of questions.'],
@@ -732,12 +732,12 @@ function vTest(){
   <button class="ib" id="srchGo" aria-label="${esc(L('srchT'))}" aria-pressed="${!!(sOpen||F.qq)}">${ic('search',20)}</button><button id="fltGo" class="${fOpen?'pri':''}" style="flex:none">${fOpen?L('fltDone'):L('fltCh')}</button></div>
   ${sOpen||F.qq?`<div class="filt" style="margin-top:12px">${srchBox()}</div>`:''}
   ${fOpen?`<div class="filt" style="margin-top:14px">
-  <div><p class="label">${L('std')} <span class="mute" style="text-transform:none;letter-spacing:0">· ${L('stdMulti')}</span></p>${stdChips('fstd',F.std)}</div>
+  <div><p class="label">${L('std')} <span class="mute" style="text-transform:none;letter-spacing:0">· ${L('stdMulti')}</span></p>${stdChips('fstd',F.std)}${F.std.length>1?`<button class="ghost" id="gtGo" style="min-height:36px;padding:0;margin-top:6px;text-align:left">🎯 ${L('fltMultiCh')}</button>`:''}</div>
   ${s1!=null&&ts.length>1?`<div><p class="label">${L('term')}</p><div class="chips">${chip('ft',0,F.t,L('all'))}${ts.map(t=>chip('ft',t,F.t,L('term')+' '+t)).join('')}</div></div>`:''}
   ${s1!=null&&t1?`<div><p class="label">${L('iyal')}</p><div class="chips">${chip('fi',0,F.i,L('all'))}${iyalsOf(s1,t1).map(i=>chip('fi',i,F.i,(()=>{const c=['ex','pr'].reduce((m,md)=>m+(ATT()[md+':f:'+s1+'.'+t1+'.'+i]||[]).length,0);return c?'🔁'+c+' · ':''})()+i+' · '+iyalName(s1,t1,i))).join('')}</div></div>`:''}
   ${lessons.length?`<div><p class="label">${L('lesson')}</p><div class="chips">${chip('fl','',F.l,L('all'))}${lessons.map(l=>chip('fl',l,F.l,l)).join('')}</div></div>`:''}
   <div><p class="label">${L('source')}</p><div class="chips">${chip('fs','',F.s,L('all'))}${Object.keys(SRC).map(k=>chip('fs',k,F.s,L(SRC[k][0]))).join('')}</div></div>
-  <div><p class="label">${L('exOpt')} · ${L('size')}</p><div class="chips">${[20,50,100].map(k=>chip('fn',k,F.n,k+' Q · '+exMin(k)+' min')).join('')}</div></div>
+  <div><p class="label">${L('exOpt')} · ${L('size')}</p><div class="chips">${[20,50,75,100].map(k=>chip('fn',k,F.n,k+' Q · '+exMin(k)+' min')).join('')}</div></div>
   <div><p class="label">${L('speed')}</p><div class="chips">${SPD.map(k=>chip('fsp',k,F.sp,k+'s'+(k===45?' · '+L('spN'):k===10?' · '+L('spF'):''))).join('')}</div></div>
   </div>`:''}
  </div></div>
@@ -966,13 +966,43 @@ function lgToday(){if(!lgReady())return '';const g=LG();if(!g.on&&!g.pub)return 
  return `<div class="card" style="padding:4px 12px"><button class="trow" id="lgSee"><span class="lgtd">${bs.slice(0,2).map(b=>`<span><b>${esc(b.name)}</b> · ${lgLine(b)}</span>`).join('')}</span>${ic('right',16)}</button></div>`}
 // invite links: …/#lg=CODE opens Play with the join form ready
 function lgHash(){const m=/^#lg=([A-Za-z2-9]{6})$/.exec(location.hash||'');if(!m)return false;LG().code=m[1].toUpperCase();save();plTab='l';location.replace('#play');return true}
-async function tnStart(kind,id){await loadTN();if(!TN)return toast(L('noQ'));let p,name,mode;
- if(kind==='p'){p=TN.q.filter(q=>q.p===id).sort((a,b)=>a.n-b.n);mode='ex';name=tnNm(TN.byP[id])}
+async function tnStart(kind,id,o){await loadTN();if(!TN)return toast(L('noQ'));let p,name,mode,min=0;o=o||{};
+ if(kind==='p'){p=TN.q.filter(q=>q.p===id).sort((a,b)=>a.n-b.n);mode='ex';name=tnNm(TN.byP[id]);min=TN.byP[id].min}
  else{const t=TN.topics.find(x=>x.id===id);p=shuffle(TN.q.filter(q=>q.tp.includes(id)));mode='pr';name=t?t.nm[EN()?1:0]:''}
  if(!p.length)return toast(L('noQ'));
+ const sz=szCut(p,o,kind,min);p=sz.p;if(sz.mode)mode=sz.mode;if(sz.min)min=sz.min;
  qz=mkQz(mode,p,F.sp);qz.items.forEach(x=>x.opts=x.q.o.map((t,j)=>({t,c:j===x.q.a})));   // keep the paper's own A–D order
- if(mode==='ex')qz.end=Date.now()+TN.byP[id].min*60e3;
- qz.xname=name;qz.tn=kind==='p'?id:'t:'+id;render();scrollTo(0,0)}
+ if(mode==='ex')qz.end=Date.now()+min*60e3;
+ qz.xname=name+sz.nm;qz.tn=(kind==='p'?id:'t:'+id)+sz.k;render();scrollTo(0,0)}
+/* ---------- v2.31: pick a size before a past paper or topic (users: "300 questions at once is too much").
+   A paper splits in order into parts (Q1–50, Q51–100 …), each with its own scores; a topic gives a random timed set.
+   Full paper / practice-all stay first, so the old way is one tap away. Time is the paper's own pace. */
+let szAt=null;const SZP=[100,50,25],SZT=[25,50,75,100];
+function szCut(p,o,kind,min){const n=p.length;
+ if(o.a!=null&&kind==='p'&&(o.a>0||o.b<n)){const part=p.slice(o.a,o.b);return {p:part,min:Math.max(1,Math.round((min||gsMin(n))*part.length/n)),k:'#'+(o.a+1)+'-'+o.b,nm:' · '+L('szPartS',{a:o.a+1,b:o.b})}}
+ if(o.x&&kind!=='p'){const q=p.slice(0,o.x);return {p:q,mode:'ex',min:szMin(q.length),k:':x'+q.length,nm:' · '+L('szExS',{n:q.length})}}
+ return {p,k:'',nm:''}}
+const szMin=n=>Math.max(1,Math.round(n*.9));   // ~54 s a question, the TNPSC pace
+function szSheet(src,kind,id,size){const D=src==='tn'?TN:GS;if(!D)return;szAt=[src,kind,id];
+ const all=src==='tn'?(kind==='p'?D.q.filter(q=>q.p===id):D.q.filter(q=>q.tp.includes(id))):(kind==='p'?D.q.filter(q=>q.p===id):D.q.filter(q=>q.u===id)),n=all.length;
+ const go=(a,label,sub,k)=>`<button class="card tnm szb" data-szgo="${a}" style="width:100%;text-align:left;display:flex;align-items:center;gap:8px;margin:0 0 8px"><span class="grow"><b>${label}</b><br><span class="mute sm">${sub}</span>${k?`<br><span class="sm">${attLine(k,1)}</span>`:''}</span>${ic('right',18)}</button>`;
+ const base=src==='tn'?(kind==='p'?id:'t:'+id):'gs:'+(kind==='p'?'':'u:')+id,title=src==='tn'?(kind==='p'?tnNm(D.byP[id]):(D.topics.find(t=>t.id===id)||{nm:['','']}).nm[EN()?1:0]):(kind==='p'?gsNm(D.byP[id]):(D.byU[id]||{nm:['','']}).nm[EN()?1:0]);
+ let h='';
+ if(kind==='p'){const min=src==='tn'?D.byP[id].min:gsMin(n),sizes=SZP.filter(x=>x<n),s=size!=null?size:(n>100?50:0);
+  h+=`<div class="chips" style="margin-bottom:12px">${[0,...sizes].map(x=>`<button class="chip" data-szs="${x}" aria-pressed="${x===s}">${x?L('szPer',{n:x}):L('szFull')}</button>`).join('')}</div>`;
+  if(!s)h+=go(`0|${n}`,L('szFullT'),`${L('qCount',{n})} · ${min} ${L('tnMin')}`,'tn:'+base);
+  else for(let a=0;a<n;a+=s){const b=Math.min(n,a+s);h+=go(`${a}|${b}`,L('szPartT',{k:a/s+1,a:a+1,b}),`${L('qCount',{n:b-a})} · ${Math.max(1,Math.round(min*(b-a)/n))} ${L('tnMin')}`,'tn:'+base+'#'+(a+1)+'-'+b)}}
+ else{h+=go('pr',L('szPrAll'),L('qCount',{n})+' · '+L('szPrD'),'tn:'+base);
+  for(const x of SZT.filter(x=>x<n).concat(n<=100?[n]:[]))h+=go('x'+x,L('szExT',{n:x}),`${szMin(x)} ${L('tnMin')} · ${L('szExD')}`,'tn:'+base+':x'+x)}
+ sheet(`<div class="scrim" data-close="1"></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="szH"><div class="in" style="max-height:86vh;overflow:auto"><div class="grab"></div><h3 id="szH">${esc(title)}</h3><p class="mute sm" style="margin:4px 0 12px">${L(kind==='p'?'szPH':'szTH',{n})}</p>${h}</div></div>`)}
+function szGo(v){const [src,kind,id]=szAt||[];unsheet();if(!src)return;const o=v==='pr'?{}:v[0]==='x'?{x:+v.slice(1)}:(()=>{const[a,b]=v.split('|').map(Number);return {a,b}})();
+ return src==='tn'?tnStart(kind,id,o):gsStart(kind==='p'?'p':'u',id,o)}
+Object.assign(W,{szFull:['முழுத் தாள்','Full paper'],szPer:['{n} கேள்விகளாக','{n} at a time'],szFullT:['முழுத் தாள் எழுது','Take the full paper'],
+ szPartT:['பகுதி {k} · கேள்வி {a}–{b}','Part {k} · Q{a}–{b}'],szPartS:['கே. {a}–{b}','Q{a}–{b}'],
+ szPrAll:['எல்லாம் பயிற்சி','Practise all'],szPrD:['ஒவ்வொன்றுக்கும் உடனே விடை','answer shown after each'],
+ szExT:['தேர்வு · {n} கேள்விகள்','Exam · {n} questions'],szExD:['விடைகள் கடைசியில்','answers at the end'],szExS:['{n} கேள்வித் தேர்வு','{n}-question exam'],
+ szPH:['{n} கேள்விகள். ஒரே மூச்சில் எழுதலாம், அல்லது சிறு பகுதிகளாகப் பிரிக்கலாம் – ஒவ்வொரு பகுதிக்கும் தனி மதிப்பெண்.','{n} questions. Take it in one go, or split it into parts – each part keeps its own scores.'],
+ szTH:['{n} கேள்விகள். பயிற்சி செய்யலாம், அல்லது நேரத்துடன் ஒரு தேர்வு எழுதலாம்.','{n} questions. Practise them, or take a timed exam.']});
 /* ---------- Group 4 General Studies + Aptitude (v2.24.0): past papers, answers only from TNPSC final keys, Tamil + English.
    Built by ops/papers/import_gs.py. Options always keep the paper's A–D order, so switching language never moves an answer. */
 let GS=null,GSP=null,gsv=null;
@@ -1004,15 +1034,16 @@ function vGS(){
  <p class="mute sm" style="margin:0 4px 12px">${byP?L('gsPH'):L('gsUH')}</p>
  <div class="stack">${rows.join('')}</div>
  <p class="mute sm sec" style="padding:0 4px">${L('gsSrc')}</p></div>`}
-async function gsStart(kind,id){await loadGS();if(!GS)return toast(L('noQ'));let p,mode,name;
+async function gsStart(kind,id,o){await loadGS();if(!GS)return toast(L('noQ'));let p,mode,name;o=o||{};
  if(kind==='p'){p=GS.q.filter(q=>q.p===id).sort((a,b)=>a.n-b.n);mode='ex';name=gsNm(GS.byP[id])+' · GS'}
  else if(kind==='w'){p=shuffle(GS.q.filter(q=>q.wk===id));mode='pr';name=L('gsWk')}
  else if(kind==='c'){p=shuffle(GS.q.filter(q=>q.src==='ca'));mode='pr';name=L('gsCaAll')}
  else{p=shuffle(GS.q.filter(q=>q.u===id));mode='pr';name=GS.byU[id]?GS.byU[id].nm[EN()?1:0]:''}
  if(!p.length)return toast(L('noQ'));
+ const sz=kind==='p'||kind==='u'?szCut(p,o,kind,gsMin(p.length)):{p,k:'',nm:''};p=sz.p;if(sz.mode)mode=sz.mode;
  qz=mkQz(mode,p,F.sp);qz.items.forEach(x=>x.opts=x.q.o.map((t,j)=>({t,c:j===x.q.a})));
- if(mode==='ex')qz.end=Date.now()+gsMin(p.length)*60e3;
- qz.xname=name;qz.tn=kind==='p'?'gs:'+id:kind==='w'?'gs:w:'+id:kind==='c'?'gs:ca':'gs:u:'+id;render();scrollTo(0,0)}
+ if(mode==='ex')qz.end=Date.now()+(sz.min||gsMin(p.length))*60e3;
+ qz.xname=name+sz.nm;qz.tn=(kind==='p'?'gs:'+id:kind==='w'?'gs:w:'+id:kind==='c'?'gs:ca':'gs:u:'+id)+sz.k;render();scrollTo(0,0)}
 /* ---------- ஞாயிறு சவால் (Sunday Challenge): the same 50 TNPSC questions for everyone, Sunday 6 am–10 pm India time.
    Only the first try counts; ranking is opt-in and shows only "better than N%" – never names or a list. ---------- */
 const MK=()=>st.mk||(st.mk={opt:null,r:{}});
@@ -1748,7 +1779,7 @@ document.addEventListener('click',async e=>{
  if(d.ts){st.settings.ts=d.ts;save();return render()}if(id==='tsGo'){const o=TSO;st.settings.ts=o[(o.indexOf(tsK())+1)%o.length];save();toast(L('tsT')+': '+L('ts'+tsK().toUpperCase()));return render()}
  if(id==='mkGo')return mkStart(!!d.mkp);if(id==='mkOpt')return mkOptSheet(false);
  if(d.mko!=null){MK().opt=d.mko==='1';save();unsheet();const r=MK().r[mkWk()];if(r&&MK().opt){r.pend=r.pend||(r.beat==null&&r.total==null?1:0);mkSync(mkWk(),1)}if(d.then)return mkStart(false);return render()}
- if(id==='gsGo'){tnv=null;gsv='p';render();return scrollTo(0,0)}if(id==='gsBack'){gsv=null;render();return scrollTo(0,0)}if(id==='gsLang')return gsSwap();if(d.gsv){gsv=d.gsv;render();return scrollTo(0,0)}if(d.gsp)return gsStart('p',d.gsp);if(d.gsu)return gsStart('u',d.gsu);if(d.gsw)return gsStart('w',d.gsw);if(d.gsc)return gsStart('c',d.gsc);
+ if(id==='gsGo'){tnv=null;gsv='p';render();return scrollTo(0,0)}if(id==='gsBack'){gsv=null;render();return scrollTo(0,0)}if(id==='gsLang')return gsSwap();if(d.gsv){gsv=d.gsv;render();return scrollTo(0,0)}if(d.gsp)return szSheet('gs','p',d.gsp);if(d.gsu)return szSheet('gs','u',d.gsu);if(d.gsw)return gsStart('w',d.gsw);if(d.gsc)return gsStart('c',d.gsc);
  if(id==='gtGo'){tnv='b';render();return scrollTo(0,0)}if(id==='tnGo'){tnv='ex';render();return scrollTo(0,0)}if(id==='tnBack'){tnv=null;render();return scrollTo(0,0)}if(d.tnv){if(d.tnv==='tpb'){tnv='b';gtTab='t'}else tnv=d.tnv;render();return scrollTo(0,0)}
  if(d.att!=null)return attSheet(d.att,d.attn);
  if(d.gttab){gtTab=d.gttab;return render()}if(d.gtstd){gtStd=+d.gtstd;return render()}
@@ -1756,7 +1787,7 @@ document.addEventListener('click',async e=>{
  if(d.gtu!=null){const ids=TN.gt.filter(t=>t.u===+d.gtu).map(t=>t.id),a=GTS(),all=ids.every(i=>a.includes(i));st.gtSel=all?a.filter(i=>!ids.includes(i)):[...new Set(a.concat(ids))];save();return render()}
  if(d.gtq){const cnt=gtCnt();st.gtSel=d.gtq==='top'?[...new Set(GTS().filter(k=>/^[pc]:/.test(k)).concat(TN.gt.filter(t=>t.u>0&&t.u<7).sort((a,b)=>cnt[b.id]-cnt[a.id]).slice(0,6).map(t=>t.id)))]:[];save();return render()}
  if(id==='gtPr'||id==='gtEx')return gtStart(id==='gtPr'?'pr':'ex');
- if(d.tnp)return tnStart('p',d.tnp);if(d.tnt)return tnStart('t',d.tnt);
+ if(d.tnp)return szSheet('tn','p',d.tnp);if(d.tnt)return szSheet('tn','t',d.tnt);if(d.szs!=null&&szAt)return szSheet(szAt[0],szAt[1],szAt[2],+d.szs);if(d.szgo)return szGo(d.szgo);
  if(id==='rvGo'){location.hash='#test';startQuiz('rv');return scrollTo(0,0)}
  if(d.mstd!=null){F.std=[+d.mstd];F.t=0;F.i=0;F.l='';save();render();return scrollTo(0,0)}
  if(d.mi){const[s1,t,i]=d.mi.split('|').map(Number);F.std=[s1];F.t=t;F.i=i;F.l='';save();render();return scrollTo(0,0)}
@@ -1765,7 +1796,9 @@ document.addEventListener('click',async e=>{
  if(d.rvf!=null&&qz){qz.rvf=d.rvf;return render()}
  if(id==='mapGo'&&qz)return mapSheet();if(d.qj!=null&&qz&&!qz.done){unsheet();qz.i=+d.qj;scrollTo(0,0);return render()}
  if(id==='exSub'&&qz&&!qz.done){unsheet();finish();return scrollTo(0,0)}if(id==='exLeave'&&qz&&!qz.done){unsheet();qz=null;return render()}
- if(d.o!=null&&qz){const it=qz.items[qz.i];if(qz.mode!=='ex'&&it.pick!=null)return;it.pick=+d.o;if(qz.gm)gmPick(it);return render()}
+ if(d.o!=null&&qz){const it=qz.items[qz.i];if(qz.mode!=='ex'&&it.pick!=null)return;it.pick=+d.o;if(qz.gm)gmPick(it);render();
+  // v2.31 exam: answers show only at the end, so move on by itself (users: like Nithra; no extra Next tap). Last question stays.
+  if(qz.mode==='ex'&&!qz.gm&&!window.PADIPPU_NOAUTO&&qz.i<qz.items.length-1){const z=qz,i=z.i;setTimeout(()=>{if(qz===z&&!z.done&&z.i===i){z.i++;render();scrollTo(0,0)}},350)}return}
  if(id==='nx'){if(qz.mode!=='ex'&&qz.items[qz.i].pick==null)return;qz.i++;scrollTo(0,0);return render()}if(id==='prev'){qz.i--;return render()}
  if(id==='fin'){finish();return scrollTo(0,0)}if(id==='quit'&&qz&&!qz.done&&(qz.items.some(x=>x.pick!=null)||qz.mk))return exitSheet();if(id==='quit'||id==='again'){qz=null;return render()}
  // schedule

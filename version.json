@@ -1,8 +1,8 @@
 {
- "v": "2.30.5",
- "sw": "padippu-v2.30.5",
+ "v": "2.31.0",
+ "sw": "padippu-v2.31.0",
  "notes": {
-  "ta": "பொது அறிவு: 9 கேள்விகளின் விடைகள் அதிகாரப்பூர்வ விடைக்குறிப்புடன் சரிபார்த்துத் திருத்தப்பட்டன; ரத்தான 3 கேள்விகள் நீக்கப்பட்டன.",
-  "en": "GS: 9 answers corrected against the official keys; 3 cancelled questions removed."
+  "ta": "முந்தைய ஆண்டுத் தாள்களை 25/50/100 கேள்விகளாகப் பிரித்து எழுதலாம்; தலைப்பு வாரியாக 25–100 கேள்வித் தேர்வு; தேர்வில் விடை தொட்டதும் அடுத்த கேள்விக்குத் தானாகச் செல்லும்.",
+  "en": "Past papers can be taken in parts of 25/50/100; timed 25–100 question exams by topic; in an exam, tapping an answer moves to the next question."
  }
 }
