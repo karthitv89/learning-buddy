@@ -1,8 +1,8 @@
 {
- "v": "2.31.0",
- "sw": "padippu-v2.31.0",
+ "v": "2.31.1",
+ "sw": "padippu-v2.31.1",
  "notes": {
-  "ta": "முந்தைய ஆண்டுத் தாள்களை 25/50/100 கேள்விகளாகப் பிரித்து எழுதலாம்; தலைப்பு வாரியாக 25–100 கேள்வித் தேர்வு; தேர்வில் விடை தொட்டதும் அடுத்த கேள்விக்குத் தானாகச் செல்லும்.",
-  "en": "Past papers can be taken in parts of 25/50/100; timed 25–100 question exams by topic; in an exam, tapping an answer moves to the next question."
+  "ta": "தமிழ் TNPSC முந்தைய ஆண்டுக் கேள்விகளுக்கு 175 விளக்கங்கள்: சரியான விடை ஏன் சரி, நீங்கள் தேர்ந்த விடை ஏன் தவறு.",
+  "en": "175 explanations for Tamil TNPSC past questions: why the right answer is right, and why your pick was wrong."
  }
 }
