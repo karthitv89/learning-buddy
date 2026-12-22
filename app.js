@@ -171,9 +171,9 @@ Object.assign(W,{
  tnSrc:['ஒன்றுக்கு மேற்பட்ட விடை ஏற்கப்பட்ட வினாக்கள் சேர்க்கப்படவில்லை. மூலம்: tnpsc.gov.in','Questions with more than one accepted answer are left out. Source: tnpsc.gov.in'],tnFin:['இறுதி விடை','Final key'],tnTen:['தற்காலிக விடை','Tentative key'],
  gsT:['TNPSC பொது அறிவு','TNPSC General Studies'],gsD:['குரூப் 1, 2, 4 · 2016–2025 · ஒவ்வொரு வாரமும் புதியவை','Group 1, 2, 4 · 2016–2025 · new every week'],
  gsP:['TNPSC குரூப் 1, 2, 4 தேர்வுகளின் பொது அறிவு, திறனறிவு வினாக்கள் (விடைகள் TNPSC இறுதி விடைக்குறிப்பிலிருந்து மட்டும்), கூடவே பாடநூல், நடப்பு நிகழ்வுகளிலிருந்து ஒவ்வொரு வாரமும் புதிய பயிற்சி வினாக்கள்.','General Studies and aptitude questions from TNPSC Group 1, 2 and 4 exams (answers only from TNPSC final keys), plus new practice questions every week from textbooks and current affairs.'],
- gsByP:['தேர்வுத்தாள் வாரியாக','By paper'],gsByU:['அலகு வாரியாக','By unit'],
+ gsByP:['தேர்வுத்தாள் வாரியாக','By paper'],gsByU:['அலகு வாரியாக','By unit'],gsByT:['தலைப்பு வாரியாக','By topic'],gsTH:['சிறு தலைப்புகள் (எ.கா. நாடாளுமன்றம், சதவீதம்) – எல்லா ஆண்டு வினாக்களும். பயிற்சி அல்லது நேரத்துடன் தேர்வு.','Small topics (e.g. Parliament, Percentage) across all years – practise or take a timed exam.'],
  gsPx:['Study Buddy எழுதியது','Written by Study Buddy'],gsTb:['📘 பாடநூல் அடிப்படை','📘 From textbooks'],gsWeb:['🔎 அடிக்கடி கேட்கப்படுவது','🔎 Often asked'],gsCaN:['📰 நடப்பு நிகழ்வு','📰 Current affairs'],gsWk:['🆕 இந்த வாரப் புதிய கேள்விகள்','🆕 New this week'],gsCaAll:['📰 நடப்பு நிகழ்வுகள் (அனைத்தும்)','📰 Current affairs (all)'],
- gsPH:['முழுத் தாள் – நேரத்துடன், உண்மையான தேர்வு போல.','A whole paper, timed like the real exam.'],gsUH:['ஒரு அலகின் எல்லா ஆண்டு வினாக்களும் – பயிற்சி முறையில்.','One unit across all years – practice mode.'],
+ gsPH:['முழுத் தாள் – நேரத்துடன், உண்மையான தேர்வு போல.','A whole paper, timed like the real exam.'],gsUH:['ஒரு அலகின் எல்லா ஆண்டு வினாக்களும் – பயிற்சி அல்லது நேரத்துடன் தேர்வு.','One unit across all years – practise or take a timed exam.'],
  gsSrc:['ரத்து செய்யப்பட்ட, படம் தேவைப்படும் வினாக்கள் சேர்க்கப்படவில்லை. நடப்பு நிகழ்வு வினாக்கள் அந்த ஆண்டுக்கானவை.','Cancelled questions and ones that need a picture are left out. Current-affairs questions are as of that year.'],
  gsCa:['{y} நடப்பு நிகழ்வு','{y} current affairs'],gsToEn:['See in English','See in English'],gsToTa:['தமிழில் பார்','தமிழில் பார்'],
  tnBest:['சிறந்தது','Best'],tnMin:['நிமி','min'],tnPB:['🏅 உங்கள் புதிய சிறந்த மதிப்பெண்!','🏅 New personal best!'],
@@ -984,9 +984,9 @@ function szCut(p,o,kind,min){const n=p.length;
  return {p,k:'',nm:''}}
 const szMin=n=>Math.max(1,Math.round(n*.9));   // ~54 s a question, the TNPSC pace
 function szSheet(src,kind,id,size){const D=src==='tn'?TN:GS;if(!D)return;szAt=[src,kind,id];
- const all=src==='tn'?(kind==='p'?D.q.filter(q=>q.p===id):D.q.filter(q=>q.tp.includes(id))):(kind==='p'?D.q.filter(q=>q.p===id):D.q.filter(q=>q.u===id)),n=all.length;
+ const all=src==='tn'?(kind==='p'?D.q.filter(q=>q.p===id):D.q.filter(q=>q.tp.includes(id))):(kind==='p'?D.q.filter(q=>q.p===id):kind==='f'?D.q.filter(q=>q.ft===id):D.q.filter(q=>q.u===id)),n=all.length;
  const go=(a,label,sub,k)=>`<button class="card tnm szb" data-szgo="${a}" style="width:100%;text-align:left;display:flex;align-items:center;gap:8px;margin:0 0 8px"><span class="grow"><b>${label}</b><br><span class="mute sm">${sub}</span>${k?`<br><span class="sm">${attLine(k,1)}</span>`:''}</span>${ic('right',18)}</button>`;
- const base=src==='tn'?(kind==='p'?id:'t:'+id):'gs:'+(kind==='p'?'':'u:')+id,title=src==='tn'?(kind==='p'?tnNm(D.byP[id]):(D.topics.find(t=>t.id===id)||{nm:['','']}).nm[EN()?1:0]):(kind==='p'?gsNm(D.byP[id]):(D.byU[id]||{nm:['','']}).nm[EN()?1:0]);
+ const base=src==='tn'?(kind==='p'?id:'t:'+id):'gs:'+(kind==='p'?'':kind==='f'?'f:':'u:')+id,title=src==='tn'?(kind==='p'?tnNm(D.byP[id]):(D.topics.find(t=>t.id===id)||{nm:['','']}).nm[EN()?1:0]):(kind==='p'?gsNm(D.byP[id]):((kind==='f'?D.byF:D.byU)[id]||{nm:['','']}).nm[EN()?1:0]);
  let h='';
  if(kind==='p'){const min=src==='tn'?D.byP[id].min:gsMin(n),sizes=SZP.filter(x=>x<n),s=size!=null?size:(n>100?50:0);
   h+=`<div class="chips" style="margin-bottom:12px">${[0,...sizes].map(x=>`<button class="chip" data-szs="${x}" aria-pressed="${x===s}">${x?L('szPer',{n:x}):L('szFull')}</button>`).join('')}</div>`;
@@ -996,7 +996,7 @@ function szSheet(src,kind,id,size){const D=src==='tn'?TN:GS;if(!D)return;szAt=[s
   for(const x of SZT.filter(x=>x<n).concat(n<=100?[n]:[]))h+=go('x'+x,L('szExT',{n:x}),`${szMin(x)} ${L('tnMin')} · ${L('szExD')}`,'tn:'+base+':x'+x)}
  sheet(`<div class="scrim" data-close="1"></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="szH"><div class="in" style="max-height:86vh;overflow:auto"><div class="grab"></div><h3 id="szH">${esc(title)}</h3><p class="mute sm" style="margin:4px 0 12px">${L(kind==='p'?'szPH':'szTH',{n})}</p>${h}</div></div>`)}
 function szGo(v){const [src,kind,id]=szAt||[];unsheet();if(!src)return;const o=v==='pr'?{}:v[0]==='x'?{x:+v.slice(1)}:(()=>{const[a,b]=v.split('|').map(Number);return {a,b}})();
- return src==='tn'?tnStart(kind,id,o):gsStart(kind==='p'?'p':'u',id,o)}
+ return src==='tn'?tnStart(kind,id,o):gsStart(kind,id,o)}
 Object.assign(W,{szFull:['முழுத் தாள்','Full paper'],szPer:['{n} கேள்விகளாக','{n} at a time'],szFullT:['முழுத் தாள் எழுது','Take the full paper'],
  szPartT:['பகுதி {k} · கேள்வி {a}–{b}','Part {k} · Q{a}–{b}'],szPartS:['கே. {a}–{b}','Q{a}–{b}'],
  szPrAll:['எல்லாம் பயிற்சி','Practise all'],szPrD:['ஒவ்வொன்றுக்கும் உடனே விடை','answer shown after each'],
@@ -1016,34 +1016,36 @@ function explH(q,it,cls){const x=(XD[xBank(q.id)]||{})[q.id];xNeed(q);
  return `<p class="${cls} xr">💡 ${esc(r)}</p>${wl?`<p class="${cls} xw">✘ <b>${esc(L('xYour'))}:</b> ${esc(wl)}</p>`:''}`}
 const isGS=id=>String(id).startsWith('gs-'),gsEn=()=>st.gsEn!=null?st.gsEn:EN(),gsMin=n=>Math.round(n*.9);
 const gsApply=()=>{if(!GS)return;const e=gsEn();for(const q of GS.q){q.q=e&&q.qe?q.qe:q.qt;q.o=e&&q.oe?q.oe:q.ot}};
-const loadGS=()=>GSP||(GSP=fetch('questions/gs.json').then(r=>r.json()).then(d=>{d.byP={};d.papers.forEach(p=>d.byP[p.id]=p);d.byU={};d.units.forEach(u=>d.byU[u.id]=u);d.q.forEach(q=>{q.qt=q.q;q.ot=q.o});GS=d;gsApply();return d}).catch(()=>{GSP=null}));
+const loadGS=()=>GSP||(GSP=fetch('questions/gs.json').then(r=>r.json()).then(d=>{d.byP={};d.papers.forEach(p=>d.byP[p.id]=p);d.byU={};d.units.forEach(u=>d.byU[u.id]=u);d.byF={};(d.ft||[]).forEach(t=>d.byF[t.id]=t);d.q.forEach(q=>{q.qt=q.q;q.ot=q.o});GS=d;gsApply();return d}).catch(()=>{GSP=null}));
 const gsNm=p=>p.nm[EN()?1:0]+' · '+p.y;
 const gsMeta=q=>{const p=GS.byP[q.p],u=GS.byU[q.u];if(!p)return `${L(q.src==='ca'?'gsCaN':q.src==='tb'?'gsTb':'gsWeb')}${q.cd?' · '+esc(q.cd):''}${u?' · '+esc(u.nm[EN()?1:0]):''}<span class="src b">${L('gsPx')}</span>`;return `${esc(gsNm(p))} · Q${q.n}${u?' · '+esc(u.nm[EN()?1:0]):''}${q.ca?` <span class="src b">${L('gsCa',{y:p.y})}</span>`:''}<span class="src k">${L('tnFin')}</span>`};
 function gsSwap(){st.gsEn=!gsEn();save();gsApply();if(qz)qz.items.forEach(x=>{if(isGS(x.q.id))x.opts=x.q.o.map((t,j)=>({t,c:j===x.q.a}))});render()}
 function vGS(){
  if(!GS){loadGS().then(()=>{if(gsv&&!qz)render()});return `${top()}<div class="view"><p class="mute">${L('loadingQ')}</p></div>`}
- const en=EN()?1:0,byP=gsv!=='u';
+ const en=EN()?1:0,byP=gsv==='p'||!gsv,byT=gsv==='t'&&GS.ft&&GS.ft.length;
  const row=(attr,id,title,sub,k)=>`<div class="card tnr tnw"><button class="tnm" data-${attr}="${id}"><span class="grow"><b>${title}</b><br><span class="mute sm">${sub}</span><br><span class="sm">${attLine(k)}</span></span>${ic('right',18)}</button>${attOf(k).length?`<button class="ghost atb" data-att="${esc(k)}" data-attn="${esc(title)}" aria-label="${esc(L('atHist'))}">📊</button>`:''}</div>`;
- const rows=byP?GS.papers.map(p=>row('gsp',p.id,esc(gsNm(p)),`${tnD(p.d)} · ${L('qCount',{n:p.n})} · ${gsMin(p.n)} ${L('tnMin')}`,'tn:gs:'+p.id))
+ const rows=byT?GS.units.filter(u=>GS.ft.some(t=>t.u===u.id)).map(u=>`<h2 class="gh" style="margin:14px 4px 6px">${esc(u.nm[en])}</h2>`+GS.ft.filter(t=>t.u===u.id).map(t=>row('gsf',t.id,esc(t.nm[en]),L('qCount',{n:t.n}),'tn:gs:f:'+t.id)).join(''))
+  :byP?GS.papers.map(p=>row('gsp',p.id,esc(gsNm(p)),`${tnD(p.d)} · ${L('qCount',{n:p.n})} · ${gsMin(p.n)} ${L('tnMin')}`,'tn:gs:'+p.id))
   :(()=>{const wk=GS.q.reduce((m,q)=>q.wk&&q.wk>m?q.wk:m,''),nw=wk?GS.q.filter(q=>q.wk===wk).length:0,nc=GS.q.filter(q=>q.src==='ca').length;
    return [...(nw?[row('gsw',wk,L('gsWk'),`${L('qCount',{n:nw})} · ${L('gsPx')}`,'tn:gs:w:'+wk)]:[]),...(nc?[row('gsc','ca',L('gsCaAll'),L('qCount',{n:nc}),'tn:gs:ca')]:[]),
     ...GS.units.filter(u=>u.n).map(u=>row('gsu',u.id,esc(u.nm[en]),L('qCount',{n:u.n}),'tn:gs:u:'+u.id))]})();
  return `${top()}<div class="view"><button class="ghost" id="gsBack" style="min-height:40px;padding:0;margin-bottom:4px">${L('back')}</button>
  <h1 style="margin:2px 0 6px">🏛️ ${L('gsT')}</h1><p class="mute" style="margin-bottom:14px">${L('gsP')}</p>
- <div class="seg" role="group" style="margin-bottom:10px"><button data-gsv="p" aria-pressed="${byP}">${L('gsByP')}</button><button data-gsv="u" aria-pressed="${!byP}">${L('gsByU')}</button></div>
- <p class="mute sm" style="margin:0 4px 12px">${byP?L('gsPH'):L('gsUH')}</p>
+ <div class="seg" role="group" style="margin-bottom:10px"><button data-gsv="p" aria-pressed="${byP}">${L('gsByP')}</button>${GS.ft&&GS.ft.length?`<button data-gsv="t" aria-pressed="${!!byT}">${L('gsByT')}</button>`:''}<button data-gsv="u" aria-pressed="${!byP&&!byT}">${L('gsByU')}</button></div>
+ <p class="mute sm" style="margin:0 4px 12px">${byP?L('gsPH'):byT?L('gsTH'):L('gsUH')}</p>
  <div class="stack">${rows.join('')}</div>
  <p class="mute sm sec" style="padding:0 4px">${L('gsSrc')}</p></div>`}
 async function gsStart(kind,id,o){await loadGS();if(!GS)return toast(L('noQ'));let p,mode,name;o=o||{};
  if(kind==='p'){p=GS.q.filter(q=>q.p===id).sort((a,b)=>a.n-b.n);mode='ex';name=gsNm(GS.byP[id])+' · GS'}
  else if(kind==='w'){p=shuffle(GS.q.filter(q=>q.wk===id));mode='pr';name=L('gsWk')}
  else if(kind==='c'){p=shuffle(GS.q.filter(q=>q.src==='ca'));mode='pr';name=L('gsCaAll')}
+ else if(kind==='f'){p=shuffle(GS.q.filter(q=>q.ft===id));mode='pr';name=GS.byF[id]?GS.byF[id].nm[EN()?1:0]:''}
  else{p=shuffle(GS.q.filter(q=>q.u===id));mode='pr';name=GS.byU[id]?GS.byU[id].nm[EN()?1:0]:''}
  if(!p.length)return toast(L('noQ'));
- const sz=kind==='p'||kind==='u'?szCut(p,o,kind,gsMin(p.length)):{p,k:'',nm:''};p=sz.p;if(sz.mode)mode=sz.mode;
+ const sz=kind==='p'||kind==='u'||kind==='f'?szCut(p,o,kind,gsMin(p.length)):{p,k:'',nm:''};p=sz.p;if(sz.mode)mode=sz.mode;
  qz=mkQz(mode,p,F.sp);qz.items.forEach(x=>x.opts=x.q.o.map((t,j)=>({t,c:j===x.q.a})));
  if(mode==='ex')qz.end=Date.now()+(sz.min||gsMin(p.length))*60e3;
- qz.xname=name+sz.nm;qz.tn=(kind==='p'?'gs:'+id:kind==='w'?'gs:w:'+id:kind==='c'?'gs:ca':'gs:u:'+id)+sz.k;render();scrollTo(0,0)}
+ qz.xname=name+sz.nm;qz.tn=(kind==='p'?'gs:'+id:kind==='w'?'gs:w:'+id:kind==='c'?'gs:ca':kind==='f'?'gs:f:'+id:'gs:u:'+id)+sz.k;render();scrollTo(0,0)}
 /* ---------- ஞாயிறு சவால் (Sunday Challenge): the same 50 TNPSC questions for everyone, Sunday 6 am–10 pm India time.
    Only the first try counts; ranking is opt-in and shows only "better than N%" – never names or a list. ---------- */
 const MK=()=>st.mk||(st.mk={opt:null,r:{}});
@@ -1779,7 +1781,7 @@ document.addEventListener('click',async e=>{
  if(d.ts){st.settings.ts=d.ts;save();return render()}if(id==='tsGo'){const o=TSO;st.settings.ts=o[(o.indexOf(tsK())+1)%o.length];save();toast(L('tsT')+': '+L('ts'+tsK().toUpperCase()));return render()}
  if(id==='mkGo')return mkStart(!!d.mkp);if(id==='mkOpt')return mkOptSheet(false);
  if(d.mko!=null){MK().opt=d.mko==='1';save();unsheet();const r=MK().r[mkWk()];if(r&&MK().opt){r.pend=r.pend||(r.beat==null&&r.total==null?1:0);mkSync(mkWk(),1)}if(d.then)return mkStart(false);return render()}
- if(id==='gsGo'){tnv=null;gsv='p';render();return scrollTo(0,0)}if(id==='gsBack'){gsv=null;render();return scrollTo(0,0)}if(id==='gsLang')return gsSwap();if(d.gsv){gsv=d.gsv;render();return scrollTo(0,0)}if(d.gsp)return szSheet('gs','p',d.gsp);if(d.gsu)return szSheet('gs','u',d.gsu);if(d.gsw)return gsStart('w',d.gsw);if(d.gsc)return gsStart('c',d.gsc);
+ if(id==='gsGo'){tnv=null;gsv='p';render();return scrollTo(0,0)}if(id==='gsBack'){gsv=null;render();return scrollTo(0,0)}if(id==='gsLang')return gsSwap();if(d.gsv){gsv=d.gsv;render();return scrollTo(0,0)}if(d.gsp)return szSheet('gs','p',d.gsp);if(d.gsu)return szSheet('gs','u',d.gsu);if(d.gsf)return szSheet('gs','f',d.gsf);if(d.gsw)return gsStart('w',d.gsw);if(d.gsc)return gsStart('c',d.gsc);
  if(id==='gtGo'){tnv='b';render();return scrollTo(0,0)}if(id==='tnGo'){tnv='ex';render();return scrollTo(0,0)}if(id==='tnBack'){tnv=null;render();return scrollTo(0,0)}if(d.tnv){if(d.tnv==='tpb'){tnv='b';gtTab='t'}else tnv=d.tnv;render();return scrollTo(0,0)}
  if(d.att!=null)return attSheet(d.att,d.attn);
  if(d.gttab){gtTab=d.gttab;return render()}if(d.gtstd){gtStd=+d.gtstd;return render()}
