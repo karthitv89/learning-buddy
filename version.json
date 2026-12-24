@@ -1,8 +1,8 @@
 {
- "v": "2.32.0",
- "sw": "padippu-v2.32.0",
+ "v": "2.32.1",
+ "sw": "padippu-v2.32.1",
  "notes": {
-  "ta": "பொது அறிவு: தலைப்பு வாரியாக (எ.கா. நாடாளுமன்றம், சதவீதம்) 77 சிறு தலைப்புகள் – பயிற்சி அல்லது நேரத்துடன் தேர்வு.",
-  "en": "General Studies by topic: 77 small topics (e.g. Parliament, Percentage) – practise or take a timed exam."
+  "ta": "கேள்வி திருத்தங்கள்",
+  "en": "Question fixes"
  }
 }
