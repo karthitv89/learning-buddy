@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.32.1';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.33.0';
 /* ---------- Health logs: anonymous error reports so problems can be found and fixed (no names, no answers, no study data) ---------- */
 const HL={url:'https://gsszlmvuxmdpunyidgpk.supabase.co',key:'sb_publishable_64vuQTrtyEbzrjPMH5PYnw_NFJtLM8Y',q:[],seen:{},cr:[]};
 const DEV=(()=>{try{let d=localStorage.getItem('padippu.dev');if(!/^[a-z0-9]{10,24}$/.test(d||'')){d=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');localStorage.setItem('padippu.dev',d)}return d}catch(e){return 'nostorage00'}})();
@@ -597,7 +597,7 @@ Object.assign(W,{
  hfTips:['குறிப்பு: இணையம் தேவை · ஆப் திறந்தே இருக்கட்டும் · கட்டளைகள்: "மீண்டும்", "அடுத்து", "நிறுத்து"','Tips: needs internet · keep the app open · commands: "repeat", "next", "stop"'],
  hfSpeak:['வாசிக்கிறேன்…','Reading…'],hfHear:['கேட்கிறேன்… {s} வி','Listening… {s}s'],hfThink:['யோசியுங்கள்…','Think…'],hfHeard:['கேட்டது: {t}','Heard: {t}'],
  hfRep:['மீண்டும்','Repeat'],hfSkip:['அடுத்து','Skip'],hfStop:['நிறுத்து','Stop'],hfPause:['இடைநிறுத்து','Pause'],hfResume:['தொடர்','Resume'],
- hfDone:['கை இல்லா பயிற்சி முடிந்தது','Hands-free session finished'],hfMicErr:['மைக் அனுமதி இல்லை – "கேட்க மட்டும்" முறைக்கு மாறுகிறேன்','No microphone permission – switching to "Listen only"']
+ hfDone:['கை இல்லா பயிற்சி முடிந்தது','Hands-free session finished'],hfNet:['இணையம் இல்லை – குரலில் விடை சொல்ல இணையம் தேவை. "கேட்க மட்டும்" முறைக்கு மாறுகிறேன்','No internet – voice answers need it. Switching to "Listen only"'],hfMicErr:['மைக் அனுமதி இல்லை – "கேட்க மட்டும்" முறைக்கு மாறுகிறேன்','No microphone permission – switching to "Listen only"']
 });
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const HF=()=>st.hf||(st.hf={m:SR?'v':'l',s:15,x:true,n:20,r:1});

@@ -24,42 +24,50 @@ const hfAlive=tok=>X.hf&&X.hf.tok===tok&&!X.hf.paused;
 const qSpeech=it=>{const ab=EN()?['A','B','C','D']:LET_TA,out=[it.q.q.replace(/____+/g,EN()?' blank ':' கோடிட்ட இடம் '),1100];
  it.opts.forEach((o,j)=>out.push(ab[j]+'.',250,o.t,j<it.opts.length-1?800:400));return out};
 /* Map what the user said to an option index, or a command. */
-const NUMW=[['ஒன்று','ஒன்னு','ஒண்ணு','முதல்','1','one','first','won'],['இரண்டு','ரெண்டு','இரண்டாவது','2','two','second','to','too'],['மூன்று','மூணு','மூன்றாவது','3','three','third','tree'],['நான்கு','நாலு','நான்காவது','4','four','fourth','for']];
+const NUMW=[['ஒன்று','ஒன்னு','ஒண்ணு','முதல்','முதலாவது','ஒன்னாவது','ஒண்ணாவது','ஒன்றாவது','1','one','first','won'],['இரண்டு','ரெண்டு','இரண்டாவது','ரெண்டாவது','2','two','second','to','too'],['மூன்று','மூணு','மூன்றாவது','மூணாவது','3','three','third','tree'],['நான்கு','நாலு','நான்காவது','நாலாவது','4','four','fourth','for']];
 const LETW=[['அ','a','ay','eh','ஏ','எ'],['ஆ','b','bee','be','பி'],['இ','c','see','sea','si','சி'],['ஈ','d','dee','di','டி']];
-const CMD={rep:['மீண்டும்','மறுபடி','திரும்ப','repeat','again'],next:['அடுத்து','அடுத்தது','next','skip','பாஸ்'],stop:['நிறுத்து','நிறுத்தவும்','stop','போதும்']};
+const CMD={rep:['மீண்டும்','மறுபடி','திரும்ப','repeat','again'],next:['அடுத்து','அடுத்தது','அடுத்த','அடுத்த கேள்வி','next','next question','skip','பாஸ்'],stop:['நிறுத்து','நிறுத்தவும்','stop','போதும்']};
+/* Words people say around a letter or number ("இ தான்", "சரியான விடை இ", "the answer is C", "C option"). */
+const FILL=new Set(['தான்','சரியான','விடை','பதில்','ஆப்ஷன்','எண்','நம்பர்','இது','என்','நான்','நினைக்கிறேன்','option','answer','the','is','it','its','number','i','think','my','correct','right','ok','okay']);
+const NOW=['இல்லை','இல்ல','no','not','sorry','சாரி'];
 function bigr(s){const a=[];for(let i=0;i<s.length-1;i++)a.push(s.slice(i,i+2));return a}
 function dice(a,b){if(!a||!b)return 0;if(a===b)return 1;const A=bigr(a),B=bigr(b);if(!A.length||!B.length)return 0;const m=new Map();A.forEach(x=>m.set(x,(m.get(x)||0)+1));let n=0;B.forEach(x=>{const c=m.get(x);if(c){n++;m.set(x,c-1)}});return 2*n/(A.length+B.length)}
 function hfParse(alts,it){
- for(const raw of alts){const t=norm(raw),w=t.split(' ').filter(Boolean),ws=new Set(w);
-  for(const k in CMD)if(CMD[k].some(c=>t===norm(c)||ws.has(norm(c))))return{cmd:k};
-  const tail=w.slice(-1)[0]||'';
+ // 1. the exact text of an option wins ("மூன்று" when an option is "மூன்று")
+ for(const raw of alts){const t=norm(raw).replace(/ /g,'');const ex=it.opts.findIndex(o=>norm(o.t).replace(/ /g,'')===t);if(ex>=0)return{pick:ex,text:1}}
+ for(const raw of alts){let w=norm(raw).split(' ').filter(Boolean);
+  // self-correction: "ஒன்று இல்லை மூன்று" → what comes after the last "இல்லை"
+  const k=Math.max(...NOW.map(x=>w.lastIndexOf(norm(x))));if(k>=0&&k<w.length-1)w=w.slice(k+1);
+  const t=w.join(' '),ws=new Set(w);
+  for(const c in CMD)if(CMD[c].some(x=>t===norm(x)||ws.has(norm(x))))return{cmd:c};
+  const core=w.filter(x=>!FILL.has(x)),one=core.length===1?core[0]:null,tail=w.slice(-1)[0]||'';
   for(let j=0;j<4;j++){const L=LETW[j].map(norm),N=NUMW[j].map(norm);
+   if(w.length<=5&&one&&(L.includes(one)||N.includes(one)))return{pick:j};
    if(w.length<=3&&(L.includes(t)||L.includes(tail)&&/^(option|ஆப்ஷன்|விடை|answer)/.test(t)))return{pick:j};
    if(w.length<=3&&(N.includes(t)||N.some(x=>ws.has(x))&&/^(option|ஆப்ஷன்|விடை|answer|number|எண்)/.test(t)||N.includes(tail)&&w.length<=2))return{pick:j}}}
- for(const raw of alts){const t=norm(raw).replace(/ /g,'');const ex=it.opts.findIndex(o=>norm(o.t).replace(/ /g,'')===t);if(ex>=0)return{pick:ex}}
  let best=-1,bs=0,second=0;
  for(const raw of alts){const t=norm(raw).replace(/ /g,'');it.opts.forEach((o,j)=>{const ot=norm(o.t).replace(/ /g,'');let sc=dice(t,ot);if(ot.length>=3&&t.includes(ot))sc=Math.max(sc,.95);if(t.length>=3&&ot.includes(t))sc=Math.max(sc,.8);
   if(sc>bs){if(best!==j)second=bs;bs=sc;best=j}else if(j!==best&&sc>second)second=sc})}
- return bs>=.6&&bs-second>=.15?{pick:best}:null}
+ return bs>=.6&&bs-second>=.15?{pick:best,text:1}:null}
 function hfListen(it,tok){return new Promise(res=>{if(!SR)return res({none:true});let r;try{r=new SR()}catch(e){return res({none:true})}
  r.lang=EN()?'en-IN':'ta-IN';r.interimResults=true;r.maxAlternatives=5;r.continuous=true;let done=false,left=HF().s;
  const end=v=>{if(done)return;done=true;clearInterval(cd);try{r.abort()}catch(e){}X.hf&&(X.hf.rec=null);res(v)};
  const cd=setInterval(()=>{if(!hfAlive(tok))return end({cancel:true});left--;X.hf.left=left;hfStatus();if(left<=0)end({none:true})},1000);
- r.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){const R=e.results[i],alts=[...R].map(a=>a.transcript);X.hf.heard=alts[0];hfStatus();const p=hfParse(alts,it);if(p&&(R.isFinal||p.pick!=null&&alts[0].length>0))return end(p)}};
- r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed')end({denied:true});else if(e.error==='no-speech'||e.error==='aborted'){}else end({none:true})};
+ r.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){const R=e.results[i],alts=[...R].map(a=>a.transcript);X.hf.heard=alts[0];hfStatus();const p=hfParse(alts,it);if(p&&(R.isFinal||p.text&&alts[0].length>0))return end(p)}};
+ r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture')end({denied:true});else if(e.error==='network')end({net:true});else if(e.error==='no-speech'||e.error==='aborted'){}else end({none:true})};
  r.onend=()=>{if(!done&&hfAlive(tok)){try{r.start()}catch(e){end({none:true})}}};
  X.hf.rec=r;X.hf.left=left;X.hf.heard='';try{r.start()}catch(e){end({none:true})}})}
 function hfStatus(){const w=$('hfWarn');if(w&&X.hf){const bad=X.hf.ttsErr||(!hasTaVoice()&&!EN());w.hidden=!bad;w.textContent=bad?(EN()?TTS_HELP.en:TTS_HELP.ta)+(X.hf.ttsErr?' ['+X.hf.ttsErr+']':''):''}const el=$('hfSt');if(!el||!X.hf)return;el.textContent=X.hf.phase==='speak'?L('hfSpeak'):X.hf.phase==='listen'?L('hfHear',{s:Math.max(0,X.hf.left|0)}):X.hf.phase==='think'?L('hfThink'):'';const h=$('hfHeard');if(h)h.textContent=X.hf.heard?L('hfHeard',{t:X.hf.heard}):''}
 /* Pause after the answer, so the next question doesn't start at once. */
 const hfGap=()=>new Promise(r=>setTimeout(r,1500));
 async function hfRun(){const tok=X.hf.tok;
- while(hfAlive(tok)&&X.qz&&X.qz.i<X.qz.items.length){const it=X.qz.items[X.qz.i];X.hf.heard='';X.hf.tries=X.hf.tries||0;
+ while(hfAlive(tok)&&X.qz&&X.qz.i<X.qz.items.length){const it=X.qz.items[X.qz.i];if(it.pick!=null){X.qz.i++;continue}X.hf.heard='';X.hf.tries=X.hf.tries||0;
   X.hf.phase='speak';render();await sayP(qSpeech(it),hfLang());if(!hfAlive(tok))return;
   if(X.hf.m==='l'){X.hf.phase='think';hfStatus();await new Promise(r=>setTimeout(r,5000));if(!hfAlive(tok))return;
    X.hf.phase='speak';X.hf.reveal=true;render();await sayP((EN()?'Answer: ':'விடை: ')+ans(it.q)+(HF().x&&it.q.e?'. '+it.q.e:''),hfLang());if(!hfAlive(tok))return;await hfGap();if(!hfAlive(tok))return;
    X.hf.reveal=false;X.qz.i++;continue}
   beep2();X.hf.phase='listen';render();const r=await hfListen(it,tok);if(!hfAlive(tok))return;
-  if(r.denied){toast(L('hfMicErr'));X.hf.m='l';X.qz.mode='hl';continue}
+  if(r.denied||r.net){toast(L(r.net?'hfNet':'hfMicErr'));X.hf.m='l';X.qz.mode='hl';continue}
   if(r.cmd==='stop')return hfEnd();
   if(r.cmd==='rep'){continue}
   if(r.cmd==='next'||(r.none&&X.hf.tries>=1)){it.skip=true;X.hf.tries=0;X.qz.i++;continue}
@@ -70,9 +78,9 @@ async function hfRun(){const tok=X.hf.tok;
  if(hfAlive(tok))hfEnd()}
 function beep2(){try{if(!X.ac)X.ac=new (window.AudioContext||window.webkitAudioContext)();const o=X.ac.createOscillator(),g=X.ac.createGain();o.frequency.value=990;g.gain.setValueAtTime(.0001,X.ac.currentTime);g.gain.exponentialRampToValueAtTime(.3,X.ac.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,X.ac.currentTime+.18);o.connect(g).connect(X.ac.destination);o.start();o.stop(X.ac.currentTime+.2)}catch(e){}}
 async function hfWake(){try{if(navigator.wakeLock&&X.hf&&!X.hf.paused)X.hf.wl=await navigator.wakeLock.request('screen')}catch(e){}}
-function hfBegin(){const o=HF();if(!synth)return toast(L('hfNoTts'));if(o.m==='v'&&!SR)o.m='l';save();unsheet();
+function hfBegin(){const o=HF();if(!synth)return toast(L('hfNoTts'));if(o.m==='v'&&!SR)o.m='l';let off=false;if(o.m==='v'&&navigator.onLine===false){off=true}save();unsheet();
  const go=()=>{const p=shuffle(pool()).slice(0,o.n);if(!p.length)return toast(L('noQ'));
-  X.qz=mkQz(o.m==='v'?'hf':'hl',p,F.sp);X.hf={tok:Math.random(),m:o.m,g:o.m==='v',phase:'speak',tries:0,ttsErr:''};unlock();hfWake();
+  const m=off?'l':o.m;if(off)toast(L('hfNet'));X.qz=mkQz(m==='v'?'hf':'hl',p,F.sp);X.hf={tok:Math.random(),m,g:m==='v',phase:'speak',tries:0,ttsErr:''};unlock();hfWake();
   try{if(synth.paused)synth.resume()}catch(e){}
   if(location.hash!=='#test')location.hash='#test';hfRun();scrollTo(0,0)};
  if(isLoaded(F.std))go();else ensureStds(F.std).then(go)}

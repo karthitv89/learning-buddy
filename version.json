@@ -1,8 +1,8 @@
 {
- "v": "2.32.1",
- "sw": "padippu-v2.32.1",
+ "v": "2.33.0",
+ "sw": "padippu-v2.33.0",
  "notes": {
-  "ta": "கேள்வி திருத்தங்கள்",
-  "en": "Question fixes"
+  "ta": "கை இல்லா பயிற்சி: \"இ தான்\", \"நாலாவது\" போன்ற பேச்சு விடைகள் புரியும்; இணையம் இல்லையெனில் தெரிவிக்கும்",
+  "en": "Hands-free: understands more natural spoken answers; tells you when there is no internet"
  }
 }
