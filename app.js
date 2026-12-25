@@ -858,7 +858,7 @@ const GMN=5,GMMIN=15,GMGOALS=[30,60,120,200];
 const gmToday=()=>GM().d[dk()]||0;
 function gmPool(){const c={};const add=q=>{if(!q.h)for(const t of qSt(q))(c[t]=c[t]||[]).push(q)};if(TN)TN.q.forEach(add);(Q||[]).forEach(add);return c}
 const gmSb=id=>/^u\d/.test(String(id))?'t':'g',gmB=()=>GM().sb==='g'?'g':'t';
-function gmUnitsG(){if(!GS||!GS.gt)return [];const c={};for(const q of GS.q)if(q.st)(c[q.st]=c[q.st]||[]).push(q);
+function gmUnitsG(){if(!GS||!GS.gt)return [];const c={};for(const q of GS.q)if(q.st&&!isSS(q.id))(c[q.st]=c[q.st]||[]).push(q);   // owner: Social Science only on its shelf + GS topics, not in the game
  return GS.units.map(u=>({u:u.id,nm:u.nm,ts:GS.gt.filter(t=>t.u===u.id&&(c[t.id]||[]).length>=GMMIN).map(t=>({...t,qs:c[t.id]}))})).filter(u=>u.ts.length)}
 function gmUnits(sb=gmB()){if(sb==='g')return gmUnitsG();if(!TN||!TN.gt)return [];const c=gmPool(),ord=u=>u===0?99:u;
  return TN.gu.slice().sort((a,b)=>ord(a.u)-ord(b.u)).map(u=>({u:u.u,nm:u.nm,ts:TN.gt.filter(t=>t.u===u.u&&(c[t.id]||[]).length>=GMMIN).map(t=>({...t,qs:c[t.id]}))})).filter(u=>u.ts.length)}
