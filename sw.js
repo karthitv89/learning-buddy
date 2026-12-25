@@ -8,7 +8,7 @@ const ASSETS=['./','index.html','app.js','extra.js','icons/logo-68.png','questio
    Question files = those listed in questions/index.json. Do NOT activate on our own:
    the open app shows an “Update now” button that sends 'skip' (a cold start also activates it). */
 self.addEventListener('install',e=>{const fresh=u=>new Request(u,{cache:'no-cache'});e.waitUntil(caches.open(VERSION).then(async c=>{await c.addAll(ASSETS.map(fresh));
-  try{const ix=await (await fetch(fresh('questions/index.json'))).json();await c.addAll(ix.files.map(f=>fresh('questions/'+f.file)))}catch(err){}}))});
+  try{const ix=await (await fetch(fresh('questions/index.json'))).json();await c.addAll(ix.files.map(f=>fresh('questions/'+f.file)).concat((ix.ss||[]).map(e=>fresh('questions/ss'+e.std+'.json'))))}catch(err){}}))});
 self.addEventListener('message',e=>{if(e.data==='skip')self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VERSION&&k!=='padippu-state').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 /* Cache first (instant + offline). A version's files never change; new files arrive with the next VERSION.
