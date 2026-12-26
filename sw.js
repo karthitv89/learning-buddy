@@ -1,6 +1,6 @@
 /* Service worker: makes the app work fully offline after the first visit.
    On every deploy bump VERSION here AND "sw"/"v" in version.json – installed apps then show “Update available”. */
-const VERSION='padippu-v2.37.1';
+const VERSION='padippu-v2.38.0';
 const ASSETS=['./','index.html','app.js','extra.js','icons/logo-68.png','questions/index.json','questions/tnpsc.json','questions/gs.json','manifest.json','fonts/fonts.css',  'fonts/Catamaran-latin-2.woff2',  'fonts/Catamaran-latin-ext-1.woff2',  'fonts/Catamaran-tamil-0.woff2',  'fonts/Inter-latin-4.woff2',  'fonts/Inter-latin-ext-3.woff2',  'fonts/NotoSansTamil-latin-7.woff2',  'fonts/NotoSansTamil-latin-ext-6.woff2',  'fonts/NotoSansTamil-tamil-5.woff2',
   'icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png','icons/badge-96.png'];
 /* Install: cache the app (app.js, extra.js = lazy screens) + every question file. cache:'no-cache' asks the server whether a file changed (ETag),
@@ -8,7 +8,7 @@ const ASSETS=['./','index.html','app.js','extra.js','icons/logo-68.png','questio
    Question files = those listed in questions/index.json. Do NOT activate on our own:
    the open app shows an “Update now” button that sends 'skip' (a cold start also activates it). */
 self.addEventListener('install',e=>{const fresh=u=>new Request(u,{cache:'no-cache'});e.waitUntil(caches.open(VERSION).then(async c=>{await c.addAll(ASSETS.map(fresh));
-  try{const ix=await (await fetch(fresh('questions/index.json'))).json();await c.addAll(ix.files.map(f=>fresh('questions/'+f.file)).concat((ix.ss||[]).map(e=>fresh('questions/ss'+e.std+'.json'))))}catch(err){}}))});
+  try{const ix=await (await fetch(fresh('questions/index.json'))).json();await c.addAll(ix.files.map(f=>fresh('questions/'+f.file)).concat((ix.ss||[]).map(e=>fresh('questions/ss'+e.std+'.json'))).concat((ix.bk||[]).map(e=>fresh('questions/'+e.id+'.json'))))}catch(err){}}))});
 self.addEventListener('message',e=>{if(e.data==='skip')self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VERSION&&k!=='padippu-state').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 /* Cache first (instant + offline). A version's files never change; new files arrive with the next VERSION.

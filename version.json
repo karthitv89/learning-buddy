@@ -1,8 +1,8 @@
 {
- "v": "2.37.1",
- "sw": "padippu-v2.37.1",
+ "v": "2.38.0",
+ "sw": "padippu-v2.38.0",
  "notes": {
-  "ta": "கேள்வியில் பிழை report செய்யும்போது \"என்ன பிரச்சனை?\" – ஒரு தட்டில் காரணம் சொல்லலாம் (சரியான விடை, சொற்கள் புரியல, எழுத்துப் பிழை…).",
-  "en": "Reporting a question now asks \"What's wrong?\" – tap a reason (right answer, confusing words, spelling…)."
+  "ta": "\"சமூக அறிவியல்\" இப்போது \"பாடநூல்கள்\" – அறிவியல், அரசியல் அறிவியல், வரலாறு, பொருளியல்… புதிய பாடநூல்கள் விரைவில் வரும்.",
+  "en": "\"Social Science\" is now \"School books\" – Science, Political Science, History, Economics… new books are on the way."
  }
 }

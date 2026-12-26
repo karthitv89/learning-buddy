@@ -94,7 +94,7 @@ function vDev(){const r=data.dev;return `<div class="card"><h2>🔎 Find a phone
 
 /* ---------- review (owner decides; the scheduled Claude run applies) ---------- */
 let rv={kind:'report',show:'todo',list:null,open:{}};const QF={};
-const qFile=id=>{let m;if(/^tn-/.test(id))return 'tnpsc';if(/^gs-/.test(id))return 'gs';if(m=/^ss(\d+)-/.exec(id))return 'ss'+m[1];if(m=/^(\d+)-/.exec(id))return m[1]==='0'?'community':m[1];return null};
+const qFile=id=>{let m;if(/^tn-/.test(id))return 'tnpsc';if(/^gs-/.test(id))return 'gs';if(m=/^ss(\d+)-/.exec(id))return 'ss'+m[1];if(m=/^(b[a-z]{2}\d+)-/.exec(id))return m[1];if(m=/^(\d+)-/.exec(id))return m[1]==='0'?'community':m[1];return null};
 async function qGet(id){const f=qFile(id);if(!f)return null;if(!QF[f])QF[f]=fetch('questions/'+f+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{q:[]}).then(j=>{const m={};(j.q||[]).forEach(x=>m[x.id]=x);return m}).catch(()=>({}));return (await QF[f])[id]||null}
 const RK={repA:'Answer is wrong',repQ:'Question wrong / unclear',repO:'Problem in options'};
 const DL={report:['✅ Fix question','❌ Question is right','⏳ Needs check'],dispute:['🔁 Change key','🛡 Keep official key','⏳ Needs check'],flag:['✅ Publish (with fix)','🗑 Drop','⏳ Needs check']};

@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.37.1';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.38.0';
 /* ---------- Health logs: anonymous error reports so problems can be found and fixed (no names, no answers, no study data) ---------- */
 const HL={url:'https://gsszlmvuxmdpunyidgpk.supabase.co',key:'sb_publishable_64vuQTrtyEbzrjPMH5PYnw_NFJtLM8Y',q:[],seen:{},cr:[]};
 const DEV=(()=>{try{let d=localStorage.getItem('padippu.dev');if(!/^[a-z0-9]{10,24}$/.test(d||'')){d=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');localStorage.setItem('padippu.dev',d)}return d}catch(e){return 'nostorage00'}})();
@@ -171,7 +171,7 @@ Object.assign(W,{
  tnSrc:['ஒன்றுக்கு மேற்பட்ட விடை ஏற்கப்பட்ட வினாக்கள் சேர்க்கப்படவில்லை. மூலம்: tnpsc.gov.in','Questions with more than one accepted answer are left out. Source: tnpsc.gov.in'],tnFin:['இறுதி விடை','Final key'],tnTen:['தற்காலிக விடை','Tentative key'],
  gsT:['TNPSC பொது அறிவு','TNPSC General Studies'],gsD:['குரூப் 1, 2, 4 · 2016–2025 · ஒவ்வொரு வாரமும் புதியவை','Group 1, 2, 4 · 2016–2025 · new every week'],
  gsP:['TNPSC குரூப் 1, 2, 4 தேர்வுகளின் பொது அறிவு, திறனறிவு வினாக்கள் (விடைகள் TNPSC இறுதி விடைக்குறிப்பிலிருந்து மட்டும்), கூடவே பாடநூல், நடப்பு நிகழ்வுகளிலிருந்து ஒவ்வொரு வாரமும் புதிய பயிற்சி வினாக்கள்.','General Studies and aptitude questions from TNPSC Group 1, 2 and 4 exams (answers only from TNPSC final keys), plus new practice questions every week from textbooks and current affairs.'],
-ssT:['சமூக அறிவியல்','Social Science'],ssD:['பள்ளிப் பாடநூல் · {s}ஆம் வகுப்பு · {n} கேள்விகள் · தமிழ் + English','School textbook · Std {s} · {n} questions · Tamil + English'],
+ssT:['பாடநூல்கள்','School books'],ssD:['{s} · {n} கேள்விகள் · தமிழ் + English','{s} · {n} questions · Tamil + English'],ssSS:['சமூக அறிவியல்','Social Science'],ssBooks:['{n} பாடநூல்கள்','{n} books'],
  ssP:['பாடநூல் பாடம் வாரியாக. இதே கேள்விகள் "TNPSC பொது அறிவு → தலைப்பு வாரியாக" பகுதியிலும் வரும்.','Lesson by lesson from the textbook. The same questions also appear in "TNPSC General Studies → By topic".'],
  ssStd:['{n}ஆம் வகுப்பு','Std {n}'],ssBB:['பாடநூல் பயிற்சி','Book exercise'],ssSoon:['விரைவில் வரும்.','Coming soon.'],
  ssSrc:['கேள்விகள் தமிழ்நாடு அரசுப் பாடநூலின் வரிகளிலிருந்து; ஒவ்வொன்றும் இரண்டு முறை சரிபார்க்கப்பட்டது.','Questions come from lines of the Tamil Nadu government textbook; each was checked twice.'],
@@ -738,7 +738,7 @@ function vTest(){
   ${tile('gtGo','quiz','',`🎯 ${L('gtT')}`,L('gtD'),1)}
   ${tile('tnGo','book','',`📜 ${L('tnT')}`,L('tnD'),1)}
   ${tile('gsGo','quiz','',`🏛️ ${L('gsT')}`,L('gsD'),1)}
-  ${IX&&IX.ss&&IX.ss.length?tile('ssGo','book','',`📘 ${L('ssT')}`,L('ssD',{s:IX.ss.map(e=>e.std).join(', '),n:IX.ss.reduce((a,e)=>a+e.n,0)}),1):''}
+  ${IX&&IX.ss&&(IX.ss.length||(IX.bk||[]).length)?tile('ssGo','book','',`📘 ${L('ssT')}`,L('ssD',{s:L('ssBooks',{n:IX.ss.length+(IX.bk||[]).length}),n:[...IX.ss,...(IX.bk||[])].reduce((a,e)=>a+e.n,0)}),1):''}
  </div></div>
  <div class="sec"><h2 class="gh">${L('secRev')}</h2><div class="tiles">
   ${tile('rv','cal','',L('rvT')+(dn?' · '+dn:''),dn?L('rvD'):srsNext()?L('rvNext',{d:esc(srsNext())}):L('rvNone'),dn)}
@@ -802,7 +802,7 @@ function gtQs(sel){const out=new Map(),tp=new Set(sel.filter(k=>!GTK.test(k))),p
  if(tp.size)for(const q of Q||[])if(!q.h&&qSt(q).some(t=>tp.has(t)))out.set(q.id,q);   // school questions labelled with the topic
  if(cc.size)for(const q of Q||[])if(cc.has(q.s+'.'+q.t+'.'+q.i))out.set(q.id,q);
  const gp=new Set(sel.filter(k=>k.startsWith('gp:')).map(k=>k.slice(3))),gf=new Set(sel.filter(k=>k.startsWith('gf:')).map(k=>k.slice(3))),ss=new Set(sel.filter(k=>k.startsWith('ss:')).map(k=>k.slice(3)));
- if(GS&&(gp.size||gf.size||ss.size))for(const q of GS.q){const S=isSS(q.id);if(!S&&gp.has(q.p)||gf.has(q.ft)&&GS.byF[q.ft]||S&&ss.has(q.std+':'+q.l))out.set(q.id,q)}
+ if(GS&&(gp.size||gf.size||ss.size))for(const q of GS.q){const S=isSS(q.id);if(!S&&gp.has(q.p)||gf.has(q.ft)&&GS.byF[q.ft]||S&&ss.has(q.bk+':'+q.l))out.set(q.id,q)}
  return [...out.values()]}
 // a short name for a choice: one item by its own name, else "My test · n parts"
 function gtNm(sel){const en=EN()?1:0;const cs=gtStds(sel);if(sel.length>1&&cs.length&&sel.every(k=>k.startsWith('c:')))return cs.sort((a,b)=>a-b).map(n=>L('ssStd',{n})).join(', ');if(sel.length!==1)return L('gtName',{n:sel.length});const k=sel[0];let m;
@@ -810,7 +810,7 @@ function gtNm(sel){const en=EN()?1:0;const cs=gtStds(sel);if(sel.length>1&&cs.le
  if(k.startsWith('p:')&&TN&&(m=TN.papers.find(p=>p.id===k.slice(2))))return tnNm(m);
  if(k.startsWith('gp:')&&GS&&(m=GS.byP[k.slice(3)]))return gsNm(m)+' · GS';
  if(k.startsWith('gf:')&&GS&&(m=GS.byF[k.slice(3)]))return m.nm[en];
- if(k.startsWith('ss:')&&GS&&(m=GS.byL[k.slice(3)]))return L('ssStd',{n:k.split(':')[1]})+' · '+m.nm[en];
+ if(k.startsWith('ss:')&&GS&&(m=GS.byL[k.slice(3)]))return bkNm(k.split(':')[1])+' · '+m.nm[en];
  if(k.startsWith('c:')){const [a,t,i]=k.slice(2).split('.');return stdShort(+a)+' · '+L('iyal')+' '+i}
  return L('gtName',{n:1})}
 const gtStds=sel=>[...new Set(sel.filter(k=>k.startsWith('c:')).map(k=>+k.slice(2).split('.')[0]))];
@@ -824,7 +824,7 @@ function vGT(){const sel=GTS(),cnt=gtCnt(),on=k=>sel.includes(k),en=EN()?1:0;
  else if(gtTab==='g'||gtTab==='s'){if(!GS){loadGS().then(()=>{if(tnv==='b')render()});body=`<p class="mute">${L('loadingQ')}</p>`}
   else if(gtTab==='g')body=`<div class="card gtu"><h2 class="h3" style="margin:0">${L('gtPapers')}</h2><div class="gtl">${exFirst(GS.papers).map(p=>tog('gp:'+p.id,esc(gsNm(p)),L('qCount',{n:p.n}),tnD(p.d))).join('')}</div></div>`+
    GS.units.filter(u=>(GS.ft||[]).some(t=>t.u===u.id&&t.n)).map(u=>`<div class="card gtu"><h2 class="h3" style="margin:0">${esc(u.nm[en])}</h2><div class="gtl">${GS.ft.filter(t=>t.u===u.id&&t.n).map(t=>tog('gf:'+t.id,esc(t.nm[en]),t.n)).join('')}</div></div>`).join('')
-  else body=(GS.ss||[]).map(b=>(b.subj||[]).map(x=>{const ls=b.lessons.filter(l=>l.s===x.id&&l.n);return ls.length?`<div class="card gtu"><h2 class="h3" style="margin:0">${L('ssStd',{n:b.std})} · ${esc(x.nm[en])}</h2><div class="gtl">${ls.map(l=>tog('ss:'+b.std+':'+l.id,`${l.no}. ${esc(l.nm[en])}`,l.n+' Q')).join('')}</div></div>`:''}).join('')).join('')}
+  else body=(GS.ss||[]).map(b=>(b.subj||[]).map(x=>{const ls=b.lessons.filter(l=>l.s===x.id&&l.n);return ls.length?`<div class="card gtu"><h2 class="h3" style="margin:0">${esc(bkNm(bkId(b)))} · ${esc(x.nm[en])}</h2><div class="gtl">${ls.map(l=>tog('ss:'+bkId(b)+':'+l.id,`${l.no}. ${esc(l.nm[en])}`,l.n+' Q')).join('')}</div></div>`:''}).join('')).join('')}
  else if(gtTab==='p'){body=`<div class="card"><div class="gtl" style="margin:0">${exFirst(TN.papers.slice().sort((a,b)=>b.d.localeCompare(a.d))).map(p=>tog('p:'+p.id,esc(tnNm(p)),L('qCount',{n:p.n}),tnD(p.d))).join('')}</div></div>`}
  else{const std=gtStd||(F.std[0])||6;
   if(!META[std]){ensureStds([std]).then(()=>{if(tnv==='b')render()});}
@@ -1020,7 +1020,7 @@ function szCut(p,o,kind,min){const n=p.length;
  return {p,k:'',nm:''}}
 const szMin=n=>Math.max(1,Math.round(n*.9));   // ~54 s a question, the TNPSC pace
 function szSheet(src,kind,id,size){const D=src==='tn'?TN:GS;if(!D)return;szAt=[src,kind,id];
- const all=src==='tn'?(kind==='p'?D.q.filter(q=>q.p===id):D.q.filter(q=>q.tp.includes(id))):(kind==='p'?D.q.filter(q=>q.p===id):kind==='f'?D.q.filter(q=>q.ft===id):kind==='s'?D.q.filter(q=>q.std+':'+q.l===id):D.q.filter(q=>q.u===id)),n=all.length;
+ const all=src==='tn'?(kind==='p'?D.q.filter(q=>q.p===id):D.q.filter(q=>q.tp.includes(id))):(kind==='p'?D.q.filter(q=>q.p===id):kind==='f'?D.q.filter(q=>q.ft===id):kind==='s'?D.q.filter(q=>q.bk+':'+q.l===id):D.q.filter(q=>q.u===id)),n=all.length;
  const go=(a,label,sub,k)=>`<button class="card tnm szb" data-szgo="${a}" style="width:100%;text-align:left;display:flex;align-items:center;gap:8px;margin:0 0 8px"><span class="grow"><b>${label}</b><br><span class="mute sm">${sub}</span>${k?`<br><span class="sm">${attLine(k,1)}</span>`:''}</span>${ic('right',18)}</button>`;
  const base=src==='tn'?(kind==='p'?id:'t:'+id):'gs:'+(kind==='p'?'':kind==='f'?'f:':kind==='s'?'s:':'u:')+id,title=src==='tn'?(kind==='p'?tnNm(D.byP[id]):(D.topics.find(t=>t.id===id)||{nm:['','']}).nm[EN()?1:0]):(kind==='p'?gsNm(D.byP[id]):((kind==='f'?D.byF:kind==='s'?D.byL:D.byU)[id]||{nm:['','']}).nm[EN()?1:0]);
  let h='';
@@ -1043,7 +1043,7 @@ Object.assign(W,{szFull:['முழுத் தாள்','Full paper'],szPer:[
    Built by ops/papers/import_gs.py. Options always keep the paper's A–D order, so switching language never moves an answer. */
 let GS=null,GSP=null,gsv=null;
 /* ---------- answer explanations (questions/x/<bank>.json, loaded only when a quiz needs them) ---------- */
-const XD={},XQ={},xBank=id=>{id=String(id);return /^gs-/.test(id)?'gs':/^ss\d+-/.test(id)?id.split('-')[0]:/^tn-/.test(id)?'tnpsc':id.split('-')[0]==='0'?'community':id.split('-')[0]};
+const XD={},XQ={},xBank=id=>{id=String(id);return /^gs-/.test(id)?'gs':/^(ss|b[a-z]{2})\d+-/.test(id)?id.split('-')[0]:/^tn-/.test(id)?'tnpsc':id.split('-')[0]==='0'?'community':id.split('-')[0]};
 function xNeed(q){const b=xBank(q.id);if(XQ[b]||!(IX&&(IX.x||[]).includes(b)))return;XQ[b]=fetch('questions/x/'+b+'.json').then(r=>r.ok?r.json():{}).catch(()=>({})).then(d=>{XD[b]=d||{};if(document.querySelector('.fb,#rvw'))render()})}
 function explH(q,it,cls){const x=(XD[xBank(q.id)]||{})[q.id];xNeed(q);
  if(!x)return q.e?`<p class="${cls}">💡 ${esc(q.e)}</p>`:'';
@@ -1051,16 +1051,16 @@ function explH(q,it,cls){const x=(XD[xBank(q.id)]||{})[q.id];xNeed(q);
  const j=o&&!o.c?[q.o,q.oe||[],q.ot||[]].map(a=>(a||[]).indexOf(o.t)).find(v=>v>=0):-1,wl=j!=null&&j>=0&&w[j];
  return `<p class="${cls} xr">💡 ${esc(r)}</p>${wl?`<p class="${cls} xw">✘ <b>${esc(L('xYour'))}:</b> ${esc(wl)}</p>`:''}`}
 const exG=()=>{const e=String(st.settings.exam||'');const g=new Set((e.match(/(?:group|குரூப்|grp)\s*[-–]?\s*(?:\d[a-z]?(?:\s*[,/&]\s*|\s+and\s+)?)+/gi)||[]).join(' ').match(/\d/g)||[]);return g.size>=3?new Set():g},exFirst=a=>{const g=exG();if(!g.size)return a;const m=p=>{const x=String(p.id).match(/^g(\d)/);return x&&g.has(x[1])?0:1};return a.map((p,i)=>[p,i]).sort((x,y)=>m(x[0])-m(y[0])||x[1]-y[1]).map(x=>x[0])};
-const isSS=id=>/^ss\d+-/.test(String(id)),isGS=id=>String(id).startsWith('gs-')||isSS(id),gsEn=()=>st.gsEn!=null?st.gsEn:EN(),gsMin=n=>Math.round(n*.9);
+const isSS=id=>/^(ss|b[a-z]{2})\d+-/.test(String(id)),bkId=b=>b.bid||String(b.std),bkNm=id=>{const b=((GS&&GS.ss)||[]).find(x=>bkId(x)===String(id));return b&&b.nm?b.nm[EN()?1:0]+' · '+L('ssStd',{n:b.std}):L('ssSS')+' · '+L('ssStd',{n:b?b.std:id})},isGS=id=>String(id).startsWith('gs-')||isSS(id),gsEn=()=>st.gsEn!=null?st.gsEn:EN(),gsMin=n=>Math.round(n*.9);
 const gsApply=()=>{if(!GS)return;const e=gsEn();for(const q of GS.q){q.q=e&&q.qe?q.qe:q.qt;q.o=e&&q.oe?q.oe:q.ot}};
-const loadGS=()=>GSP||(GSP=Promise.all([fetch('questions/gs.json').then(r=>r.json()),idxP]).then(([d,ix])=>Promise.all(((ix&&ix.ss)||[]).map(e=>fetch('questions/ss'+e.std+'.json').then(r=>r.json()).catch(()=>null))).then(ss=>{
+const loadGS=()=>GSP||(GSP=Promise.all([fetch('questions/gs.json').then(r=>r.json()),idxP]).then(([d,ix])=>Promise.all([...((ix&&ix.ss)||[]),...((ix&&ix.bk)||[])].map(e=>fetch('questions/'+(e.id||'ss'+e.std)+'.json').then(r=>r.json()).catch(()=>null))).then(ss=>{
  d.byP={};d.papers.forEach(p=>d.byP[p.id]=p);d.byU={};d.units.forEach(u=>d.byU[u.id]=u);d.byF={};(d.ft||[]).forEach(t=>d.byF[t.id]=t);
  /* Social Science (Std 6–10 books): own shelf, and the same questions under the matching GS topics */
- d.ss=[];d.byL={};for(const b of ss){if(!b||!Array.isArray(b.q))continue;d.ss.push(b);for(const l of b.lessons||[])d.byL[b.std+':'+l.id]=Object.assign(l,{std:b.std});for(const q of b.q){q.std=b.std;d.q.push(q)}}
+ d.ss=[];d.byL={};for(const b of ss){if(!b||!Array.isArray(b.q))continue;d.ss.push(b);const bid=bkId(b);for(const l of b.lessons||[])d.byL[bid+':'+l.id]=Object.assign(l,{std:b.std,bk:bid});for(const q of b.q){q.std=b.std;q.bk=bid;d.q.push(q)}}
  if(d.ss.length)for(const t of d.ft||[])t.n=d.q.filter(q=>q.ft===t.id).length;
  d.q.forEach(q=>{q.qt=q.q;q.ot=q.o});GS=d;gsApply();return d})).catch(()=>{GSP=null}));
 const gsNm=p=>p.nm[EN()?1:0]+' · '+p.y;
-const gsMeta=q=>{if(q.l){const l=GS.byL[q.std+':'+q.l]||{nm:['',''],no:''},sb=((GS.ss.find(b=>b.std===q.std)||{}).subj||[]).find(x=>x.id===l.s);return `${L('ssStd',{n:q.std})} · ${esc(sb?sb.nm[EN()?1:0]:'')} · ${l.no}. ${esc(l.nm[EN()?1:0])}${q.k==='bb'?`<span class="src k">${L('ssBB')}</span>`:''}`}const p=GS.byP[q.p],u=GS.byU[q.u];if(!p)return `${L(q.src==='ca'?'gsCaN':q.src==='tb'?'gsTb':'gsWeb')}${q.cd?' · '+esc(q.cd):''}${u?' · '+esc(u.nm[EN()?1:0]):''}<span class="src b">${L('gsPx')}</span>`;return `${esc(gsNm(p))} · Q${q.n}${u?' · '+esc(u.nm[EN()?1:0]):''}${q.ca?` <span class="src b">${L('gsCa',{y:p.y})}</span>`:''}<span class="src k">${L('tnFin')}</span>`};
+const gsMeta=q=>{if(q.l){const l=GS.byL[q.bk+':'+q.l]||{nm:['',''],no:''},sb=((GS.ss.find(b=>bkId(b)===q.bk)||{}).subj||[]).find(x=>x.id===l.s);return `${esc(bkNm(q.bk))} · ${esc(sb?sb.nm[EN()?1:0]:'')} · ${l.no}. ${esc(l.nm[EN()?1:0])}${q.k==='bb'?`<span class="src k">${L('ssBB')}</span>`:''}`}const p=GS.byP[q.p],u=GS.byU[q.u];if(!p)return `${L(q.src==='ca'?'gsCaN':q.src==='tb'?'gsTb':'gsWeb')}${q.cd?' · '+esc(q.cd):''}${u?' · '+esc(u.nm[EN()?1:0]):''}<span class="src b">${L('gsPx')}</span>`;return `${esc(gsNm(p))} · Q${q.n}${u?' · '+esc(u.nm[EN()?1:0]):''}${q.ca?` <span class="src b">${L('gsCa',{y:p.y})}</span>`:''}<span class="src k">${L('tnFin')}</span>`};
 function gsSwap(){st.gsEn=!gsEn();save();gsApply();if(qz)qz.items.forEach(x=>{if(isGS(x.q.id))x.opts=x.q.o.map((t,j)=>({t,c:j===x.q.a}))});render()}
 function vGS(){
  if(!GS){loadGS().then(()=>{if(gsv&&!qz)render()});return `${top()}<div class="view"><p class="mute">${L('loadingQ')}</p></div>`}
@@ -1080,11 +1080,11 @@ function vGS(){
  <p class="mute sm sec" style="padding:0 4px">${L('gsSrc')}</p></div>`}
 let ssStd=null,ssSub=null;
 function vSS(){const en=EN()?1:0,B=GS.ss;if(!B.length)return `${top()}<div class="view"><button class="ghost" id="gsBack" style="min-height:40px;padding:0;margin-bottom:4px">${L('back')}</button><h1>📘 ${L('ssT')}</h1><p class="mute">${L('ssSoon')}</p></div>`;
- const b=B.find(x=>x.std===ssStd)||B[B.length-1];ssStd=b.std;const subs=(b.subj||[]).filter(x=>b.lessons.some(l=>l.s===x.id&&l.n));if(!subs.some(x=>x.id===ssSub))ssSub=(subs[0]||{}).id;
- const row=l=>{const k='tn:gs:s:'+b.std+':'+l.id;return `<div class="card tnr tnw"><button class="tnm" data-gss="${b.std}:${esc(l.id)}"><span class="grow"><b>${l.no}. ${esc(l.nm[en])}</b><br><span class="mute sm">${L('qCount',{n:l.n})}</span><br><span class="sm">${attLine(k)}</span></span>${ic('right',18)}</button>${attOf(k).length?`<button class="ghost atb" data-att="${esc(k)}" data-attn="${esc(l.nm[en])}" aria-label="${esc(L('atHist'))}">📊</button>`:''}</div>`};
+ const b=B.find(x=>bkId(x)===ssStd)||B[0];ssStd=bkId(b);const subs=(b.subj||[]).filter(x=>b.lessons.some(l=>l.s===x.id&&l.n));if(!subs.some(x=>x.id===ssSub))ssSub=(subs[0]||{}).id;
+ const row=l=>{const k='tn:gs:s:'+ssStd+':'+l.id;return `<div class="card tnr tnw"><button class="tnm" data-gss="${esc(ssStd)}:${esc(l.id)}"><span class="grow"><b>${l.no}. ${esc(l.nm[en])}</b><br><span class="mute sm">${L('qCount',{n:l.n})}</span><br><span class="sm">${attLine(k)}</span></span>${ic('right',18)}</button>${attOf(k).length?`<button class="ghost atb" data-att="${esc(k)}" data-attn="${esc(l.nm[en])}" aria-label="${esc(L('atHist'))}">📊</button>`:''}</div>`};
  return `${top()}<div class="view"><button class="ghost" id="gsBack" style="min-height:40px;padding:0;margin-bottom:4px">${L('back')}</button>
  <h1 style="margin:2px 0 6px">📘 ${L('ssT')}</h1><p class="mute" style="margin-bottom:12px">${L('ssP')}</p>
- ${B.length>1?`<div class="chips" style="margin-bottom:10px">${B.map(x=>`<button class="chip" data-ssd="${x.std}" aria-pressed="${x.std===b.std}">${L('ssStd',{n:x.std})}</button>`).join('')}</div>`:`<p class="label" style="margin-left:0">${L('ssStd',{n:b.std})}</p>`}
+ ${B.length>1?`<div class="chips" style="margin-bottom:10px;flex-wrap:wrap">${B.map(x=>`<button class="chip" data-ssd="${esc(bkId(x))}" aria-pressed="${bkId(x)===ssStd}">${esc(bkNm(bkId(x)))}</button>`).join('')}</div>`:`<p class="label" style="margin-left:0">${esc(bkNm(ssStd))}</p>`}
  <div class="seg" role="group" style="margin-bottom:12px">${subs.map(x=>`<button data-ssb="${esc(x.id)}" aria-pressed="${x.id===ssSub}">${esc(x.nm[en])}</button>`).join('')}</div>
  <div class="stack">${b.lessons.filter(l=>l.s===ssSub&&l.n).map(row).join('')}</div>
  <p class="mute sm sec" style="padding:0 4px">${L('ssSrc')}</p></div>`}
@@ -1093,7 +1093,7 @@ async function gsStart(kind,id,o){await loadGS();if(!GS)return toast(L('noQ'));l
  else if(kind==='w'){p=shuffle(GS.q.filter(q=>q.wk===id));mode='pr';name=L('gsWk')}
  else if(kind==='c'){p=shuffle(GS.q.filter(q=>q.src==='ca'));mode='pr';name=L('gsCaAll')}
  else if(kind==='f'){p=shuffle(GS.q.filter(q=>q.ft===id));mode='pr';name=GS.byF[id]?GS.byF[id].nm[EN()?1:0]:''}
- else if(kind==='s'){const [sd,l]=id.split(':');p=shuffle(GS.q.filter(q=>q.std===+sd&&q.l===l));mode='pr';const ln=GS.byL[id];name=ln?L('ssStd',{n:sd})+' · '+ln.nm[EN()?1:0]:''}
+ else if(kind==='s'){const [sd,l]=id.split(':');p=shuffle(GS.q.filter(q=>q.bk===sd&&q.l===l));mode='pr';const ln=GS.byL[id];name=ln?bkNm(sd)+' · '+ln.nm[EN()?1:0]:''}
  else{p=shuffle(GS.q.filter(q=>q.u===id));mode='pr';name=GS.byU[id]?GS.byU[id].nm[EN()?1:0]:''}
  if(!p.length)return toast(L('noQ'));
  const sz=kind==='p'||kind==='u'||kind==='f'||kind==='s'?szCut(p,o,kind,gsMin(p.length)):{p,k:'',nm:''};p=sz.p;if(sz.mode)mode=sz.mode;
@@ -1854,7 +1854,7 @@ document.addEventListener('click',async e=>{
  if(d.ts){st.settings.ts=d.ts;save();return render()}if(id==='tsGo'){const o=TSO;st.settings.ts=o[(o.indexOf(tsK())+1)%o.length];save();toast(L('tsT')+': '+L('ts'+tsK().toUpperCase()));return render()}
  if(id==='mkGo')return mkStart(!!d.mkp);if(id==='mkOpt')return mkOptSheet(false);
  if(d.mko!=null){MK().opt=d.mko==='1';save();unsheet();const r=MK().r[mkWk()];if(r&&MK().opt){r.pend=r.pend||(r.beat==null&&r.total==null?1:0);mkSync(mkWk(),1)}if(d.then)return mkStart(false);return render()}
- if(id==='gsGo'){tnv=null;gsv='p';render();return scrollTo(0,0)}if(id==='gsBack'){gsv=null;render();return scrollTo(0,0)}if(id==='gsLang')return gsSwap();if(d.gsv){gsv=d.gsv;render();return scrollTo(0,0)}if(d.gsp)return szSheet('gs','p',d.gsp);if(d.gsu)return szSheet('gs','u',d.gsu);if(d.gsf)return szSheet('gs','f',d.gsf);if(d.gss)return szSheet('gs','s',d.gss);if(d.ssd){ssStd=+d.ssd;ssSub=null;return render()}if(d.ssb){ssSub=d.ssb;return render()}if(id==='ssGo'){tnv=null;gsv='s';render();return scrollTo(0,0)}if(d.gsw)return gsStart('w',d.gsw);if(d.gsc)return gsStart('c',d.gsc);
+ if(id==='gsGo'){tnv=null;gsv='p';render();return scrollTo(0,0)}if(id==='gsBack'){gsv=null;render();return scrollTo(0,0)}if(id==='gsLang')return gsSwap();if(d.gsv){gsv=d.gsv;render();return scrollTo(0,0)}if(d.gsp)return szSheet('gs','p',d.gsp);if(d.gsu)return szSheet('gs','u',d.gsu);if(d.gsf)return szSheet('gs','f',d.gsf);if(d.gss)return szSheet('gs','s',d.gss);if(d.ssd){ssStd=d.ssd;ssSub=null;return render()}if(d.ssb){ssSub=d.ssb;return render()}if(id==='ssGo'){tnv=null;gsv='s';render();return scrollTo(0,0)}if(d.gsw)return gsStart('w',d.gsw);if(d.gsc)return gsStart('c',d.gsc);
  if(d.qk)return quick(+d.qk);if(id==='suAll'){suAll=true;return render()}
  if(id==='more1'&&qz&&qz.again){const a=qz.again,keep=qz.xname;qz=null;if(a.k==='qk')return quick(a.n);if(a.k==='gt')return gtStart('pr');return startQuiz(a.m)}
  if(id==='gtGo'){gtX=false;tnv='b';render();return scrollTo(0,0)}if(id==='tnGo'){tnv='ex';render();return scrollTo(0,0)}if(id==='tnBack'){if(gtX){gtX=false;if(xe&&!xe._new){tnv=null;render();return drawEx()}xe=null}tnv=null;render();return scrollTo(0,0)}if(d.tnv){if(d.tnv==='tpb'){tnv='b';gtTab='t'}else tnv=d.tnv;render();return scrollTo(0,0)}
