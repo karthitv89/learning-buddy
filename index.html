@@ -29,7 +29,7 @@
 --ink:light-dark(#0f1430,#eef0fb);--mute:light-dark(#646b87,#9ca3c1);--line:light-dark(#e6e8f2,#262d47);
 --brand:light-dark(#2f49f0,#7489ff);--brandInk:#fff;--brandSoft:light-dark(#e9ecff,#1d2550);
 --hero1:light-dark(#3a55ff,#2a3fd0);--hero2:light-dark(#1b2bbf,#141f7a);
---acc:light-dark(#f2522e,#ff7a5c);--accSoft:light-dark(#fff0eb,#3a1c15);
+--acc:light-dark(#f2522e,#ff7a5c);--accSoft:light-dark(#fff0eb,#3a1c15);--amb:light-dark(#b45309,#f5b544);--ambSoft:light-dark(#fff6e3,#33270f);
 --ok:light-dark(#0f9d63,#3fd39a);--okSoft:light-dark(#e5f7ef,#12301f);
 --sh:0 1px 2px rgb(15 20 48/.05),0 10px 30px -8px rgb(15 20 48/.12);
 --r:22px;--f:"Inter","Noto Sans Tamil",system-ui,sans-serif;--fd:"Catamaran","Noto Sans Tamil",sans-serif}
@@ -212,11 +212,11 @@ nav a[aria-current]{background:var(--brandSoft);color:var(--brand)}
 .opt .k{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--card2);font-weight:700;font-size:14px}
 .opt.sel{border-color:var(--brand);background:var(--brandSoft)}.opt.sel .k{background:var(--brand);color:#fff}
 .opt.ok{border-color:var(--ok);background:var(--okSoft)}.opt.ok .k{background:var(--ok);color:#fff}
-.opt.bad{border-color:var(--acc);background:var(--accSoft)}.opt.bad .k{background:var(--acc);color:#fff}
+.opt.bad{border-color:var(--amb);background:var(--ambSoft)}.opt.bad .k{background:var(--amb);color:#fff}
 .fb{position:fixed;left:0;right:0;bottom:0;z-index:12;padding:18px 16px calc(18px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;box-shadow:0 -12px 40px -12px rgb(15 20 48/.25)}
 .fb .in{max-width:528px;margin:0 auto}
-.fb.ok{background:var(--okSoft)}.fb.bad{background:var(--accSoft)}
-.fb h3{display:flex;gap:8px;align-items:center}.fb.ok h3{color:var(--ok)}.fb.bad h3{color:var(--acc)}
+.fb.ok{background:var(--okSoft)}.fb.bad{background:var(--ambSoft)}.fb.bad h3{color:var(--amb)}
+.fb h3{display:flex;gap:8px;align-items:center}.fb.ok h3{color:var(--ok)}.fb.bad h3{color:var(--amb)}
 .fb p{margin:6px 0 14px}
 .qnav{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;margin-top:8px}
 /* schedule timeline */

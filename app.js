@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.36.0';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.37.0';
 /* ---------- Health logs: anonymous error reports so problems can be found and fixed (no names, no answers, no study data) ---------- */
 const HL={url:'https://gsszlmvuxmdpunyidgpk.supabase.co',key:'sb_publishable_64vuQTrtyEbzrjPMH5PYnw_NFJtLM8Y',q:[],seen:{},cr:[]};
 const DEV=(()=>{try{let d=localStorage.getItem('padippu.dev');if(!/^[a-z0-9]{10,24}$/.test(d||'')){d=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');localStorage.setItem('padippu.dev',d)}return d}catch(e){return 'nostorage00'}})();
@@ -38,7 +38,7 @@ if(st.qv!==QV){st.wrong={};st.qv=QV}   // question ids changed with the new 1000
 if(!st.filt)st.filt={};
 st.exams=st.exams||[];st.ups=st.ups||{};
 {const S=st.settings;if(S.wN==null){const old=S.wS==='07:00'&&S.wE==='21:00'&&(+S.wEvery||45)===45;S.wN=old?8:Math.max(1,Math.min(20,oldSlots(S).length))}if(S.wOn==null)S.wOn=true}   // v2.15: glasses a day instead of 'every N minutes' (old default rang 19 times)
-st.settings.mot=Object.assign({tone:'strict',rate:true,badge:true,pen:true,share:false,buddy:''},st.settings.mot||{});
+st.settings.mot=Object.assign({tone:'kind',rate:true,badge:true,pen:true,share:false,buddy:''},st.settings.mot||{});
 const MOT=()=>st.settings.mot;
 if(st.idv!==3){const mig=o=>{const r={};for(const k in o||{})r[/^\d+$/.test(k)?'6-'+k:k]=o[k];return r};st.wrong=mig(st.wrong);st.reps=mig(st.reps);st.idv=3}   // ids are now "<standard>-<n>"
 const EN=()=>st.settings.lang==='en';
@@ -348,7 +348,7 @@ const KOLAM=(()=>{let d='';for(let x=0;x<4;x++)for(let y=0;y<4;y++)d+=`<circle c
 /* ---------- Tracking ---------- */
 const studied=k=>{const d=st.days[k];return d&&(d.min>=10||d.tests>0)};
 function pastDays(n){const out=[];const d=new Date();for(let i=1;i<=n;i++){const x=new Date(d);x.setDate(d.getDate()-i);const k=dk(x);if(k<st.first)break;out.push(k)}return out}
-function streak(){let s=studied(dk())?1:0;for(const k of pastDays(365)){if(studied(k))s++;else break}return s}
+function streak(){let s=studied(dk())?1:0,last=-99;const ks=pastDays(365);for(let i=0;i<ks.length;i++){if(studied(ks[i]))s++;else if(s>0&&i-last>=7&&i+1<ks.length&&studied(ks[i+1]))last=i;else break}return s}   // one missed day in 7 is forgiven (streak freeze)
 function missRun(){let m=0;for(const k of pastDays(60)){if(studied(k))break;m++}return m}
 function missTotal(n){return pastDays(n).filter(k=>!studied(k)).length}
 function oldSlots(s){const a=toMm(s.wS||'07:00'),c=toMm(s.wE||'21:00'),o=[];for(let m=a;m<=c;m+=Math.max(15,+s.wEvery||45))o.push(m);return o}
@@ -613,7 +613,7 @@ function examCard(){const n=daysLeft(),row=t=>`<div class="card" style="padding:
  if(n==null)return row(L('exSet'));const nm=esc(st.settings.exam||'');
  if(n<0)return row(`🎯 ${nm?nm+' · ':''}${L('exPast')}`);
  const wk=st.hist.filter(h=>h.d>dk(new Date(Date.now()-7*864e5))).reduce((a,h)=>a+(h.n||0),0);
- return `<div class="card" id="exCard">${nm?`<p class="label" style="margin:0 0 2px">🎯 ${nm}</p>`:''}<h2 class="h3">${n===0?L('exToday'):n===1?L('exTom'):L('exLeft',{n})}</h2>${n?`<p class="mute sm">${n>90?L('exFar'):n>30?L('exMid'):L('exNear')}</p>`:''}<p class="sm" style="margin-top:6px"><b>${L('exWk',{n:wk})}</b></p></div>`}
+ return `<div class="card" id="exCard">${nm?`<p class="label" style="margin:0 0 2px">🎯 ${nm}</p>`:''}<h2 class="h3">${n===0?L('exToday'):n===1?L('exTom'):L('exLeft',{n})}</h2>${n?`<p class="mute sm">${n>90?L('exFar'):n>30?L('exMid'):L('exNear')}</p>`:''}${(()=>{const b=70,pc=Math.min(100,Math.round(wk/b*100));return `<div class="tgt" style="margin-top:8px"><div class="row" style="justify-content:space-between"><b class="sm">${L('wkT',{a:wk,b})}</b><b class="sm">${pc}%</b></div><div class="bar"><i style="width:${pc}%"></i></div></div>`})()}</div>`}
 function vToday(){
  const t=day(),g=+st.settings.goal||60,ws=waterSlots(),p=Math.min(1,t.min/g),C=2*Math.PI*30;
  const date=new Date().toLocaleDateString(L('dateFmt'),{weekday:'long',day:'numeric',month:'long'});
@@ -635,6 +635,12 @@ function vToday(){
  ${ws.length?`<div class="sec"><div class="card wrow"><span class="wi">${ic('drop',20)}</span><span class="grow"><b>${L('waterT2')}</b> <span class="mute sm">${L('ofGl',{a:t.water,b:ws.length})}</span></span><button id="w1" aria-label="${esc(L('drank'))}">${ic('plus',18)} 1</button></div></div>`:''}
  </div>`;
 }
+const qkPool=async()=>{const g=exG();if(!g.size){await ensureStds(F.std);return {p:pool(),src:L('qkTa')}}
+ await Promise.all([loadTN(),loadGS()]);const m=x=>{const r=String(x.id).match(/^g(\d)/);return r&&g.has(r[1])},sel=TN.papers.filter(m).map(x=>'p:'+x.id).concat(GS.papers.filter(m).map(x=>'gp:'+x.id));
+ return {p:gtQs(sel),src:L('qkFrom',{x:[...g].map(n=>'Group '+n).join(', ')})}};
+async function quick(n){const {p:all}=await qkPool();const p=shuffle(all).slice(0,n);if(!p.length)return toast(L('noQ'));if(p.some(q=>isGS(q.id)))gsApply();
+ qz=mkQz('pr',p,F.sp);qz.items.forEach(x=>{if(x.q.p||isGS(x.q.id))x.opts=x.q.o.map((t,j)=>({t,c:j===x.q.a}))});qz.xname=L('qkNm');qz.again={k:'qk',n};if(location.hash!=='#test')location.hash='#test';else render();scrollTo(0,0)}
+const qkSrc=()=>{const g=exG();return g.size?L('qkFrom',{x:[...g].map(n=>'Group '+n).join(', ')}):L('qkTa')};
 /* The one thing to do now: mentor homework, else revision due, else the 2-minute start. */
 function taskCard(){const me=meId(),hw=cloudOn()&&me&&asStudent().length?MT().msgs.filter(x=>x.from_mentor&&x.student_id===me&&x.kind==='task'&&!(st.tasks||{})[x.id]):[],dn=dueIds().length;
  const from=x=>{const l=MT().links.find(l=>l.student_id===x.student_id&&l.mentor_id===x.mentor_id);return l?linkName(l):''};
@@ -646,13 +652,14 @@ function taskCard(){const me=meId(),hw=cloudOn()&&me&&asStudent().length?MT().ms
   for(const y of hw.slice(1,3))more.push(`<button class="trow" data-task="${y.id}"><span>📝 ${esc((y.body||{}).title||L('mTask'))}</span>${ic('right',16)}</button>`);
   if(dn)more.push(`<button class="trow" id="rvGo"><span>${ic('cal',16)} ${L('tdRvP',{n:dn})}</span>${ic('right',16)}</button>`)}
  else if(dn){head=`${ic('cal',14)} ${L('tdRv')}`;main=`<h2 class="h3">${L('tdRvP',{n:dn})}</h2><p class="mute sm">${L('rvWhy')}</p><button class="pri bigb" id="rvGo">${ic('play',20)} ${L('tdStart')}</button>`}
- else{head=`⏱ ${L('tdTask')}`;main=`<h2 class="h3">${L('sit')}</h2><p class="mute sm">${L('sitSub')}</p><button class="pri bigb" id="sit">${ic('play',20)} ${L('tdStart')}</button>`}
- if(main.indexOf('id="sit"')<0)more.push(`<button class="trow" id="sit"><span>⏱ ${L('sit')}</span>${ic('right',16)}</button>`);
+ else{head=`⏱ ${L('tdTask')}`;main=`<h2 class="h3">${L('qkT',{n:10,m:5})}</h2><p class="mute sm">${esc(qkSrc())}</p><button class="pri bigb" data-qk="10">${ic('play',20)} ${L('tdStart')}</button>`}
+ if(!hw.length&&!dn)more.push(`<button class="trow" data-qk="5"><span>${L('qkLow')}</span>${ic('right',16)}</button>`);
+ more.push(`<button class="trow" id="sit"><span>⏱ ${L('sit')}</span>${ic('right',16)}</button>`);
  const tgt=tg?(()=>{const t=day(),q=st.hist.filter(h=>h.d===dk()).reduce((a,h)=>a+h.n,0),b=tg.body||{},pc=Math.min(100,Math.round(((b.q?q/b.q:1)+(b.m?t.min/b.m:1))*50));
   return `<div class="tgt"><div class="row" style="justify-content:space-between"><span class="sm"><b>🎯 ${L('mTgt')}</b> ${L('mTgtL',{q:b.q||0,m:b.m||0})}</span><b class="sm">${pc}%</b></div><div class="bar"><i style="width:${pc}%"></i></div><span class="mbt">${L('mTgtNow',{q,m:t.min})}</span></div>`})():'';
  return `<div class="card task"><p class="tk">${head}</p>${main}${tgt}${more.length?`<div class="tmore">${more.join('')}</div>`:''}</div>`}
 /* Today's plan: weekly summary, daily exams, next item, missed items – one group. */
-function planSec(){const t=day(),now=hm(),next=sortedSched().find(s=>s.t>=now&&!t.done.includes(s.id)),m=missed(),has=m.w||m.tasks.length||m.x.length;
+function planSec(){const t=day(),now=hm(),next=sortedSched().find(s=>s.t>=now&&!t.done.includes(s.id)),m=missed(),fresh=!st.obAt||st.obAt.slice(0,10)>addDays(dk(),-3),has=!fresh&&(m.w||m.tasks.length||m.x.length);   // new users: no 'missed' list in the first 3 days
  const rows=[];
  if(next)rows.push(`<div class="prow"><span class="tbox">${next.t}</span><span class="grow"><b>${esc(lbl(next))}</b><br><span class="mute sm">${L('next')}</span></span></div>`);
  else rows.push(`<div class="prow"><span class="tbox">✓</span><span class="grow mute">${L('dayDone')}</span></div>`);
@@ -668,7 +675,8 @@ function setupCard(){const it=[],perm='Notification' in window?Notification.perm
  it.push(row('phone',L('instT'),deferred?'':(isIOS?L('instIos'):L('instAnd')),deferred?`<button class="sm" id="inst" aria-label="${esc(L('instBtn'))}">${ic('dl',16)}</button>`:'',standalone()));
  const done=it.filter(x=>x.done).length;if(done===it.length)return '';
  return `<div class="sec"><div class="card setup"><div class="row" style="justify-content:space-between"><h2 class="gh" style="margin:0">${L('tdSetup',{a:done,b:it.length})}</h2><span class="sbar"><i style="width:${Math.round(done/it.length*100)}%"></i></span></div>
- <div class="stack" style="gap:2px;margin-top:8px">${it.filter(x=>!x.done).map(x=>x.h).join('')}</div></div></div>`}
+ <div class="stack" style="gap:2px;margin-top:8px">${it.filter(x=>!x.done).slice(0,suAll?99:1).map(x=>x.h).join('')}</div>${!suAll&&it.length-done>1?`<button class="ghost" id="suAll" style="min-height:34px;padding:0;font-size:14px">${L('suMore',{n:it.length-done-1})} ↓</button>`:''}</div></div>`}
+let suAll=false;
 function pledgeSheet(){sheet(`<div class="scrim" data-close="1"></div><div class="panel" role="dialog" aria-modal="true"><div class="in"><div class="grab"></div><h3>${L(st.commitAt?'recommitT':'firstT')}</h3><p class="mute" style="margin:6px 0 12px">${L(st.commitAt?'recommitP':'firstP')}</p>
  <input id="pl" placeholder="${esc(L('pledgePh'))}" value="${esc(st.pledge)}"><button class="pri" id="plOk" style="width:100%;margin-top:10px">${ic('check',18)} ${L('commit')}</button></div></div>`)}
 function commitCard(){return `<div class="card" style="border-color:var(--acc)"><p class="label" style="margin:0 0 6px;color:var(--acc)">${L(st.commitAt?'recommitT':'firstT')}</p><p>${L(st.commitAt?'recommitP':'firstP')}</p>
@@ -719,19 +727,24 @@ function vTest(){
  const tile=(id,icn,cls,title,sub,on)=>`<button class="tile${cls?' '+cls:''}" id="${id}" ${on?'':'disabled'}><span class="mi">${ic(icn)}</span><b>${title}</b><small>${sub}</small></button>`;
  return `${top()}<div class="view">
  <section class="hero tst">${KOLAM}<p class="date">${L('testHero')}</p><h1>${L('testTitle')}</h1><p style="opacity:.85">${L('qCount',{n:totalQ()})}</p></section>
- <div class="sec">${mkCard()}</div>
- <div class="sec"><h2 class="gh">${L('modes')}</h2><div class="tiles">
+ <div class="sec"><div class="card task"><p class="tk">✨ ${L('fyT')}</p>${dn?`<h2 class="h3">${L('tdRvP',{n:dn})}</h2><p class="mute sm">${L('rvWhy')}</p><button class="pri bigb" id="fyRv">${ic('play',20)} ${L('tdStart')}</button>`:`<h2 class="h3">${L('qkT',{n:10,m:5})}</h2><p class="mute sm">${esc(qkSrc())}</p><button class="pri bigb" data-qk="10">${ic('play',20)} ${L('tdStart')}</button>`}<div class="tmore"><button class="trow" data-qk="5"><span>${L('qkLow')}</span>${ic('right',16)}</button></div></div></div>
+ <div class="sec"><h2 class="gh">${L('secFast')}</h2><div class="tiles">
   ${tile('pr','book','',L('practice'),L('prD'),n)}
   ${tile('ex','timer','e',L('exN',{n:Math.min(F.n,n||0),m:exMin(F.n)}),L('exD'),n)}
   ${tile('hfGo','vol','',`🎧 ${L('hfT')}`,L('hfD'),n)}
+ </div></div>
+ <div class="sec"><h2 class="gh">${L('secPick')}</h2><div class="tiles">
   ${tile('gtGo','quiz','',`🎯 ${L('gtT')}`,L('gtD'),1)}
   ${tile('tnGo','book','',`📜 ${L('tnT')}`,L('tnD'),1)}
   ${tile('gsGo','quiz','',`🏛️ ${L('gsT')}`,L('gsD'),1)}
   ${IX&&IX.ss&&IX.ss.length?tile('ssGo','book','',`📘 ${L('ssT')}`,L('ssD',{s:IX.ss.map(e=>e.std).join(', '),n:IX.ss.reduce((a,e)=>a+e.n,0)}),1):''}
+ </div></div>
+ <div class="sec"><h2 class="gh">${L('secRev')}</h2><div class="tiles">
   ${tile('rv','cal','',L('rvT')+(dn?' · '+dn:''),dn?L('rvD'):srsNext()?L('rvNext',{d:esc(srsNext())}):L('rvNone'),dn)}
   ${tile('wr','redo','w',L('wrongOnly')+(wc?' · '+wc:''),wc?L('wrD'):L('noWrong'),wc)}
   ${(()=>{const bn=Object.keys(BM()).length;return tile('bm','star','s',L('bmT')+(bn?' · '+bn:''),bn?L('bmD'):L('bmNone'),bn)})()}
  </div></div>
+ <div class="sec">${mkCard()}</div>
  <div class="sec"><div class="card fsum">
   <div class="row" style="flex-wrap:nowrap">${fOpen?'':shelf(F.std.length?F.std.slice().sort((x,y)=>x-y):[])}<span class="grow"><span class="label" style="margin:0">${L('fltT')}</span><br><b>${esc(sum)}</b> <span class="mute sm">· <b id="qn">${n}</b> ${L('qCount',{n:''}).trim()}</span>${SK().length?`<br><span class="mute sm">${L('skipOn',{n:SK().length})} · <a href="#settings">${L('skipCh')}</a></span>`:''}${(()=>{const k='ex:'+fKey(),k2='pr:'+fKey(),a=attOf(k).length?k:attOf(k2).length?k2:'';return a?`<br><button class="ghost atf" data-att="${esc(a)}" data-attn="${esc(L('atThis')+' · '+sum)}">${attLine(a,1)}</button>`:''})()}</span>
   <button class="ib" id="srchGo" aria-label="${esc(L('srchT'))}" aria-pressed="${!!(sOpen||F.qq)}">${ic('search',20)}</button><button id="fltGo" class="${fOpen?'pri':''}" style="flex:none">${fOpen?L('fltDone'):L('fltCh')}</button></div>
@@ -769,8 +782,8 @@ function bmToggle(id){if(BM()[id]){delete BM()[id];toast(L('bmDel'))}else{BM()[i
 async function startQuiz(mode){const ids=mode==='wr'?Object.keys(st.wrong):mode==='rv'?dueIds():mode==='bm'?Object.keys(BM()):null,tnI=ids&&ids.some(i=>i.startsWith('tn-')),gsI=ids&&ids.some(isGS);
  await Promise.all([ensureStds(ids?[...new Set(ids.filter(i=>!i.startsWith('tn-')&&!isGS(i)).map(stdOfId))]:F.std),tnI?loadTN():null,gsI?loadGS():null]);const src=(Q||[]).concat(tnI&&TN?TN.q:[],gsI&&GS?GS.q:[]);
  const due=mode==='rv'?new Set(ids):null;let p=mode==='wr'?src.filter(q=>st.wrong[q.id]):mode==='bm'?src.filter(q=>BM()[q.id]):due?src.filter(q=>due.has(q.id)):pool();
- p=shuffle(p);if(mode==='ex')p=p.slice(0,F.n);if(mode==='pr')p=p.slice(0,200);if(!p.length)return toast(L('noQ'));
- qz=mkQz(mode,p,F.sp);qz.items.forEach(x=>{if(isGS(x.q.id))x.opts=x.q.o.map((t,j)=>({t,c:j===x.q.a}))});render()}
+ p=shuffle(p);if(mode==='ex')p=p.slice(0,F.n);if(mode==='pr')p=p.slice(0,20);if(!p.length)return toast(L('noQ'));
+ qz=mkQz(mode,p,F.sp);qz.items.forEach(x=>{if(isGS(x.q.id))x.opts=x.q.o.map((t,j)=>({t,c:j===x.q.a}))});if(mode==='pr')qz.again={k:'m',m:'pr'};render()}
 /* ---------- TNPSC previous-year General Tamil (answers only from TNPSC's official keys) ---------- */
 let TN=null,TNP=null,tnv=null;const TB=()=>st.tnb||(st.tnb={});
 const loadTN=()=>TNP||(TNP=fetch('questions/tnpsc.json').then(r=>r.json()).then(d=>{d.byP={};d.papers.forEach(p=>d.byP[p.id]=p);TN=d;return d}).catch(()=>{TNP=null}));
@@ -836,9 +849,9 @@ function vTN(){
  <div class="stack">${rows.join('')}</div>
  <p class="mute sm sec" style="padding:0 4px">${L('tnSrc')}</p></div>`}
 async function gtStart(mode){const sel=GTS();await gtLoad(sel);let p=shuffle(gtQs(sel));if(p.some(q=>isGS(q.id)))gsApply();if(!sel.length||!p.length)return toast(L('gtNone'));
- p=mode==='ex'?p.slice(0,Math.min(F.n||20,p.length)):p.slice(0,200);
+ p=mode==='ex'?p.slice(0,Math.min(F.n||20,p.length)):p.slice(0,20);
  qz=mkQz(mode,p,F.sp);qz.items.forEach(x=>{if(x.q.p||isGS(x.q.id))x.opts=x.q.o.map((t,j)=>({t,c:j===x.q.a}))});   // TNPSC / GS: keep the paper's A–D order
- qz.fk='b:'+sel.slice().sort().join('+');qz.xname=gtNm(sel);render();scrollTo(0,0)}
+ qz.fk='b:'+sel.slice().sort().join('+');qz.xname=gtNm(sel);if(mode==='pr')qz.again={k:'gt'};render();scrollTo(0,0)}
 // ---- கோலம் வரைவோம் / Draw the Kolam (game, v2.17.0) – design: ops/game/DESIGN.md
 Object.assign(W,{
  gmTab:['விளையாடு','Play'],gmSbT:['🪷 தமிழ்','🪷 Tamil'],gmSbG:['🏛️ பொது அறிவு','🏛️ General Studies'],gmSbL:['எந்தக் கோலம்','Which kolams'],gmT:['கோலம் வரைவோம்','Draw the Kolam'],
@@ -899,7 +912,7 @@ function gmDone(){const G=GM(),g=qz.g,id=qz.gm,seq=gmSeq(gmSb(qz.gm)),n0=qz.item
  const lv=G.lv[id]||0,up=lv>lv0,k=dk(),b=G.d[k]||0;G.pts+=g.pts;G.d[k]=b+g.pts;const ks=Object.keys(G.d).sort();if(ks.length>60)ks.slice(0,ks.length-60).forEach(x=>delete G.d[x]);
  let next='',unit=false;if(up&&lv0===0){const i=seq.findIndex(t=>t.id===id),nx=seq[i+1];if(nx&&!(G.lv[nx.id]>=1))next=nx.nm[EN()?1:0];const u=gmUnits(gmSb(id)).find(u=>u.ts.some(t=>t.id===id));unit=!!u&&u.ts.every(t=>(G.lv[t.id]||0)>=1)}
  if(up)G.anim={id,lv};if(LG().on)setTimeout(()=>lgSync(true),400);qz.gx={pts:g.pts,first:g.first,n0,pass,up,lv,next,unit,jump:qz.jump,goal:!!G.goal&&b<G.goal&&b+g.pts>=G.goal};save();gmSnd('fin')}
-function gmCard(){const G=GM();if(!G.goal&&!G.pts)return `<div class="card" style="padding:4px 12px"><button class="trow" id="gmOpen"><span>🪔 <b>${L('gmCard')}</b> · ${L('gmSub')}</span>${ic('right',16)}</button></div>`;
+function gmCard(){const G=GM();if(!G.goal&&!G.pts)return `<div class="card" style="padding:10px 12px"><button class="trow" id="gmOpen" style="align-items:center"><span class="row" style="gap:10px;flex-wrap:nowrap;min-width:0;flex:1"><span style="font-size:26px;flex:none">🪔</span><span style="min-width:0"><b>${L('gmCard')}</b><br><span class="mute sm">${L('gmSub')}</span></span></span>${ic('right',16)}</button></div>`;
  const g=G.goal||60,a=gmToday();return `<div class="card" style="padding:10px 12px"><button class="trow" id="gmOpen" style="align-items:center"><span class="row" style="gap:10px;flex-wrap:nowrap;min-width:0;flex:1">${sudar(a/g,30)}<span style="min-width:0"><b>${L('gmCard')}</b><br><span class="mute sm">${L('gmToday',{a,g})}</span></span></span><span class="chip" style="flex:none">${a>=g?'✨':L('gmCardGo')}</span></button></div>`}
 // ---- வட்டம் league, part A: friend circles + mentor-group boards (v2.18.0) – design: ops/game/DESIGN.md
 Object.assign(W,{
@@ -1136,7 +1149,7 @@ function vQ(){
  <p class="qs${it.q.p?' pl':''}">${esc(it.q.q)}</p>${isGS(it.q.id)&&(it.q.qe||it.q.oe)?`<button class="ghost gsl" id="gsLang">🔤 ${L(gsEn()?'gsToTa':'gsToEn')}</button>`:''}
  ${it.opts.map((o,j)=>{const c=shown?(o.c?'ok':(it.pick===j?'bad':'')):(it.pick===j?'sel':'');return `<button class="opt ${c}" data-o="${j}" ${shown?'disabled':''}><span class="k">${ab[j]}</span><span>${esc(o.t)}</span>${c==='ok'?ic('check',20):c==='bad'?ic('x',20):'<span></span>'}</button>`}).join('')}
  ${ex||!shown?`<div class="qnav${ex?' x3':''}">${qz.i?`<button id="prev" aria-label="${L('prev')}">${ic('left',20)}</button>`:'<span></span>'}${ex?`<button id="mapGo" class="mapb" aria-label="${esc(L('mapBtn'))}">${ic('grid',18)} <b>${qz.items.filter(x=>x.pick!=null).length}</b>/${n}</button>`:''}${last?`<button class="pri" id="fin">${L('fin')}</button>`:`<button class="pri" id="nx" ${ex||it.pick!=null?'':'disabled style="opacity:.5"'}>${L('nx')}</button>`}</div>`:''}
- ${shown?`<div class="fb ${ok?'ok':'bad'}"><div class="in"><h3>${ic(ok?'check':'x',22)} ${ok?L('right').replace('✔ ',''):L('correctIs').replace('✘ ','')+esc(ans(it.q))}</h3>${explH(it.q,it,'fbx')||'<p></p>'}<button class="ghost" data-rep="${it.q.id}" style="min-height:36px;padding:0;margin:-6px 0 8px;font-size:14px">${L('rep')}</button><button class="pri" id="${last?'fin':'nx'}" style="width:100%;${ok?'background:var(--ok)':'background:var(--acc)'};box-shadow:none">${last?L('fin'):L('cont')}</button></div></div><div style="height:${(XD[xBank(it.q.id)]||{})[it.q.id]?290:170}px"></div>`:''}</div>`;
+ ${shown?`<div class="fb ${ok?'ok':'bad'}"><div class="in"><h3>${ic(ok?'check':'x',22)} ${ok?L('right').replace('✔ ',''):L('correctIs').replace('✘ ','')+esc(ans(it.q))}</h3>${explH(it.q,it,'fbx')||'<p></p>'}${ok?'':`<p class="sm" style="margin:0 0 6px">${L('againIn')}</p>`}<button class="ghost" data-rep="${it.q.id}" style="min-height:36px;padding:0;margin:-6px 0 8px;font-size:14px">${L('rep')}</button><button class="pri" id="${last?'fin':'nx'}" style="width:100%;${ok?'background:var(--ok)':'background:var(--amb)'};box-shadow:none">${last?L('fin'):L('cont')}</button></div></div><div style="height:${(XD[xBank(it.q.id)]||{})[it.q.id]?290:170}px"></div>`:''}</div>`;
 }
 const isOk=x=>x.pick!=null&&x.opts[x.pick].c;
 function finish(){qz.done=true;qz.secs=Math.round((Date.now()-(qz.t0||Date.now()))/1e3);const ans2=qz.items.filter(x=>x.pick!=null),s=qz.items.filter(isOk).length;
@@ -1154,6 +1167,8 @@ function vResult(){if(qz.gm&&qz.gx)return vGmRes();const s=qz.score,n=qz.n,p=Mat
  <div class="card" style="text-align:center">${rsRing(s,n,p)}
  ${qz.xname?`<p class="mute">${esc(qz.xname)}</p>`:''}${qz.mk?`${qz.mkPB?`<p class="mkpb">${L('mkPB')}</p>`:''}${mkLines(qz.mk).map(x=>`<p class="mkl">${esc(x)}</p>`).join('')}`:''}${qz.pb?`<p style="font-weight:700;color:var(--ok);margin-top:4px">${L('tnPB')}</p>`:''}${qz.att?(()=>{const A=qz.att,pv=A.pv,dl=pv?Math.round((s/n-pv.s/pv.n)*n):0;return `<p class="atr"><button class="ghost" data-att="${esc(A.k)}" data-attn="${esc(qz.xname||'')}">🔁 ${L('atNo',{n:A.no})}${pv?` · ${pv.s}/${pv.n} → <b>${s}/${n}</b>`:''}</button><br><span>${pv?(dl>0?L('atUp',{d:dl}):dl===0?L('atSame'):L('atDown',{d:-dl})):L('atFirst')}</span></p>`})():''}<button class="pri" id="again" style="width:100%;margin-top:8px">${ic('redo',18)} ${L('again')}</button><div class="two" style="margin-top:8px"><button id="rsRev" style="white-space:nowrap">🔍 ${L('rsRev')}</button><button class="ghost" id="rsDone">${ic('check',18)} ${L('rsDone')}</button></div>${(()=>{const w=weakPick();return w.p.length>=3?`<button id="rsWeak" class="weakb">🎯 ${L('rsWeak',{n:w.p.length})}<small>${esc(w.names)}</small></button>`:''})()}${MOT().share?`<button id="share" style="width:100%;margin-top:8px">${ic('send',18)} ${L('shareBtn')}</button>`:''}</div>
  ${rsStats()}
+ ${qz.again?`<button class="pri" id="more1" style="width:100%">${L('more1')}</button>`:''}
+ <p class="mute sm" style="text-align:center">${L('tmr',{t:(()=>{const x=st.exams.filter(e=>e.on).sort((a,b)=>a.t<b.t?-1:1)[0];return x?esc(x.t+' · '+x.name):L('tmrQ')})()})}</p>
  <div class="card tch${p<70?' strict':''}"><div class="av">${EN()?'T':'ஆ'}</div><div><div class="who">${L('teacher')}</div><div class="bub"><p>${esc((st.settings.name?st.settings.name+', ':'')+L(p>=90?'r90':p>=70?'r70':'rLow'))}</p></div></div></div>
  ${rvList()}</div>`}
 // score ring in three parts: right (green), wrong (orange-red), skipped (grey), with a legend
@@ -1436,7 +1451,7 @@ async function cloudClick(id){
  if(id==='cLater'){st.cloudNo=dk();save();return render()}}
 
 /* After a cloud merge replaced `st`, point the shared objects at the new data. */
-function rebind(){if(!st.filt)st.filt={};Object.assign(F,st.filt);st.filt=F;st.exams=st.exams||[];st.settings.mot=Object.assign({tone:'strict',rate:true,badge:true,pen:true,share:false,buddy:''},st.settings.mot||{});if(!st.sched||!st.sched.length)st.sched=mkSched(st.settings.tpl||'home');saveLocal();render()}
+function rebind(){if(!st.filt)st.filt={};Object.assign(F,st.filt);st.filt=F;st.exams=st.exams||[];st.settings.mot=Object.assign({tone:'kind',rate:true,badge:true,pen:true,share:false,buddy:''},st.settings.mot||{});if(!st.sched||!st.sched.length)st.sched=mkSched(st.settings.tpl||'home');saveLocal();render()}
 /* ---------- Spaced revision: a wrong answer comes back after 1, 3, 7 and 21 days until it is answered right each time ---------- */
 const STEPS=[1,3,7,21];
 const addDays=(k,n)=>{const d=new Date(k+'T12:00');d.setDate(d.getDate()+n);return dk(d)};
@@ -1732,7 +1747,7 @@ function mtJoinHash(){const m=/^#join=([A-Za-z2-9]{8})$/.exec(location.hash||'')
 /* ---- v2.9 Focus ---- */
 Object.assign(W,{
  pDays:['நாள்','days'],pTests:['test','tests'],
- tdTask:['இப்போதைக்கு ஒன்று','One thing now'],tdHw:['வீட்டுப்பாடம்','Homework'],tdRv:['மறுபார்வை','Revision'],tdRvP:['{n} கேள்விகள் மறுபார்வைக்கு காத்திருக்கு','{n} questions are due for revision'],tdStart:['தொடங்கு','Start'],
+ tdTask:['இப்போதைக்கு ஒன்று','One thing now'],qkT:['⚡ {n} கேள்வி · சுமார் {m} நிமிடம்','⚡ {n} questions · about {m} min'],qkFrom:['{x} வினாத்தாள்களிலிருந்து','From {x} papers'],qkTa:['உங்கள் பாடங்களிலிருந்து','From your lessons'],qkLow:['🌙 சோர்வா இருக்கா? 5 கேள்வி மட்டும்','🌙 Low energy? Just 5 questions'],qkNm:['⚡ விரைவுச் சுற்று','⚡ Quick round'],more1:['🔁 இன்னொரு சுற்று','🔁 One more round'],tmr:['நாளைக்கான முதல் படி: {t}','Tomorrow\'s first step: {t}'],tmrQ:['⚡ 10 கேள்வி','⚡ 10 questions'],againIn:['🔁 நாளை மறுபடி வரும் – அப்போ நினைவில் நிற்கும்','🔁 It comes back tomorrow – that is how it sticks'],fyT:['உங்களுக்காக','For you'],secFast:['உடனே தொடங்க','Start fast'],secPick:['தேர்வு செய்து படிக்க','Choose what to study'],secRev:['மறுபார்வை','Review'],wkT:['இந்த வாரம் {a} / {b} கேள்வி','This week {a} / {b} questions'],suMore:['இன்னும் {n} படிகள்','{n} more steps'],tdHw:['வீட்டுப்பாடம்','Homework'],tdRv:['மறுபார்வை','Revision'],tdRvP:['{n} கேள்விகள் மறுபார்வைக்கு காத்திருக்கு','{n} questions are due for revision'],tdStart:['தொடங்கு','Start'],
  tdPlan:['இன்றைய திட்டம்','Today\'s plan'],tdSetup:['அமைப்பை முடியுங்க · {a}/{b}','Finish setup · {a}/{b}'],
  suWrite:['எழுது','Write'],suNotif:['நினைவூட்டல் அனுமதி','Allow reminders'],suNotifP:['App மூடியிருந்தாலும் நினைவூட்ட','So reminders work when the app is closed'],suAllow:['அனுமதி','Allow'],
  mAll:['எல்லாம் பார்','See all'],mNoNew:['புதிய செய்தி இல்லை','No new messages'],
@@ -1823,12 +1838,15 @@ document.addEventListener('click',async e=>{
  if(d.fs!=null){F.s=d.fs;save();return render()}
  if(d.fn!=null){F.n=+d.fn;save();return render()}
  if(d.fsp!=null){F.sp=+d.fsp;save();return render()}
+ if(id==='fyRv'){startQuiz('rv');return scrollTo(0,0)}
  if(id==='pr'||id==='ex'||id==='wr'||id==='rv'||id==='bm'){startQuiz(id);return scrollTo(0,0)}
  if(id==='exAdd'){location.hash='#settings';return setTimeout(()=>{const c=$('sD');if(c){c.scrollIntoView({block:'center'});c.focus()}},80)}
  if(d.ts){st.settings.ts=d.ts;save();return render()}if(id==='tsGo'){const o=TSO;st.settings.ts=o[(o.indexOf(tsK())+1)%o.length];save();toast(L('tsT')+': '+L('ts'+tsK().toUpperCase()));return render()}
  if(id==='mkGo')return mkStart(!!d.mkp);if(id==='mkOpt')return mkOptSheet(false);
  if(d.mko!=null){MK().opt=d.mko==='1';save();unsheet();const r=MK().r[mkWk()];if(r&&MK().opt){r.pend=r.pend||(r.beat==null&&r.total==null?1:0);mkSync(mkWk(),1)}if(d.then)return mkStart(false);return render()}
  if(id==='gsGo'){tnv=null;gsv='p';render();return scrollTo(0,0)}if(id==='gsBack'){gsv=null;render();return scrollTo(0,0)}if(id==='gsLang')return gsSwap();if(d.gsv){gsv=d.gsv;render();return scrollTo(0,0)}if(d.gsp)return szSheet('gs','p',d.gsp);if(d.gsu)return szSheet('gs','u',d.gsu);if(d.gsf)return szSheet('gs','f',d.gsf);if(d.gss)return szSheet('gs','s',d.gss);if(d.ssd){ssStd=+d.ssd;ssSub=null;return render()}if(d.ssb){ssSub=d.ssb;return render()}if(id==='ssGo'){tnv=null;gsv='s';render();return scrollTo(0,0)}if(d.gsw)return gsStart('w',d.gsw);if(d.gsc)return gsStart('c',d.gsc);
+ if(d.qk)return quick(+d.qk);if(id==='suAll'){suAll=true;return render()}
+ if(id==='more1'&&qz&&qz.again){const a=qz.again,keep=qz.xname;qz=null;if(a.k==='qk')return quick(a.n);if(a.k==='gt')return gtStart('pr');return startQuiz(a.m)}
  if(id==='gtGo'){gtX=false;tnv='b';render();return scrollTo(0,0)}if(id==='tnGo'){tnv='ex';render();return scrollTo(0,0)}if(id==='tnBack'){if(gtX){gtX=false;if(xe&&!xe._new){tnv=null;render();return drawEx()}xe=null}tnv=null;render();return scrollTo(0,0)}if(d.tnv){if(d.tnv==='tpb'){tnv='b';gtTab='t'}else tnv=d.tnv;render();return scrollTo(0,0)}
  if(d.att!=null)return attSheet(d.att,d.attn);
  if(d.gttab){gtTab=d.gttab;return render()}if(d.gtstd){gtStd=+d.gtstd;return render()}

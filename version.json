@@ -1,8 +1,8 @@
 {
- "v": "2.36.0",
- "sw": "padippu-v2.36.0",
+ "v": "2.37.0",
+ "sw": "padippu-v2.37.0",
  "notes": {
-  "ta": "\"உங்கள் தேர்வை உருவாக்குங்கள்\" + \"தினசரித் தேர்வு\" ஒன்றாக: தமிழ் பாடங்கள், TNPSC தாள்கள், பொது அறிவு, சமூக அறிவியல் – எதையும் தேர்வு செய்து 📅 தினமும் என அமைக்கலாம். உங்கள் தேர்வின் வினாத்தாள்கள் முதலில்.",
-  "en": "\"Build your test\" and \"Set up an exam\" are now one: pick Tamil lessons, TNPSC papers, GS or Social Science, then tap 📅 Daily. Your exam's papers are shown first."
+  "ta": "எளிதாக: இன்று திரையில் ஒரே தட்டில் 10 கேள்வி (உங்கள் தேர்வின் தாள்கள்), சோர்வான நாளுக்கு 5 கேள்வி. பயிற்சி 20 கேள்விச் சுற்றுகள் + \"இன்னொரு சுற்று\". தவறான விடை இனி மென்மையான நிறத்தில் – நாளை மறுபடி வரும். வாரத்தில் ஒரு நாள் தவறினாலும் தொடர் உடையாது.",
+  "en": "Easier: one tap for 10 questions from your exam's papers on Today, or 5 on a low-energy day. Practice in 20-question rounds with \"one more round\". Wrong answers in a calm colour – they come back tomorrow. Missing one day a week no longer breaks your streak."
  }
 }
