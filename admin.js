@@ -27,7 +27,7 @@ function vLogin(step){return `<div class="card login"><h1>🛟 Support console</
  :`<input id="em" type="email" autocomplete="email" placeholder="you@example.com"><button class="pri" id="send" style="width:100%">Send code</button>`}</div>`}
 
 /* ---------- layout ---------- */
-const TABS=[['over','📊 Overview'],['issues','🐞 Issues'],['help','🙋 User messages'],['queue','📝 Reports & uploads'],['dev','🔎 Device lookup']];
+const TABS=[['over','📊 Overview'],['issues','🐞 Issues'],['help','🙋 User messages'],['rev','⚖️ Review'],['queue','📝 Reports & uploads'],['dev','🔎 Device lookup']];
 function shell(body){return `<header><h1><img src="icons/icon-192.png" alt="">Support console</h1><nav>${TABS.map(([k,l])=>`<button data-tab="${k}" ${tab===k?'aria-current="page"':''}>${l}</button>`).join('')}</nav><span class="grow"></span>
  <span class="mute sm">${esc(ses.email||'')}</span><button id="reload" title="Refresh">↻</button><button id="out">Sign out</button></header><main>${body}</main>`}
 
@@ -91,19 +91,69 @@ function vDev(){const r=data.dev;return `<div class="card"><h2>🔎 Find a phone
  ${r?`<div class="two"><div class="card"><h2>📜 Logs</h2>${(r.logs||[]).map(e=>`<div class="ev"><div class="kv"><span><b>${when(e.at)}</b></span><span class="pill ${esc(e.lvl)}">${esc(e.kind)}</span><span>v${esc(e.app_v)}</span><span>${esc(e.view)}</span><span>×${e.n}</span></div><p class="msg" style="margin-top:4px">${esc(e.msg)}</p></div>`).join('')||'<p class="mute">No logs for this phone</p>'}</div>
  <div class="card"><h2>📅 Days active</h2>${(r.days||[]).map(d=>`<p class="sm"><b>${esc(d.d)}</b> · v${esc(d.app_v)} · ${esc(d.ua)}${d.signed?' · signed in':''}</p>`).join('')||'<p class="mute">Never seen</p>'}</div></div>`:''}`}
 
+
+/* ---------- review (owner decides; the scheduled Claude run applies) ---------- */
+let rv={kind:'report',show:'todo',list:null,open:{}};const QF={};
+const qFile=id=>{let m;if(/^tn-/.test(id))return 'tnpsc';if(/^gs-/.test(id))return 'gs';if(m=/^ss(\d+)-/.exec(id))return 'ss'+m[1];if(m=/^(\d+)-/.exec(id))return m[1]==='0'?'community':m[1];return null};
+async function qGet(id){const f=qFile(id);if(!f)return null;if(!QF[f])QF[f]=fetch('questions/'+f+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{q:[]}).then(j=>{const m={};(j.q||[]).forEach(x=>m[x.id]=x);return m}).catch(()=>({}));return (await QF[f])[id]||null}
+const RK={repA:'Answer is wrong',repQ:'Question wrong / unclear',repO:'Problem in options'};
+const DL={report:['✅ Fix question','❌ Question is right','⏳ Needs check'],dispute:['🔁 Change key','🛡 Keep official key','⏳ Needs check'],flag:['✅ Publish (with fix)','🗑 Drop','⏳ Needs check']};
+const AB='அஆஇஈ';
+function rvCount(k,show){return (rv.list||[]).filter(x=>x.kind===k&&(show==='all'||(show==='todo'?!x.decision:!!x.decision))).length}
+function vRev(){if(!rv.list)return '<p class="empty">Loading…</p>';
+ const items=rv.list.filter(x=>x.kind===rv.kind&&(rv.show==='all'||(rv.show==='todo'?!x.decision:!!x.decision)));
+ const chip=(k,l)=>`<button data-rvk="${k}" ${rv.kind===k?'aria-current="page"':''} style="${rv.kind===k?'border-color:var(--brand)':''}">${l} <span class="pill">${rvCount(k,'todo')}</span></button>`;
+ return `<div class="bar2">${chip('report','📝 User reports')}${chip('dispute','⚖️ Key disputes')}${chip('flag','🧪 New-bank flags')}<span class="grow"></span>
+ <select id="rvShow" style="width:auto"><option value="todo" ${rv.show==='todo'?'selected':''}>To decide</option><option value="done" ${rv.show==='done'?'selected':''}>Decided (waiting to apply)</option><option value="all" ${rv.show==='all'?'selected':''}>All open</option></select></div>
+ <p class="mute sm" style="margin-bottom:10px">Your decision is saved here; the next scheduled Claude run applies it to the question files, releases a new version and replies to the student.</p>
+ ${items.length?items.slice(0,60).map(rvCard).join('')+(items.length>60?`<p class="mute sm">Showing 60 of ${items.length}. Decide these and the next ones appear.</p>`:''):'<p class="empty">Nothing to decide here 🎉</p>'}`}
+function rvCard(x){const i=x.info||{},q=x._q,f=x.fix||{},open=rv.open[x.id];
+ const o=(q&&q.o)||i.o||[],ans=q&&Number.isInteger(q.a)?q.a:Number.isInteger(i.official)?i.official:i.a,other=x.kind==='dispute'?i.other:null;
+ const head=x.kind==='report'?`<span class="pill warn">${esc(RK[x.rkind]||x.rkind||'report')}</span> <span class="mono">${esc(x.qid)}</span> <span class="mute sm">· report #${x.report_id} · v${esc(x.app_v||'')} · ${x.rat?ago(x.rat):''}${x.nick?' · '+esc(x.nick):''}</span>`
+  :x.kind==='dispute'?`<span class="pill user">${esc(i.by||'Codex')} disagrees with the key</span> <span class="mono">${esc(x.qid)}</span> <span class="mute sm">· ${esc(i.bank||'')}</span>`
+  :`<span class="pill">${esc(i.why||'set aside')}</span> <span class="mono">${esc(x.qid)}</span> <span class="mute sm">· Std ${esc(i.std)} ${esc(i.lesson)} · ${i.lang==='ta'?'Tamil':'English'}</span>`;
+ const opts=o.map((t,j)=>`<div class="ropt ${j===ans?'ok':''} ${j===other?'oth':''}"><b>${AB[j]}</b><span>${esc(t)}${q&&q.oe&&q.oe[j]?`<span class="mute sm"> · ${esc(q.oe[j])}</span>`:''}</span>${j===ans?'<span class="tag ok">'+(x.kind==='dispute'?'official key':'current answer')+'</span>':''}${j===other?`<span class="tag oth">${esc(i.by||'Codex')}'s answer</span>`:''}</div>`).join('');
+ const qt=(q&&q.q)||i.q||'(question not found in the app files)';
+ const dl=DL[x.kind],dec=x.decision,pick=f.a??(x.kind==='dispute'?other:ans);
+ return `<div class="card rv" data-rid="${x.id}"><div class="row">${head}${dec?`<span class="grow"></span><span class="pill ${dec==='fix'?'fixed':dec==='reject'?'ignored':'needs-owner'}">decided: ${esc(dl[['fix','reject','check'].indexOf(dec)])}</span>`:''}</div>
+ ${x.rnote?`<p class="sm" style="margin-top:6px">💬 Student wrote: <b>${esc(x.rnote)}</b></p>`:''}
+ ${i.q_en?`<p class="mute sm" style="margin-top:6px">English: ${esc(i.q_en)}</p>`:''}
+ <p class="rq">${esc(qt)}</p>${q&&q.qe?`<p class="mute sm">${esc(q.qe)}</p>`:''}<div class="ropts">${opts}</div>
+ ${i.finding||i.why&&x.kind==='dispute'?`<div class="rinfo"><b>${x.kind==='report'?'Claude checked':'Reason'}:</b> ${esc(i.finding||i.why)}</div>`:''}
+ ${i.quote?`<div class="rinfo"><b>Book line:</b> ${esc(i.quote)}</div>`:''}
+ ${i.sources&&i.sources.length?`<div class="rinfo"><b>Sources:</b> ${i.sources.map(esc).join(' · ')}</div>`:''}
+ ${i.suggest?`<div class="rinfo"><b>Suggested:</b> ${esc(dl[['fix','reject','check'].indexOf(i.suggest)]||i.suggest)}</div>`:''}
+ <div class="row" style="margin-top:12px">${['fix','reject','check'].map((d,k)=>`<button data-rdec="${d}" data-rid="${x.id}" class="${(open||dec)===d?'pri':''}">${dl[k]}</button>`).join('')}</div>
+ ${open?`<div class="rform">${open==='fix'?`<p class="sm" style="margin:8px 0 4px"><b>Correct option</b></p><div class="row">${o.map((t,j)=>`<label class="rchk"><input type="radio" name="ra${x.id}" value="${j}" ${pick===j?'checked':''}> ${AB[j]}</label>`).join('')}</div>
+  <textarea id="rt${x.id}" rows="2" placeholder="Optional: corrected question or option text, or what to change" style="margin-top:8px">${esc(f.text||'')}</textarea>`:''}
+  ${x.kind==='report'?`<p class="sm" style="margin:8px 0 4px"><b>Reply to the student (Tamil, ≤200)</b></p><textarea id="rr${x.id}" rows="2" maxlength="200">${esc(f.reply||i.reply||'')}</textarea>`:''}
+  <textarea id="rn${x.id}" rows="2" placeholder="Note for Claude (optional): source, reason…" style="margin-top:8px">${esc(x.note||'')}</textarea>
+  <div class="row" style="margin-top:8px"><button class="pri" data-rsave="${x.id}">Save decision</button><button data-rcancel="${x.id}">Cancel</button>${dec?`<button data-rundo="${x.id}">Undo decision</button>`:''}</div></div>`:''}</div>`}
+async function rvLoad(){try{const l=await rpc('lb_admin_review',{p_kind:null,p_open:true});await Promise.all(l.map(async x=>{if(x.kind!=='flag')x._q=await qGet(x.qid)}));rv.list=l;data.err=null}catch(e){data.err=e.message}draw()}
+async function rvSave(id,undo){const x=rv.list.find(y=>y.id===id),d=undo?null:rv.open[id];let fix=null;
+ if(!undo){fix={};const r=document.querySelector(`input[name="ra${id}"]:checked`);if(d==='fix'){if(!r)return toast('Pick the correct option');fix.a=+r.value;const t=$('rt'+id)?.value.trim();if(t)fix.text=t}
+  const rp=$('rr'+id);if(rp){fix.reply=rp.value.trim().slice(0,200);if(d!=='check'&&!fix.reply)return toast('Write a short reply to the student')}}
+ try{await rpc('lb_admin_review_decide',{p_id:id,p_decision:d,p_fix:fix,p_note:undo?null:($('rn'+id)?.value||null)});Object.assign(x,{decision:d,fix,note:undo?null:($('rn'+id)?.value||null)});delete rv.open[id];toast(undo?'Decision removed':'Saved – Claude applies it on the next run');draw()}catch(e){toast(e.message)}}
+
 /* ---------- load + draw ---------- */
 async function load(){if(!ses)return;try{
  if(tab==='over'){const[o,i]=await Promise.all([rpc('lb_admin_overview',{p_days:14}),rpc('lb_admin_issues',{p_status:'open',p_days:30})]);data.over=o;data.issues=i}
  else if(tab==='issues'||tab==='help')data.issues=await rpc('lb_admin_issues',{p_status:filt.st,p_days:filt.days});
  else if(tab==='queue')data.queue=await rpc('lb_admin_queue');
+ else if(tab==='rev')return rvLoad();
  data.err=null}catch(e){data.err=e.message}draw()}
 function draw(){if(!ses){root.innerHTML=vLogin(email?'code':'');return}
  if(data.err==='not admin'){root.innerHTML=`<div class="card login"><h1>🚫 Not an admin</h1><p class="mute">${esc(ses.email)} is signed in but is not on the admin list.</p><button id="out" style="margin-top:12px">Sign out</button></div>`;return}
  const body=data.err?`<div class="card"><p style="color:var(--bad)">⚠ ${esc(data.err)}</p></div>`:'';
- root.innerHTML=shell(body+(tab==='over'?vOver():tab==='issues'?vIssues(false):tab==='help'?vIssues(true):tab==='queue'?vQueue():vDev()))}
+ root.innerHTML=shell(body+(tab==='over'?vOver():tab==='issues'?vIssues(false):tab==='help'?vIssues(true):tab==='queue'?vQueue():tab==='rev'?vRev():vDev()))}
 
 document.addEventListener('click',async e=>{const b=e.target.closest('button,[data-fp],[data-dev],[data-x]');if(!b)return;const d=b.dataset;
  if(d.x){$('dr')?.remove();return}
+ if(d.rvk){rv.kind=d.rvk;return draw()}
+ if(d.rdec){const id=+d.rid;rv.open[id]=d.rdec;return draw()}
+ if(d.rcancel){delete rv.open[+d.rcancel];return draw()}
+ if(d.rsave)return rvSave(+d.rsave);
+ if(d.rundo)return rvSave(+d.rundo,true);
  if(d.tab){tab=d.tab;location.hash=tab;draw();return load()}
  if(d.fp)return openIssue(d.fp);
  if(d.dev!=null){e.preventDefault();$('dr')?.remove();tab='dev';data.devQ=d.dev;location.hash='dev';draw();return lookDev(d.dev)}
@@ -116,9 +166,9 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button,[da
  if(b.id==='reload')return load();
  if(b.id==='dvGo')return lookDev(($('dvQ').value||'').trim().toLowerCase())});
 async function lookDev(dv){data.devQ=dv;if(!dv)return;try{data.dev=await rpc('lb_admin_device',{p_dev:dv})}catch(e){toast(e.message)}draw()}
-document.addEventListener('change',e=>{const t=e.target;if(t.id==='fSt'){filt.st=t.value;load()}if(t.id==='fDays'){filt.days=+t.value;load()}if(t.id==='fLvl'){filt.lvl=t.value;draw()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='fSt'){filt.st=t.value;load()}if(t.id==='fDays'){filt.days=+t.value;load()}if(t.id==='fLvl'){filt.lvl=t.value;draw()}if(t.id==='rvShow'){rv.show=t.value;draw()}});
 document.addEventListener('input',e=>{if(e.target.id==='fQ'){filt.q=e.target.value;clearTimeout(window._qt);window._qt=setTimeout(()=>{draw();const q=$('fQ');q.focus();q.setSelectionRange(q.value.length,q.value.length)},250)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('dr')?.remove();if(e.key==='Enter'){if(e.target.id==='em')$('send').click();if(e.target.id==='code')$('verify').click();if(e.target.id==='dvQ')$('dvGo').click()}});
 if(!TABS.some(t=>t[0]===tab))tab='over';
-draw();load();setInterval(()=>{if(ses&&!document.hidden&&!$('dr')&&tab!=='dev')load()},60e3);
+draw();load();setInterval(()=>{if(ses&&!document.hidden&&!$('dr')&&tab!=='dev'&&tab!=='rev')load()},60e3);
 })();
