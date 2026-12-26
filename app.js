@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.35.0';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.36.0';
 /* ---------- Health logs: anonymous error reports so problems can be found and fixed (no names, no answers, no study data) ---------- */
 const HL={url:'https://gsszlmvuxmdpunyidgpk.supabase.co',key:'sb_publishable_64vuQTrtyEbzrjPMH5PYnw_NFJtLM8Y',q:[],seen:{},cr:[]};
 const DEV=(()=>{try{let d=localStorage.getItem('padippu.dev');if(!/^[a-z0-9]{10,24}$/.test(d||'')){d=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');localStorage.setItem('padippu.dev',d)}return d}catch(e){return 'nostorage00'}})();
@@ -249,7 +249,7 @@ Object.assign(W,{
  allStd:['எல்லா வகுப்புகளும்','All standards'],daily:['தினமும்','Daily'],weekdays:['வார நாட்கள்','Weekdays'],
  missedTag:['தவறவிட்டது','missed'],todayTag:['இன்று','today'],notToday:['இன்று இல்லை','not today'],offTag:['நிறுத்தப்பட்டது','paused'],penTag:['தண்டனை +50%','penalty +50%'],
  xT:['தினசரி தேர்வுகள்','Daily exams'],xNone:['இன்னும் தேர்வு அமைக்கல. நேரம், வகுப்பு, கேள்வி எண்ணிக்கை – நீங்களே முடிவு பண்ணுங்க.','No exams yet. You choose the time, standards and number of questions.'],
- exAdd:['தேர்வு அமை','Set up an exam'],exEdit:['தேர்வை மாற்று','Edit exam'],exDefName:['தினசரி தேர்வு','Daily exam'],exName:['பெயர்','Name'],exTime:['நேரம்','Time'],
+ exAdd:['தேர்வு அமை','Set up an exam'],gtTg:['பொது அறிவு','GS'],gtTs:['சமூக அறிவியல்','Social Sci.'],gtRep:['📅 தினமும்','📅 Daily'],gtNext:['அடுத்து: நேரம், நாட்கள் →','Next: time & days →'],gtForX:['தினசரித் தேர்வில் எவை வர வேண்டும்? தொட்டுத் தேர்வு செய்யுங்கள்.','What should the daily exam cover? Tap to pick.'],gtPapers:['வினாத்தாள்கள்','Papers'],gtTopics:['தலைப்புகள்','Topics'],xWhat:['என்ன பயிற்சி','What to practise'],xChange:['மாற்று','Change'],xQs:['{n} கேள்விகளிலிருந்து','from {n} questions'],exEdit:['தேர்வை மாற்று','Edit exam'],exDefName:['தினசரி தேர்வு','Daily exam'],exName:['பெயர்','Name'],exTime:['நேரம்','Time'],
  exDays:['எந்த நாட்கள்','Which days'],exCount:['கேள்விகளின் எண்ணிக்கை','Number of questions'],exRem:['முன்னாடியே நினைவூட்டு','Remind me before'],off:['வேண்டாம்','Off'],
  exSum:['{n} கேள்வி · {m} நிமிடம்','{n} questions · {m} min'],cancel:['ரத்து','Cancel'],pause:['இடைநிறுத்து','Pause this exam'],resume:['மறுபடி தொடங்கு','Resume this exam'],
  needDay:['ஒரு நாளாவது தேர்வு செய்யுங்க','Pick at least one day'],exSaved:['தேர்வு அமைக்கப்பட்டது – நேரத்துக்கு நினைவூட்டுவேன் ✔','Exam saved – I will remind you on time ✔'],
@@ -777,15 +777,28 @@ const loadTN=()=>TNP||(TNP=fetch('questions/tnpsc.json').then(r=>r.json()).then(
 const tnNm=p=>p.nm[EN()?1:0]+' · '+p.y,tnD=d=>d.split('-').reverse().join('-');
 const tnMeta=q=>{const p=TN.byP[q.p],f=p.key==='final';return `${esc(tnNm(p))} · Q${q.n}<span class="src ${f?'k':'b'}">${L(f?'tnFin':'tnTen')}</span>`};
 /* Build your own test: tick lessons (any class, any iyal), syllabus topics and past papers – all mixed – then start once. */
-const GTS=()=>st.gtSel||(st.gtSel=[]);let gtTab='c',gtStd=0;
+let gtX=false;   // true while the builder picks what a daily exam covers (xe.sel)
+const GTS=()=>gtX&&xe?(xe.sel||(xe.sel=[])):st.gtSel||(st.gtSel=[]),setGT=v=>{if(gtX&&xe)xe.sel=v;else st.gtSel=v};let gtTab='c',gtStd=0;
 // a question's topics: main (st) and, when it clearly tests two, a second one (st2) – it counts and appears under both
 const qSt=q=>q.st?(q.st2?[q.st,q.st2]:[q.st]):[];
 const gtCnt=()=>{const c={};if(TN)for(const q of TN.q)for(const t of qSt(q))c[t]=(c[t]||0)+1;return c};
-function gtQs(sel){const out=new Map(),tp=new Set(sel.filter(k=>!/^[pc]:/.test(k))),pp=new Set(sel.filter(k=>k.startsWith('p:')).map(k=>k.slice(2))),cc=new Set(sel.filter(k=>k.startsWith('c:')).map(k=>k.slice(2)));
+const GTK=/^(p|c|gp|gf|ss):/,gtNeedGS=sel=>sel.some(k=>/^(gp|gf|ss):/.test(k)),gtLoad=sel=>Promise.all([loadTN(),ensureStds(gtStds(sel)),gtNeedGS(sel)?loadGS():null]);
+function gtQs(sel){const out=new Map(),tp=new Set(sel.filter(k=>!GTK.test(k))),pp=new Set(sel.filter(k=>k.startsWith('p:')).map(k=>k.slice(2))),cc=new Set(sel.filter(k=>k.startsWith('c:')).map(k=>k.slice(2)));
  if(TN)for(const q of TN.q)if(qSt(q).some(t=>tp.has(t))||pp.has(q.p))out.set(q.id,q);
  if(tp.size)for(const q of Q||[])if(!q.h&&qSt(q).some(t=>tp.has(t)))out.set(q.id,q);   // school questions labelled with the topic
  if(cc.size)for(const q of Q||[])if(cc.has(q.s+'.'+q.t+'.'+q.i))out.set(q.id,q);
+ const gp=new Set(sel.filter(k=>k.startsWith('gp:')).map(k=>k.slice(3))),gf=new Set(sel.filter(k=>k.startsWith('gf:')).map(k=>k.slice(3))),ss=new Set(sel.filter(k=>k.startsWith('ss:')).map(k=>k.slice(3)));
+ if(GS&&(gp.size||gf.size||ss.size))for(const q of GS.q){const S=isSS(q.id);if(!S&&gp.has(q.p)||gf.has(q.ft)&&GS.byF[q.ft]||S&&ss.has(q.std+':'+q.l))out.set(q.id,q)}
  return [...out.values()]}
+// a short name for a choice: one item by its own name, else "My test · n parts"
+function gtNm(sel){const en=EN()?1:0;const cs=gtStds(sel);if(sel.length>1&&cs.length&&sel.every(k=>k.startsWith('c:')))return cs.sort((a,b)=>a-b).map(n=>L('ssStd',{n})).join(', ');if(sel.length!==1)return L('gtName',{n:sel.length});const k=sel[0];let m;
+ if(TN&&(m=TN.gt.find(t=>t.id===k)))return m.nm[en];
+ if(k.startsWith('p:')&&TN&&(m=TN.papers.find(p=>p.id===k.slice(2))))return tnNm(m);
+ if(k.startsWith('gp:')&&GS&&(m=GS.byP[k.slice(3)]))return gsNm(m)+' · GS';
+ if(k.startsWith('gf:')&&GS&&(m=GS.byF[k.slice(3)]))return m.nm[en];
+ if(k.startsWith('ss:')&&GS&&(m=GS.byL[k.slice(3)]))return L('ssStd',{n:k.split(':')[1]})+' · '+m.nm[en];
+ if(k.startsWith('c:')){const [a,t,i]=k.slice(2).split('.');return stdShort(+a)+' · '+L('iyal')+' '+i}
+ return L('gtName',{n:1})}
 const gtStds=sel=>[...new Set(sel.filter(k=>k.startsWith('c:')).map(k=>+k.slice(2).split('.')[0]))];
 function vGT(){const sel=GTS(),cnt=gtCnt(),on=k=>sel.includes(k),en=EN()?1:0;
  const tog=(k,label,n,sub)=>`<button class="gtt" data-gts="${esc(k)}" aria-pressed="${on(k)}"><span class="gtc" aria-hidden="true">${on(k)?'✓':''}</span><span class="grow">${label}${sub?`<br><small class="mute">${sub}</small>`:''}</span><span class="gtn">${n}</span></button>`;
@@ -794,22 +807,26 @@ function vGT(){const sel=GTS(),cnt=gtCnt(),on=k=>sel.includes(k),en=EN()?1:0;
   body=`<p class="mute sm" style="margin:0 4px 10px">${L('gtH')}</p><div class="chips wrap" style="margin-bottom:10px"><button data-gtq="top" aria-pressed="${top.every(on)}">${L('gtTop')}</button></div>`+
   TN.gu.filter(u=>u.u).concat(TN.gu.filter(u=>!u.u)).map(u=>{const ts=TN.gt.filter(t=>t.u===u.u&&cnt[t.id]).sort((a,b)=>cnt[b.id]-cnt[a.id]);if(!ts.length)return '';const all=ts.every(t=>on(t.id));
    return `<div class="card gtu"><div class="row" style="justify-content:space-between;gap:8px"><h2 class="h3" style="margin:0">${u.u?(en?'Unit ':'அலகு ')+u.u+' · ':''}${esc(u.nm[en])}</h2><button class="ghost gta" data-gtu="${u.u}">${all?L('gtClr'):L('gtAll')}</button></div>${u.u?'':`<p class="mute sm" style="margin:2px 0 0">${L('gtOld')}</p>`}<div class="gtl">${ts.map(t=>tog(t.id,esc(t.nm[en]),'🔥 '+cnt[t.id])).join('')}</div></div>`}).join('')}
- else if(gtTab==='p'){body=`<div class="card"><div class="gtl" style="margin:0">${TN.papers.slice().sort((a,b)=>b.d.localeCompare(a.d)).map(p=>tog('p:'+p.id,esc(tnNm(p)),L('qCount',{n:p.n}),tnD(p.d))).join('')}</div></div>`}
+ else if(gtTab==='g'||gtTab==='s'){if(!GS){loadGS().then(()=>{if(tnv==='b')render()});body=`<p class="mute">${L('loadingQ')}</p>`}
+  else if(gtTab==='g')body=`<div class="card gtu"><h2 class="h3" style="margin:0">${L('gtPapers')}</h2><div class="gtl">${exFirst(GS.papers).map(p=>tog('gp:'+p.id,esc(gsNm(p)),L('qCount',{n:p.n}),tnD(p.d))).join('')}</div></div>`+
+   GS.units.filter(u=>(GS.ft||[]).some(t=>t.u===u.id&&t.n)).map(u=>`<div class="card gtu"><h2 class="h3" style="margin:0">${esc(u.nm[en])}</h2><div class="gtl">${GS.ft.filter(t=>t.u===u.id&&t.n).map(t=>tog('gf:'+t.id,esc(t.nm[en]),t.n)).join('')}</div></div>`).join('')
+  else body=(GS.ss||[]).map(b=>(b.subj||[]).map(x=>{const ls=b.lessons.filter(l=>l.s===x.id&&l.n);return ls.length?`<div class="card gtu"><h2 class="h3" style="margin:0">${L('ssStd',{n:b.std})} · ${esc(x.nm[en])}</h2><div class="gtl">${ls.map(l=>tog('ss:'+b.std+':'+l.id,`${l.no}. ${esc(l.nm[en])}`,l.n+' Q')).join('')}</div></div>`:''}).join('')).join('')}
+ else if(gtTab==='p'){body=`<div class="card"><div class="gtl" style="margin:0">${exFirst(TN.papers.slice().sort((a,b)=>b.d.localeCompare(a.d))).map(p=>tog('p:'+p.id,esc(tnNm(p)),L('qCount',{n:p.n}),tnD(p.d))).join('')}</div></div>`}
  else{const std=gtStd||(F.std[0])||6;
   if(!META[std]){ensureStds([std]).then(()=>{if(tnv==='b')render()});}
   body=`<div class="chips wrap" style="margin-bottom:10px">${allStds().map(x=>`<button data-gtstd="${x}" aria-pressed="${x===std}">${x}${EN()?'th':'ஆம்'}${sel.some(k=>k.startsWith('c:'+x+'.'))?' ✓':''}</button>`).join('')}</div>`+
-  (META[std]?termsOf(std).map(t=>`<div class="card gtu">${termsOf(std).length>1?`<h2 class="h3" style="margin:0">${L('term')} ${t}</h2>`:''}<div class="gtl">${iyalsOf(std,t).map(i=>{const k='c:'+std+'.'+t+'.'+i,n=META[std].q.filter(q=>q.t===t&&q.i===i).length;return tog(k,`${L('iyal')} ${i} · ${esc(iyalName(std,t,i))}`,n+' Q')}).join('')}</div></div>`).join(''):`<p class="mute">${L('loadingQ')}</p>`)}
- const n=gtQs(sel).length,exn=Math.min(F.n||20,n),missing=gtStds(sel).some(x=>!META[x]);
- if(missing)ensureStds(gtStds(sel)).then(()=>{if(tnv==='b')render()});
- return `<div class="seg" role="group" style="margin-bottom:12px">${[['c','gtTc'],['t','gtTt'],['p','gtTp']].map(([k,l])=>`<button data-gttab="${k}" aria-pressed="${gtTab===k}">${L(l)}</button>`).join('')}</div>
+  (META[std]?termsOf(std).map(t=>{const ks=iyalsOf(std,t).map(i=>'c:'+std+'.'+t+'.'+i),all=ks.every(on);return `<div class="card gtu"><div class="row" style="justify-content:space-between;gap:8px"><h2 class="h3" style="margin:0">${termsOf(std).length>1?L('term')+' '+t:stdShort(std)}</h2><button class="ghost gta" data-gtc="${std}.${t}">${all?L('gtClr'):L('gtAll')}</button></div><div class="gtl">${iyalsOf(std,t).map(i=>{const k='c:'+std+'.'+t+'.'+i,n=META[std].q.filter(q=>q.t===t&&q.i===i).length;return tog(k,`${L('iyal')} ${i} · ${esc(iyalName(std,t,i))}`,n+' Q')}).join('')}</div></div>`}).join(''):`<p class="mute">${L('loadingQ')}</p>`)}
+ const n=gtQs(sel).length,exn=Math.min(F.n||20,n),missing=gtStds(sel).some(x=>!META[x])||gtNeedGS(sel)&&!GS;
+ if(missing)gtLoad(sel).then(()=>{if(tnv==='b')render()});
+ return `<div class="seg" role="group" style="margin-bottom:12px">${[['c','gtTc'],['t','gtTt'],['p','gtTp'],['g','gtTg']].concat(IX&&IX.ss&&IX.ss.length?[['s','gtTs']]:[]).map(([k,l])=>`<button data-gttab="${k}" aria-pressed="${gtTab===k}">${L(l)}</button>`).join('')}</div>
  <div class="stack">${body}</div>
- <div class="gtbar${sel.length?' on':''}"><div class="row" style="justify-content:space-between"><b class="sm">${L('gtSel',{t:sel.length,n:missing?'…':n})}</b><button class="ghost gta" data-gtq="clr">✕ ${L('gtClr')}</button></div><div class="row" style="gap:8px"><button id="gtPr" class="grow">${L('gtPr')}</button><button id="gtEx" class="pri grow">${L('gtEx',{n:exn})}</button></div></div>`}
+ <div class="gtbar${sel.length?' on':''}"><div class="row" style="justify-content:space-between"><b class="sm">${L('gtSel',{t:sel.length,n:missing?'…':n})}</b><button class="ghost gta" data-gtq="clr">✕ ${L('gtClr')}</button></div><div class="row" style="gap:8px">${gtX?`<button id="gtNext" class="pri grow">${L('gtNext')}</button>`:`<button id="gtPr" class="grow">${L('gtPr')}</button><button id="gtEx" class="pri grow">${L('gtEx',{n:exn})}</button><button id="gtRep" class="grow">${L('gtRep')}</button>`}</div></div>`}
 function vTN(){
  if(!TN){loadTN().then(()=>{if(tnv&&!qz)render()});return `${top()}<div class="view"><p class="mute">${L('loadingQ')}</p></div>`}
- if(tnv==='b')return `${top()}<div class="view"><button class="ghost" id="tnBack" style="min-height:40px;padding:0;margin-bottom:4px">${L('back')}</button><h1 style="margin:2px 0 6px">🎯 ${L('gtT')}</h1><p class="mute" style="margin-bottom:14px">${L('gtP')}</p>${vGT()}</div>`;
+ if(tnv==='b')return `${top()}<div class="view"><button class="ghost" id="tnBack" style="min-height:40px;padding:0;margin-bottom:4px">${L('back')}</button><h1 style="margin:2px 0 6px">${gtX?'📅 '+L(xe&&!xe._new?'exEdit':'exAdd'):'🎯 '+L('gtT')}</h1><p class="mute" style="margin-bottom:14px">${gtX?L('gtForX'):L('gtP')}</p>${vGT()}</div>`;
  const ex=tnv!=='tp',bs=k=>{const b=TB()[k];return b?` · ${L('tnBest')} <b>${b.s}/${b.n}</b>`:''};
  const row=(attr,id,title,sub,tag,k)=>`<div class="card tnr tnw"><button class="tnm" data-${attr}="${id}"><span class="grow"><b>${title}</b>${tag||''}<br><span class="mute sm">${sub}</span><br><span class="sm">${attLine(k)}</span></span>${ic('right',18)}</button>${attOf(k).length?`<button class="ghost atb" data-att="${esc(k)}" data-attn="${esc(title)}" aria-label="${esc(L('atHist'))}">📊</button>`:''}</div>`;
- const rows=ex?TN.papers.slice().sort((a,b)=>b.d.localeCompare(a.d)).map(p=>row('tnp',p.id,esc(tnNm(p)),`${tnD(p.d)} · ${L('qCount',{n:p.n})} · ${p.min} ${L('tnMin')}`,p.key==='final'?'':` <span class="src b">${L('tnTen')}</span>`,'tn:'+p.id))
+ const rows=ex?exFirst(TN.papers.slice().sort((a,b)=>b.d.localeCompare(a.d))).map(p=>row('tnp',p.id,esc(tnNm(p)),`${tnD(p.d)} · ${L('qCount',{n:p.n})} · ${p.min} ${L('tnMin')}`,p.key==='final'?'':` <span class="src b">${L('tnTen')}</span>`,'tn:'+p.id))
   :TN.topics.filter(t=>t.n).map(t=>row('tnt',t.id,esc(t.nm[EN()?1:0]),L('qCount',{n:t.n}),'','tn:t:'+t.id));
  return `${top()}<div class="view"><button class="ghost" id="tnBack" style="min-height:40px;padding:0;margin-bottom:4px">${L('back')}</button>
  <h1 style="margin:2px 0 6px">📜 ${L('tnT')}</h1><p class="mute" style="margin-bottom:14px">${L('tnP')}</p>
@@ -818,10 +835,10 @@ function vTN(){
  ${ex?'':`<button class="card" data-tnv="tpb" style="width:100%;text-align:left;margin-bottom:12px;display:block"><b>🎯 ${L('gtT')}</b><br><span class="mute sm">${L('gtD')}</span></button>`}
  <div class="stack">${rows.join('')}</div>
  <p class="mute sm sec" style="padding:0 4px">${L('tnSrc')}</p></div>`}
-async function gtStart(mode){const sel=GTS();await Promise.all([loadTN(),ensureStds(gtStds(sel))]);let p=shuffle(gtQs(sel));if(!sel.length||!p.length)return toast(L('gtNone'));
+async function gtStart(mode){const sel=GTS();await gtLoad(sel);let p=shuffle(gtQs(sel));if(p.some(q=>isGS(q.id)))gsApply();if(!sel.length||!p.length)return toast(L('gtNone'));
  p=mode==='ex'?p.slice(0,Math.min(F.n||20,p.length)):p.slice(0,200);
- qz=mkQz(mode,p,F.sp);qz.items.forEach(x=>{if(x.q.p)x.opts=x.q.o.map((t,j)=>({t,c:j===x.q.a}))});   // TNPSC: keep the paper's A–D order
- qz.fk='b:'+sel.slice().sort().join('+');qz.xname=sel.length===1&&TN.gt.find(t=>t.id===sel[0])?TN.gt.find(t=>t.id===sel[0]).nm[EN()?1:0]:L('gtName',{n:sel.length});render();scrollTo(0,0)}
+ qz=mkQz(mode,p,F.sp);qz.items.forEach(x=>{if(x.q.p||isGS(x.q.id))x.opts=x.q.o.map((t,j)=>({t,c:j===x.q.a}))});   // TNPSC / GS: keep the paper's A–D order
+ qz.fk='b:'+sel.slice().sort().join('+');qz.xname=gtNm(sel);render();scrollTo(0,0)}
 // ---- கோலம் வரைவோம் / Draw the Kolam (game, v2.17.0) – design: ops/game/DESIGN.md
 Object.assign(W,{
  gmTab:['விளையாடு','Play'],gmSbT:['🪷 தமிழ்','🪷 Tamil'],gmSbG:['🏛️ பொது அறிவு','🏛️ General Studies'],gmSbL:['எந்தக் கோலம்','Which kolams'],gmT:['கோலம் வரைவோம்','Draw the Kolam'],
@@ -1019,6 +1036,7 @@ function explH(q,it,cls){const x=(XD[xBank(q.id)]||{})[q.id];xNeed(q);
  const en=isGS(q.id)?gsEn()&&x.re:EN()&&x.re,r=en?x.re:x.r,w=(en?x.we:x.w)||[],o=it.pick!=null&&it.opts[it.pick];
  const j=o&&!o.c?[q.o,q.oe||[],q.ot||[]].map(a=>(a||[]).indexOf(o.t)).find(v=>v>=0):-1,wl=j!=null&&j>=0&&w[j];
  return `<p class="${cls} xr">💡 ${esc(r)}</p>${wl?`<p class="${cls} xw">✘ <b>${esc(L('xYour'))}:</b> ${esc(wl)}</p>`:''}`}
+const exG=()=>{const e=String(st.settings.exam||'');const g=new Set((e.match(/(?:group|குரூப்|grp)\s*[-–]?\s*(?:\d[a-z]?(?:\s*[,/&]\s*|\s+and\s+)?)+/gi)||[]).join(' ').match(/\d/g)||[]);return g.size>=3?new Set():g},exFirst=a=>{const g=exG();if(!g.size)return a;const m=p=>{const x=String(p.id).match(/^g(\d)/);return x&&g.has(x[1])?0:1};return a.map((p,i)=>[p,i]).sort((x,y)=>m(x[0])-m(y[0])||x[1]-y[1]).map(x=>x[0])};
 const isSS=id=>/^ss\d+-/.test(String(id)),isGS=id=>String(id).startsWith('gs-')||isSS(id),gsEn=()=>st.gsEn!=null?st.gsEn:EN(),gsMin=n=>Math.round(n*.9);
 const gsApply=()=>{if(!GS)return;const e=gsEn();for(const q of GS.q){q.q=e&&q.qe?q.qe:q.qt;q.o=e&&q.oe?q.oe:q.ot}};
 const loadGS=()=>GSP||(GSP=Promise.all([fetch('questions/gs.json').then(r=>r.json()),idxP]).then(([d,ix])=>Promise.all(((ix&&ix.ss)||[]).map(e=>fetch('questions/ss'+e.std+'.json').then(r=>r.json()).catch(()=>null))).then(ss=>{
@@ -1036,7 +1054,7 @@ function vGS(){
  const en=EN()?1:0,byP=gsv==='p'||!gsv,byT=gsv==='t'&&GS.ft&&GS.ft.length;
  const row=(attr,id,title,sub,k)=>`<div class="card tnr tnw"><button class="tnm" data-${attr}="${id}"><span class="grow"><b>${title}</b><br><span class="mute sm">${sub}</span><br><span class="sm">${attLine(k)}</span></span>${ic('right',18)}</button>${attOf(k).length?`<button class="ghost atb" data-att="${esc(k)}" data-attn="${esc(title)}" aria-label="${esc(L('atHist'))}">📊</button>`:''}</div>`;
  const rows=byT?GS.units.filter(u=>GS.ft.some(t=>t.u===u.id)).map(u=>`<h2 class="gh" style="margin:14px 4px 6px">${esc(u.nm[en])}</h2>`+GS.ft.filter(t=>t.u===u.id).map(t=>row('gsf',t.id,esc(t.nm[en]),L('qCount',{n:t.n}),'tn:gs:f:'+t.id)).join(''))
-  :byP?GS.papers.map(p=>row('gsp',p.id,esc(gsNm(p)),`${tnD(p.d)} · ${L('qCount',{n:p.n})} · ${gsMin(p.n)} ${L('tnMin')}`,'tn:gs:'+p.id))
+  :byP?exFirst(GS.papers).map(p=>row('gsp',p.id,esc(gsNm(p)),`${tnD(p.d)} · ${L('qCount',{n:p.n})} · ${gsMin(p.n)} ${L('tnMin')}`,'tn:gs:'+p.id))
   :(()=>{const wk=GS.q.reduce((m,q)=>q.wk&&q.wk>m?q.wk:m,''),nw=wk?GS.q.filter(q=>q.wk===wk).length:0,nc=GS.q.filter(q=>q.src==='ca').length;
    return [...(nw?[row('gsw',wk,L('gsWk'),`${L('qCount',{n:nw})} · ${L('gsPx')}`,'tn:gs:w:'+wk)]:[]),...(nc?[row('gsc','ca',L('gsCaAll'),L('qCount',{n:nc}),'tn:gs:ca')]:[]),
     ...GS.units.filter(u=>u.n).map(u=>row('gsu',u.id,esc(u.nm[en]),L('qCount',{n:u.n}),'tn:gs:u:'+u.id))]})();
@@ -1197,6 +1215,7 @@ const penalty=()=>MOT().pen&&missedEx(yday()).length>0;
 const exN=x=>Math.min(200,penalty()?Math.ceil(x.n*1.5):x.n);
 const exMinX=x=>Math.max(1,Math.ceil(exN(x)*x.sp/60));
 const stdsTxt=a=>!a||!a.length?L('allStd'):a.map(stdShort).join(', ');
+const xSrcTxt=x=>x.sel&&x.sel.length?gtNm(x.sel):stdsTxt(x.std);
 const daysTxt=a=>a.length===7?L('daily'):a.length===5&&!a.includes(0)&&!a.includes(6)?L('weekdays'):a.map(i=>WD()[i]).join(' ');
 function report(n=7){const out=[];for(let i=n-1;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=dk(d),xs=exDay(k),sc=[];
   for(const[x,s]of xs){if(s==='done')sc.push(exRes(x,k).p);else if(s==='miss')sc.push(0)}
@@ -1212,12 +1231,15 @@ function scold(names){const nm=nmc(),x=names.join(', '),T=MOT().tone,pen=MOT().p
   strict:[`${nm} ${x} exam-ஐ தவறவிட்டீங்க. இப்படித்தான் மதிப்பெண் கை நழுவுது. சாக்கு வேண்டாம் – இப்போவே எழுதுங்க.`,`${nm} you missed the ${x} exam. This is exactly how marks slip away. No excuses – take it now.`],
   harsh:[`${nm} மறுபடியும் ${x} exam-ஐ விட்டுட்டீங்க! உங்க போட்டியாளர்கள் இப்போ படிச்சுக்கிட்டு இருக்காங்க – நீங்க? இன்னைக்கு மதிப்பீடு: F. இப்போவே எழுந்து எழுதுங்க!`,`${nm} you skipped the ${x} exam again! Your competitors are studying right now – and you? Today's rating: F. Get up and take it NOW!`]}[T]||[];
  return [L3[0]+(pen?' '+W.penLine[0]:''),L3[1]+(pen?' '+W.penLine[1]:'')]}
-async function startExam(xid){const x=st.exams.find(e=>e.id===xid);if(!x)return;await ensureStds(x.std);if(!Q||!Q.length)return toast(L('loadingQ'));
- const p=shuffle((Q||[]).filter(q=>inStd(q,x.std)&&kindOk(q))).slice(0,exN(x));if(!p.length)return toast(L('noQ'));
- qz=mkQz('ex',p,x.sp);qz.xid=x.id;qz.xname=x.name;unsheet();if(location.hash!=='#test')location.hash='#test';else render();scrollTo(0,0)}
+async function startExam(xid){const x=st.exams.find(e=>e.id===xid);if(!x)return;let all;
+ if(x.sel&&x.sel.length){await gtLoad(x.sel);all=gtQs(x.sel)}   // chosen in the test builder
+ else{await ensureStds(x.std);if(!Q||!Q.length)return toast(L('loadingQ'));all=(Q||[]).filter(q=>inStd(q,x.std)&&kindOk(q))}   // older sessions: Tamil books by standard
+ const p=shuffle(all).slice(0,exN(x));if(!p.length)return toast(L('noQ'));
+ if(p.some(q=>isGS(q.id)))gsApply();
+ qz=mkQz('ex',p,x.sp);qz.items.forEach(it=>{if(it.q.p||isGS(it.q.id))it.opts=it.q.o.map((t,j)=>({t,c:j===it.q.a}))});qz.xid=x.id;qz.xname=x.name;unsheet();if(location.hash!=='#test')location.hash='#test';else render();scrollTo(0,0)}
 function exRow(x){const s=exStat(x),r=exRes(x);
  const tag=s==='done'?`<span class="xs ok">✓ ${r.s}/${r.n}</span>`:s==='miss'?`<span class="xs bad">✗ ${L('missedTag')}</span>`:s==='wait'?`<span class="xs">${L('todayTag')}</span>`:`<span class="xs mute">${x.on?L('notToday'):L('offTag')}</span>`;
- return `<div class="xrow"><button class="tbtn" data-xed="${x.id}">${esc(x.t)}</button><div class="grow" style="min-width:0"><b>${esc(x.name)}</b> ${tag}<p class="mute sm">${exN(x)} Q · ${exMinX(x)} min · ${esc(stdsTxt(x.std))} · ${esc(daysTxt(x.days))}${penalty()&&x.on?` · <span style="color:var(--acc)">${L('penTag')}</span>`:''}</p></div>
+ return `<div class="xrow"><button class="tbtn" data-xed="${x.id}">${esc(x.t)}</button><div class="grow" style="min-width:0"><b>${esc(x.name)}</b> ${tag}<p class="mute sm">${exN(x)} Q · ${exMinX(x)} min · ${esc(xSrcTxt(x))} · ${esc(daysTxt(x.days))}${penalty()&&x.on?` · <span style="color:var(--acc)">${L('penTag')}</span>`:''}</p></div>
  ${s==='done'?'':`<button class="ib ok" data-xgo="${x.id}" aria-label="${esc(L('startBtn'))}">${ic('play',18)}</button>`}</div>`}
 function exList(){return `<div class="sec"><p class="label">${L('xT')}</p><div class="card stack">${st.exams.length?st.exams.slice().sort((a,b)=>a.t<b.t?-1:1).map(exRow).join(''):`<p class="mute">${L('xNone')}</p>`}
  <button id="xAdd" style="width:100%">${ic('plus',18)} ${L('exAdd')}</button></div></div>`}
@@ -1232,7 +1254,7 @@ function drawEx(){const x=xe,c=(a,v,cur,l)=>`<button data-${a}="${v}" aria-press
  <p class="label" style="margin-top:14px">${L('exTime')}</p>
  <div class="stepper"><button data-step="-15">−15</button><input type="time" id="et" value="${esc(x.t)}" aria-label="time"><button data-step="15">+15</button></div>
  <p class="label" style="margin-top:14px">${L('exDays')}</p><div class="chips wrap">${c('xdq','all',x.days.length===7,L('daily'))}${c('xdq','wk',x.days.join()==='1,2,3,4,5',L('weekdays'))}${WD().map((w,i)=>c('xd',i,x.days.includes(i),w)).join('')}</div>
- <p class="label" style="margin-top:14px">${L('std')} <span class="mute" style="text-transform:none;letter-spacing:0">· ${L('stdMulti')}</span></p>${stdChips('xs',x.std)}
+ <p class="label" style="margin-top:14px">${L('xWhat')}</p><div class="row" style="gap:8px;align-items:center"><p class="grow" style="margin:0"><b>🎯 ${esc(xSrcTxt(x))}</b>${x.sel&&x.sel.length&&TN?`<br><span class="mute sm">${L('xQs',{n:gtQs(x.sel).length})}</span>`:''}</p><button class="ghost" id="xPick">${L('xChange')}</button></div>
  <p class="label" style="margin-top:14px">${L('exCount')}</p><div class="row"><input id="xN" type="number" min="5" max="200" step="5" value="${x.n}" style="max-width:110px"><div class="chips">${[10,20,30,50,100].map(n=>c('xn',n,x.n===n,n)).join('')}</div></div>
  <p class="label" style="margin-top:14px">${L('speed')}</p><div class="chips wrap">${SPD.map(k=>c('xsp',k,x.sp===k,k+'s')).join('')}</div>
  <p class="label" style="margin-top:14px">${L('exRem')}</p><div class="chips wrap">${[0,5,10,30,60].map(m=>c('xr',m,x.rem===m,m?m+' min':L('off'))).join('')}</div>
@@ -1241,7 +1263,7 @@ function drawEx(){const x=xe,c=(a,v,cur,l)=>`<button data-${a}="${v}" aria-press
  ${x._new?'':`<button id="xTog" class="ghost" style="width:100%;margin-top:8px">${x.on?L('pause'):L('resume')}</button>`}</div></div>`)}
 function xSave(){xCollect();const x=Object.assign({},xe);delete x._new;if(!x.days.length)return toast(L('needDay'));
  const i=st.exams.findIndex(e=>e.id===x.id);if(i<0)st.exams.push(x);else st.exams[i]=x;
- const t=day();t.al=t.al.filter(k=>!k.startsWith('x')||!k.includes(x.id));save();xe=null;unsheet();render();toast(L('exSaved'));askNotif()}
+ const t=day();t.al=t.al.filter(k=>!k.startsWith('x')||!k.includes(x.id));save();xe=null;gtX=false;if(tnv==='b')tnv=null;unsheet();render();toast(L('exSaved'));askNotif()}
 /* Report card on the Today screen */
 function rcCard(){if(!st.exams.length)return `<a class="card" href="#test" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit"><span class="mi" style="width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--accSoft);color:var(--acc);flex:none">${ic('timer',20)}</span><p class="grow" style="flex:1"><b>${L('xSetT')}</b><br><span class="mute sm">${L('xSetP')}</span></p>${ic('right',18)}</a>`;
  const M=MOT(),rep=report(7),g=grade(rep),today=exDay(dk()),sk=exStreak();
@@ -1772,7 +1794,10 @@ document.addEventListener('click',async e=>{
  // updates
  if(id==='updNow')return applyUpd();
  // scheduled exams
- if(id==='xAdd')return exSheet();if(d.xed)return exSheet(d.xed);if(d.xgo)return startExam(d.xgo);
+ if(id==='xAdd'){exSheet();unsheet();gtX=true;tnv='b';if(location.hash!=='#test')location.hash='#test';render();return scrollTo(0,0)}if(d.xed)return exSheet(d.xed);
+ if(id==='xPick'){xCollect();gtX=true;unsheet();tnv='b';if(location.hash!=='#test')location.hash='#test';render();return scrollTo(0,0)}
+ if(id==='gtNext'){if(!GTS().length)return toast(L('gtNone'));gtX=false;tnv=null;render();scrollTo(0,0);return drawEx()}
+ if(id==='gtRep'){const sel=GTS().slice();if(!sel.length)return toast(L('gtNone'));exSheet();unsheet();xe.sel=sel;xe.name=gtNm(sel);tnv=null;render();scrollTo(0,0);return drawEx()}if(d.xgo)return startExam(d.xgo);
  if(xe&&(d.xdq||d.xd!=null||d.xs!=null||d.xn||d.xsp||d.xr!=null)){xCollect();
   if(d.xdq)xe.days=d.xdq==='all'?[0,1,2,3,4,5,6]:[1,2,3,4,5];
   if(d.xd!=null){const i=+d.xd,k=xe.days.indexOf(i);k<0?xe.days.push(i):xe.days.splice(k,1);xe.days.sort()}
@@ -1804,12 +1829,13 @@ document.addEventListener('click',async e=>{
  if(id==='mkGo')return mkStart(!!d.mkp);if(id==='mkOpt')return mkOptSheet(false);
  if(d.mko!=null){MK().opt=d.mko==='1';save();unsheet();const r=MK().r[mkWk()];if(r&&MK().opt){r.pend=r.pend||(r.beat==null&&r.total==null?1:0);mkSync(mkWk(),1)}if(d.then)return mkStart(false);return render()}
  if(id==='gsGo'){tnv=null;gsv='p';render();return scrollTo(0,0)}if(id==='gsBack'){gsv=null;render();return scrollTo(0,0)}if(id==='gsLang')return gsSwap();if(d.gsv){gsv=d.gsv;render();return scrollTo(0,0)}if(d.gsp)return szSheet('gs','p',d.gsp);if(d.gsu)return szSheet('gs','u',d.gsu);if(d.gsf)return szSheet('gs','f',d.gsf);if(d.gss)return szSheet('gs','s',d.gss);if(d.ssd){ssStd=+d.ssd;ssSub=null;return render()}if(d.ssb){ssSub=d.ssb;return render()}if(id==='ssGo'){tnv=null;gsv='s';render();return scrollTo(0,0)}if(d.gsw)return gsStart('w',d.gsw);if(d.gsc)return gsStart('c',d.gsc);
- if(id==='gtGo'){tnv='b';render();return scrollTo(0,0)}if(id==='tnGo'){tnv='ex';render();return scrollTo(0,0)}if(id==='tnBack'){tnv=null;render();return scrollTo(0,0)}if(d.tnv){if(d.tnv==='tpb'){tnv='b';gtTab='t'}else tnv=d.tnv;render();return scrollTo(0,0)}
+ if(id==='gtGo'){gtX=false;tnv='b';render();return scrollTo(0,0)}if(id==='tnGo'){tnv='ex';render();return scrollTo(0,0)}if(id==='tnBack'){if(gtX){gtX=false;if(xe&&!xe._new){tnv=null;render();return drawEx()}xe=null}tnv=null;render();return scrollTo(0,0)}if(d.tnv){if(d.tnv==='tpb'){tnv='b';gtTab='t'}else tnv=d.tnv;render();return scrollTo(0,0)}
  if(d.att!=null)return attSheet(d.att,d.attn);
  if(d.gttab){gtTab=d.gttab;return render()}if(d.gtstd){gtStd=+d.gtstd;return render()}
+ if(d.gtc){const [a,t]=d.gtc.split('.').map(Number),ks=iyalsOf(a,t).map(i=>'c:'+a+'.'+t+'.'+i),cur=GTS(),all=ks.every(k=>cur.includes(k));setGT(all?cur.filter(k=>!ks.includes(k)):[...new Set(cur.concat(ks))]);save();return render()}
  if(d.gts){const a=GTS(),k=a.indexOf(d.gts);k<0?a.push(d.gts):a.splice(k,1);save();return render()}
- if(d.gtu!=null){const ids=TN.gt.filter(t=>t.u===+d.gtu).map(t=>t.id),a=GTS(),all=ids.every(i=>a.includes(i));st.gtSel=all?a.filter(i=>!ids.includes(i)):[...new Set(a.concat(ids))];save();return render()}
- if(d.gtq){const cnt=gtCnt();st.gtSel=d.gtq==='top'?[...new Set(GTS().filter(k=>/^[pc]:/.test(k)).concat(TN.gt.filter(t=>t.u>0&&t.u<7).sort((a,b)=>cnt[b.id]-cnt[a.id]).slice(0,6).map(t=>t.id)))]:[];save();return render()}
+ if(d.gtu!=null){const ids=TN.gt.filter(t=>t.u===+d.gtu).map(t=>t.id),a=GTS(),all=ids.every(i=>a.includes(i));setGT(all?a.filter(i=>!ids.includes(i)):[...new Set(a.concat(ids))]);save();return render()}
+ if(d.gtq){const cnt=gtCnt();setGT(d.gtq==='top'?[...new Set(GTS().filter(k=>/^[pc]:/.test(k)).concat(TN.gt.filter(t=>t.u>0&&t.u<7).sort((a,b)=>cnt[b.id]-cnt[a.id]).slice(0,6).map(t=>t.id)))]:[]);save();return render()}
  if(id==='gtPr'||id==='gtEx')return gtStart(id==='gtPr'?'pr':'ex');
  if(d.tnp)return szSheet('tn','p',d.tnp);if(d.tnt)return szSheet('tn','t',d.tnt);if(d.szs!=null&&szAt)return szSheet(szAt[0],szAt[1],szAt[2],+d.szs);if(d.szgo)return szGo(d.szgo);
  if(id==='rvGo'){location.hash='#test';startQuiz('rv');return scrollTo(0,0)}
