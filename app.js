@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.37.0';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.37.1';
 /* ---------- Health logs: anonymous error reports so problems can be found and fixed (no names, no answers, no study data) ---------- */
 const HL={url:'https://gsszlmvuxmdpunyidgpk.supabase.co',key:'sb_publishable_64vuQTrtyEbzrjPMH5PYnw_NFJtLM8Y',q:[],seen:{},cr:[]};
 const DEV=(()=>{try{let d=localStorage.getItem('padippu.dev');if(!/^[a-z0-9]{10,24}$/.test(d||'')){d=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');localStorage.setItem('padippu.dev',d)}return d}catch(e){return 'nostorage00'}})();
@@ -239,7 +239,8 @@ ssT:['சமூக அறிவியல்','Social Science'],ssD:['பள்�
  offline:['Internet இல்லாமலும் வேலை செய்யும் ✔','Works offline ✔'],
  rep:['⚠ பிழை சொல்லு','⚠ Report a mistake'],xYour:['நீங்கள் தேர்ந்தது','Your choice'],xWhy:['ஏன்?','Why?'],repT:['இந்தக் கேள்வியில் என்ன பிழை?','What is wrong with this question?'],
  repA:['விடை தவறு','The answer is wrong'],repQ:['கேள்வி தவறு / புரியல','The question is wrong / unclear'],repO:['விருப்பங்களில் பிழை (2 சரி / எழுத்துப் பிழை)','Problem in the options (two correct / typo)'],
- repNote:['சரியானது என்ன? (விருப்பப்பட்டா)','What is correct? (optional)'],repNotePh:['எ.கா.: பாடநூல் பக்கம் 12-ல் விடை “…”','e.g. Textbook page 12 says “…”'],
+ repNote:['சரியானது என்ன? (விருப்பப்பட்டா)','What is correct? (optional)'],repWhy:['என்ன பிரச்சனை? (ஒன்றோ பலவோ தட்டுங்க)','What\'s wrong? (tap one or more)'],repAns:['சரியான விடை என் கருத்தில்:','I think the right answer is:'],
+ rwBook:['பாடநூலில் வேற மாதிரி இருக்கு','The textbook says otherwise'],rwTwo:['இரண்டு விடைகள் சரி','Two answers are right'],rwWords:['சொற்கள் புரியல','The words are confusing'],rwSpell:['எழுத்துப் பிழை','Spelling mistake'],rwOld:['தகவல் பழையது','The fact is out of date'],rwBookNo:['என் பாடநூலில் இல்லை','Not in my textbook'],rwMiss:['சரியான விடை விருப்பங்களில் இல்லை','The right answer is missing'],rwSame:['விருப்பங்கள் ஒரே மாதிரி','Options repeat'],repNotePh:['எ.கா.: பாடநூல் பக்கம் 12-ல் விடை “…”','e.g. Textbook page 12 says “…”'],
  repSend:['அனுப்பு','Send report'],repNick:['உங்கள் பெயர் (விருப்பப்பட்டா)','Your name (optional)'],repNickPh:['admin நன்றி சொல்ல உதவும்','So the admin can thank you'],repHow:['Report நேரடியா admin-க்குப் போகும் (எந்தக் கணக்கும் தேவையில்ல). சரிபார்த்து, அடுத்த update-ல் திருத்தப்படும்.','Your report goes straight to the admin (no account needed). It is checked and fixed in a coming update.'],
  repThx:['நன்றி! உங்க report பதிவாச்சு.','Thanks! Your report is recorded.'],repDone:['✔ ஏற்கனவே report செய்தீங்க','✔ Already reported'],
  repCopy:['Internet இல்லையா? இந்த விவரத்தை நகலெடுத்து admin-க்கு அனுப்புங்க.','Offline? Copy these details and send them to the admin.'],copy:['நகலெடு','Copy'],copied:['நகலெடுத்தாச்சு','Copied']
@@ -1477,16 +1478,25 @@ function shareApp(){const url=location.origin+location.pathname,text=L('shareApp
 /* ---------- Report a wrong question → GitHub issue (admin fixes, scheduled task deploys) ---------- */
 const QBY=id=>{const b=isGS(id)?(GS&&GS.q):/^tn-/.test(id)?(TN&&TN.q):Q;return (b||[]).find(q=>q.id===id)};
 function repText(q,kind,note){const L0=k=>W[k][0];return [`**${L0(kind)}** (${W[kind][1]})`,'',`- id: \`${q.id}\``,q.s!=null?`- ${stdName(q.s)} · ${q.t}/${q.i} · ${q.l} · ${q.src}`:`- ${q.p||''}`,`- கேள்வி: ${q.q}`,`- விருப்பங்கள்: ${q.o.map((o,j)=>(j===q.a?'✅ ':'')+o).join(' | ')}`,`- App: v${APPV}`,'',`குறிப்பு / Note: ${note||'-'}`].join('\n')}
+const RW={repA:['rwBook','rwTwo'],repQ:['rwWords','rwSpell','rwOld','rwBookNo'],repO:['rwTwo','rwMiss','rwSpell','rwSame']},AB4='அஆஇஈ';
+function repWhy(kind,q){const ch=(v,l)=>`<button type="button" data-rw="${v}" aria-pressed="false">${esc(l)}</button>`;
+ return `<p class="label" style="margin-top:14px">${L('repWhy')}</p>${kind==='repA'?`<p class="mute sm" style="margin:2px 0 6px">${L('repAns')}</p><div class="chips" style="flex-wrap:wrap">${q.o.map((o,j)=>j===q.a?'':ch('a'+j,AB4[j]+'. '+String(o).slice(0,40))).join('')}</div>`:''}
+ <div class="chips" style="flex-wrap:wrap;margin-top:6px">${RW[kind].map(k=>ch(k,L(k))).join('')}</div>`}
+function repTags(q){return [...document.querySelectorAll('#rWhy [data-rw][aria-pressed=true]')].map(b=>{const v=b.dataset.rw;return v[0]==='a'&&/^a\d$/.test(v)?'['+W.repAns[0].replace(':','')+' '+AB4[+v[1]]+']':'['+W[v][0]+']'}).join(' ')}
 function repSheet(id){const q=QBY(id);if(!q)return;st.reps=st.reps||{};
  sheet(`<div class="scrim" data-close="1"></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="rpT"><div class="in"><div class="grab"></div><h2 id="rpT" style="margin-bottom:8px">${L('repT')}</h2>
  <p class="mute sm" style="margin-bottom:12px">${esc(q.q)}</p>
  <div class="stack" role="radiogroup">${['repA','repQ','repO'].map((k,i)=>`<label class="opt" style="grid-template-columns:28px minmax(0,1fr);min-height:52px;margin:0"><input type="radio" name="rk" value="${k}" ${i?'':'checked'}><span>${L(k)}</span></label>`).join('')}</div>
+ <div id="rWhy">${repWhy('repA',q)}</div>
  <label class="label" for="rN" style="display:block;margin-top:14px">${L('repNote')}</label><input id="rN" placeholder="${esc(L('repNotePh'))}" maxlength="300">
  <label class="label" for="rNk" style="display:block;margin-top:12px">${L('repNick')}</label><input id="rNk" placeholder="${esc(L('repNickPh'))}" maxlength="40" value="${esc(st.repNick||'')}">
  <button class="pri" id="rSend" data-rid="${q.id}" style="width:100%;margin-top:14px">${L('repSend')}</button>
  <p class="mute sm" style="margin-top:10px">${L('repHow')}</p>
- <p class="mute sm" style="margin-top:10px">${L('repCopy')} <button class="ghost" id="rCopy" data-rid="${q.id}" style="min-height:36px;padding:4px 10px;font-size:14px;color:var(--brand)">${L('copy')}</button></p></div></div>`)}
-async function sendRep(id,copyOnly){const q=QBY(id);if(!q)return;const kind=(document.querySelector('input[name=rk]:checked')||{}).value||'repA',note=$('rN').value.trim().slice(0,300),nick=(($('rNk')||{}).value||'').trim().slice(0,40),body=repText(q,kind,note)+(nick?`\nபெயர் / Name: ${nick}`:'');
+ <p class="mute sm" style="margin-top:10px">${L('repCopy')} <button class="ghost" id="rCopy" data-rid="${q.id}" style="min-height:36px;padding:4px 10px;font-size:14px;color:var(--brand)">${L('copy')}</button></p></div></div>`);
+ const pn=document.querySelector('#sheet .panel');if(pn){pn.addEventListener('change',e=>{if(e.target.name==='rk')$('rWhy').innerHTML=repWhy(e.target.value,q)});
+  pn.addEventListener('click',e=>{const b=e.target.closest('[data-rw]');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';
+   if(on&&/^a\d$/.test(b.dataset.rw))pn.querySelectorAll('#rWhy [data-rw^="a"]').forEach(x=>{if(/^a\d$/.test(x.dataset.rw))x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed',String(on))})}}
+async function sendRep(id,copyOnly){const q=QBY(id);if(!q)return;const kind=(document.querySelector('input[name=rk]:checked')||{}).value||'repA',note=[repTags(q),$('rN').value.trim()].filter(Boolean).join(' ').slice(0,300),nick=(($('rNk')||{}).value||'').trim().slice(0,40),body=repText(q,kind,note)+(nick?`\nபெயர் / Name: ${nick}`:'');
  if(copyOnly){navigator.clipboard?.writeText(body).then(()=>toast(L('copied'))).catch(()=>toast(body.slice(0,80)));return}
  if(!cloudOn()||!navigator.onLine)return toast(L('repCopy'));const b=$('rSend');if(b)b.disabled=true;
  try{const signed=!!C().uid;const row=await sbFetch('/rest/v1/lb_reports',{method:'POST',headers:{Prefer:signed?'return=representation':'return=minimal'},body:JSON.stringify(Object.assign({qid:q.id,kind,note,app_v:APPV},nick?{nick}:{}))},signed);

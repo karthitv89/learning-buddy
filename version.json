@@ -1,8 +1,8 @@
 {
- "v": "2.37.0",
- "sw": "padippu-v2.37.0",
+ "v": "2.37.1",
+ "sw": "padippu-v2.37.1",
  "notes": {
-  "ta": "எளிதாக: இன்று திரையில் ஒரே தட்டில் 10 கேள்வி (உங்கள் தேர்வின் தாள்கள்), சோர்வான நாளுக்கு 5 கேள்வி. பயிற்சி 20 கேள்விச் சுற்றுகள் + \"இன்னொரு சுற்று\". தவறான விடை இனி மென்மையான நிறத்தில் – நாளை மறுபடி வரும். வாரத்தில் ஒரு நாள் தவறினாலும் தொடர் உடையாது.",
-  "en": "Easier: one tap for 10 questions from your exam's papers on Today, or 5 on a low-energy day. Practice in 20-question rounds with \"one more round\". Wrong answers in a calm colour – they come back tomorrow. Missing one day a week no longer breaks your streak."
+  "ta": "கேள்வியில் பிழை report செய்யும்போது \"என்ன பிரச்சனை?\" – ஒரு தட்டில் காரணம் சொல்லலாம் (சரியான விடை, சொற்கள் புரியல, எழுத்துப் பிழை…).",
+  "en": "Reporting a question now asks \"What's wrong?\" – tap a reason (right answer, confusing words, spelling…)."
  }
 }
