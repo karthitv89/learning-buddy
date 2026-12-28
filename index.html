@@ -36,7 +36,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg)}
-body{margin:0;color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;color:var(--ink);font:max(13px,calc(16px*var(--ts,.9)))/1.55 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
 .wrap{max-width:560px;margin:0 auto;padding:0 16px calc(120px + env(safe-area-inset-bottom))}
 h1,h2,h3{font-family:var(--fd);margin:0;line-height:1.1;text-wrap:balance;letter-spacing:-.01em}
 h1{font-size:clamp(30px,8vw,38px);font-weight:800}h2{font-size:24px;font-weight:800}h3,h2.h3{font-size:18px;font-weight:700}
@@ -165,7 +165,7 @@ nav a[aria-current]{background:var(--brandSoft);color:var(--brand)}
 .qs{font:700 calc(clamp(21px,5.6vw,25px)*var(--ts,1))/1.35 var(--f);margin:6px 0 20px}
 .opt{font-size:calc(16px*var(--ts,1))}.fb h3{font-size:calc(18px*var(--ts,1))}.fb p,.wl p{font-size:calc(16px*var(--ts,1))}
 .qtop:has(.tsb){grid-template-columns:44px 44px minmax(0,1fr) auto}.tsb{min-height:44px;min-width:44px;padding:0 10px;font:800 17px var(--fd);flex:none}.tsb sup{font-size:11px;margin-left:1px}
-.pl{white-space:pre-line}
+.mtq{margin-bottom:10px!important}.mtf{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 18px;font-size:calc(16px*var(--ts,1));line-height:1.4}.mtf>div{display:contents}.mtf span{padding:8px 10px;border-radius:10px;background:var(--card2);border:1px solid var(--line);overflow-wrap:anywhere;white-space:pre-line}.mtf span:empty{visibility:hidden}.mtf b{color:var(--acc)}.mtf .mh span{background:none;border:0;padding:0 4px;font-weight:800;font-size:.85em;color:var(--mute)}.rvq+.mtf{margin:0 0 8px;font-size:calc(14.5px*var(--ts,1))}.pl{white-space:pre-line}
 .qtop:has(.bmk){grid-template-columns:44px 44px 44px minmax(0,1fr) auto;gap:8px}
 .bmk{color:var(--mute)}.bmk.on{color:#e8a400;background:light-dark(#fff6d6,#3a2f0a);border-color:transparent}.bmk.on svg{fill:currentColor;animation:bmp .35s ease}
 @keyframes bmp{50%{transform:scale(1.35) rotate(-12deg)}}

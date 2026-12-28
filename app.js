@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.38.20';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.38.21';
 /* ---------- Health logs: anonymous error reports so problems can be found and fixed (no names, no answers, no study data) ---------- */
 const HL={url:'https://gsszlmvuxmdpunyidgpk.supabase.co',key:'sb_publishable_64vuQTrtyEbzrjPMH5PYnw_NFJtLM8Y',q:[],seen:{},cr:[]};
 const DEV=(()=>{try{let d=localStorage.getItem('padippu.dev');if(!/^[a-z0-9]{10,24}$/.test(d||'')){d=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');localStorage.setItem('padippu.dev',d)}return d}catch(e){return 'nostorage00'}})();
@@ -42,13 +42,23 @@ st.settings.mot=Object.assign({tone:'kind',rate:true,badge:true,pen:true,share:f
 const MOT=()=>st.settings.mot;
 if(st.idv!==3){const mig=o=>{const r={};for(const k in o||{})r[/^\d+$/.test(k)?'6-'+k:k]=o[k];return r};st.wrong=mig(st.wrong);st.reps=mig(st.reps);st.idv=3}   // ids are now "<standard>-<n>"
 const EN=()=>st.settings.lang==='en';
-const TS={xs:.8,ss:.9,s:1,m:1.15,l:1.3},TSO=['xs','ss','s','m','l'],tsK=()=>TS[st.settings.ts]?st.settings.ts:'s',tsApply=()=>document.documentElement.style.setProperty('--ts',TS[tsK()]);
+const TS={xs:.7,ss:.8,s:.9,m:1,l:1.15},TSO=['xs','ss','s','m','l'],tsK=()=>TS[st.settings.ts]?st.settings.ts:'s',tsApply=()=>document.documentElement.style.setProperty('--ts',TS[tsK()]);
 const pad=n=>String(n).padStart(2,'0');
 const dk=(d=new Date())=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const hm=(d=new Date())=>pad(d.getHours())+':'+pad(d.getMinutes());
 const toM=t=>{const[a,b]=String(t).split(':').map(Number);return a*60+b};
 const fromM=m=>{m=((m%1440)+1440)%1440;return pad(Math.floor(m/60))+':'+pad(m%60)};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mtfP=s=>{s=String(s);if(!/பொருத்து|match/i.test(s))return null;const re=/(^|[\s:|–—-])(?:\(?([a-eA-E]|iv|v|i{1,3})\)|([அஆஇஈஉ])\)|([1-5])\.(?=\s))/g,m=[];let x;
+ while((x=re.exec(s)))m.push({i:x.index+x[1].length,e:re.lastIndex,k:x[2]||x[3]||x[4],r:!!x[4]});
+ const L=[],R=[];m.forEach((t,j)=>{const v=s.slice(t.e,j+1<m.length?m[j+1].i:s.length).replace(/[\s|–—-]+$/,'').trim();(t.r?R:L).push([t.k,v])});
+ while(L.length&&!L[L.length-1][1])L.pop();
+ if(L.length<3||R.length<L.length||R.length>L.length+1||[...L,...R].some(a=>!a[1])||R.some((a,i)=>+a[0]!==i+1))return null;
+ const hl=s.slice(0,m[0].i).trim().split('\n');let hd=null;if(hl.length>1&&hl[hl.length-1].includes('|'))hd=hl.pop().split('|').map(t=>t.trim());
+ else{const z=L[L.length-1],k=z[1].indexOf('\n');if(k>0&&hl.length>1&&!/\n/.test(L[0][1])){hd=[hl.pop().trim(),z[1].slice(k+1).trim()];z[1]=z[1].slice(0,k).trim()}}
+ return {head:hl.join('\n').trim(),hd,L,R}};
+const qH=(q,c)=>{const m=mtfP(q.q);if(!m)return `<p class="${c}${q.p?' pl':''}">${esc(q.q)}</p>`;const lb=k=>/^[a-z]|^i|^v/i.test(k)?`(${k})`:k+')',n=Math.max(m.L.length,m.R.length);
+ return `${m.head?`<p class="${c} pl mtq">${esc(m.head)}</p>`:''}<div class="mtf" role="table">${m.hd?`<div class="mh" role="row"><span role="columnheader">${esc(m.hd[0])}</span><span role="columnheader">${esc(m.hd[1]||'')}</span></div>`:''}${Array.from({length:n},(_,i)=>{const l=m.L[i],r=m.R[i];return `<div role="row"><span role="cell">${l?`<b>${esc(lb(l[0]))}</b> ${esc(l[1])}`:''}</span><span role="cell">${r?`<b>${r[0]}.</b> ${esc(r[1])}`:''}</span></div>`}).join('')}</div>`};
 const day=(k=dk())=>st.days[k]||(st.days[k]={min:0,water:0,tests:0,done:[],snooze:0,al:[]});
 const $=id=>document.getElementById(id);
 let snapT=0;
@@ -206,7 +216,7 @@ ssT:['பாடநூல்கள்','School books'],ssD:['{s} · {n} கேள
  tplWork:['வேலைக்குச் செல்பவர்','Working'],tplWorkD:['காலை + மாலை படிப்பு','Morning + evening study'],
  tplFull:['முழு நேரப் படிப்பு','Full-time study'],tplFullD:['நாள் முழுக்க 3 அமர்வு + மாதிரி தேர்வு','3 sessions + a mock exam'],
  // sound modes
- tsT:['எழுத்து அளவு','Text size'],tsP:['கேள்வியும் விடைகளும் இந்த அளவில் தெரியும்.','Questions and answers show at this size.'],tsXS:['மிகச் சிறிது','Smallest'],tsSS:['சிறிது','Small'],tsS:['இயல்பு','Normal'],tsM:['பெரிது','Large'],tsL:['மிகப் பெரிது','Extra large'],tsDemo:['பாரதியார் பிறந்த ஊர் எது?','Where was Bharathiyar born?'],tsBtn:['எழுத்து அளவை மாற்று','Change text size'],
+ tsT:['எழுத்து அளவு','Text size'],tsP:['கேள்வி, விடைகள், செயலியின் எழுத்துகள் இந்த அளவில் தெரியும்.','Questions, answers and app text show at this size.'],tsXS:['மிகச் சிறிது','Smallest'],tsSS:['சிறிது','Small'],tsS:['இயல்பு','Normal'],tsM:['பெரிது','Large'],tsL:['மிகப் பெரிது','Extra large'],tsDemo:['பாரதியார் பிறந்த ஊர் எது?','Where was Bharathiyar born?'],tsBtn:['எழுத்து அளவை மாற்று','Change text size'],
  smT:['ஒலி','Sound'],smVoice:['🔊 குரல்','🔊 Voice'],smVoiceD:['டீச்சர் பேசுவாங்க','Teacher speaks'],smBeep:['🔔 சத்தம்','🔔 Beep'],smBeepD:['பீப் மட்டும்','Beep only'],
  smMute:['🔕 மௌனம்','🔕 Mute'],smMuteD:['Notification மட்டும்','Notifications only'],
  testVoice:['🔊 குரலைச் சோதி','🔊 Test the voice'],noVoice:['இந்த phone-ல தமிழ் குரல் இல்லை – ஆங்கிலத்தில் பேசுவேன். Google TTS-ல தமிழ் சேர்க்கலாம்.','No Tamil voice on this phone – I will speak English. You can add Tamil in Google Text-to-speech.'],
@@ -1149,7 +1159,7 @@ function vQ(){
  return `<div class="view"><div class="qtop"><button id="quit" aria-label="${L('quit')}">${ic('x',20)}</button><button id="tsGo" class="tsb" aria-label="${esc(L('tsBtn'))}">அ<sup>${({xs:'−−',ss:'−',s:'',m:'+',l:'++'})[tsK()]}</sup></button><button id="bmGo" class="tsb bmk${BM()[it.q.id]?' on':''}" aria-label="${esc(L('bmBtn'))}" aria-pressed="${!!BM()[it.q.id]}">${ic('star',20)}</button><div class="bar"><i style="width:${(qz.i+(it.pick!=null?1:0))/n*100}%"></i></div>${ex?`<span class="chip" id="clock">${ic('timer',14).replace('class="ic"','class="ic" style="display:inline;vertical-align:-2px"')} ${pad(Math.floor(left/60000))}:${pad(Math.floor(left/1000)%60)}</span>`:`<span class="chip">${qz.i+1}/${n}</span>`}</div>
  <p class="label" style="margin-left:0">${qMeta(it.q)}${ex?' · '+(qz.i+1)+'/'+n:''}</p>
  ${qz.gm?gmQBar(it):''}
- <p class="qs${it.q.p?' pl':''}">${esc(it.q.q)}</p>${isGS(it.q.id)&&(it.q.qe||it.q.oe)?`<button class="ghost gsl" id="gsLang">🔤 ${L(gsEn()?'gsToTa':'gsToEn')}</button>`:''}
+ ${qH(it.q,'qs')}${isGS(it.q.id)&&(it.q.qe||it.q.oe)?`<button class="ghost gsl" id="gsLang">🔤 ${L(gsEn()?'gsToTa':'gsToEn')}</button>`:''}
  ${it.opts.map((o,j)=>{const c=shown?(o.c?'ok':(it.pick===j?'bad':'')):(it.pick===j?'sel':'');return `<button class="opt ${c}" data-o="${j}" ${shown?'disabled':''}><span class="k">${ab[j]}</span><span>${esc(o.t)}</span>${c==='ok'?ic('check',20):c==='bad'?ic('x',20):'<span></span>'}</button>`}).join('')}
  ${ex||!shown?`<div class="qnav${ex?' x3':''}">${qz.i?`<button id="prev" aria-label="${L('prev')}">${ic('left',20)}</button>`:'<span></span>'}${ex?`<button id="mapGo" class="mapb" aria-label="${esc(L('mapBtn'))}">${ic('grid',18)} <b>${qz.items.filter(x=>x.pick!=null).length}</b>/${n}</button>`:''}${last?`<button class="pri" id="fin">${L('fin')}</button>`:`<button class="pri" id="nx" ${ex||it.pick!=null?'':'disabled style="opacity:.5"'}>${L('nx')}</button>`}</div>`:''}
  ${shown?`<div class="fb ${ok?'ok':'bad'}"><div class="in"><h3>${ic(ok?'check':'x',22)} ${ok?L('right').replace('✔ ',''):L('correctIs').replace('✘ ','')+esc(ans(it.q))}</h3><div class="fbb">${explH(it.q,it,'fbx')||'<p class="fbx"></p>'}</div>${ok?'':`<p class="sm fbag">${L('againIn')}</p>`}<div class="fbr"><a class="gq" href="${gqUrl(it)}" target="_blank" rel="noopener noreferrer">${L('gq')}</a><button class="ghost" data-rep="${it.q.id}">${L('rep')}</button></div><button class="pri" id="${last?'fin':'nx'}" style="width:100%;${ok?'background:var(--ok)':'background:var(--amb)'};box-shadow:none">${last?L('fin'):L('cont')}</button></div></div><div id="fbsp" style="height:170px"></div>`:''}</div>`;
@@ -1201,7 +1211,7 @@ function rvList(){const ex=qz.mode==='ex',its=qz.items.map((x,k)=>({x,k})).filte
  const ch=(k,l)=>(k==='sk'&&!ex)?'':`<button class="${qz.rvf===k?' on':''}" data-rvf="${k}" aria-pressed="${qz.rvf===k}">${l} · ${cnt(k)}</button>`;
  return `<div class="sec" id="rvw" style="scroll-margin-top:70px"><h2 class="gh">${L('rvwT')}</h2><div class="chips rvc">${ch('all',L('rvAll'))}${ch('bad','❌ '+L('rsBad'))}${ch('sk','⏭ '+L('rsSkip'))}${ch('bm','⭐ '+L('bmT').replace('⭐ ',''))}</div>
  <div class="stack" style="margin-top:10px">${list.map(({x,k})=>{const st2=x.pick==null?'sk':isOk(x)?'ok':'bad';return `<div class="card rv ${st2}"><div class="rvh"><span class="rvn">${k+1}</span><span class="mute sm grow">${qMeta(x.q)}</span><button class="ib bmk${BM()[x.q.id]?' on':''}" data-bm="${x.q.id}" aria-label="${esc(L('bmBtn'))}" aria-pressed="${!!BM()[x.q.id]}">${ic('star',18)}</button></div>
- <p class="rvq${x.q.p?' pl':''}">${esc(x.q.q)}</p>${x.opts.map((o,j)=>`<div class="rvo${o.c?' ok':x.pick===j?' bad':''}"><span class="k">${ab[j]}</span><span class="grow">${esc(o.t)}</span>${o.c?ic('check',18):x.pick===j?ic('x',18):''}</div>`).join('')}
+ ${qH(x.q,'rvq')}${x.opts.map((o,j)=>`<div class="rvo${o.c?' ok':x.pick===j?' bad':''}"><span class="k">${ab[j]}</span><span class="grow">${esc(o.t)}</span>${o.c?ic('check',18):x.pick===j?ic('x',18):''}</div>`).join('')}
  ${x.pick==null?`<p class="mute sm" style="margin-top:6px">⏭ ${L('noAns')}</p>`:''}${explH(x.q,x,'rve')}<button class="ghost" data-rep="${x.q.id}" style="min-height:32px;padding:0;font-size:13px">${L('rep')}</button></div>`}).join('')||`<div class="card"><p>${L('rvEmpty')}</p></div>`}</div></div>`}
 function exitSheet(){const n=qz.items.length,a=qz.items.filter(x=>x.pick!=null).length;
  sheet(`<div class="scrim" data-close="1"></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="exH"><div class="in"><div class="grab"></div><h3 id="exH">${L('exT')}</h3>

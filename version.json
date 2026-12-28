@@ -1,8 +1,8 @@
 {
- "v": "2.38.20",
- "sw": "padippu-v2.38.20",
+ "v": "2.38.21",
+ "sw": "padippu-v2.38.21",
  "notes": {
-  "ta": "புதிய பாடநூல் கேள்விகள்: 11ஆம் வகுப்பு அரசியல் அறிவியல் (+4). \"பாடநூல்கள்\" பகுதியில் பாருங்கள்.",
-  "en": "New textbook questions: Std 11 Political Science (+4). See \"School books\"."
+  "ta": "எழுத்து அளவு சிறிதாக்கப்பட்டது (இயல்பு = முன்பு இருந்த சிறிது; புதிய மிகச் சிறிது). பொருத்துக கேள்விகள் இப்போது இரண்டு நெடுவரிசைகளாக நேருக்கு நேர் தெரியும்.",
+  "en": "Smaller text sizes (Normal = the old Small; a new Smallest). Match-the-following questions now show as two side-by-side columns."
  }
 }
