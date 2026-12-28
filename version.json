@@ -1,8 +1,8 @@
 {
- "v": "2.38.22",
- "sw": "padippu-v2.38.22",
+ "v": "2.38.23",
+ "sw": "padippu-v2.38.23",
  "notes": {
-  "ta": "புதிய பாடநூல் கேள்விகள்: 11ஆம் வகுப்பு அரசியல் அறிவியல் (+5). \"பாடநூல்கள்\" பகுதியில் பாருங்கள்.",
-  "en": "New textbook questions: Std 11 Political Science (+5). See \"School books\"."
+  "ta": "Cloud backup சரிசெய்தல்: உள்நுழைவு காலாவதியானால் \"permission denied\" பிழைக்குப் பதிலாக மீண்டும் உள்நுழையச் சொல்லும். உங்கள் தரவு பாதுகாப்பாக இருக்கும்.",
+  "en": "Cloud backup fix: when your sign-in expires, the app now asks you to sign in again instead of showing \"permission denied\". Your data stays safe."
  }
 }

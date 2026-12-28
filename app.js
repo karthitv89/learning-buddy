@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.38.22';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.38.23';
 /* ---------- Health logs: anonymous error reports so problems can be found and fixed (no names, no answers, no study data) ---------- */
 const HL={url:'https://gsszlmvuxmdpunyidgpk.supabase.co',key:'sb_publishable_64vuQTrtyEbzrjPMH5PYnw_NFJtLM8Y',q:[],seen:{},cr:[]};
 const DEV=(()=>{try{let d=localStorage.getItem('padippu.dev');if(!/^[a-z0-9]{10,24}$/.test(d||'')){d=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');localStorage.setItem('padippu.dev',d)}return d}catch(e){return 'nostorage00'}})();
@@ -300,7 +300,7 @@ Object.assign(W,{
 });
 Object.assign(W,{
  cloudT:['Cloud backup','Cloud backup'],cloudOnTag:['இயக்கத்தில்','on'],cloudLast:['கடைசி sync: {t}','Last synced: {t}'],cloudNever:['இன்னும் sync ஆகல','not synced yet'],
- cloudSync:['இப்போ sync','Sync now'],cloudLogout:['வெளியேறு','Log out'],cloudOk:['Sync ஆச்சு ✔','Synced ✔'],cloudOut:['வெளியேறியாச்சு. Data இந்த phone-லயும் இருக்கு.','Logged out. Your data is still on this phone.'],
+ cloudSync:['இப்போ sync','Sync now'],cloudLogout:['வெளியேறு','Log out'],cloudExp:['உள்நுழைவு காலாவதியானது. மீண்டும் உள்நுழையுங்கள் – இந்தக் கருவியிலுள்ள உங்கள் தரவு பாதுகாப்பாக உள்ளது.','Your sign-in has expired. Please sign in again – your data on this device is safe.'],cloudOk:['Sync ஆச்சு ✔','Synced ✔'],cloudOut:['வெளியேறியாச்சு. Data இந்த phone-லயும் இருக்கு.','Logged out. Your data is still on this phone.'],
  cloudP:['உங்க email கொடுங்க – 6 இலக்க code வரும். அதுக்கப்புறம் உங்க முன்னேற்றம் தானா cloud-ல சேமிக்கப்படும். Phone மாத்தினாலும், தொலைஞ்சாலும் அதே email-ல login பண்ணா எல்லாம் திரும்ப வரும்.','Enter your email – you get a 6-digit code. After that your progress is saved to the cloud automatically. New or lost phone? Log in with the same email and everything comes back.'],
  cloudSend:['Code அனுப்பு','Send code'],cloudSent:['{e}-க்கு code அனுப்பியாச்சு. Email-ல பாருங்க (Spam-லயும்).','Code sent to {e}. Check your email (and Spam).'],cloudVerify:['சரிபார்','Verify'],
  cloudBadEmail:['சரியான email போடுங்க','Enter a valid email'],cloudBadCode:['6 இலக்க code போடுங்க','Enter the 6-digit code'],cloudFail:['முடியல:','Failed:'],
@@ -1334,7 +1334,7 @@ let upBusy=false;
 async function upGo(){if(upBusy)return;const sub=$('upS').value.trim(),note=$('upN').value.trim(),fs=[...($('upF').files||[])];
  if(!sub)return toast(L('upNeedSub'));if(!fs.length)return toast(L('upNeedF'));if(fs.length>10||fs.some(f=>!UP_TYPES[f.type]||f.size>UP_MAX||!f.size))return toast(L('upBad'));
  if(!C().uid)return upSheet();upBusy=true;const btn=$('upGo'),msg=$('upMsg');btn.disabled=true;const paths=[];
- try{await sbFresh();const uid=C().uid;
+ try{await sbFresh();const uid=C().uid;if(!uid)throw new Error(L('cloudExp'));
   for(let i=0;i<fs.length;i++){const f=fs[i];msg.textContent=L('upSending',{i:i+1,n:fs.length});
    const base=(f.name.replace(/\.[^.]*$/,'').normalize('NFKD').replace(/[^A-Za-z0-9_-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40))||'file';
    const path=`${uid}/${Date.now()}-${rnd(6)}-${base}.${UP_TYPES[f.type]}`;
@@ -1405,13 +1405,17 @@ function whatsNew(){if(st.seenV===APPV)return;const first=!st.seenV;st.seenV=APP
 const CLOUD=Object.assign({url:'https://gsszlmvuxmdpunyidgpk.supabase.co',key:'sb_publishable_64vuQTrtyEbzrjPMH5PYnw_NFJtLM8Y'},window.PADIPPU_CLOUD||{});   // Supabase project cambridge-academy, tables lb_progress*   // filled at deploy time (project URL + publishable key; safe in the browser – row-level security protects data)
 const cloudOn=()=>!!(CLOUD.url&&CLOUD.key);
 const C=()=>st.cloud||(st.cloud={});
-async function sbFetch(path,opt={},auth=true){const h=Object.assign({apikey:CLOUD.key,'Content-Type':'application/json'},opt.headers||{});
- if(auth){await sbFresh();if(C().at)h.Authorization='Bearer '+C().at}
- const r=await fetch(CLOUD.url+path,Object.assign({},opt,{headers:h}));const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
+async function sbFetch(path,opt={},auth=true,again){const h=Object.assign({apikey:CLOUD.key,'Content-Type':'application/json'},opt.headers||{});
+ if(auth){const had=!!C().rt;await sbFresh();if(C().at)h.Authorization='Bearer '+C().at;else if(had)throw Object.assign(new Error(L('cloudExp')),{status:401})}
+ const r=await fetch(CLOUD.url+path,Object.assign({},opt,{headers:h}));
+ if(auth&&r.status===401&&!again&&C().rt){await sbFresh(true);if(C().at)return sbFetch(path,opt,auth,true);throw Object.assign(new Error(L('cloudExp')),{status:401})}const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
  if(!r.ok){if(r.status>=500||r.status===404)logIt('warn','api',`${path.split('?')[0]} → ${r.status} ${(j&&(j.message||j.msg||j.error))||''}`.slice(0,300));throw Object.assign(new Error((j&&(j.msg||j.message||j.error_description||j.error))||('HTTP '+r.status)),{status:r.status})}return j}
-async function sbFresh(){const c=C();if(!c.rt||c.exp&&Date.now()<c.exp-60e3)return;
- const j=await fetch(CLOUD.url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:CLOUD.key,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:c.rt})}).then(r=>r.ok?r.json():null).catch(()=>null);
- if(j&&j.access_token)sbSession(j)}
+let sbFr=null;
+function sbExpire(){const c=C();cloudStep={email:c.email||cloudStep.email||'',sent:false,busy:false,exp:true};for(const k of ['at','rt','exp','uid','err'])delete c[k];saveLocal()}
+function sbFresh(force){const c=C();if(!c.rt||!force&&c.exp&&Date.now()<c.exp-60e3)return Promise.resolve();if(sbFr)return sbFr;
+ sbFr=fetch(CLOUD.url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:CLOUD.key,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:c.rt})})
+  .then(async r=>{const j=await r.json().catch(()=>null);if(r.ok&&j&&j.access_token)sbSession(j);else if(r.status===400||r.status===401)sbExpire()})   // refresh token no longer valid → ask to sign in again (local data stays)
+  .catch(()=>{}).finally(()=>{sbFr=null});return sbFr}
 function sbSession(j){const c=C();c.at=j.access_token;c.rt=j.refresh_token;c.exp=Date.now()+(j.expires_in||3600)*1000;if(j.user){c.uid=j.user.id;c.email=j.user.email}saveLocal()}
 const sbSendCode=email=>sbFetch('/auth/v1/otp',{method:'POST',body:JSON.stringify({email,create_user:true})},false);
 async function sbVerify(email,token){const j=await sbFetch('/auth/v1/verify',{method:'POST',body:JSON.stringify({type:'email',email,token})},false);sbSession(j);await syncNow(true);if(st.pendJoin){MT().pend=st.pendJoin;delete st.pendJoin;saveLocal();location.hash='#teach'}mtLoad(true)}
@@ -1437,7 +1441,7 @@ async function syncNow(force){if(!cloudOn()||!C().uid||syncing||!navigator.onLin
   const body={user_id:c.uid,data:portable(),app_v:APPV};
   const up=await sbFetch('/rest/v1/lb_progress?on_conflict=user_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=representation'},body:JSON.stringify(body)});
   c.last=up&&up[0]&&up[0].updated_at;c.ok=Date.now();c.err='';c.dirty=false;saveLocal();if((location.hash||'')==='#settings'&&!$('sheet').classList.contains('on'))render()}
- catch(e){C().err=String(e.message||e).slice(0,120);if(e.status===401||e.status===403){const c=C();c.at='';c.exp=0}saveLocal()}
+ catch(e){const c=C();if(c.uid)c.err=String(e.message||e).slice(0,120);if(c.uid&&(e.status===401||e.status===403))c.exp=0;saveLocal();if(!c.uid&&(location.hash||'')==='#settings'&&!$('sheet').classList.contains('on'))render()}
  finally{syncing=false}}
 const syncSoon=()=>{if(!cloudOn()||!C().uid)return;C().dirty=true;clearTimeout(syncT);syncT=setTimeout(syncNow,8000)};
 function sbLogout(){const keep=C();st.cloud={};saveLocal();render();toast(L('cloudOut'));if(keep.at)fetch(CLOUD.url+'/auth/v1/logout',{method:'POST',headers:{apikey:CLOUD.key,Authorization:'Bearer '+keep.at}}).catch(()=>{})}
@@ -1447,7 +1451,7 @@ function cloudCard(){if(!cloudOn())return '';const c=C();
   <p class="mute sm" style="margin-top:6px">${esc(c.email||'')} · ${c.ok?L('cloudLast',{t:new Date(c.ok).toLocaleString(EN()?'en-IN':'ta-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}):L('cloudNever')}</p>
   ${c.err?`<p class="sm" style="color:var(--acc);margin-top:6px">${esc(c.err)}</p>`:''}
   <div class="two" style="margin-top:10px"><button id="cSync">${ic('redo',18)} ${L('cloudSync')}</button><button class="ghost" id="cOut">${L('cloudLogout')}</button></div></div>`;
- return `<div class="card" style="border-color:var(--brand)"><h2 class="h3">☁️ ${L('cloudT')}</h2><p class="mute sm" style="margin:6px 0 10px">${L('cloudP')}</p>
+ return `<div class="card" style="border-color:var(--brand)"><h2 class="h3">☁️ ${L('cloudT')}</h2><p class="mute sm" style="margin:6px 0 10px">${L('cloudP')}</p>${cloudStep.exp&&!cloudStep.sent?`<p class="sm" style="color:var(--acc);margin:-4px 0 10px">${L('cloudExp')}</p>`:''}
   ${cloudStep.sent?`<p class="sm" style="margin-bottom:8px">${L('cloudSent',{e:esc(cloudStep.email)})}</p><input id="cCode" aria-label="Code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="123456"><div class="two" style="margin-top:10px"><button class="ghost" id="cBack">${L('back')}</button><button class="pri" id="cVerify" ${cloudStep.busy?'disabled':''}>${L('cloudVerify')}</button></div>`
   :`<input id="cEmail" aria-label="Email" type="email" inputmode="email" autocomplete="email" placeholder="name@gmail.com" value="${esc(cloudStep.email)}"><button class="pri" id="cSend" style="width:100%;margin-top:10px" ${cloudStep.busy?'disabled':''}>${L('cloudSend')}</button>`}</div>`}
 function cloudNudge(){if(!cloudOn()||C().uid||st.cloudNo===dk())return '';
