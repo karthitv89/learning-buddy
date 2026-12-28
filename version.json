@@ -1,8 +1,8 @@
 {
- "v": "2.38.13",
- "sw": "padippu-v2.38.13",
+ "v": "2.38.14",
+ "sw": "padippu-v2.38.14",
  "notes": {
-  "ta": "புதிய பாடநூல் கேள்விகள்: 8ஆம் வகுப்பு அறிவியல் (+90). \"பாடநூல்கள்\" பகுதியில் பாருங்கள்.",
-  "en": "New textbook questions: Std 8 Science (+90). See \"School books\"."
+  "ta": "பதில் பகுதி இனி விடைகளை மறைக்காது, சிறியதாக்கப்பட்டது. புதிது: \"🔎 Google-ல் தேடு\" – பதில் சொன்ன பின் கேள்வியை நீங்களே சரிபார்க்கலாம்.",
+  "en": "The answer panel no longer hides the choices and is shorter. New: \"🔎 Search Google\" – check a question yourself after answering."
  }
 }

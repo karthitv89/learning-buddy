@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.38.13';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.38.14';
 /* ---------- Health logs: anonymous error reports so problems can be found and fixed (no names, no answers, no study data) ---------- */
 const HL={url:'https://gsszlmvuxmdpunyidgpk.supabase.co',key:'sb_publishable_64vuQTrtyEbzrjPMH5PYnw_NFJtLM8Y',q:[],seen:{},cr:[]};
 const DEV=(()=>{try{let d=localStorage.getItem('padippu.dev');if(!/^[a-z0-9]{10,24}$/.test(d||'')){d=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');localStorage.setItem('padippu.dev',d)}return d}catch(e){return 'nostorage00'}})();
@@ -237,7 +237,7 @@ ssT:['பாடநூல்கள்','School books'],ssD:['{s} · {n} கேள
  rerun:['வரவேற்புத் திரையை மறுபடி காட்டு','Show the welcome screens again'],
  nagL:['செய்யலைன்னா மறுபடி சொல்லு (நிமிடம்)','Repeat if not done (minutes)'],
  offline:['Internet இல்லாமலும் வேலை செய்யும் ✔','Works offline ✔'],
- rep:['⚠ பிழை சொல்லு','⚠ Report a mistake'],xYour:['நீங்கள் தேர்ந்தது','Your choice'],xWhy:['ஏன்?','Why?'],repT:['இந்தக் கேள்வியில் என்ன பிழை?','What is wrong with this question?'],
+ rep:['⚠ பிழை சொல்லு','⚠ Report a mistake'],gq:['🔎 Google-ல் தேடு','🔎 Search Google'],xYour:['நீங்கள் தேர்ந்தது','Your choice'],xWhy:['ஏன்?','Why?'],repT:['இந்தக் கேள்வியில் என்ன பிழை?','What is wrong with this question?'],
  repA:['விடை தவறு','The answer is wrong'],repQ:['கேள்வி தவறு / புரியல','The question is wrong / unclear'],repO:['விருப்பங்களில் பிழை (2 சரி / எழுத்துப் பிழை)','Problem in the options (two correct / typo)'],
  repNote:['சரியானது என்ன? (விருப்பப்பட்டா)','What is correct? (optional)'],repWhy:['என்ன பிரச்சனை? (ஒன்றோ பலவோ தட்டுங்க)','What\'s wrong? (tap one or more)'],repAns:['சரியான விடை என் கருத்தில்:','I think the right answer is:'],
  rwBook:['பாடநூலில் வேற மாதிரி இருக்கு','The textbook says otherwise'],rwTwo:['இரண்டு விடைகள் சரி','Two answers are right'],rwWords:['சொற்கள் புரியல','The words are confusing'],rwSpell:['எழுத்துப் பிழை','Spelling mistake'],rwOld:['தகவல் பழையது','The fact is out of date'],rwBookNo:['என் பாடநூலில் இல்லை','Not in my textbook'],rwMiss:['சரியான விடை விருப்பங்களில் இல்லை','The right answer is missing'],rwSame:['விருப்பங்கள் ஒரே மாதிரி','Options repeat'],repNotePh:['எ.கா.: பாடநூல் பக்கம் 12-ல் விடை “…”','e.g. Textbook page 12 says “…”'],
@@ -1141,6 +1141,8 @@ async function mkStart(practice){await loadTN();if(!TN)return toast(L('noQ'));co
  if(!practice){qz.end=Date.now()+45*60e3;qz.mk=wk;qz.t0=Date.now()}qz.xname=L('mkT')+' · '+wk;location.hash='#test';render();scrollTo(0,0)}
 const qMeta=q=>isGS(q.id)?(GS?gsMeta(q):''):q.p&&TN?tnMeta(q):`${esc(stdName(q.s))}${termsOf(q.s).length>1?' · '+L('term')+' '+q.t:''}${q.s?' · '+L('iyal')+' '+q.i:''} · ${esc(q.l)}<span class="src ${(SRC[q.src]||SRC.lesson)[1]}">${L((SRC[q.src]||SRC.lesson)[0])}</span>`;
 const ans=q=>q.o[q.a];
+/* v2.38.14: after answering, check it yourself – opens the phone's own browser with the question and its four choices */
+const gqUrl=it=>'https://www.google.com/search?q='+encodeURIComponent((it.q.q+' '+it.opts.map(o=>o.t).join(' / ')).replace(/\s+/g,' ').slice(0,400));
 function vQ(){
  const it=qz.items[qz.i],ex=qz.mode==='ex',shown=!ex&&it.pick!=null,left=ex?Math.max(0,qz.end-Date.now()):0,ab=EN()?'ABCD':'அஆஇஈ',n=qz.items.length,last=qz.i===n-1;
  const ok=shown&&it.opts[it.pick].c;xNeed(it.q);
@@ -1150,7 +1152,7 @@ function vQ(){
  <p class="qs${it.q.p?' pl':''}">${esc(it.q.q)}</p>${isGS(it.q.id)&&(it.q.qe||it.q.oe)?`<button class="ghost gsl" id="gsLang">🔤 ${L(gsEn()?'gsToTa':'gsToEn')}</button>`:''}
  ${it.opts.map((o,j)=>{const c=shown?(o.c?'ok':(it.pick===j?'bad':'')):(it.pick===j?'sel':'');return `<button class="opt ${c}" data-o="${j}" ${shown?'disabled':''}><span class="k">${ab[j]}</span><span>${esc(o.t)}</span>${c==='ok'?ic('check',20):c==='bad'?ic('x',20):'<span></span>'}</button>`}).join('')}
  ${ex||!shown?`<div class="qnav${ex?' x3':''}">${qz.i?`<button id="prev" aria-label="${L('prev')}">${ic('left',20)}</button>`:'<span></span>'}${ex?`<button id="mapGo" class="mapb" aria-label="${esc(L('mapBtn'))}">${ic('grid',18)} <b>${qz.items.filter(x=>x.pick!=null).length}</b>/${n}</button>`:''}${last?`<button class="pri" id="fin">${L('fin')}</button>`:`<button class="pri" id="nx" ${ex||it.pick!=null?'':'disabled style="opacity:.5"'}>${L('nx')}</button>`}</div>`:''}
- ${shown?`<div class="fb ${ok?'ok':'bad'}"><div class="in"><h3>${ic(ok?'check':'x',22)} ${ok?L('right').replace('✔ ',''):L('correctIs').replace('✘ ','')+esc(ans(it.q))}</h3>${explH(it.q,it,'fbx')||'<p></p>'}${ok?'':`<p class="sm" style="margin:0 0 6px">${L('againIn')}</p>`}<button class="ghost" data-rep="${it.q.id}" style="min-height:36px;padding:0;margin:-6px 0 8px;font-size:14px">${L('rep')}</button><button class="pri" id="${last?'fin':'nx'}" style="width:100%;${ok?'background:var(--ok)':'background:var(--amb)'};box-shadow:none">${last?L('fin'):L('cont')}</button></div></div><div style="height:${(XD[xBank(it.q.id)]||{})[it.q.id]?290:170}px"></div>`:''}</div>`;
+ ${shown?`<div class="fb ${ok?'ok':'bad'}"><div class="in"><h3>${ic(ok?'check':'x',22)} ${ok?L('right').replace('✔ ',''):L('correctIs').replace('✘ ','')+esc(ans(it.q))}</h3><div class="fbb">${explH(it.q,it,'fbx')||'<p class="fbx"></p>'}</div>${ok?'':`<p class="sm fbag">${L('againIn')}</p>`}<div class="fbr"><a class="gq" href="${gqUrl(it)}" target="_blank" rel="noopener noreferrer">${L('gq')}</a><button class="ghost" data-rep="${it.q.id}">${L('rep')}</button></div><button class="pri" id="${last?'fin':'nx'}" style="width:100%;${ok?'background:var(--ok)':'background:var(--amb)'};box-shadow:none">${last?L('fin'):L('cont')}</button></div></div><div id="fbsp" style="height:170px"></div>`:''}</div>`;
 }
 const isOk=x=>x.pick!=null&&x.opts[x.pick].c;
 function finish(){qz.done=true;qz.secs=Math.round((Date.now()-(qz.t0||Date.now()))/1e3);const ans2=qz.items.filter(x=>x.pick!=null),s=qz.items.filter(isOk).length;
@@ -1773,11 +1775,15 @@ function helpSend(){const t=($('hlTx').value||'').trim(),c=($('hlCt').value||'')
  let sz=0;try{sz=(localStorage.getItem(KEY)||'').length}catch(e){}
  logIt('user','help',t,null,{lang:st.settings.lang,std:(st.filt&&st.filt.std||[]).join(','),qz:qz?(qz.mode+':'+(qz.i+1)+'/'+qz.items.length):null,kb:Math.round(sz/1024),sw:!!(navigator.serviceWorker&&navigator.serviceWorker.controller),cloud:!!(C().uid),scr:innerWidth+'x'+innerHeight},c.slice(0,120));
  unsheet();toast(navigator.onLine?L('hlOk'):L('hlOff'))}
+/* v2.38.14: the answer panel never hides the choices – the page gets room under it and scrolls the right answer into view just above it */
+function fbFit(){const f=document.querySelector('.fb'),sp=$('fbsp');if(!f||!sp)return;requestAnimationFrame(()=>{const h=f.offsetHeight;sp.style.height=(h+12)+'px';
+ const o=[...document.querySelectorAll('.opt.ok,.opt.bad')];if(!o.length)return;const b=Math.max(...o.map(e=>e.getBoundingClientRect().bottom)),gap=b-(innerHeight-h-12);
+ if(gap>0)scrollBy({top:gap,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})})}
 function render(){const r=(location.hash||'#today').slice(1),v=views[r]?r:'today',en=EN();if(render.lv!==v){render.lv=v;crumb('view '+v)}
  document.documentElement.lang=en?'en':'ta';tsApply();document.title=L('app');
  document.querySelectorAll('nav a').forEach((a,i)=>{a.innerHTML=ic(NI[i],22)+'<span>'+L('nav')[i]+'</span>';a.toggleAttribute('aria-current',a.hash==='#'+v)});
  $('nav').style.display=qz&&!qz.done&&(v==='test'||v==='play')?'none':'';
- render.wk=winKey();$('app').innerHTML=winBar()+views[v]();if(hf)hfStatus();navGuard();liveTick();
+ render.wk=winKey();$('app').innerHTML=winBar()+views[v]();fbFit();if(hf)hfStatus();navGuard();liveTick();
  if(!(qz&&!qz.done)&&notify.q&&notify.q.length){const q=notify.q;notify.q=[];q.forEach(a=>notify(...a))}
  if(!(qz&&!qz.done)&&alertSheet.q){const a=alertSheet.q;alertSheet.q=null;setTimeout(()=>alertSheet(a),400)}}
 let qqT=0;document.addEventListener('input',e=>{if(e.target.id!=='qq')return;clearTimeout(qqT);const v=e.target.value;qqT=setTimeout(()=>{F.qq=v.trim();saveLocal();ensureStds(F.std).then(()=>{render();const el=$('qq');if(el){el.focus();const n=el.value.length;try{el.setSelectionRange(n,n)}catch(_){}}})},350)});
