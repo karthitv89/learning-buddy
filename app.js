@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.38.35';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.38.36';
 /* ---------- Health logs: anonymous error reports so problems can be found and fixed (no names, no answers, no study data) ---------- */
 const HL={url:'https://gsszlmvuxmdpunyidgpk.supabase.co',key:'sb_publishable_64vuQTrtyEbzrjPMH5PYnw_NFJtLM8Y',q:[],seen:{},cr:[]};
 const DEV=(()=>{try{let d=localStorage.getItem('padippu.dev');if(!/^[a-z0-9]{10,24}$/.test(d||'')){d=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');localStorage.setItem('padippu.dev',d)}return d}catch(e){return 'nostorage00'}})();
@@ -210,6 +210,7 @@ ssT:['பாடநூல்கள்','School books'],ssD:['{s} · {n} கேள
  obTplT:['உங்க நாள் எப்படி இருக்கும்?','What does your day look like?'],obTplP:['ஒரு மாதிரியைத் தேர்ந்தெடுங்க. நேரத்தை அப்புறம் ஒரு தொடுதலில் மாத்திக்கலாம்.','Pick a template. You can change any time with one tap later.'],
  next2:['அடுத்து','Next'],back:['← பின்','← Back'],start:['ஆரம்பிக்கலாம்!','Let\'s start!'],skip:['பிறகு','Later'],
  needName:['ஒரு பெயர் போடுங்க','Please enter a name'],
+ termsL:['விதிமுறைகள் & தனியுரிமை','Terms & Privacy'],obTerms:['தொடர்வதன் மூலம் இவற்றை ஏற்கிறீர்கள்:','By continuing you accept the'],
  allowN:['🔔 Notification அனுமதி','🔔 Allow notifications'],allowedN:['✔ Notification அனுமதிச்சாச்சு','✔ Notifications allowed'],deniedN:['Notification தடுக்கப்பட்டுள்ளது – phone settings-ல் அனுமதிக்கலாம்','Notifications are blocked – you can allow them in phone settings'],
  greet:['வணக்கம் {n}! நான் உங்க டீச்சர். இனிமே தினமும் உங்க கூடவே இருப்பேன். சோம்பேறித்தனம் பண்ணா திட்டுவேன்!','Hello {n}! I am your teacher. From now on I will be with you every day. If you get lazy, I will scold you!'],
  tplHome:['வீட்டில் இருப்பவர்','At home'],tplHomeD:['வீட்டு வேலை + குழந்தை பள்ளி','Housework + school pick-up'],
@@ -1580,7 +1581,7 @@ function vSet(){const s=st.settings;
   <div class="row" style="justify-content:space-between;margin-top:12px;flex-wrap:nowrap;gap:10px"><span class="sm grow">${L('hlLog')}<br><span class="mute" style="font-size:12px">${L('hlLogD')}</span></span><button id="hlTog" class="${st.settings.noLog?'':'pri'}" aria-pressed="${!st.settings.noLog}" style="flex:none;min-width:72px">${st.settings.noLog?L('mkOff'):L('mkOn')}</button></div>
   <p class="mute" style="font-size:12px;margin-top:10px">${L('hlDev')}: <b style="font-family:monospace;letter-spacing:.5px">${DEV}</b></p></div>
  <button id="reOb" class="ghost" style="width:100%;margin-top:10px">${L('rerun')}</button>
- <p class="mute sm" id="verL" style="text-align:center;margin:16px 0 4px">${L('app')} · ${L('verL')} ${APPV}</p></div>`}
+ <p class="sm" style="text-align:center;margin:18px 0 0"><a href="terms.html" id="termsA" target="_blank" rel="noopener">📄 ${L('termsL')}</a></p><p class="mute sm" id="verL" style="text-align:center;margin:16px 0 4px">${L('app')} · ${L('verL')} ${APPV}</p></div>`}
 /* Backup / restore: everything lives in localStorage on this phone, so let people keep a copy (new phone, cleared browser). */
 function backup(){st.bkAt=dk();save();const b=new Blob([JSON.stringify({app:'padippu',v:APPV,at:new Date().toISOString(),data:portable()})],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='padippu-backup-'+dk()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast(L('bkDone'))}
 function restore(f){const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result),d=j&&j.app==='padippu'&&j.data;if(!d||!d.settings)throw 0;if(!confirm(L('bkAsk')))return;delete d.cloud;if(st.cloud)d.cloud=st.cloud;localStorage.setItem(KEY,JSON.stringify(d));location.reload()}catch(e){toast(L('bkBad'))}};r.readAsText(f)}
@@ -1615,7 +1616,7 @@ function drawOb(){const S=6,s=ob.step;if(ob.lang)st.settings.lang=ob.lang;
   <div class="pills">${[['voice','smVoice'],['beep','smBeep'],['mute','smMute']].map(([k,a])=>`<button data-sm="${k}" aria-pressed="${SM()===k}">${L(a)}</button>`).join('')}</div>
   ${('Notification' in window)&&Notification.permission==='default'?`<button id="nPerm" class="pills" style="margin-top:12px;width:100%;min-height:48px;border-radius:16px;background:rgb(255 255 255/.12);color:#fff;border:1px solid rgb(255 255 255/.3)">${L('allowN')}</button>`:''}`;
  $('ob').innerHTML=`<div class="ob" role="dialog" aria-modal="true" aria-label="${esc(L('app'))}"><div class="in">${KOLAM}${dots}${h}
-  <button class="wbtn" id="obN2" ${s===0&&!ob.lang?'disabled style="opacity:.5"':''}>${s===S-1?L('start'):(ob.lang?L('next2'):'அடுத்து · Next')} →</button>${back}</div></div>`;
+  <button class="wbtn" id="obN2" ${s===0&&!ob.lang?'disabled style="opacity:.5"':''}>${s===S-1?L('start'):(ob.lang?L('next2'):'அடுத்து · Next')} →</button>${back}${s===S-1?`<p class="obTerms" style="margin:12px 0 0;font-size:12.5px;opacity:.85;text-align:center">${L('obTerms')} <a href="terms.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">${L('termsL')}</a></p>`:''}</div></div>`;
  document.documentElement.lang=EN()?'en':'ta';
  const f=$('obN');if(f)setTimeout(()=>f.focus(),50);
 }
@@ -1625,7 +1626,7 @@ function obCollect(){const s=ob.step;
  if(s===3){ob.exam=$('obE').value.trim()||ob.exam;ob.date=$('obD').value}
  if(s===4&&$('obWS')){ob.wS=$('obWS').value||'07:00';ob.wE=$('obWE').value||'21:00'}
  return true}
-function obFinish(){const S=st.settings;S.lang=ob.lang||'ta';S.name=ob.name;S.goal=ob.goal;S.exam=ob.exam;S.examDate=ob.date;S.wOn=ob.wOn;S.wN=ob.wN;S.wS=ob.wS;S.wE=ob.wE;
+function obFinish(){const S=st.settings;S.lang=ob.lang||'ta';S.terms='2026-12-29';S.name=ob.name;S.goal=ob.goal;S.exam=ob.exam;S.examDate=ob.date;S.wOn=ob.wOn;S.wN=ob.wN;S.wS=ob.wS;S.wE=ob.wE;
  if(S.tpl!==ob.tpl||!st.sched.length){S.tpl=ob.tpl;st.sched=mkSched(ob.tpl)}S.ob=true;if(!st.obAt)st.obAt=dk()+'T'+hm();save();ob=null;$('ob').innerHTML='';
  unlock();say(W.greet[0].replace('{n}',S.name),W.greet[1].replace('{n}',S.name));location.hash='#today';render();askNotif()}
 async function askNotif(){try{if('Notification' in window&&Notification.permission==='default'){await Notification.requestPermission();render();if(ob)drawOb()}regPeriodic()}catch(e){}}
