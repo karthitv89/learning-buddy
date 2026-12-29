@@ -111,7 +111,7 @@ function rvCard(x){const i=x.info||{},q=x._q,f=x.fix||{},open=rv.open[x.id];
  const o=(q&&q.o)||i.o||[],ans=q&&Number.isInteger(q.a)?q.a:Number.isInteger(i.official)?i.official:i.a,other=x.kind==='dispute'?i.other:null;
  const head=x.kind==='report'?`<span class="pill warn">${esc(RK[x.rkind]||x.rkind||'report')}</span> <span class="mono">${esc(x.qid)}</span> <span class="mute sm">· report #${x.report_id} · v${esc(x.app_v||'')} · ${x.rat?ago(x.rat):''}${x.nick?' · '+esc(x.nick):''}</span>`
   :x.kind==='dispute'?`<span class="pill user">${esc(i.by||'Codex')} disagrees with the key</span> <span class="mono">${esc(x.qid)}</span> <span class="mute sm">· ${esc(i.bank||'')}</span>`
-  :`<span class="pill">${esc(i.why||'set aside')}</span> <span class="mono">${esc(x.qid)}</span> <span class="mute sm">· Std ${esc(i.std)} ${esc(i.lesson)} · ${i.lang==='ta'?'Tamil':'English'}</span>`;
+  :`<span class="pill why">${esc(i.why||'set aside')}</span> <span class="mono">${esc(x.qid)}</span> <span class="mute sm">· Std ${esc(i.std)} ${esc(i.lesson)} · ${i.lang==='ta'?'Tamil':'English'}</span>`;
  const opts=o.map((t,j)=>`<div class="ropt ${j===ans?'ok':''} ${j===other?'oth':''}"><b>${AB[j]}</b><span>${esc(t)}${q&&q.oe&&q.oe[j]?`<span class="mute sm"> · ${esc(q.oe[j])}</span>`:''}</span>${j===ans?'<span class="tag ok">'+(x.kind==='dispute'?'official key':'current answer')+'</span>':''}${j===other?`<span class="tag oth">${esc(i.by||'Codex')}'s answer</span>`:''}</div>`).join('');
  const qt=(q&&q.q)||i.q||'(question not found in the app files)';
  const dl=DL[x.kind],dec=x.decision,pick=f.a??(x.kind==='dispute'?other:ans);
