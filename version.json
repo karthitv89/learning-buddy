@@ -1,8 +1,8 @@
 {
- "v": "2.38.42",
- "sw": "padippu-v2.38.42",
+ "v": "2.38.43",
+ "sw": "padippu-v2.38.43",
  "notes": {
-  "ta": "iPhone-ல் கீழே உள்ள பட்டி திரையின் நடுவில் நிற்பது சரி செய்யப்பட்டது.",
-  "en": "Fixed the bottom bar getting stuck in the middle of the screen on iPhone."
+  "ta": "புதிய பாடநூல் கேள்விகள்: 10ஆம் வகுப்பு அறிவியல் (+5). \"பாடநூல்கள்\" பகுதியில் பாருங்கள்.",
+  "en": "New textbook questions: Std 10 Science (+5). See \"School books\"."
  }
 }
