@@ -1,8 +1,8 @@
 {
- "v": "2.38.38",
- "sw": "padippu-v2.38.38",
+ "v": "2.38.39",
+ "sw": "padippu-v2.38.39",
  "notes": {
-  "ta": "சில போன்களில் வரவேற்புத் திரை தெரியாமல் போனது சரி செய்யப்பட்டது",
-  "en": "Fixed the welcome screen being invisible on some phones"
+  "ta": "புதிய பாடநூல் கேள்விகள்: 9ஆம் வகுப்பு சமூக அறிவியல் (+42), 12ஆம் வகுப்பு வரலாறு (+108). \"பாடநூல்கள்\" பகுதியில் பாருங்கள்.",
+  "en": "New textbook questions: Std 9 Social Science (+42), Std 12 History (+108). See \"School books\"."
  }
 }
