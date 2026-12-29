@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.38.41';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.38.42';
 /* ---------- Health logs: anonymous error reports so problems can be found and fixed (no names, no answers, no study data) ---------- */
 const HL={url:'https://gsszlmvuxmdpunyidgpk.supabase.co',key:'sb_publishable_64vuQTrtyEbzrjPMH5PYnw_NFJtLM8Y',q:[],seen:{},cr:[]};
 const DEV=(()=>{try{let d=localStorage.getItem('padippu.dev');if(!/^[a-z0-9]{10,24}$/.test(d||'')){d=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');localStorage.setItem('padippu.dev',d)}return d}catch(e){return 'nostorage00'}})();
@@ -1944,6 +1944,11 @@ function vTeach(...a){return XC?XC.vTeach(...a):xWait()}
 const resumed=snapLoad();
 save();render();if(tm)drawTimer(true);if(resumed)setTimeout(()=>toast(L('resumed')),400);
 if(resumed&&st.live)liveOwn=true;   // the update snapshot already restored this test
+/* iPhone: after the keyboard closes, fixed bars can stay stuck where the keyboard was (owner's screenshot, v2.38.42).
+   Hide the bottom bar while the keyboard is up, and nudge the page once it closes so iOS puts fixed bars back. */
+(()=>{const vv=window.visualViewport;if(!vv)return;let up=false;const fix=()=>{const kb=vv.height<innerHeight*0.78;
+ if(kb!==up){up=kb;document.documentElement.classList.toggle('kb',kb);if(!kb)setTimeout(()=>{scrollBy(0,1);scrollBy(0,-1)},60)}};
+ vv.addEventListener('resize',fix);document.addEventListener('focusout',()=>setTimeout(()=>{fix();if(!up){scrollBy(0,1);scrollBy(0,-1)}},120))})();
 if(!st.settings.ob)showOb();else if(!resumed&&!liveOffer())setTimeout(()=>missedReport(),900);
 whatsNew();setTimeout(()=>syncNow(),2000);setInterval(()=>{if(C().dirty)syncNow()},5*60e3);try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}   // ask the browser not to evict our data
 setTimeout(()=>fetchUps(),3000);setInterval(()=>fetchUps(),3*3600e3);

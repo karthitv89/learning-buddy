@@ -1,8 +1,8 @@
 {
- "v": "2.38.41",
- "sw": "padippu-v2.38.41",
+ "v": "2.38.42",
+ "sw": "padippu-v2.38.42",
  "notes": {
-  "ta": "\"பாடநூல்கள்\" பக்கத்தில் தமிழ் பாடநூல் கேள்விகளுக்குச் செல்ல புதிய பொத்தான்.",
-  "en": "New button on the School books page that takes you to the Tamil textbook questions."
+  "ta": "iPhone-ல் கீழே உள்ள பட்டி திரையின் நடுவில் நிற்பது சரி செய்யப்பட்டது.",
+  "en": "Fixed the bottom bar getting stuck in the middle of the screen on iPhone."
  }
 }
