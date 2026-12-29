@@ -1,8 +1,8 @@
 {
- "v": "2.38.33",
- "sw": "padippu-v2.38.33",
+ "v": "2.38.34",
+ "sw": "padippu-v2.38.34",
  "notes": {
-  "ta": "புதிய பாடநூல் கேள்விகள்: 12ஆம் வகுப்பு அரசியல் அறிவியல் (+10). \"பாடநூல்கள்\" பகுதியில் பாருங்கள்.",
-  "en": "New textbook questions: Std 12 Political Science (+10). See \"School books\"."
+  "ta": "சோதனை பக்கத்தின் மேல் அட்டை இப்போது எல்லா பகுதிகளையும் (தமிழ், பொது அறிவு, பழைய வினாத்தாள்கள், பாடநூல்கள்) மொத்த கேள்விகளுடன் காட்டுகிறது.",
+  "en": "The Test page banner now covers every section (Tamil, GS, past papers, school books) with the full question count."
  }
 }

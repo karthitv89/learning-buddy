@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.38.33';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.38.34';
 /* ---------- Health logs: anonymous error reports so problems can be found and fixed (no names, no answers, no study data) ---------- */
 const HL={url:'https://gsszlmvuxmdpunyidgpk.supabase.co',key:'sb_publishable_64vuQTrtyEbzrjPMH5PYnw_NFJtLM8Y',q:[],seen:{},cr:[]};
 const DEV=(()=>{try{let d=localStorage.getItem('padippu.dev');if(!/^[a-z0-9]{10,24}$/.test(d||'')){d=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');localStorage.setItem('padippu.dev',d)}return d}catch(e){return 'nostorage00'}})();
@@ -139,7 +139,7 @@ Object.assign(W,{
  exD:['TNPSC மாதிரி – நேரம், கடைசியில் மார்க்','TNPSC style – timed, score at the end'],wrD:['முன்பு தவறிய கேள்விகள் மட்டும்','Only questions you got wrong before'],
  noWrong:['இன்னும் தவறியவை இல்லை','Nothing wrong yet'],cont:['தொடர் →','Continue →'],
  dateFmt:['ta-IN','en-IN'],prefs:['விருப்பங்கள்','Preferences'],
- testTitle:['தமிழ் – 6 முதல் 12 வரை','Tamil – Std 6 to 12'],
+ testTitle:['TNPSC தேர்வுப் பயிற்சி','TNPSC exam practice'],
  mkT:['ஞாயிறு சவால்','Sunday Challenge'],close:['மூடு','Close'],
  winOther:['🔕 Reminder வேற ஒரு window-ல அடிக்குது. இங்கே சத்தம் வராது.','🔕 Reminders ring in another window of this app. This one stays quiet.'],winHere:['இங்கே அடிக்கட்டும்','Ring here'],
  instUse:['📲 App-ஐ install பண்ணிட்டீங்க! Home screen-ல இருக்கிற App-ஐ திறங்க – reminder அங்கே தான் அடிக்கும்.','📲 You installed the app! Open it from your home screen – reminders ring there, not in this tab.'],instHere:['இங்கேயே பயன்படுத்து','Use here anyway'],toTests:['தேர்வுகள்','Tests'],
@@ -191,7 +191,7 @@ ssT:['பாடநூல்கள்','School books'],ssD:['{s} · {n} கேள
  gsSrc:['ரத்து செய்யப்பட்ட, படம் தேவைப்படும் வினாக்கள் சேர்க்கப்படவில்லை. நடப்பு நிகழ்வு வினாக்கள் அந்த ஆண்டுக்கானவை.','Cancelled questions and ones that need a picture are left out. Current-affairs questions are as of that year.'],
  gsCa:['{y} நடப்பு நிகழ்வு','{y} current affairs'],gsToEn:['See in English','See in English'],gsToTa:['தமிழில் பார்','தமிழில் பார்'],
  tnBest:['சிறந்தது','Best'],tnMin:['நிமி','min'],tnPB:['🏅 உங்கள் புதிய சிறந்த மதிப்பெண்!','🏅 New personal best!'],
- testHero:['6–12ஆம் வகுப்பு · 61 இயல் · TNPSC','Std 6–12 · 61 units · TNPSC'],qCount:['{n} கேள்விகள்','{n} questions'],
+ testHero:['தமிழ் · பொது அறிவு · பழைய வினாத்தாள்கள் · பாடநூல்கள்','Tamil · GS · Past papers · School books'],qCount:['{n} கேள்விகள்','{n} questions'],
  doneN:['{a} / {b} முடிந்தது','{a} of {b} done'],
  qNote:['கேள்விகள்: தமிழ்நாடு 6 முதல் 12ஆம் வகுப்பு வரை தமிழ் பாடநூல்கள். ஆதாரம்: பாடநூல் புத்தக வினாக்கள், பாடப் பகுதி, திருக்குறள் – brainkart.in-ல் உள்ள பாடநூல் உரையிலிருந்து எடுக்கப்பட்டவை. சந்தேகம் இருந்தால் பாடநூலுடன் சரிபார்க்கவும்.','Questions: Tamil Nadu Std 6–12 Tamil textbooks, kept in Tamil because this is the Tamil paper. Sources: textbook book-back questions, lesson text and Thirukkural, taken from the textbook text on brainkart.in. If in doubt, check the textbook.'],
  term:['பருவம்','Term'],iyal:['இயல்','Unit'],lesson:['பாடம்','Lesson'],source:['ஆதாரம்','Source'],
@@ -326,6 +326,7 @@ const isLoaded=a=>IX&&(a&&a.length?a:allStds()).every(s=>META[s]||!(IX.files.fin
 function ensureStds(list){return idxP.then(()=>Promise.all((list&&list.length?list:allStds()).map(s=>{if(META[s])return null;const f=IX.files.find(x=>x.s===s);if(!f||!f.n)return null;
  return LOADING[s]||(LOADING[s]=fetch('questions/'+f.file).then(r=>r.json()).then(d=>{d.q=d.q.filter(q=>!q.h);/* h:1 = not asked by TNPSC: kept in the file, never shown */d.q.forEach(q=>q.s=d.s);META[d.s]=d;Q=[].concat(...Object.keys(META).sort((a,b)=>a-b).map(k=>META[k].q))}).catch(()=>{delete LOADING[s]}))})))}
 const totalQ=()=>IX?IX.files.reduce((a,f)=>a+f.n,0):0;
+const allQ=()=>IX?totalQ()+[...(IX.ss||[]),...(IX.bk||[])].reduce((a,e)=>a+(e.n||0),0)+(IX.pp?(IX.pp.tnpsc||0)+(IX.pp.gs||0):2803):0;
 const haveStds=()=>allStds().sort((a,b)=>(a===0)-(b===0)||a-b);
 const stdName=s=>s?(EN()?'Std '+s:s+'ஆம் வகுப்பு'):L('community');
 const stdShort=s=>s?String(s):L('community');
@@ -737,7 +738,7 @@ function vTest(){
  const sum=[F.std.length?F.std.map(s=>s?stdShort(s):L('community')).join(', '):L('all')+' '+L('std'),s1!=null&&t1&&ts.length>1?L('term')+' '+t1:'',s1!=null&&t1&&F.i?L('iyal')+' '+F.i:'',F.l||'',F.s?L(SRC[F.s][0]):''].filter(Boolean).join(' · ');
  const tile=(id,icn,cls,title,sub,on)=>`<button class="tile${cls?' '+cls:''}" id="${id}" ${on?'':'disabled'}><span class="mi">${ic(icn)}</span><b>${title}</b><small>${sub}</small></button>`;
  return `${top()}<div class="view">
- <section class="hero tst">${KOLAM}<p class="date">${L('testHero')}</p><h1>${L('testTitle')}</h1><p style="opacity:.85">${L('qCount',{n:totalQ()})}</p></section>
+ <section class="hero tst">${KOLAM}<p class="date">${L('testHero')}</p><h1>${L('testTitle')}</h1><p style="opacity:.85">${L('qCount',{n:allQ().toLocaleString('en-IN')})}</p></section>
  <div class="sec"><div class="card task"><p class="tk">✨ ${L('fyT')}</p>${dn?`<h2 class="h3">${L('tdRvP',{n:dn})}</h2><p class="mute sm">${L('rvWhy')}</p><button class="pri bigb" id="fyRv">${ic('play',20)} ${L('tdStart')}</button>`:`<h2 class="h3">${L('qkT',{n:10,m:5})}</h2><p class="mute sm">${esc(qkSrc())}</p><button class="pri bigb" data-qk="10">${ic('play',20)} ${L('tdStart')}</button>`}<div class="tmore"><button class="trow" data-qk="5"><span>${L('qkLow')}</span>${ic('right',16)}</button></div></div></div>
  <div class="sec"><h2 class="gh">${L('secFast')}</h2><div class="tiles">
   ${tile('pr','book','',L('practice'),L('prD'),n)}
@@ -1489,7 +1490,7 @@ function mastery(){const keys=Object.keys(st.mst);if(!keys.length)return '';cons
  ${rows.map(r=>{const p=pct(r.m);return `<button class="mrow" ${r.k}><span class="ml">${esc(r.l)}${weak===r?` <span class="xs bad">${L('weak')}</span>`:''}</span><span class="mb"><i style="width:${p||0}%;background:${barCol(p)}"></i></span><b class="sm">${p==null?'–':p+'%'}</b></button>`}).join('')}
  <p class="mute sm">${L('mstHint')}</p></div></div>`}
 /* ---------- Share the app with friends ---------- */
-function shareApp(){const url=location.origin+location.pathname,text=L('shareAppText',{n:totalQ()||'7500+',u:url});
+function shareApp(){const url=location.origin+location.pathname,text=L('shareAppText',{n:allQ()||'14000+',u:url});
  if(navigator.share)navigator.share({title:L('app'),text}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener')}
 /* ---------- Report a wrong question → GitHub issue (admin fixes, scheduled task deploys) ---------- */
 const QBY=id=>{const b=isGS(id)?(GS&&GS.q):/^tn-/.test(id)?(TN&&TN.q):Q;return (b||[]).find(q=>q.id===id)};
