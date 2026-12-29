@@ -1,8 +1,8 @@
 {
- "v": "2.38.40",
- "sw": "padippu-v2.38.40",
+ "v": "2.38.41",
+ "sw": "padippu-v2.38.41",
  "notes": {
-  "ta": "புதிய பாடநூல் கேள்விகள்: 12ஆம் வகுப்பு வரலாறு (+149). \"பாடநூல்கள்\" பகுதியில் பாருங்கள்.",
-  "en": "New textbook questions: Std 12 History (+149). See \"School books\"."
+  "ta": "\"பாடநூல்கள்\" பக்கத்தில் தமிழ் பாடநூல் கேள்விகளுக்குச் செல்ல புதிய பொத்தான்.",
+  "en": "New button on the School books page that takes you to the Tamil textbook questions."
  }
 }
