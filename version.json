@@ -1,8 +1,8 @@
 {
- "v": "2.39.0",
- "sw": "padippu-v2.39.0",
+ "v": "2.39.1",
+ "sw": "padippu-v2.39.1",
  "notes": {
-  "ta": "செயலியை மேம்படுத்த, பெயர் இல்லாத கற்றல் எண்ணிக்கைகள் (எந்த விடை, எந்தப் பக்கம்) – விதிமுறைகள் பக்கத்தில் விவரம். அமைப்புகளில் பிழை அறிக்கைகளை நிறுத்தினால் இதுவும் நிற்கும்.",
-  "en": "Anonymous learning counts (which answer, which page) to improve the app – details on the Terms page. Turning off error reports in Settings stops them too."
+  "ta": "புதிய பாடநூல் கேள்விகள்: 12ஆம் வகுப்பு பொருளியல் (+138). \"பாடநூல்கள்\" பகுதியில் பாருங்கள்.",
+  "en": "New textbook questions: Std 12 Economics (+138). See \"School books\"."
  }
 }
