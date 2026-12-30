@@ -27,7 +27,7 @@ function vLogin(step){return `<div class="card login"><h1>🛟 Support console</
  :`<input id="em" type="email" autocomplete="email" placeholder="you@example.com"><button class="pri" id="send" style="width:100%">Send code</button>`}</div>`}
 
 /* ---------- layout ---------- */
-const TABS=[['over','📊 Overview'],['issues','🐞 Issues'],['help','🙋 User messages'],['rev','⚖️ Review'],['queue','📝 Reports & uploads'],['dev','🔎 Device lookup']];
+const TABS=[['over','📊 Overview'],['issues','🐞 Issues'],['help','🙋 User messages'],['learn','📚 Learning'],['rev','⚖️ Review'],['queue','📝 Reports & uploads'],['dev','🔎 Device lookup']];
 function shell(body){return `<header><h1><img src="icons/icon-192.png" alt="">Support console</h1><nav>${TABS.map(([k,l])=>`<button data-tab="${k}" ${tab===k?'aria-current="page"':''}>${l}</button>`).join('')}</nav><span class="grow"></span>
  <span class="mute sm">${esc(ses.email||'')}</span><button id="reload" title="Refresh">↻</button><button id="out">Sign out</button></header><main>${body}</main>`}
 
@@ -135,17 +135,45 @@ async function rvSave(id,undo){const x=rv.list.find(y=>y.id===id),d=undo?null:rv
   const rp=$('rr'+id);if(rp){fix.reply=rp.value.trim().slice(0,200);if(d!=='check'&&!fix.reply)return toast('Write a short reply to the student')}}
  try{await rpc('lb_admin_review_decide',{p_id:id,p_decision:d,p_fix:fix,p_note:undo?null:($('rn'+id)?.value||null)});Object.assign(x,{decision:d,fix,note:undo?null:($('rn'+id)?.value||null)});delete rv.open[id];toast(undo?'Decision removed':'Saved – Claude applies it on the next run');draw()}catch(e){toast(e.message)}}
 
+/* ---------- learning (owner 2026-12-30: hard questions, who comes back, what is used, where students stop) ---------- */
+const LQ={};async function qLoad(ids){await Promise.all([...new Set(ids)].map(async id=>{try{LQ[id]=await qGet(id)}catch(e){LQ[id]=null}}))}
+const qOf=id=>LQ[id];
+const pct=(a,b)=>b?Math.round(a/b*100)+'%':'–';
+const MODE={pr:'Practice',ex:'Exam',wr:'Wrong answers',rv:'Revision',bm:'Bookmarks',mk:'Weekly mock',gm:'Game',x:'Other'};
+const PAGE=k=>k.startsWith('bank-')?'📚 '+({tamil:'Tamil (Std 6–12)',tnpsc:'TNPSC Tamil papers',gs:'TNPSC GS papers'}[k.slice(5)]||k.slice(5).replace(/^ss(\d+)/,'Social Science Std $1').replace(/^bsc(\d+)/,'Science Std $1').replace(/^bpo(\d+)/,'Political Science Std $1').replace(/^bhi(\d+)/,'History Std $1').replace(/^bec(\d+)/,'Economics Std $1').replace(/^bge(\d+)/,'Geography Std $1').replace(/^bma(\d+)/,'Maths Std $1')):'📄 '+k.replace(/^page-/,'')+' page';
+function qRow(x,i){const q=qOf(x.qid),o=q&&(q.o||[]),L=['A','B','C','D'];
+ const txt=q?esc(String(q.q||q.qe||'').slice(0,160)):'<span class="mute">(not in the app now)</span>';
+ return `<tr><td>${i+1}</td><td><b>${esc(x.qid)}</b><br>${txt}${q?`<br><span class="mute sm">✔ ${L[q.a]}: ${esc(String(o[q.a]??'').slice(0,60))}${x.wj!=null&&x.wn?` · most picked wrong ${L[x.wj]}: ${esc(String(o[x.wj]??'').slice(0,60))}`:''}</span>`:''}</td>
+ <td>${x.tot}</td><td>${pct(x.okn,x.tot)}</td><td>${x.wn?pct(x.wn,x.tot)+(x.wj!=null?' ('+L[x.wj]+')':''):'–'}</td><td>${pct(x.skip,x.tot)}</td></tr>`}
+const qTable=a=>a&&a.length?`<table><thead><tr><th>#</th><th>Question</th><th>Answers</th><th>Right</th><th>Top wrong pick</th><th>Skipped</th></tr></thead><tbody>${a.map(qRow).join('')}</tbody></table>`:'<p class="mute sm">Not enough answers yet (a question shows up after 8–10 answers).</p>';
+function vLearn(){const o=data.learn;if(!o)return '<p class="empty">Loading…</p>';
+ const t=(c,v,l)=>`<div class="tile ${c}"><b>${v}</b><span>${l}</span></div>`;
+ const co=o.cohorts||[],sum=(f,e)=>co.filter(c=>c[e]).reduce((a,c)=>a+c[f],0),base=e=>co.filter(c=>c[e]).reduce((a,c)=>a+c.n,0);
+ const newN=co.reduce((a,c)=>a+c.n,0),tests=o.tests||[],tn=tests.reduce((a,x)=>a+x.n,0),tf=tests.reduce((a,x)=>a+(x.fin||0),0);
+ const views=(o.views||[]).map(v=>({b:PAGE(v.k),c:v.n})),banks=views.filter(v=>v.b.startsWith('📚')),pages=views.filter(v=>!v.b.startsWith('📚'));
+ return `<p class="mute sm">Anonymous counts from the app (no names; students who turned off error reports send nothing). Started 30 Dec 2026, so the first days are thin. Last 30 days.</p>
+ <div class="tiles">${t('',o.answers,'Answers counted')}${t('',o.qcount,'Questions answered at least once')}${t('ok',newN,'New phones')}
+ ${t('',pct(sum('d1','e1'),base('e1')),'Came back next day')}${t('',pct(sum('d7','e7'),base('e7')),'Came back in week 2')}${t('',pct(sum('d30','e30'),base('e30')),'Came back after a month')}
+ ${t('',tn,'Tests ended')}${t(tn&&tf/tn<.6?'warn':'ok',pct(tf,tn),'Tests finished (not left)')}</div>
+ <div class="card"><h2>🚩 Answer key may be wrong</h2><p class="mute sm">More students pick the same wrong option than the right one. Check the book and the key; report it in the Review tab if it is wrong.</p>${qTable(o.odd)}</div>
+ <div class="card"><h2>🧗 Hardest questions</h2><p class="mute sm">Lowest share of right answers (10+ answers).</p>${qTable(o.hard)}</div>
+ <div class="two"><div class="card"><h2>📚 What students practise</h2>${barsOf(banks,'b')}</div><div class="card"><h2>📄 Pages opened (once a day per phone)</h2>${barsOf(pages,'b')}</div></div>
+ <div class="two"><div class="card"><h2>🏁 Tests by kind</h2>${tests.length?`<table><thead><tr><th>Kind</th><th>Ended</th><th>Finished</th></tr></thead><tbody>${tests.map(x=>`<tr><td>${esc(MODE[x.m]||x.m)}</td><td>${x.n}</td><td>${pct(x.fin||0,x.n)}</td></tr>`).join('')}</tbody></table>`:'<p class="mute sm">No data yet</p>'}</div>
+ <div class="card"><h2>🚪 Where students leave a test</h2>${(o.quits||[]).length?`<table><thead><tr><th>Kind</th><th>At question</th><th>Left</th></tr></thead><tbody>${o.quits.slice(0,15).map(x=>`<tr><td>${esc(MODE[x.m]||x.m)}</td><td>${x.at}</td><td>${x.n}</td></tr>`).join('')}</tbody></table>`:'<p class="mute sm">No data yet</p>'}</div></div>
+ <div class="card"><h2>👋 New phones and who came back</h2>${co.length?`<table><thead><tr><th>First day</th><th>New</th><th>Next day</th><th>Week 2</th><th>After a month</th></tr></thead><tbody>${co.slice(0,30).map(c=>`<tr><td>${esc(c.f)}</td><td>${c.n}</td><td>${c.e1?pct(c.d1,c.n):'…'}</td><td>${c.e7?pct(c.d7,c.n):'…'}</td><td>${c.e30?pct(c.d30,c.n):'…'}</td></tr>`).join('')}</tbody></table>`:'<p class="mute sm">No data yet</p>'}</div>`}
+
 /* ---------- load + draw ---------- */
 async function load(){if(!ses)return;try{
  if(tab==='over'){const[o,i]=await Promise.all([rpc('lb_admin_overview',{p_days:14}),rpc('lb_admin_issues',{p_status:'open',p_days:30})]);data.over=o;data.issues=i}
  else if(tab==='issues'||tab==='help')data.issues=await rpc('lb_admin_issues',{p_status:filt.st,p_days:filt.days});
  else if(tab==='queue')data.queue=await rpc('lb_admin_queue');
+ else if(tab==='learn'){const l=await rpc('lb_admin_learn',{p_days:30});await qLoad([...(l.hard||[]),...(l.odd||[])].map(x=>x.qid));data.learn=l}
  else if(tab==='rev')return rvLoad();
  data.err=null}catch(e){data.err=e.message}draw()}
 function draw(){if(!ses){root.innerHTML=vLogin(email?'code':'');return}
  if(data.err==='not admin'){root.innerHTML=`<div class="card login"><h1>🚫 Not an admin</h1><p class="mute">${esc(ses.email)} is signed in but is not on the admin list.</p><button id="out" style="margin-top:12px">Sign out</button></div>`;return}
  const body=data.err?`<div class="card"><p style="color:var(--bad)">⚠ ${esc(data.err)}</p></div>`:'';
- root.innerHTML=shell(body+(tab==='over'?vOver():tab==='issues'?vIssues(false):tab==='help'?vIssues(true):tab==='queue'?vQueue():tab==='rev'?vRev():vDev()))}
+ root.innerHTML=shell(body+(tab==='over'?vOver():tab==='issues'?vIssues(false):tab==='help'?vIssues(true):tab==='queue'?vQueue():tab==='rev'?vRev():tab==='learn'?vLearn():vDev()))}
 
 document.addEventListener('click',async e=>{const b=e.target.closest('button,[data-fp],[data-dev],[data-x]');if(!b)return;const d=b.dataset;
  if(d.x){$('dr')?.remove();return}

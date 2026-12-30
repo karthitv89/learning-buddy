@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.38.52';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.39.0';
 /* ---------- Health logs: anonymous error reports so problems can be found and fixed (no names, no answers, no study data) ---------- */
 const HL={url:'https://gsszlmvuxmdpunyidgpk.supabase.co',key:'sb_publishable_64vuQTrtyEbzrjPMH5PYnw_NFJtLM8Y',q:[],seen:{},cr:[]};
 const DEV=(()=>{try{let d=localStorage.getItem('padippu.dev');if(!/^[a-z0-9]{10,24}$/.test(d||'')){d=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');localStorage.setItem('padippu.dev',d)}return d}catch(e){return 'nostorage00'}})();
@@ -29,7 +29,22 @@ addEventListener('error',e=>{if(e.target&&e.target!==window&&e.target.tagName){c
  logIt('error','js',e.message,e.error&&e.error.stack,{at:(e.filename||'').replace(/^https?:\/\/[^/]+/,'')+':'+e.lineno+':'+e.colno})},true);
 addEventListener('unhandledrejection',e=>{const r=e.reason;if(r&&r.name==='AbortError')return;logIt('error','promise',r&&r.message||String(r),r&&r.stack)});
 addEventListener('online',()=>hlFlush());document.addEventListener('visibilitychange',()=>{if(document.hidden)hlFlush()});
-setTimeout(()=>{hlFlush();hlPing()},6000);
+setTimeout(()=>{hlFlush();hlPing();stFlush();stView()},6000);
+/* owner 2026-12-30: anonymous learning counts for the admin page (no names, no sign-in id; off with settings.noLog) */
+const ST={q:[],busy:0,tm:0};try{ST.q=JSON.parse(localStorage.getItem('padippu.stq')||'[]').slice(-400)}catch(e){ST.q=[]}
+function stPush(...es){try{if(hlOff())return;ST.q.push(...es);if(ST.q.length>400)ST.q.splice(0,ST.q.length-400);localStorage.setItem('padippu.stq',JSON.stringify(ST.q));clearTimeout(ST.tm);ST.tm=setTimeout(stFlush,5000)}catch(e){}}
+async function stFlush(){if(!ST.q.length||!navigator.onLine||ST.busy||!hlLive()||hlOff())return;ST.busy=1;const b=ST.q.slice(0,80);
+ try{const r=await fetch(HL.url+'/rest/v1/rpc/lb_stat',{method:'POST',keepalive:true,headers:{apikey:HL.key,'Content-Type':'application/json'},body:JSON.stringify({p_dev:DEV,p:b})});
+  if(r.ok){ST.q=ST.q.slice(b.length);localStorage.setItem('padippu.stq',JSON.stringify(ST.q));if(ST.q.length)ST.tm=setTimeout(stFlush,4000)}}catch(e){}ST.busy=0}
+const stBank=id=>{const p=String(id).split('-')[0];return /^\d+$/.test(p)?'tamil':p==='tn'?'tnpsc':p};
+function stQuiz(z,fin){try{if(!z||z.stSent)return;const ans=z.items.filter(x=>x.pick!=null);if(!fin&&!ans.length)return;z.stSent=1;
+ const es=ans.filter(x=>!x.rd).slice(0,60).map(x=>({e:'a',q:x.q.id,j:x.opts[x.pick].j??x.q.o.indexOf(x.opts[x.pick].t),ok:!!x.opts[x.pick].c}));
+ if(fin&&z.mode==='ex')for(const x of z.items)if(x.pick==null&&es.length<70)es.push({e:'a',q:x.q.id,j:-1,ok:false});
+ const c={};for(const x of z.items){const b=stBank(x.q.id);c[b]=(c[b]||0)+1}const bk=Object.keys(c).sort((a,b)=>c[b]-c[a])[0];
+ es.push({e:'t',k:(z.mk?'mk':z.gm?'gm':z.mode||'x').slice(0,10),f:!!fin,a:ans.length,i:Math.max(0,z.i|0)});if(bk)es.push({e:'v',k:('bank-'+bk).slice(0,24)});stPush(...es)}catch(e){}}
+function stView(){try{const v=(location.hash||'#today').slice(1).split(/[/?&=]/)[0].toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,18)||'today',d=new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10),s=JSON.parse(localStorage.getItem('padippu.stv')||'{}');
+ if(s.d!==d){s.d=d;s.v={}}if(s.v[v])return;s.v[v]=1;localStorage.setItem('padippu.stv',JSON.stringify(s));stPush({e:'v',k:'page-'+v})}catch(e){}}
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')stFlush()});
 const DEF={settings:{name:'',goal:60,wS:'07:00',wE:'21:00',wEvery:45,exam:'TNPSC Group 4',examDate:'',sound:true,sm:'',lang:'',ob:false,tpl:'home',gh:'',mot:{}},
  sched:null,days:{},commitAt:'',pledge:'',hist:[],wrong:{},first:'',qv:0,filt:{},exams:[],ups:{},seenV:''};
 let st;try{st=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||'{}'));st.settings=Object.assign({},DEF.settings,st.settings)}catch(e){st=JSON.parse(JSON.stringify(DEF))}
@@ -777,7 +792,7 @@ function vTest(){
  ${last.length?`<div class="sec"><h2 class="gh">${L('recent')}</h2><div class="card stack">${last.map(h=>{const p=Math.round(h.s/h.n*100);return `<div><div class="row" style="justify-content:space-between"><span class="sm mute">${esc(h.d)} · ${h.mode==='ex'?'Exam':h.mode==='mk'?'🏆 '+L('mkT'):L('pr')}</span><b>${h.s}/${h.n}</b></div><div class="bar" style="margin-top:6px"><i style="width:${p}%;background:${p>=70?'var(--ok)':'var(--acc)'}"></i></div></div>`}).join('')}</div></div>`:''}
  <p class="mute sm sec" style="padding:0 4px">${L('qNote')}</p></div>`;
 }
-const mkQz=(mode,p,sp)=>({mode,t0:Date.now(),fk:fKey(),items:p.map(q=>({q,opts:shuffle(q.o.map((t,j)=>({t,c:j===q.a}))),pick:null})),i:0,done:false,end:mode==='ex'?Date.now()+Math.max(1,Math.ceil(p.length*sp/60))*60e3:0});
+const mkQz=(mode,p,sp)=>({mode,t0:Date.now(),fk:fKey(),items:p.map(q=>({q,opts:shuffle(q.o.map((t,j)=>({t,c:j===q.a,j}))),pick:null})),i:0,done:false,end:mode==='ex'?Date.now()+Math.max(1,Math.ceil(p.length*sp/60))*60e3:0});
 const BM=()=>st.bm||(st.bm={});
 /* ---------- Attempt history per test: how many times, every score (owner request: repetition is how it sticks) ---------- */
 const ATT=()=>st.att||(st.att={});
@@ -1167,7 +1182,7 @@ function vQ(){
  ${shown?`<div class="fb ${ok?'ok':'bad'}"><div class="in"><h3>${ic(ok?'check':'x',22)} ${ok?L('right').replace('✔ ',''):L('correctIs').replace('✘ ','')+esc(ans(it.q))}</h3><div class="fbb">${explH(it.q,it,'fbx')||'<p class="fbx"></p>'}</div>${ok?'':`<p class="sm fbag">${L('againIn')}</p>`}<div class="fbr"><a class="gq" href="${gqUrl(it)}" target="_blank" rel="noopener noreferrer">${L('gq')}</a><button class="ghost" data-rep="${it.q.id}">${L('rep')}</button></div><button class="pri" id="${last?'fin':'nx'}" style="width:100%;${ok?'background:var(--ok)':'background:var(--amb)'};box-shadow:none">${last?L('fin'):L('cont')}</button></div></div><div id="fbsp" style="height:170px"></div>`:''}</div>`;
 }
 const isOk=x=>x.pick!=null&&x.opts[x.pick].c;
-function finish(){qz.done=true;qz.secs=Math.round((Date.now()-(qz.t0||Date.now()))/1e3);const ans2=qz.items.filter(x=>x.pick!=null),s=qz.items.filter(isOk).length;
+function finish(){stQuiz(qz,true);qz.done=true;qz.secs=Math.round((Date.now()-(qz.t0||Date.now()))/1e3);const ans2=qz.items.filter(x=>x.pick!=null),s=qz.items.filter(isOk).length;
  for(const x of ans2)if(!x.rd){if(isOk(x))delete st.wrong[x.q.id];else st.wrong[x.q.id]=(st.wrong[x.q.id]||0)+1;srsMark(x.q.id,isOk(x));mstMark(x.q,isOk(x))}
  if(qz.mode==='ex')for(const x of qz.items)if(x.pick==null){st.wrong[x.q.id]=(st.wrong[x.q.id]||0)+1;srsMark(x.q.id,false);mstMark(x.q,false)}
  const n=qz.mode==='ex'?qz.items.length:Math.max(1,ans2.length);
@@ -1804,7 +1819,7 @@ function render(){const r=(location.hash||'#today').slice(1),v=views[r]?r:'today
  if(!(qz&&!qz.done)&&alertSheet.q){const a=alertSheet.q;alertSheet.q=null;setTimeout(()=>alertSheet(a),400)}}
 let qqT=0;document.addEventListener('input',e=>{if(e.target.id!=='qq')return;clearTimeout(qqT);const v=e.target.value;qqT=setTimeout(()=>{F.qq=v.trim();saveLocal();ensureStds(F.std).then(()=>{render();const el=$('qq');if(el){el.focus();const n=el.value.length;try{el.setSelectionRange(n,n)}catch(_){}}})},350)});
 document.addEventListener('change',e=>{const c=e.target;if(c.id==='bkFile'&&c.files[0])return restore(c.files[0]);if(c.dataset&&c.dataset.skip){const a=SK(),k=c.dataset.skip,i=a.indexOf(k);if(c.checked&&i<0)a.push(k);if(!c.checked&&i>=0)a.splice(i,1);save();return}if(c.id==='wOn'){st.settings.wOn=c.checked;save();render();return toast(c.checked?'💧 ✔':'💧 ✕')}if(c.dataset&&c.dataset.mot){MOT()[c.dataset.mot]=c.checked;save();render()}});
-addEventListener('hashchange',()=>{if(mtJoinHash()||lgHash())return;if(hf&&location.hash!=='#test')hfEnd();scrollTo(0,0);render()});
+addEventListener('hashchange',()=>{stView();if(mtJoinHash()||lgHash())return;if(hf&&location.hash!=='#test')hfEnd();scrollTo(0,0);render()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sheet').classList.contains('on')&&$('sheet').querySelector('.scrim[data-close]')){unsheet();return}if((e.key==='Enter'||e.key===' ')&&e.target.matches('.lb[data-ed]')){e.preventDefault();editSheet(e.target.dataset.ed)}if(e.key==='Enter'&&e.target.id==='obN'){e.preventDefault();$('obN2').click()}});
 document.addEventListener('click',async e=>{
  const lb=e.target.closest('.lb[data-ed]');if(lb)return editSheet(lb.dataset.ed);
@@ -1895,7 +1910,7 @@ document.addEventListener('click',async e=>{
  if(id==='bmGo'&&qz&&!qz.done){bmToggle(qz.items[qz.i].q.id);return render()}if(d.bm!=null){bmToggle(d.bm);return render()}
  if(d.rvf!=null&&qz){qz.rvf=d.rvf;return render()}
  if(id==='mapGo'&&qz)return mapSheet();if(d.qj!=null&&qz&&!qz.done){unsheet();qz.i=+d.qj;scrollTo(0,0);return render()}
- if(id==='exSub'&&qz&&!qz.done){unsheet();finish();return scrollTo(0,0)}if(id==='exLeave'&&qz&&!qz.done){unsheet();qz=null;return render()}
+ if(id==='exSub'&&qz&&!qz.done){unsheet();finish();return scrollTo(0,0)}if(id==='exLeave'&&qz&&!qz.done){unsheet();stQuiz(qz,false);qz=null;return render()}
  if(d.o!=null&&qz){const it=qz.items[qz.i];if(qz.mode!=='ex'&&it.pick!=null)return;it.pick=+d.o;if(qz.gm)gmPick(it);render();
   // v2.31 exam: answers show only at the end, so move on by itself (users: like Nithra; no extra Next tap). Last question stays.
   if(qz.mode==='ex'&&!qz.gm&&!window.PADIPPU_NOAUTO&&qz.i<qz.items.length-1){const z=qz,i=z.i;setTimeout(()=>{if(qz===z&&!z.done&&z.i===i){z.i++;render();scrollTo(0,0)}},350)}return}
