@@ -9,7 +9,7 @@ const when=t=>new Date(t).toLocaleString('en-IN',{day:'2-digit',month:'short',ho
 const toast=m=>{document.querySelector('.toast')?.remove();const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.append(d);setTimeout(()=>d.remove(),3000)};
 let ses=null;try{ses=JSON.parse(localStorage.getItem(SK)||'null')}catch(e){}
 const saveSes=()=>localStorage.setItem(SK,JSON.stringify(ses));
-let tab=location.hash.slice(1)||'over',filt={st:'open',days:30,q:'',lvl:''},data={},email='';
+let role=null,tab=location.hash.slice(1)||'over',filt={st:'open',days:30,q:'',lvl:''},data={},email='';
 
 async function api(path,opt={},auth=true){const h={apikey:SB.key,'Content-Type':'application/json'};
  if(auth&&ses){if(ses.exp&&Date.now()>ses.exp-60e3)await refresh();h.Authorization='Bearer '+ses.at}
@@ -28,7 +28,8 @@ function vLogin(step){return `<div class="card login"><h1>🛟 Support console</
 
 /* ---------- layout ---------- */
 const TABS=[['over','📊 Overview'],['issues','🐞 Issues'],['help','🙋 User messages'],['learn','📚 Learning'],['rev','⚖️ Review'],['queue','📝 Reports & uploads'],['dev','🔎 Device lookup']];
-function shell(body){return `<header><h1><img src="icons/icon-192.png" alt="">Support console</h1><nav>${TABS.map(([k,l])=>`<button data-tab="${k}" ${tab===k?'aria-current="page"':''}>${l}</button>`).join('')}</nav><span class="grow"></span>
+const myTabs=()=>role==='reviewer'?TABS.filter(t=>t[0]==='rev'):TABS;   // reviewers (owner 2026-12-31): Review tab only
+function shell(body){return `<header><h1><img src="icons/icon-192.png" alt="">Support console</h1><nav>${myTabs().map(([k,l])=>`<button data-tab="${k}" ${tab===k?'aria-current="page"':''}>${l}</button>`).join('')}</nav><span class="grow"></span>
  <span class="mute sm">${esc(ses.email||'')}</span><button id="reload" title="Refresh">↻</button><button id="out">Sign out</button></header><main>${body}</main>`}
 
 /* ---------- overview ---------- */
@@ -115,7 +116,7 @@ function rvCard(x){const i=x.info||{},q=x._q,f=x.fix||{},open=rv.open[x.id];
  const opts=o.map((t,j)=>`<div class="ropt ${j===ans?'ok':''} ${j===other?'oth':''}"><b>${AB[j]}</b><span>${esc(t)}${q&&q.oe&&q.oe[j]?`<span class="mute sm"> · ${esc(q.oe[j])}</span>`:''}</span>${j===ans?'<span class="tag ok">'+(x.kind==='dispute'?'official key':'current answer')+'</span>':''}${j===other?`<span class="tag oth">${esc(i.by||'Codex')}'s answer</span>`:''}</div>`).join('');
  const qt=(q&&q.q)||i.q||'(question not found in the app files)';
  const dl=DL[x.kind],dec=x.decision,pick=f.a??(x.kind==='dispute'?other:ans);
- return `<div class="card rv" data-rid="${x.id}"><div class="row">${head}${dec?`<span class="grow"></span><span class="pill ${dec==='fix'?'fixed':dec==='reject'?'ignored':'needs-owner'}">decided: ${esc(dl[['fix','reject','check'].indexOf(dec)])}</span>`:''}</div>
+ return `<div class="card rv" data-rid="${x.id}"><div class="row">${head}${dec?`<span class="grow"></span><span class="pill ${dec==='fix'?'fixed':dec==='reject'?'ignored':'needs-owner'}">decided: ${esc(dl[['fix','reject','check'].indexOf(dec)])}${x.decided_by?' · by '+esc(x.decided_by):''}</span>`:''}</div>
  ${x.rnote?`<p class="sm" style="margin-top:6px">💬 Student wrote: <b>${esc(x.rnote)}</b></p>`:''}
  ${i.q_en?`<p class="mute sm" style="margin-top:6px">English: ${esc(i.q_en)}</p>`:''}
  <p class="rq">${esc(qt)}</p>${q&&q.qe?`<p class="mute sm">${esc(q.qe)}</p>`:''}<div class="ropts">${opts}</div>
@@ -133,7 +134,7 @@ async function rvLoad(){try{const l=await rpc('lb_admin_review',{p_kind:null,p_o
 async function rvSave(id,undo){const x=rv.list.find(y=>y.id===id),d=undo?null:rv.open[id];let fix=null;
  if(!undo){fix={};const r=document.querySelector(`input[name="ra${id}"]:checked`);if(d==='fix'){if(!r)return toast('Pick the correct option');fix.a=+r.value;const t=$('rt'+id)?.value.trim();if(t)fix.text=t}
   const rp=$('rr'+id);if(rp){fix.reply=rp.value.trim().slice(0,200);if(d!=='check'&&!fix.reply)return toast('Write a short reply to the student')}}
- try{await rpc('lb_admin_review_decide',{p_id:id,p_decision:d,p_fix:fix,p_note:undo?null:($('rn'+id)?.value||null)});Object.assign(x,{decision:d,fix,note:undo?null:($('rn'+id)?.value||null)});delete rv.open[id];toast(undo?'Decision removed':'Saved – Claude applies it on the next run');draw()}catch(e){toast(e.message)}}
+ try{await rpc('lb_admin_review_decide',{p_id:id,p_decision:d,p_fix:fix,p_note:undo?null:($('rn'+id)?.value||null)});Object.assign(x,{decided_by:undo?null:(role==='admin'?ses.email:(ses.email||'').split('@')[0]),decision:d,fix,note:undo?null:($('rn'+id)?.value||null)});delete rv.open[id];toast(undo?'Decision removed':'Saved – Claude applies it on the next run');draw()}catch(e){toast(e.message)}}
 
 /* ---------- learning (owner 2026-12-30: hard questions, who comes back, what is used, where students stop) ---------- */
 const LQ={};async function qLoad(ids){await Promise.all([...new Set(ids)].map(async id=>{try{LQ[id]=await qGet(id)}catch(e){LQ[id]=null}}))}
@@ -164,6 +165,8 @@ function vLearn(){const o=data.learn;if(!o)return '<p class="empty">Loading…</
 
 /* ---------- load + draw ---------- */
 async function load(){if(!ses)return;try{
+ if(!role){role=await rpc('lb_my_role');if(!role)throw new Error('not admin')}
+ if(role==='reviewer'&&tab!=='rev'){tab='rev';if(location.hash!=='#rev')history.replaceState(null,'','#rev')}
  if(tab==='over'){const[o,i]=await Promise.all([rpc('lb_admin_overview',{p_days:14}),rpc('lb_admin_issues',{p_status:'open',p_days:30})]);data.over=o;data.issues=i}
  else if(tab==='issues'||tab==='help')data.issues=await rpc('lb_admin_issues',{p_status:filt.st,p_days:filt.days});
  else if(tab==='queue')data.queue=await rpc('lb_admin_queue');
@@ -171,7 +174,7 @@ async function load(){if(!ses)return;try{
  else if(tab==='rev')return rvLoad();
  data.err=null}catch(e){data.err=e.message}draw()}
 function draw(){if(!ses){root.innerHTML=vLogin(email?'code':'');return}
- if(data.err==='not admin'){root.innerHTML=`<div class="card login"><h1>🚫 Not an admin</h1><p class="mute">${esc(ses.email)} is signed in but is not on the admin list.</p><button id="out" style="margin-top:12px">Sign out</button></div>`;return}
+ if(data.err==='not admin'){root.innerHTML=`<div class="card login"><h1>🚫 Not an admin</h1><p class="mute">${esc(ses.email)} is signed in but is not on the admin or reviewer list.</p><button id="out" style="margin-top:12px">Sign out</button></div>`;return}
  const body=data.err?`<div class="card"><p style="color:var(--bad)">⚠ ${esc(data.err)}</p></div>`:'';
  root.innerHTML=shell(body+(tab==='over'?vOver():tab==='issues'?vIssues(false):tab==='help'?vIssues(true):tab==='queue'?vQueue():tab==='rev'?vRev():tab==='learn'?vLearn():vDev()))}
 
@@ -182,15 +185,15 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button,[da
  if(d.rcancel){delete rv.open[+d.rcancel];return draw()}
  if(d.rsave)return rvSave(+d.rsave);
  if(d.rundo)return rvSave(+d.rundo,true);
- if(d.tab){tab=d.tab;location.hash=tab;draw();return load()}
+ if(d.tab){if(role==='reviewer'&&d.tab!=='rev')return;tab=d.tab;location.hash=tab;draw();return load()}
  if(d.fp)return openIssue(d.fp);
  if(d.dev!=null){e.preventDefault();$('dr')?.remove();tab='dev';data.devQ=d.dev;location.hash='dev';draw();return lookDev(d.dev)}
  if(d.save){try{await rpc('lb_admin_set',{p_fp:d.save,p_status:$('sSt').value,p_note:$('sNote').value||null,p_fixed_in:$('sFix').value||null});toast('Saved');$('dr').remove();load()}catch(err){toast(err.message)}return}
  if(d.copy)return copyFor(d.copy);
  if(b.id==='send'){email=($('em').value||'').trim().toLowerCase();if(!/.+@.+\..+/.test(email))return toast('Enter your email');try{await api('/auth/v1/otp',{method:'POST',body:JSON.stringify({email,create_user:true})},false);draw();toast('Code sent')}catch(err){email='';toast(err.message)}return}
  if(b.id==='back'){email='';return draw()}
- if(b.id==='verify'){try{const j=await api('/auth/v1/verify',{method:'POST',body:JSON.stringify({type:'email',email,token:($('code').value||'').trim()})},false);setSes(j);ses.email=email;saveSes();email='';draw();load()}catch(err){toast(err.message)}return}
- if(b.id==='out'){const a=ses&&ses.at;ses=null;localStorage.removeItem(SK);data={};draw();if(a)fetch(SB.url+'/auth/v1/logout',{method:'POST',headers:{apikey:SB.key,Authorization:'Bearer '+a}}).catch(()=>{});return}
+ if(b.id==='verify'){role=null;try{const j=await api('/auth/v1/verify',{method:'POST',body:JSON.stringify({type:'email',email,token:($('code').value||'').trim()})},false);setSes(j);ses.email=email;saveSes();email='';draw();load()}catch(err){toast(err.message)}return}
+ if(b.id==='out'){const a=ses&&ses.at;ses=null;role=null;localStorage.removeItem(SK);data={};draw();if(a)fetch(SB.url+'/auth/v1/logout',{method:'POST',headers:{apikey:SB.key,Authorization:'Bearer '+a}}).catch(()=>{});return}
  if(b.id==='reload')return load();
  if(b.id==='dvGo')return lookDev(($('dvQ').value||'').trim().toLowerCase())});
 async function lookDev(dv){data.devQ=dv;if(!dv)return;try{data.dev=await rpc('lb_admin_device',{p_dev:dv})}catch(e){toast(e.message)}draw()}
