@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.39.6';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.39.7';
 /* ---------- Health logs: anonymous error reports so problems can be found and fixed (no names, no answers, no study data) ---------- */
 const HL={url:'https://gsszlmvuxmdpunyidgpk.supabase.co',key:'sb_publishable_64vuQTrtyEbzrjPMH5PYnw_NFJtLM8Y',q:[],seen:{},cr:[]};
 const DEV=(()=>{try{let d=localStorage.getItem('padippu.dev');if(!/^[a-z0-9]{10,24}$/.test(d||'')){d=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');localStorage.setItem('padippu.dev',d)}return d}catch(e){return 'nostorage00'}})();
@@ -193,7 +193,7 @@ Object.assign(W,{
  gtTop:['🔥 அதிகம் கேட்கப்பட்டவை','🔥 Most asked'],gtAll:['அனைத்தும்','All'],gtClr:['நீக்கு','Clear'],gtSel:['{t} தேர்வு · {n} வினா','{t} picked · {n} questions'],
  gtPr:['பயிற்சி','Practice'],gtEx:['தேர்வு · {n} வினா','Exam · {n} Q'],gtOld:['2023-க்கு முந்தைய பாடத்திட்டம்: பழைய தாள்களில் மட்டும்.','Old syllabus: only in papers before 2023.'],
  gtNone:['முதலில் ஒரு தலைப்பைத் தேர்வு செய்யுங்கள்','Pick a topic first'],gtName:['என் தேர்வு · {n} பகுதிகள்','My test · {n} parts'],tnExH:['உண்மைத் தேர்வு போல – அதே வரிசை, அதே நேரம், கடைசியில் மார்க்.','Like the real exam – same order, same pace, score at the end.'],tnTpH:['ஒவ்வொரு வினாவுக்கும் உடனே விடை காட்டும்.','Shows the answer after each question.'],
- tnSrc:['ஒன்றுக்கு மேற்பட்ட விடை ஏற்கப்பட்ட வினாக்கள் சேர்க்கப்படவில்லை. மூலம்: tnpsc.gov.in','Questions with more than one accepted answer are left out. Source: tnpsc.gov.in'],tnFin:['இறுதி விடை','Final key'],tnTen:['தற்காலிக விடை','Tentative key'],
+ tnSrc:['ஒன்றுக்கு மேற்பட்ட விடை ஏற்கப்பட்ட வினாக்கள் சேர்க்கப்படவில்லை. மூலம்: tnpsc.gov.in','Questions with more than one accepted answer are left out. Source: tnpsc.gov.in'],tnFin:['இறுதி விடை','Final key'],pyqL:['🎯 முந்தைய ஆண்டு வினா','🎯 Previous year question'],tnTen:['தற்காலிக விடை','Tentative key'],
  gsT:['TNPSC பொது அறிவு','TNPSC General Studies'],gsD:['குரூப் 1, 2, 4 · 2016–2025 · ஒவ்வொரு வாரமும் புதியவை','Group 1, 2, 4 · 2016–2025 · new every week'],
  gsP:['TNPSC குரூப் 1, 2, 4 தேர்வுகளின் பொது அறிவு, திறனறிவு வினாக்கள் (விடைகள் TNPSC இறுதி விடைக்குறிப்பிலிருந்து மட்டும்), கூடவே பாடநூல், நடப்பு நிகழ்வுகளிலிருந்து ஒவ்வொரு வாரமும் புதிய பயிற்சி வினாக்கள்.','General Studies and aptitude questions from TNPSC Group 1, 2 and 4 exams (answers only from TNPSC final keys), plus new practice questions every week from textbooks and current affairs.'],
 ssT:['பாடநூல்கள்','School books'],ssTa:['தமிழ் · 6–12ஆம் வகுப்பு','Tamil · Std 6–12'],ssTaH:['தமிழ் பாடநூல் கேள்விகள் கீழே: வகுப்பு, இயல் தேர்ந்தெடுங்கள்','Tamil textbook questions are below: pick the Std and Iyal'],ssD:['{s} · {n} கேள்விகள் · தமிழ் + English','{s} · {n} questions · Tamil + English'],ssSS:['சமூக அறிவியல்','Social Science'],ssBooks:['{n} பாடநூல்கள்','{n} books'],
@@ -816,7 +816,8 @@ async function startQuiz(mode){const ids=mode==='wr'?Object.keys(st.wrong):mode=
 let TN=null,TNP=null,tnv=null;const TB=()=>st.tnb||(st.tnb={});
 const loadTN=()=>TNP||(TNP=fetch('questions/tnpsc.json').then(r=>r.json()).then(d=>{d.byP={};d.papers.forEach(p=>d.byP[p.id]=p);TN=d;return d}).catch(()=>{TNP=null}));
 const tnNm=p=>p.nm[EN()?1:0]+' · '+p.y,tnD=d=>d.split('-').reverse().join('-');
-const tnMeta=q=>{const p=TN.byP[q.p],f=p.key==='final';return `${esc(tnNm(p))} · Q${q.n}<span class="src ${f?'k':'b'}">${L(f?'tnFin':'tnTen')}</span>`};
+const pyqPill=()=>`<span class="src y">${L('pyqL')}</span><br>`;
+const tnMeta=q=>{const p=TN.byP[q.p],f=p.key==='final';return `${pyqPill()}${esc(tnNm(p))} · Q${q.n}<span class="src ${f?'k':'b'}">${L(f?'tnFin':'tnTen')}</span>`};
 /* Build your own test: tick lessons (any class, any iyal), syllabus topics and past papers – all mixed – then start once. */
 let gtX=false;   // true while the builder picks what a daily exam covers (xe.sel)
 const GTS=()=>gtX&&xe?(xe.sel||(xe.sel=[])):st.gtSel||(st.gtSel=[]),setGT=v=>{if(gtX&&xe)xe.sel=v;else st.gtSel=v};let gtTab='c',gtStd=0;
@@ -1087,7 +1088,7 @@ const loadGS=()=>GSP||(GSP=Promise.all([fetch('questions/gs.json').then(r=>r.jso
  if(d.ss.length)for(const t of d.ft||[])t.n=d.q.filter(q=>q.ft===t.id).length;
  d.q.forEach(q=>{q.qt=q.q;q.ot=q.o});GS=d;gsApply();return d})).catch(()=>{GSP=null}));
 const gsNm=p=>p.nm[EN()?1:0]+' · '+p.y;
-const gsMeta=q=>{if(q.l){const l=GS.byL[q.bk+':'+q.l]||{nm:['',''],no:''},sb=((GS.ss.find(b=>bkId(b)===q.bk)||{}).subj||[]).find(x=>x.id===l.s);return `${esc(bkNm(q.bk))} · ${esc(sb?sb.nm[EN()?1:0]:'')} · ${l.no}. ${esc(l.nm[EN()?1:0])}${q.k==='bb'?`<span class="src k">${L('ssBB')}</span>`:''}`}const p=GS.byP[q.p],u=GS.byU[q.u];if(!p)return `${L(q.src==='ca'?'gsCaN':q.src==='tb'?'gsTb':'gsWeb')}${q.cd?' · '+esc(q.cd):''}${u?' · '+esc(u.nm[EN()?1:0]):''}<span class="src b">${L('gsPx')}</span>`;return `${esc(gsNm(p))} · Q${q.n}${u?' · '+esc(u.nm[EN()?1:0]):''}${q.ca?` <span class="src b">${L('gsCa',{y:p.y})}</span>`:''}<span class="src k">${L('tnFin')}</span>`};
+const gsMeta=q=>{if(q.l){const l=GS.byL[q.bk+':'+q.l]||{nm:['',''],no:''},sb=((GS.ss.find(b=>bkId(b)===q.bk)||{}).subj||[]).find(x=>x.id===l.s);return `${esc(bkNm(q.bk))} · ${esc(sb?sb.nm[EN()?1:0]:'')} · ${l.no}. ${esc(l.nm[EN()?1:0])}${q.k==='bb'?`<span class="src k">${L('ssBB')}</span>`:''}`}const p=GS.byP[q.p],u=GS.byU[q.u];if(!p)return `${L(q.src==='ca'?'gsCaN':q.src==='tb'?'gsTb':'gsWeb')}${q.cd?' · '+esc(q.cd):''}${u?' · '+esc(u.nm[EN()?1:0]):''}<span class="src b">${L('gsPx')}</span>`;return `${pyqPill()}${esc(gsNm(p))} · Q${q.n}${u?' · '+esc(u.nm[EN()?1:0]):''}${q.ca?` <span class="src b">${L('gsCa',{y:p.y})}</span>`:''}<span class="src k">${L('tnFin')}</span>`};
 function gsSwap(){st.gsEn=!gsEn();save();gsApply();if(qz)qz.items.forEach(x=>{if(isGS(x.q.id))x.opts=x.q.o.map((t,j)=>({t,c:j===x.q.a}))});render()}
 function vGS(){
  if(!GS){loadGS().then(()=>{if(gsv&&!qz)render()});return `${top()}<div class="view"><p class="mute">${L('loadingQ')}</p></div>`}
