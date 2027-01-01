@@ -1,20 +1,22 @@
 /* Service worker: makes the app work fully offline after the first visit.
    On every deploy bump VERSION here AND "sw"/"v" in version.json – installed apps then show “Update available”. */
-const VERSION='padippu-v2.39.36';
-const ASSETS=['./','index.html','app.js','extra.js','icons/logo-68.png','questions/index.json','questions/tnpsc.json','questions/gs.json','manifest.json','terms.html','fonts/fonts.css',  'fonts/Catamaran-latin-2.woff2',  'fonts/Catamaran-latin-ext-1.woff2',  'fonts/Catamaran-tamil-0.woff2',  'fonts/Inter-latin-4.woff2',  'fonts/Inter-latin-ext-3.woff2',  'fonts/NotoSansTamil-latin-7.woff2',  'fonts/NotoSansTamil-latin-ext-6.woff2',  'fonts/NotoSansTamil-tamil-5.woff2',
+const VERSION='padippu-v2.40.0';
+const ASSETS=['./','index.html','app.js','extra.js','icons/logo-68.png','manifest.json','terms.html','fonts/fonts.css',  'fonts/Catamaran-latin-2.woff2',  'fonts/Catamaran-latin-ext-1.woff2',  'fonts/Catamaran-tamil-0.woff2',  'fonts/Inter-latin-4.woff2',  'fonts/Inter-latin-ext-3.woff2',  'fonts/NotoSansTamil-latin-7.woff2',  'fonts/NotoSansTamil-latin-ext-6.woff2',  'fonts/NotoSansTamil-tamil-5.woff2',
   'icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png','icons/badge-96.png'];
 /* Install: cache the app (app.js, extra.js = lazy screens) + every question file. cache:'no-cache' asks the server whether a file changed (ETag),
    so unchanged files (most question banks, fonts, icons) come back as a tiny 304 instead of a full download on every update.
    Question files = those listed in questions/index.json. Do NOT activate on our own:
    the open app shows an “Update now” button that sends 'skip' (a cold start also activates it). */
 self.addEventListener('install',e=>{const fresh=u=>new Request(u,{cache:'no-cache'});e.waitUntil(caches.open(VERSION).then(async c=>{await c.addAll(ASSETS.map(fresh));
-  try{const ix=await (await fetch(fresh('questions/index.json'))).json();await c.addAll(ix.files.map(f=>fresh('questions/'+f.file)).concat((ix.ss||[]).map(e=>fresh('questions/ss'+e.std+'.json'))).concat((ix.bk||[]).map(e=>fresh('questions/'+e.id+'.json'))))}catch(err){}}))});
+  /* question files are no longer pre-cached here: the app reads them from the database and keeps its own copy (padippu-q) */}))});
 self.addEventListener('message',e=>{if(e.data==='skip')self.skipWaiting()});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VERSION&&k!=='padippu-state').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VERSION&&k!=='padippu-state'&&k!=='padippu-q').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 /* Cache first (instant + offline). A version's files never change; new files arrive with the next VERSION.
    version.json always goes to the network – it is how the app learns that an update exists. */
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);if(u.origin!==location.origin||u.pathname.endsWith('/version.json')||/\/admin(\.html|\.js)?$/.test(u.pathname))return;   // support console: always live, never cached
   const key=r.mode==='navigate'?'index.html':r;
+  /* current affairs change every day: network first, the cached copy only when offline */
+  if(u.pathname.endsWith('/questions/ca.json'))return e.respondWith(caches.open(VERSION).then(c=>fetch(r,{cache:'no-cache'}).then(res=>{if(res.ok)c.put(key,res.clone());return res}).catch(()=>c.match(key,{ignoreSearch:true}).then(h=>h||new Response('',{status:504})))));
   e.respondWith(caches.open(VERSION).then(async c=>{const hit=await c.match(key,{ignoreSearch:true});if(hit)return hit;
     const res=await fetch(r).catch(()=>null);if(res&&res.ok&&res.type==='basic')c.put(key,res.clone());
     return res||(r.mode==='navigate'?c.match('index.html'):new Response('',{status:504}))}))});

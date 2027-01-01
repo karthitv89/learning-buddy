@@ -1,8 +1,8 @@
 {
- "v": "2.39.36",
- "sw": "padippu-v2.39.36",
+ "v": "2.40.0",
+ "sw": "padippu-v2.40.0",
  "notes": {
-  "ta": "12ஆம் வகுப்பு தமிழ்: முதல் 17 கேள்விகளுக்கு விடை விளக்கங்கள் (சோதனை).",
-  "en": "Std 12 Tamil: answer explanations for the first 17 questions (trial)."
+  "ta": "புதிது: 📰 நடப்பு நிகழ்வுகள் — தினசரி கேள்விகள், வாரத் தேர்வு, மாதத் தொகுப்பு. கேள்விகள் இப்போது எங்கள் தரவுத்தளத்திலிருந்து பாதுகாப்பாக வருகின்றன.",
+  "en": "New: 📰 Current affairs — daily questions, a weekly test and monthly packs. Questions now come securely from our database."
  }
 }

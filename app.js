@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.39.36';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.40.0';
 /* ---------- Health logs: anonymous error reports so problems can be found and fixed (no names, no answers, no study data) ---------- */
 const HL={url:'https://gsszlmvuxmdpunyidgpk.supabase.co',key:'sb_publishable_64vuQTrtyEbzrjPMH5PYnw_NFJtLM8Y',q:[],seen:{},cr:[]};
 const DEV=(()=>{try{let d=localStorage.getItem('padippu.dev');if(!/^[a-z0-9]{10,24}$/.test(d||'')){d=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');localStorage.setItem('padippu.dev',d)}return d}catch(e){return 'nostorage00'}})();
@@ -201,7 +201,7 @@ ssT:['பாடநூல்கள்','School books'],ssTa:['தமிழ் · 
  ssStd:['{n}ஆம் வகுப்பு','Std {n}'],ssBB:['பாடநூல் பயிற்சி','Book exercise'],ssSoon:['விரைவில் வரும்.','Coming soon.'],
  ssSrc:['கேள்விகள் தமிழ்நாடு அரசுப் பாடநூலின் வரிகளிலிருந்து; ஒவ்வொன்றும் இரண்டு முறை சரிபார்க்கப்பட்டது.','Questions come from lines of the Tamil Nadu government textbook; each was checked twice.'],
  gsByP:['தேர்வுத்தாள் வாரியாக','By paper'],gsByU:['அலகு வாரியாக','By unit'],gsByT:['தலைப்பு வாரியாக','By topic'],gsTH:['சிறு தலைப்புகள் (எ.கா. நாடாளுமன்றம், சதவீதம்) – எல்லா ஆண்டு வினாக்களும். பயிற்சி அல்லது நேரத்துடன் தேர்வு.','Small topics (e.g. Parliament, Percentage) across all years – practise or take a timed exam.'],
- gsPx:['Study Buddy எழுதியது','Written by Study Buddy'],gsTb:['📘 பாடநூல் அடிப்படை','📘 From textbooks'],gsWeb:['🔎 அடிக்கடி கேட்கப்படுவது','🔎 Often asked'],gsCaN:['📰 நடப்பு நிகழ்வு','📰 Current affairs'],gsWk:['🆕 இந்த வாரப் புதிய கேள்விகள்','🆕 New this week'],gsCaAll:['📰 நடப்பு நிகழ்வுகள் (அனைத்தும்)','📰 Current affairs (all)'],
+ gsPx:['Study Buddy எழுதியது','Written by Study Buddy'],gsTb:['📘 பாடநூல் அடிப்படை','📘 From textbooks'],gsWeb:['🔎 அடிக்கடி கேட்கப்படுவது','🔎 Often asked'],gsCaN:['📰 நடப்பு நிகழ்வு','📰 Current affairs'],gsWk:['🆕 இந்த வாரப் புதிய கேள்விகள்','🆕 New this week'],gsCaAll:['📰 நடப்பு நிகழ்வுகள் (அனைத்தும்)','📰 Current affairs (all)'],caT:['நடப்பு நிகழ்வுகள்','Current affairs'],caD:['தினமும் புதிய கேள்விகள் · வாரத் தேர்வு','New questions daily · weekly test'],caP:['ஒவ்வொரு நாளின் முக்கியச் செய்திகளிலிருந்து கேள்விகள். ஒவ்வொரு உண்மையும் இரண்டு ஆதாரங்களில் சரிபார்க்கப்பட்டது.','Questions from each day\'s important news. Every fact is checked in two sources.'],caDay:['📅 {d} கேள்விகள்','📅 Questions of {d}'],caWk:['📝 இந்த வாரத் தேர்வு','📝 This week\'s test'],caWkD:['கடந்த 7 நாள் · {n} கேள்விகள் · {m} நிமிடம்','Last 7 days · {n} questions · {m} min'],caMo:['மாதத் தொகுப்பு','Monthly packs'],caTop:['தலைப்பு வாரியாக','By topic'],caAsOf:['{d} நிலவரப்படி','As of {d}'],caSrcL:['ஆதாரம்','Source'],caNone:['நடப்பு நிகழ்வுக் கேள்விகள் விரைவில் வரும்.','Current-affairs questions are coming soon.'],caH:['கேள்விகள் அந்த நாளின் நிலவரப்படி. பின்னர் மாறியிருக்கலாம்.','Questions are as of that day; things may have changed since.'],
  gsPH:['முழுத் தாள் – நேரத்துடன், உண்மையான தேர்வு போல.','A whole paper, timed like the real exam.'],gsUH:['ஒரு அலகின் எல்லா ஆண்டு வினாக்களும் – பயிற்சி அல்லது நேரத்துடன் தேர்வு.','One unit across all years – practise or take a timed exam.'],
  gsSrc:['ரத்து செய்யப்பட்ட, படம் தேவைப்படும் வினாக்கள் சேர்க்கப்படவில்லை. நடப்பு நிகழ்வு வினாக்கள் அந்த ஆண்டுக்கானவை.','Cancelled questions and ones that need a picture are left out. Current-affairs questions are as of that year.'],
  gsCa:['{y} நடப்பு நிகழ்வு','{y} current affairs'],gsToEn:['See in English','See in English'],gsToTa:['தமிழில் பார்','தமிழில் பார்'],
@@ -333,16 +333,29 @@ const IYAL={1:[['தமிழ்த்தேன்','Tamil Honey'],['இயற�
 const iyalName=(s,t,i)=>s===6&&EN()&&IYAL[t]&&IYAL[t][i-1]?IYAL[t][i-1][1]:((META[s]&&META[s].terms[t]&&META[s].terms[t][i])||'#'+i);
 const SRC={bookback:['srcB','b'],lesson:['srcL',''],kural:['srcK','k'],user:['srcU','u']};
 let Q=null,META={},IX=null;const LOADING={};
+/* Question files come from the database (Supabase lb_qget), one file at a time, not from the public repo
+   (owner 2027-01-01: stop other apps copying our questions). The phone keeps each file it used in its own cache
+   (padippu-q), keyed by the file's version, so practice works offline and only changed files download again.
+   If the database cannot be reached and no copy is kept, the old static file is tried (while it still exists). */
+const QC='padippu-q';let QVS=null;
+const qVers=()=>QVS||(QVS=fetch(HL.url+'/rest/v1/rpc/lb_qvers',{method:'POST',headers:{apikey:HL.key,'Content-Type':'application/json'},body:'{}'}).then(r=>r.ok?r.json():null).catch(()=>null));
+async function qf(name){
+ const c=self.caches?await caches.open(QC).catch(()=>null):null,v=(await qVers()||{})[name],key='q/'+name+'?v='+(v||'');
+ if(c&&v){const hit=await c.match(key);if(hit)return hit}
+ const r=await fetch(HL.url+'/rest/v1/rpc/lb_qget',{method:'POST',headers:{apikey:HL.key,'Content-Type':'application/json'},body:JSON.stringify({p_name:name})}).catch(()=>null);
+ if(r&&r.ok){if(c&&v){for(const k of await c.keys())if(new URL(k.url).pathname.endsWith('/q/'+name))c.delete(k);c.put(key,r.clone())}return r}
+ if(c){const old=(await c.keys()).find(k=>new URL(k.url).pathname.endsWith('/q/'+name));if(old)return c.match(old)}
+ return fetch('questions/'+name)}
 /* questions/index.json lists one file per standard (6–12) + community.json (questions users sent in).
    Files load only when needed (the standards picked in a filter, an exam, revision), so the app opens fast. */
 const stdOfId=id=>+String(id).split('-')[0];
-const idxP=fetch('questions/index.json').then(r=>r.json()).then(ix=>{IX=ix;Q=[];if((location.hash||'').startsWith('#test'))render();return ix}).catch(()=>{IX={files:[]};Q=[]});
+const idxP=qf('index.json').then(r=>r.json()).then(ix=>{IX=ix;Q=[];if((location.hash||'').startsWith('#test'))render();return ix}).catch(()=>{IX={files:[]};Q=[]});
 const allStds=()=>IX?IX.files.filter(f=>f.n).map(f=>f.s):[];
 const isLoaded=a=>IX&&(a&&a.length?a:allStds()).every(s=>META[s]||!(IX.files.find(f=>f.s===s)||{}).n);
 function ensureStds(list){return idxP.then(()=>Promise.all((list&&list.length?list:allStds()).map(s=>{if(META[s])return null;const f=IX.files.find(x=>x.s===s);if(!f||!f.n)return null;
- return LOADING[s]||(LOADING[s]=fetch('questions/'+f.file).then(r=>r.json()).then(d=>{d.q=d.q.filter(q=>!q.h);/* h:1 = not asked by TNPSC: kept in the file, never shown */d.q.forEach(q=>q.s=d.s);META[d.s]=d;Q=[].concat(...Object.keys(META).sort((a,b)=>a-b).map(k=>META[k].q))}).catch(()=>{delete LOADING[s]}))})))}
+ return LOADING[s]||(LOADING[s]=qf(f.file).then(r=>r.json()).then(d=>{d.q=d.q.filter(q=>!q.h);/* h:1 = not asked by TNPSC: kept in the file, never shown */d.q.forEach(q=>q.s=d.s);META[d.s]=d;Q=[].concat(...Object.keys(META).sort((a,b)=>a-b).map(k=>META[k].q))}).catch(()=>{delete LOADING[s]}))})))}
 const totalQ=()=>IX?IX.files.reduce((a,f)=>a+f.n,0):0;
-const allQ=()=>IX?totalQ()+[...(IX.ss||[]),...(IX.bk||[])].reduce((a,e)=>a+(e.n||0),0)+(IX.pp?(IX.pp.tnpsc||0)+(IX.pp.gs||0):2803):0;
+const allQ=()=>IX?totalQ()+[...(IX.ss||[]),...(IX.bk||[])].reduce((a,e)=>a+(e.n||0),0)+(IX.pp?(IX.pp.tnpsc||0)+(IX.pp.gs||0):2803)+(IX.ca||0):0;
 const haveStds=()=>allStds().sort((a,b)=>(a===0)-(b===0)||a-b);
 const stdName=s=>s?(EN()?'Std '+s:s+'ஆம் வகுப்பு'):L('community');
 const stdShort=s=>s?String(s):L('community');
@@ -764,6 +777,7 @@ function vTest(){
  <div class="sec"><h2 class="gh">${L('secPick')}</h2><div class="tiles">
   ${tile('gtGo','quiz','',`🎯 ${L('gtT')}`,L('gtD'),1)}
   ${tile('tnGo','book','',`📜 ${L('tnT')}`,L('tnD'),1)}
+  ${tile('caGo','cal','',`📰 ${L('caT')}`,L('caD'),1)}
   ${tile('gsGo','quiz','',`🏛️ ${L('gsT')}`,L('gsD'),1)}
   ${IX&&IX.ss&&(IX.ss.length||(IX.bk||[]).length)?tile('ssGo','book','',`📘 ${L('ssT')}`,L('ssD',{s:L('ssBooks',{n:IX.ss.length+(IX.bk||[]).length}),n:[...IX.ss,...(IX.bk||[])].reduce((a,e)=>a+e.n,0)}),1):''}
  </div></div>
@@ -814,7 +828,7 @@ async function startQuiz(mode){const ids=mode==='wr'?Object.keys(st.wrong):mode=
  qz=mkQz(mode,p,F.sp);qz.items.forEach(x=>{if(isGS(x.q.id))x.opts=x.q.o.map((t,j)=>({t,c:j===x.q.a}))});if(mode==='pr')qz.again={k:'m',m:'pr'};render()}
 /* ---------- TNPSC previous-year General Tamil (answers only from TNPSC's official keys) ---------- */
 let TN=null,TNP=null,tnv=null;const TB=()=>st.tnb||(st.tnb={});
-const loadTN=()=>TNP||(TNP=fetch('questions/tnpsc.json').then(r=>r.json()).then(d=>{d.byP={};d.papers.forEach(p=>d.byP[p.id]=p);TN=d;return d}).catch(()=>{TNP=null}));
+const loadTN=()=>TNP||(TNP=qf('tnpsc.json').then(r=>r.json()).then(d=>{d.byP={};d.papers.forEach(p=>d.byP[p.id]=p);TN=d;return d}).catch(()=>{TNP=null}));
 const tnNm=p=>p.nm[EN()?1:0]+' · '+p.y,tnD=d=>d.split('-').reverse().join('-');
 const pyqPill=()=>`<span class="src y">${L('pyqL')}</span><br>`;
 const tnMeta=q=>{const p=TN.byP[q.p],f=p.key==='final';return `${pyqPill()}${esc(tnNm(p))} · Q${q.n}<span class="src ${f?'k':'b'}">${L(f?'tnFin':'tnTen')}</span>`};
@@ -1072,7 +1086,7 @@ Object.assign(W,{szFull:['முழுத் தாள்','Full paper'],szPer:[
 let GS=null,GSP=null,gsv=null;
 /* ---------- answer explanations (questions/x/<bank>.json, loaded only when a quiz needs them) ---------- */
 const XD={},XQ={},xBank=id=>{id=String(id);return /^gs-/.test(id)?'gs':/^(ss|b[a-z]{2})\d+-/.test(id)?id.split('-')[0]:/^tn-/.test(id)?'tnpsc':id.split('-')[0]==='0'?'community':id.split('-')[0]};
-function xNeed(q){const b=xBank(q.id);if(XQ[b]||!(IX&&(IX.x||[]).includes(b)))return;XQ[b]=fetch('questions/x/'+b+'.json').then(r=>r.ok?r.json():{}).catch(()=>({})).then(d=>{XD[b]=d||{};if(document.querySelector('.fb,#rvw'))render()})}
+function xNeed(q){const b=xBank(q.id);if(XQ[b]||!(IX&&(IX.x||[]).includes(b)))return;XQ[b]=qf('x/'+b+'.json').then(r=>r.ok?r.json():{}).catch(()=>({})).then(d=>{XD[b]=d||{};if(document.querySelector('.fb,#rvw'))render()})}
 function explH(q,it,cls){const x=(XD[xBank(q.id)]||{})[q.id];xNeed(q);
  if(!x)return q.e?`<p class="${cls}">💡 ${esc(q.e)}</p>`:'';
  const en=isGS(q.id)?gsEn()&&x.re:EN()&&x.re,r=en?x.re:x.r,w=(en?x.we:x.w)||[],o=it.pick!=null&&it.opts[it.pick];
@@ -1081,18 +1095,21 @@ function explH(q,it,cls){const x=(XD[xBank(q.id)]||{})[q.id];xNeed(q);
 const exG=()=>{const e=String(st.settings.exam||'');const g=new Set((e.match(/(?:group|குரூப்|grp)\s*[-–]?\s*(?:\d[a-z]?(?:\s*[,/&]\s*|\s+and\s+)?)+/gi)||[]).join(' ').match(/\d/g)||[]);return g.size>=3?new Set():g},exFirst=a=>{const g=exG();if(!g.size)return a;const m=p=>{const x=String(p.id).match(/^g(\d)/);return x&&g.has(x[1])?0:1};return a.map((p,i)=>[p,i]).sort((x,y)=>m(x[0])-m(y[0])||x[1]-y[1]).map(x=>x[0])};
 const isSS=id=>/^(ss|b[a-z]{2})\d+-/.test(String(id)),bkId=b=>b.bid||String(b.std),bkNm=id=>{const b=((GS&&GS.ss)||[]).find(x=>bkId(x)===String(id));return b&&b.nm?b.nm[EN()?1:0]+' · '+L('ssStd',{n:b.std}):L('ssSS')+' · '+L('ssStd',{n:b?b.std:id})},isGS=id=>String(id).startsWith('gs-')||isSS(id),gsEn=()=>st.gsEn!=null?st.gsEn:EN(),gsMin=n=>Math.round(n*.9);
 const gsApply=()=>{if(!GS)return;const e=gsEn();for(const q of GS.q){q.q=e&&q.qe?q.qe:q.qt;q.o=e&&q.oe?q.oe:q.ot}};
-const loadGS=()=>GSP||(GSP=Promise.all([fetch('questions/gs.json').then(r=>r.json()),idxP]).then(([d,ix])=>Promise.all([...((ix&&ix.ss)||[]),...((ix&&ix.bk)||[])].map(e=>fetch('questions/'+(e.id||'ss'+e.std)+'.json').then(r=>r.json()).catch(()=>null))).then(ss=>{
+const CAU={'Tamil Nadu':'gs.u6','Polity':'gs.u4','Economy':'gs.u5','Environment':'gs.u2','Geography':'gs.u2','Science':'gs.u1','History':'gs.u3'};
+const loadGS=()=>GSP||(GSP=Promise.all([qf('gs.json').then(r=>r.json()),idxP,qf('ca.json').then(r=>r.ok?r.json():null).catch(()=>null)]).then(([d,ix,ca])=>Promise.all([...((ix&&ix.ss)||[]),...((ix&&ix.bk)||[])].map(e=>qf((e.id||'ss'+e.std)+'.json').then(r=>r.json()).catch(()=>null))).then(ss=>{
  d.byP={};d.papers.forEach(p=>d.byP[p.id]=p);d.byU={};d.units.forEach(u=>d.byU[u.id]=u);d.byF={};(d.ft||[]).forEach(t=>d.byF[t.id]=t);
  /* Social Science (Std 6–10 books): own shelf, and the same questions under the matching GS topics */
  d.ss=[];d.byL={};for(const b of ss){if(!b||!Array.isArray(b.q))continue;d.ss.push(b);const bid=bkId(b);for(const l of b.lessons||[])d.byL[bid+':'+l.id]=Object.assign(l,{std:b.std,bk:bid});for(const q of b.q){q.std=b.std;q.bk=bid;d.q.push(q)}}
  if(d.ss.length)for(const t of d.ft||[])t.n=d.q.filter(q=>q.ft===t.id).length;
+ /* current affairs (questions/ca.json): own page; after 6 months a question also joins its GS unit */
+ d.ca=[];if(ca&&Array.isArray(ca.q)){const old=new Date(Date.now()-183*864e5).toISOString().slice(0,10);for(const q of ca.q){q.src='ca';q.cd=q.d;q.cu=CAU[q.sec]||'gs.u5';if(q.d<old)q.u=q.cu;d.ca.push(q);d.q.push(q)}}
  d.q.forEach(q=>{q.qt=q.q;q.ot=q.o});GS=d;gsApply();return d})).catch(()=>{GSP=null}));
 const gsNm=p=>p.nm[EN()?1:0]+' · '+p.y;
-const gsMeta=q=>{if(q.l){const l=GS.byL[q.bk+':'+q.l]||{nm:['',''],no:''},sb=((GS.ss.find(b=>bkId(b)===q.bk)||{}).subj||[]).find(x=>x.id===l.s);return `${esc(bkNm(q.bk))} · ${esc(sb?sb.nm[EN()?1:0]:'')} · ${l.no}. ${esc(l.nm[EN()?1:0])}${q.k==='bb'?`<span class="src k">${L('ssBB')}</span>`:''}`}const p=GS.byP[q.p],u=GS.byU[q.u];if(!p)return `${L(q.src==='ca'?'gsCaN':q.src==='tb'?'gsTb':'gsWeb')}${q.cd?' · '+esc(q.cd):''}${u?' · '+esc(u.nm[EN()?1:0]):''}<span class="src b">${L('gsPx')}</span>`;return `${pyqPill()}${esc(gsNm(p))} · Q${q.n}${u?' · '+esc(u.nm[EN()?1:0]):''}${q.ca?` <span class="src b">${L('gsCa',{y:p.y})}</span>`:''}<span class="src k">${L('tnFin')}</span>`};
+const gsMeta=q=>{if(q.l){const l=GS.byL[q.bk+':'+q.l]||{nm:['',''],no:''},sb=((GS.ss.find(b=>bkId(b)===q.bk)||{}).subj||[]).find(x=>x.id===l.s);return `${esc(bkNm(q.bk))} · ${esc(sb?sb.nm[EN()?1:0]:'')} · ${l.no}. ${esc(l.nm[EN()?1:0])}${q.k==='bb'?`<span class="src k">${L('ssBB')}</span>`:''}`}const p=GS.byP[q.p],u=GS.byU[q.u];if(!p&&q.sl)return `${L('gsCaN')} · ${esc(L('caAsOf',{d:tnD(q.d)}))} · ${esc(q.sec||'')} · <a href="${esc(q.sl)}" target="_blank" rel="noopener">${L('caSrcL')}</a><span class="src b">${L('gsPx')}</span>`;if(!p)return `${L(q.src==='ca'?'gsCaN':q.src==='tb'?'gsTb':'gsWeb')}${q.cd?' · '+esc(q.cd):''}${u?' · '+esc(u.nm[EN()?1:0]):''}<span class="src b">${L('gsPx')}</span>`;return `${pyqPill()}${esc(gsNm(p))} · Q${q.n}${u?' · '+esc(u.nm[EN()?1:0]):''}${q.ca?` <span class="src b">${L('gsCa',{y:p.y})}</span>`:''}<span class="src k">${L('tnFin')}</span>`};
 function gsSwap(){st.gsEn=!gsEn();save();gsApply();if(qz)qz.items.forEach(x=>{if(isGS(x.q.id))x.opts=x.q.o.map((t,j)=>({t,c:j===x.q.a}))});render()}
 function vGS(){
  if(!GS){loadGS().then(()=>{if(gsv&&!qz)render()});return `${top()}<div class="view"><p class="mute">${L('loadingQ')}</p></div>`}
- if(gsv==='s')return vSS();
+ if(gsv==='s')return vSS();if(gsv==='ca')return vCA();
  const en=EN()?1:0,byP=gsv==='p'||!gsv,byT=gsv==='t'&&GS.ft&&GS.ft.length;
  const row=(attr,id,title,sub,k)=>`<div class="card tnr tnw"><button class="tnm" data-${attr}="${id}"><span class="grow"><b>${title}</b><br><span class="mute sm">${sub}</span><br><span class="sm">${attLine(k)}</span></span>${ic('right',18)}</button>${attOf(k).length?`<button class="ghost atb" data-att="${esc(k)}" data-attn="${esc(title)}" aria-label="${esc(L('atHist'))}">📊</button>`:''}</div>`;
  const rows=byT?GS.units.filter(u=>GS.ft.some(t=>t.u===u.id)).map(u=>`<h2 class="gh" style="margin:14px 4px 6px">${esc(u.nm[en])}</h2>`+GS.ft.filter(t=>t.u===u.id).map(t=>row('gsf',t.id,esc(t.nm[en]),L('qCount',{n:t.n}),'tn:gs:f:'+t.id)).join(''))
@@ -1106,6 +1123,19 @@ function vGS(){
  <p class="mute sm" style="margin:0 4px 12px">${byP?L('gsPH'):byT?L('gsTH'):L('gsUH')}</p>
  <div class="stack">${rows.join('')}</div>
  <p class="mute sm sec" style="padding:0 4px">${L('gsSrc')}</p></div>`}
+const caDays=()=>[...new Set(GS.ca.map(q=>q.d))].sort().reverse();
+const caWk=()=>{const ds=caDays().slice(0,7);return GS.ca.filter(q=>ds.includes(q.d))};
+function vCA(){const en=EN()?1:0,C=GS.ca,ds=caDays();
+ const row=(k,title,sub,att)=>`<div class="card tnr tnw"><button class="tnm" data-gsk="${esc(k)}"><span class="grow"><b>${title}</b><br><span class="mute sm">${sub}</span><br><span class="sm">${attLine(att)}</span></span>${ic('right',18)}</button>${attOf(att).length?`<button class="ghost atb" data-att="${esc(att)}" data-attn="${esc(title)}" aria-label="${esc(L('atHist'))}">📊</button>`:''}</div>`;
+ const head=`${top()}<div class="view"><button class="ghost" id="gsBack" style="min-height:40px;padding:0;margin-bottom:4px">${L('back')}</button><h1 style="margin:2px 0 6px">📰 ${L('caT')}</h1><p class="mute" style="margin-bottom:12px">${L('caP')}</p>`;
+ if(!C.length)return head+`<p class="mute">${L('caNone')}</p></div>`;
+ const mons=[...new Set(ds.map(d=>d.slice(0,7)))],secs=[...new Set(C.map(q=>q.sec).filter(Boolean))].sort(),wn=Math.min(50,caWk().length);
+ const mNm=m=>new Date(m+'-15').toLocaleDateString(en?'en-IN':'ta-IN',{month:'long',year:'numeric'});
+ return head+`<div class="stack">${ds.slice(0,3).map(d=>row('d:'+d,L('caDay',{d:esc(tnD(d))}),L('qCount',{n:C.filter(q=>q.d===d).length}),'tn:ca:d:'+d)).join('')}
+ ${row('w',L('caWk'),L('caWkD',{n:wn,m:gsMin(wn)}),'tn:ca:w:'+ds[0])}</div>
+ <h2 class="gh" style="margin:16px 4px 6px">${L('caMo')}</h2><div class="stack">${mons.map(m=>row('m:'+m,esc(mNm(m)),L('qCount',{n:C.filter(q=>q.d.startsWith(m)).length}),'tn:ca:m:'+m)).join('')}</div>
+ <h2 class="gh" style="margin:16px 4px 6px">${L('caTop')}</h2><div class="chips" style="flex-wrap:wrap">${secs.map(x=>`<button class="chip" data-gsk="t:${esc(x)}">${esc(x)} · ${C.filter(q=>q.sec===x).length}</button>`).join('')}</div>
+ <p class="mute sm sec" style="padding:0 4px">${L('caH')}</p></div>`}
 let ssStd=null,ssSub=null;
 function vSS(){const en=EN()?1:0,B=GS.ss;if(!B.length)return `${top()}<div class="view"><button class="ghost" id="gsBack" style="min-height:40px;padding:0;margin-bottom:4px">${L('back')}</button><h1>📘 ${L('ssT')}</h1><p class="mute">${L('ssSoon')}</p></div>`;
  const b=B.find(x=>bkId(x)===ssStd)||B[0];ssStd=bkId(b);const subs=(b.subj||[]).filter(x=>b.lessons.some(l=>l.s===x.id&&l.n));if(!subs.some(x=>x.id===ssSub))ssSub=(subs[0]||{}).id;
@@ -1120,6 +1150,7 @@ async function gsStart(kind,id,o){await loadGS();if(!GS)return toast(L('noQ'));l
  if(kind==='p'){p=GS.q.filter(q=>q.p===id).sort((a,b)=>a.n-b.n);mode='ex';name=gsNm(GS.byP[id])+' · GS'}
  else if(kind==='w'){p=shuffle(GS.q.filter(q=>q.wk===id));mode='pr';name=L('gsWk')}
  else if(kind==='c'){p=shuffle(GS.q.filter(q=>q.src==='ca'));mode='pr';name=L('gsCaAll')}
+ else if(kind==='k'){const [t,v]=[id.slice(0,1),id.slice(2)];p=t==='w'?shuffle(caWk()).slice(0,50):shuffle(GS.ca.filter(q=>t==='d'?q.d===v:t==='m'?q.d.startsWith(v):q.sec===v));mode=t==='w'?'ex':'pr';name=L('caT')+' · '+(t==='w'?L('caWk'):t==='d'?tnD(v):v)}
  else if(kind==='f'){p=shuffle(GS.q.filter(q=>q.ft===id));mode='pr';name=GS.byF[id]?GS.byF[id].nm[EN()?1:0]:''}
  else if(kind==='s'){const [sd,l]=id.split(':');p=shuffle(GS.q.filter(q=>q.bk===sd&&q.l===l));mode='pr';const ln=GS.byL[id];name=ln?bkNm(sd)+' · '+ln.nm[EN()?1:0]:''}
  else{p=shuffle(GS.q.filter(q=>q.u===id));mode='pr';name=GS.byU[id]?GS.byU[id].nm[EN()?1:0]:''}
@@ -1127,7 +1158,7 @@ async function gsStart(kind,id,o){await loadGS();if(!GS)return toast(L('noQ'));l
  const sz=kind==='p'||kind==='u'||kind==='f'||kind==='s'?szCut(p,o,kind,gsMin(p.length)):{p,k:'',nm:''};p=sz.p;if(sz.mode)mode=sz.mode;
  qz=mkQz(mode,p,F.sp);qz.items.forEach(x=>x.opts=x.q.o.map((t,j)=>({t,c:j===x.q.a})));
  if(mode==='ex')qz.end=Date.now()+(sz.min||gsMin(p.length))*60e3;
- qz.xname=name+sz.nm;qz.tn=(kind==='p'?'gs:'+id:kind==='w'?'gs:w:'+id:kind==='c'?'gs:ca':kind==='f'?'gs:f:'+id:'gs:u:'+id)+sz.k;render();scrollTo(0,0)}
+ qz.xname=name+sz.nm;qz.tn=(kind==='k'?'ca:'+id:kind==='p'?'gs:'+id:kind==='w'?'gs:w:'+id:kind==='c'?'gs:ca':kind==='f'?'gs:f:'+id:'gs:u:'+id)+sz.k;render();scrollTo(0,0)}
 /* ---------- ஞாயிறு சவால் (Sunday Challenge): the same 50 TNPSC questions for everyone, Sunday 6 am–10 pm India time.
    Only the first try counts; ranking is opt-in and shows only "better than N%" – never names or a list. ---------- */
 const MK=()=>st.mk||(st.mk={opt:null,r:{}});
@@ -1892,7 +1923,7 @@ document.addEventListener('click',async e=>{
  if(d.ts){st.settings.ts=d.ts;save();return render()}if(id==='tsGo'){const o=TSO;st.settings.ts=o[(o.indexOf(tsK())+1)%o.length];save();toast(L('tsT')+': '+L('ts'+tsK().toUpperCase()));return render()}
  if(id==='mkGo')return mkStart(!!d.mkp);if(id==='mkOpt')return mkOptSheet(false);
  if(d.mko!=null){MK().opt=d.mko==='1';save();unsheet();const r=MK().r[mkWk()];if(r&&MK().opt){r.pend=r.pend||(r.beat==null&&r.total==null?1:0);mkSync(mkWk(),1)}if(d.then)return mkStart(false);return render()}
- if(id==='gsGo'){tnv=null;gsv='p';render();return scrollTo(0,0)}if(id==='gsBack'){gsv=null;render();return scrollTo(0,0)}if(id==='gsLang')return gsSwap();if(d.gsv){gsv=d.gsv;render();return scrollTo(0,0)}if(d.gsp)return szSheet('gs','p',d.gsp);if(d.gsu)return szSheet('gs','u',d.gsu);if(d.gsf)return szSheet('gs','f',d.gsf);if(d.gss)return szSheet('gs','s',d.gss);if(d.ssd){ssStd=d.ssd;ssSub=null;return render()}if(d.ssb){ssSub=d.ssb;return render()}if(id==='ssTa'){tnv=null;gsv=null;fOpen=true;render();const e=document.querySelector('.fsum');if(e)e.scrollIntoView({block:'start'});return toast(L('ssTaH'))}if(id==='ssGo'){tnv=null;gsv='s';render();return scrollTo(0,0)}if(d.gsw)return gsStart('w',d.gsw);if(d.gsc)return gsStart('c',d.gsc);
+ if(id==='gsGo'){tnv=null;gsv='p';render();return scrollTo(0,0)}if(id==='caGo'){tnv=null;gsv='ca';render();return scrollTo(0,0)}if(d.gsk)return gsStart('k',d.gsk);if(id==='gsBack'){gsv=null;render();return scrollTo(0,0)}if(id==='gsLang')return gsSwap();if(d.gsv){gsv=d.gsv;render();return scrollTo(0,0)}if(d.gsp)return szSheet('gs','p',d.gsp);if(d.gsu)return szSheet('gs','u',d.gsu);if(d.gsf)return szSheet('gs','f',d.gsf);if(d.gss)return szSheet('gs','s',d.gss);if(d.ssd){ssStd=d.ssd;ssSub=null;return render()}if(d.ssb){ssSub=d.ssb;return render()}if(id==='ssTa'){tnv=null;gsv=null;fOpen=true;render();const e=document.querySelector('.fsum');if(e)e.scrollIntoView({block:'start'});return toast(L('ssTaH'))}if(id==='ssGo'){tnv=null;gsv='s';render();return scrollTo(0,0)}if(d.gsw)return gsStart('w',d.gsw);if(d.gsc)return gsStart('c',d.gsc);
  if(d.qk)return quick(+d.qk);if(id==='suAll'){suAll=true;return render()}
  if(id==='more1'&&qz&&qz.again){const a=qz.again,keep=qz.xname;qz=null;if(a.k==='qk')return quick(a.n);if(a.k==='gt')return gtStart('pr');return startQuiz(a.m)}
  if(id==='gtGo'){gtX=false;tnv='b';render();return scrollTo(0,0)}if(id==='tnGo'){tnv='ex';render();return scrollTo(0,0)}if(id==='tnBack'){if(gtX){gtX=false;if(xe&&!xe._new){tnv=null;render();return drawEx()}xe=null}tnv=null;render();return scrollTo(0,0)}if(d.tnv){if(d.tnv==='tpb'){tnv='b';gtTab='t'}else tnv=d.tnv;render();return scrollTo(0,0)}
