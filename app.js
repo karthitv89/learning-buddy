@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 /* ---------- Storage (same key as the first version, so saved data keeps working) ---------- */
-const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.41.0';
+const KEY='padippu.v1',QV=2,REPO='karthitv89/learning-buddy',APPV='2.42.0';
 /* ---------- Health logs: anonymous error reports so problems can be found and fixed (no names, no answers, no study data) ---------- */
 const HL={url:'https://gsszlmvuxmdpunyidgpk.supabase.co',key:'sb_publishable_64vuQTrtyEbzrjPMH5PYnw_NFJtLM8Y',q:[],seen:{},cr:[]};
 const DEV=(()=>{try{let d=localStorage.getItem('padippu.dev');if(!/^[a-z0-9]{10,24}$/.test(d||'')){d=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');localStorage.setItem('padippu.dev',d)}return d}catch(e){return 'nostorage00'}})();
@@ -1148,7 +1148,7 @@ function vCA(){const en=EN()?1:0,C=GS.ca,ds=caDays();
  if(!C.length)return head+`<p class="mute">${L('caNone')}</p></div>`;
  const mons=[...new Set(ds.map(d=>d.slice(0,7)))],secs=[...new Set(C.map(q=>q.sec).filter(Boolean))].sort(),wn=Math.min(50,caWk().length);
  const mNm=m=>new Date(m+'-15').toLocaleDateString(en?'en-IN':'ta-IN',{month:'long',year:'numeric'});
- return head+`<div class="stack">${ds.slice(0,3).map(d=>row('d:'+d,L('caDay',{d:esc(tnD(d))}),L('qCount',{n:C.filter(q=>q.d===d).length}),'tn:ca:d:'+d)).join('')}
+ return head+`<div class="stack">${ds.slice(0,3).concat(ds.slice(3).filter(d=>attOf('tn:ca:d:'+d).length)).map(d=>row('d:'+d,L('caDay',{d:esc(tnD(d))}),L('qCount',{n:C.filter(q=>q.d===d).length}),'tn:ca:d:'+d)).join('')}
  ${row('w',L('caWk'),L('caWkD',{n:wn,m:gsMin(wn)}),'tn:ca:w:'+ds[0])}</div>
  <h2 class="gh" style="margin:16px 4px 6px">${L('caMo')}</h2><div class="stack">${mons.map(m=>row('m:'+m,esc(mNm(m)),L('qCount',{n:C.filter(q=>q.d.startsWith(m)).length}),'tn:ca:m:'+m)).join('')}</div>
  <h2 class="gh" style="margin:16px 4px 6px">${L('caTop')}</h2><div class="chips" style="flex-wrap:wrap">${secs.map(x=>`<button class="chip" data-gsk="t:${esc(x)}">${esc(x)} · ${C.filter(q=>q.sec===x).length}</button>`).join('')}</div>
@@ -1175,7 +1175,7 @@ async function gsStart(kind,id,o){await loadGS();if(!GS)return toast(L('noQ'));l
  const sz=kind==='p'||kind==='u'||kind==='f'||kind==='s'?szCut(p,o,kind,gsMin(p.length)):{p,k:'',nm:''};p=sz.p;if(sz.mode)mode=sz.mode;
  qz=mkQz(mode,p,F.sp);qz.items.forEach(x=>x.opts=x.q.o.map((t,j)=>({t,c:j===x.q.a})));
  if(mode==='ex')qz.end=Date.now()+(sz.min||gsMin(p.length))*60e3;
- qz.xname=name+sz.nm;qz.tn=(kind==='k'?'ca:'+id:kind==='p'?'gs:'+id:kind==='w'?'gs:w:'+id:kind==='c'?'gs:ca':kind==='f'?'gs:f:'+id:'gs:u:'+id)+sz.k;render();scrollTo(0,0)}
+ qz.xname=name+sz.nm;qz.tn=(kind==='k'?'ca:'+(id==='w'?'w:'+caDays()[0]:id):kind==='p'?'gs:'+id:kind==='w'?'gs:w:'+id:kind==='c'?'gs:ca':kind==='f'?'gs:f:'+id:'gs:u:'+id)+sz.k;render();scrollTo(0,0)}
 /* ---------- ஞாயிறு சவால் (Sunday Challenge): the same 50 TNPSC questions for everyone, Sunday 6 am–10 pm India time.
    Only the first try counts; ranking is opt-in and shows only "better than N%" – never names or a list. ---------- */
 const MK=()=>st.mk||(st.mk={opt:null,r:{}});
@@ -1222,13 +1222,16 @@ const gqUrl=it=>'https://www.google.com/search?q='+encodeURIComponent((it.q.q+' 
 function vQ(){
  const it=qz.items[qz.i],ex=qz.mode==='ex',shown=!ex&&it.pick!=null,left=ex?Math.max(0,qz.end-Date.now()):0,ab=EN()?'ABCD':'அஆஇஈ',n=qz.items.length,last=qz.i===n-1;
  const ok=shown&&it.opts[it.pick].c;xNeed(it.q);
+ /* v2.42 (user: "back goes only one question; let me jump from Q10 to Q6"): practice also gets the question map,
+    and an answered question keeps back + map on its feedback panel, so any earlier question can be checked again */
+ const mp=!qz.gm,prevB=`<button id="prev" aria-label="${L('prev')}">${ic('left',20)}</button>`,mapB=`<button id="mapGo" class="mapb" aria-label="${esc(L('mapBtn'))}">${ic('grid',18)} <b>${qz.items.filter(x=>x.pick!=null).length}</b>/${n}</button>`;
  return `<div class="view"><div class="qtop"><button id="quit" aria-label="${L('quit')}">${ic('x',20)}</button><button id="tsGo" class="tsb" aria-label="${esc(L('tsBtn'))}">அ<sup>${({xs:'−−',ss:'−',s:'',m:'+',l:'++'})[tsK()]}</sup></button><button id="bmGo" class="tsb bmk${BM()[it.q.id]?' on':''}" aria-label="${esc(L('bmBtn'))}" aria-pressed="${!!BM()[it.q.id]}">${ic('star',20)}</button><div class="bar"><i style="width:${(qz.i+(it.pick!=null?1:0))/n*100}%"></i></div>${ex?`<span class="chip" id="clock">${ic('timer',14).replace('class="ic"','class="ic" style="display:inline;vertical-align:-2px"')} ${pad(Math.floor(left/60000))}:${pad(Math.floor(left/1000)%60)}</span>`:`<span class="chip">${qz.i+1}/${n}</span>`}</div>
  <p class="label" style="margin-left:0">${qMeta(it.q)}${ex?' · '+(qz.i+1)+'/'+n:''}</p>
  ${qz.gm?gmQBar(it):''}
  ${qH(it.q,'qs')}${isGS(it.q.id)&&(it.q.qe||it.q.oe)?`<button class="ghost gsl" id="gsLang">🔤 ${L(gsEn()?'gsToTa':'gsToEn')}</button>`:''}
  ${it.opts.map((o,j)=>{const c=shown?(o.c?'ok':(it.pick===j?'bad':'')):(it.pick===j?'sel':'');return `<button class="opt ${c}" data-o="${j}" ${shown?'disabled':''}><span class="k">${ab[j]}</span><span>${esc(o.t)}</span>${c==='ok'?ic('check',20):c==='bad'?ic('x',20):'<span></span>'}</button>`}).join('')}
- ${ex||!shown?`<div class="qnav${ex?' x3':''}">${qz.i?`<button id="prev" aria-label="${L('prev')}">${ic('left',20)}</button>`:'<span></span>'}${ex?`<button id="mapGo" class="mapb" aria-label="${esc(L('mapBtn'))}">${ic('grid',18)} <b>${qz.items.filter(x=>x.pick!=null).length}</b>/${n}</button>`:''}${last?`<button class="pri" id="fin">${L('fin')}</button>`:`<button class="pri" id="nx" ${ex||it.pick!=null?'':'disabled style="opacity:.5"'}>${L('nx')}</button>`}</div>`:''}
- ${shown?`<div class="fb ${ok?'ok':'bad'}"><div class="in"><h3>${ic(ok?'check':'x',22)} ${ok?L('right').replace('✔ ',''):L('correctIs').replace('✘ ','')+esc(ans(it.q))}</h3><div class="fbb">${explH(it.q,it,'fbx')||'<p class="fbx"></p>'}</div>${ok?'':`<p class="sm fbag">${L('againIn')}</p>`}<div class="fbr"><a class="gq" href="${gqUrl(it)}" target="_blank" rel="noopener noreferrer">${L('gq')}</a><button class="ghost" data-rep="${it.q.id}">${L('rep')}</button></div><button class="pri" id="${last?'fin':'nx'}" style="width:100%;${ok?'background:var(--ok)':'background:var(--amb)'};box-shadow:none">${last?L('fin'):L('cont')}</button></div></div><div id="fbsp" style="height:170px"></div>`:''}</div>`;
+ ${ex||!shown?`<div class="qnav${mp?' x3':''}">${qz.i?prevB:'<span></span>'}${mp?mapB:''}${last?`<button class="pri" id="fin">${L('fin')}</button>`:`<button class="pri" id="nx" ${ex||it.pick!=null?'':'disabled style="opacity:.5"'}>${L('nx')}</button>`}</div>`:''}
+ ${shown?`<div class="fb ${ok?'ok':'bad'}"><div class="in"><h3>${ic(ok?'check':'x',22)} ${ok?L('right').replace('✔ ',''):L('correctIs').replace('✘ ','')+esc(ans(it.q))}</h3><div class="fbb">${explH(it.q,it,'fbx')||'<p class="fbx"></p>'}</div>${ok?'':`<p class="sm fbag">${L('againIn')}</p>`}<div class="fbr"><a class="gq" href="${gqUrl(it)}" target="_blank" rel="noopener noreferrer">${L('gq')}</a><button class="ghost" data-rep="${it.q.id}">${L('rep')}</button></div>${mp?`<div class="fbn">${qz.i?prevB:''}${mapB}</div>`:''}<button class="pri" id="${last?'fin':'nx'}" style="width:100%;${ok?'background:var(--ok)':'background:var(--amb)'};box-shadow:none">${last?L('fin'):L('cont')}</button></div></div><div id="fbsp" style="height:${mp?220:170}px"></div>`:''}</div>`;
 }
 const isOk=x=>x.pick!=null&&x.opts[x.pick].c;
 function finish(){stQuiz(qz,true);qz.done=true;qz.secs=Math.round((Date.now()-(qz.t0||Date.now()))/1e3);const ans2=qz.items.filter(x=>x.pick!=null),s=qz.items.filter(isOk).length;
@@ -1291,7 +1294,7 @@ function mapSheet(){const n=qz.items.length,left=qz.items.filter(x=>x.pick==null
  <p class="mute sm" style="margin:6px 0 10px">${left?L('mapGo',{n:left}):L('mapAll')}</p>
  <div class="mpl"><span><i class="mq a"></i>${L('mapDone')}</span><span><i class="mq"></i>${L('mapLeft')}</span><span><i class="mq c"></i>${L('mapNow')}</span><span>⭐ ${L('bmT').replace('⭐ ','')}</span></div>
  <div class="mpg">${qz.items.map((x,k)=>`<button class="mq${x.pick!=null?' a':''}${k===qz.i?' c':''}" data-qj="${k}" aria-label="${k+1}">${k+1}${BM()[x.q.id]?'<i>★</i>':''}</button>`).join('')}</div>
- <button class="pri" id="exSub" style="width:100%;margin-top:14px">${L('exSub')}</button></div></div>`)}
+ ${qz.mode==='ex'?`<button class="pri" id="exSub" style="width:100%;margin-top:14px">${L('exSub')}</button>`:qz.items.some(x=>x.pick!=null)?`<button class="pri" id="fin" style="width:100%;margin-top:14px">${L('fin')}</button>`:''}</div></div>`)}
 setInterval(()=>{if(qz&&qz.mode==='ex'&&!qz.done&&(location.hash||'#today')==='#test'){const l=qz.end-Date.now();if(l<=0){finish();return}const c=$('clock');if(c)c.lastChild.textContent=' '+pad(Math.floor(l/60000))+':'+pad(Math.floor(l/1000)%60)}},1000);
 
 /* ---------- Scheduled daily exams + motivation (report card, streak, badges, penalty, partner) ---------- */
@@ -1964,7 +1967,7 @@ document.addEventListener('click',async e=>{
   // v2.31 exam: answers show only at the end, so move on by itself (users: like Nithra; no extra Next tap). Last question stays.
   if(qz.mode==='ex'&&!qz.gm&&!window.PADIPPU_NOAUTO&&qz.i<qz.items.length-1){const z=qz,i=z.i;setTimeout(()=>{if(qz===z&&!z.done&&z.i===i){z.i++;render();scrollTo(0,0)}},350)}return}
  if(id==='nx'){if(qz.mode!=='ex'&&qz.items[qz.i].pick==null)return;qz.i++;scrollTo(0,0);return render()}if(id==='prev'){qz.i--;return render()}
- if(id==='fin'){finish();return scrollTo(0,0)}if(id==='quit'&&qz&&!qz.done&&(qz.items.some(x=>x.pick!=null)||qz.mk))return exitSheet();if(id==='quit'||id==='again'){qz=null;return render()}
+ if(id==='fin'){unsheet();finish();return scrollTo(0,0)}if(id==='quit'&&qz&&!qz.done&&(qz.items.some(x=>x.pick!=null)||qz.mk))return exitSheet();if(id==='quit'||id==='again'){qz=null;return render()}
  // schedule
  if(d.dn){const k=d.dn,i=t.done.indexOf(k);i<0?t.done.push(k):t.done.splice(i,1);save();return render()}
  if(d.ed)return editSheet(d.ed);

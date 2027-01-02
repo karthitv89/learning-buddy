@@ -1,8 +1,8 @@
 {
- "v": "2.41.0",
- "sw": "padippu-v2.41.0",
+ "v": "2.42.0",
+ "sw": "padippu-v2.42.0",
  "notes": {
-  "ta": "புதிது: 📚 கூடுதல் தமிழ் நூல்கள் — இலக்கண அகராதி, நல்ல தமிழ் எழுத வேண்டுமா?, பயன்முறைத் தமிழ் ஆகிய நூல்களிலிருந்து 766 பொதுத் தமிழ் வினாக்கள் (நூல் → பகுதி). இவை பொதுத் தமிழ்த் தலைப்புகளிலும் வரும்.",
-  "en": "New: 📚 Extra Tamil books — 766 General Tamil questions from Ilakkana Agarathi, Nalla Tamil Ezhutha Vendumaa? and Payanmurai Tamil (book → part). They also appear under the General Tamil topics."
+  "ta": "சரிசெய்தது: பயிற்சியில் எந்த முந்தைய வினாவுக்கும் பின்னால் செல்லலாம்; வினா வரைபடத்தில் (▦) எந்த எண்ணுக்கும் தாவலாம். நடப்பு நிகழ்வுகளில் நீங்கள் எழுதிய நாள்களுக்கும் வாரத் தேர்வுக்கும் 📊 முயற்சிகள் இப்போது தெரியும்.",
+  "en": "Fixed: in practice you can go back to any earlier question and jump to any number with the question map (▦). Current affairs now shows 📊 attempts for every day you wrote and for the weekly test."
  }
 }
